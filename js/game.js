@@ -823,8 +823,8 @@ function dtApplyUnit(u,type,opt){opt=opt||{};const T=DMG_TYPES[type];const D=opt
  if(mult>1)L(nm+" is especially vulnerable to "+T.name.toLowerCase()+". Double the trouble.","gold");
  if(type==="soaked"){u.dWet=Math.max(u.dWet||0,dur(T.turns));if(u.dBurn>0){u.dBurn=0;L(nm+" is no longer on fire. The water has filed its report.","dim");}if(!opt.quiet&&opt.ally)L(nm+" is soaked.","blu");return true;}
  if(type==="burn"){if(u.dWet>0){L(nm+" is too wet to catch fire.","dim");return false;}u.dBurn=dur(T.turns);u.dChill=0;u.dChillN=0;L(nm+" is On Fire, Technically.","gold");return true;}
- if(type==="zap"){const wet=u.dWet>0,n=dur(wet?2:1);if(opt.ally)u.dZap=Math.max(u.dZap||0,n);else u.stun=Math.max(u.stun||0,n);if(wet){u.hp-=2;u.shownHP=true;L(nm+" was Soaked. Electricity noticed. +2 damage and "+n+" lost turn"+(n===1?"":"s")+".","gold");}else L(nm+" gets a Static Discharge and loses "+(n===1?"a turn":n+" turns")+".","gold");if(u.hp<=0&&!opt.ally)dtKill(u,"static");return true;}
- if(type==="chill"){if(u.dBurn>0){u.dBurn=0;L("The cold puts out "+nm+". Nobody wins.","dim");return false;}u.dChillN=(u.dChillN||0)+1;if(u.dChillN>=3){u.dChill=0;u.dChillN=0;const f=dur(2);if(opt.ally)u.dFrozen=Math.max(u.dFrozen||0,f);else u.root=Math.max(u.root||0,f);L(nm+" is FROZEN SOLID. It can still swing, but it is going nowhere.","blu");return true;}u.dChill=dur(T.turns);L(nm+" gets the Cold Shoulder and slows down.","blu");return true;}
+ if(type==="zap"){const wet=u.dWet>0,n=dur(wet?2:1);if(opt.ally)u.dZap=Math.max(u.dZap||0,n);else{u.stun=Math.max(u.stun||0,n);u.dZapV=Math.max(u.dZapV||0,n);/* MOB-75: spark aura while this stun lasts */}if(wet){u.hp-=2;u.shownHP=true;L(nm+" was Soaked. Electricity noticed. +2 damage and "+n+" lost turn"+(n===1?"":"s")+".","gold");}else L(nm+" gets a Static Discharge and loses "+(n===1?"a turn":n+" turns")+".","gold");if(u.hp<=0&&!opt.ally)dtKill(u,"static");return true;}
+ if(type==="chill"){if(u.dBurn>0){u.dBurn=0;L("The cold puts out "+nm+". Nobody wins.","dim");return false;}u.dChillN=(u.dChillN||0)+1;if(u.dChillN>=3){u.dChill=0;u.dChillN=0;const f=dur(2);if(opt.ally)u.dFrozen=Math.max(u.dFrozen||0,f);else{u.root=Math.max(u.root||0,f);u.dFrzV=Math.max(u.dFrzV||0,f);/* MOB-75: frozen look while this root lasts */}L(nm+" is FROZEN SOLID. It can still swing, but it is going nowhere.","blu");return true;}u.dChill=dur(T.turns);L(nm+" gets the Cold Shoulder and slows down.","blu");return true;}
  if(type==="bleed"){u.dBleedN=Math.min(T.max,(u.dBleedN||0)+1);u.dBleed=dur(T.turns);L(nm+" has a Paper Cut, Spiritually"+(u.dBleedN>1?" x"+u.dBleedN:"")+".","gold");return true;}
  if(type==="psychic"){u.dDoubt=dur(T.turns);L(nm+" starts second-guessing itself.","gold");return true;}
  return false;}
@@ -833,6 +833,7 @@ function dtKill(e,how){if(!game.enemies.includes(e))return;game.kills=(game.kill
 /* Start of a creature's / the companion's turn: per-turn damage, then whether it loses the turn. Returns "dead", "skip" or null. */
 function dtTickUnit(u,ally,D){D=D||u.def;const nm=D?D.name:"It",seen=ally||dtSeen(u);let hurt=0,how=null;
  if(u.dWet>0)u.dWet--;
+ if(u.dZapV>0)u.dZapV--;if(u.dFrzV>0)u.dFrzV--;/* MOB-75: visual counters for the aura (render.js) */
  if(u.dBurn>0){u.dBurn--;hurt+=DMG_TYPES.burn.dmg;how="burn";}
  if(u.dBleed>0){u.dBleed--;hurt+=DMG_TYPES.bleed.dmg*(u.dBleedN||1);how=how||"bleed";if(u.dBleed<=0)u.dBleedN=0;}
  if(hurt>0){u.hp-=hurt;u.shownHP=true;if(seen)log(nm+(how==="burn"?" burns":" bleeds a little")+" for "+hurt+".","dim");if(u.hp<=0){if(!ally)dtKill(u,how);return "dead";}}

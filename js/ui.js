@@ -10,7 +10,22 @@ function bar(cls,v,m){return '<span class="bar '+cls+'"><span style="width:'+Mat
 function _survLbl(t,pct){return pct>=90?'<span class="l-red surv-warn">'+t+'</span>':t;}
 function meter(cls,v){return '<span class="meter '+cls+'"><span style="width:'+Math.max(0,Math.min(100,v))+'%"></span></span>';}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function statusChip(id){const S=STATUSES[id];if(!S)return "";const shakes=(id==="thirst"&&game.statuses[id]&&game.statuses[id].craving>=6);const nm=esc(S.name)+(shakes?" (the shakes)":"");const tip=esc((S.name+(shakes?" (the shakes)":""))+" — "+S.desc);return '<span class="st-chip '+(S.bad?"st-bad":"st-good")+'" title="'+tip+'">'+esc(S.icon||S.name)+'<span class="st-tip"><b>'+nm+'</b><br>'+esc(S.desc)+'</span></span>';}
+/* MOB-75 (MOB-69 Run B, plan P10): damage-type pictograms on the status chips, and damage type / resistances on item
+   cards and the Codex. DT_STATUS maps a Dad status id to its damage type; the 8x8 pixel icons are inline SVG. */
+var DT_STATUS={burn:"burn",zap:"zap",chill:"chill",frozensolid:"frozensolid",bleed:"bleed",doubt:"psychic"};
+var DT_ICON={burn:[["#ff8a1e","M3 0h2v1h1v2h1v4h-1v1h-4v-1h-1v-4h1v-2h1z"],["#ffe94a","M3 4h2v3h-2z"]],
+ zap:[["#ffe94a","M4 0h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-1h-2v-1h1v-1h1v-1h1z"]],
+ chill:[["#bfe8ff","M3 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"],["#ffffff","M3 3h2v2h-2z"]],
+ frozensolid:[["#5aa0ff","M0 0h8v8h-8z"],["#bfe8ff","M1 1h2v1h-1v1h-1zM3 3h2v2h-2zM5 6h2v1h-2z"]],
+ bleed:[["#d0202a","M3 0h2v2h1v2h1v3h-1v1h-4v-1h-1v-3h1v-2h1z"],["#ff8a8a","M2 4h1v2h-1z"]],
+ psychic:[["#b070ff","M0 1h1v1h1v-1h1v1h1v-1h1v1h1v-1h1v1h1v1h-1v-1h-1v1h-1v-1h-1v1h-1v-1h-1v1h-1z"],["#e8dcff","M1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1z"]]};
+function dtIconSVG(t){const P=DT_ICON[t];if(!P)return "";return '<svg class="st-dti" width="10" height="10" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">'+P.map(p=>'<path fill="'+p[0]+'" d="'+p[1]+'"/>').join("")+'</svg>';}
+function dtName(t){return (typeof DMG_TYPES!=="undefined"&&DMG_TYPES[t])?DMG_TYPES[t].name:t;}
+function dtWeaponLine(id){const t=(typeof WEAPON_DTYPE!=="undefined")?WEAPON_DTYPE[id]:null;if(!t)return "";const w=(typeof WEAPONS!=="undefined")?WEAPONS.find(x=>x.id===id):null;const pc=Math.round(((w&&w.powered)?(typeof DT_PROC_POWERED!=="undefined"?DT_PROC_POWERED:0.3):(typeof DT_PROC_WEAPON!=="undefined"?DT_PROC_WEAPON:0.25))*100);return "Deals "+dtName(t)+" ("+pc+"% of hits)";}
+function dtArmorLine(id){const r=(typeof ARMOR_RESIST!=="undefined")?ARMOR_RESIST[id]:null;if(!r||!r.length)return "";return "Resists "+r.map(dtName).join(", ")+(r.indexOf("soaked")>=0?" (keeps it off by itself)":"");}
+function dtCreatureLines(id){const L=[];const a=(typeof CREATURE_DTYPE!=="undefined")?CREATURE_DTYPE[id]:null,im=(typeof CREATURE_IMMUNE!=="undefined")?CREATURE_IMMUNE[id]:null,wk=(typeof CREATURE_WEAK!=="undefined")?CREATURE_WEAK[id]:null;if(a)L.push("Attacks can cause "+dtName(a));if(im&&im.length)L.push("Immune to "+im.map(dtName).join(", "));if(wk&&wk.length)L.push("Weak to "+wk.map(dtName).join(", "));return L;}
+function dtThrowName(it){const s=it&&it.throw&&it.throw.status;return (s&&typeof DMG_TYPES!=="undefined"&&DMG_TYPES[s])?dtName(s):"";}
+function statusChip(id){const S=STATUSES[id];if(!S)return "";const shakes=(id==="thirst"&&game.statuses[id]&&game.statuses[id].craving>=6);const nm=esc(S.name)+(shakes?" (the shakes)":"");const tip=esc((S.name+(shakes?" (the shakes)":""))+" — "+S.desc);const _dt=DT_STATUS[id],_bn=(id==="bleed"&&game.statuses.bleed&&game.statuses.bleed.n>1)?" x"+game.statuses.bleed.n:"";/* MOB-75 */return '<span class="st-chip '+(S.bad?"st-bad":"st-good")+(_dt?' st-dt st-dt-'+_dt:'')+'" title="'+tip+'">'+(_dt?dtIconSVG(_dt):'')+esc(S.icon||S.name)+_bn+'<span class="st-tip"><b>'+nm+'</b><br>'+esc(S.desc)+'</span></span>';}
 /* MOB-44 (2026-11-13): on compact (phone) layouts strip keyboard-shortcut tags such as [ENTER], [Y], [1], [Esc]. */
 function kbStrip(h){return (typeof COMPACT!=="undefined"&&COMPACT)?String(h).replace(/\[(?:[A-Z]|[0-9]+|ENTER|Esc)\]\s?/g,""):h;}
 function syncUI(){
@@ -277,7 +292,7 @@ function affixHTML(g){if(g&&["weapon","armor","charm"].includes(g.kind)&&g.idd==
 function gearStat(g){return [["atk","ATK"],["def","DEF"],["per","PER"],["wis","WIS"],["cap","slots"]].filter(p=>g[p[0]]).map(p=>(g[p[0]]>0?"+":"")+g[p[0]]+" "+p[1]).join(" ");}
 /* MOB-98: the weapon card lists its level and stat bars; anything Dad falls short of shows in red with his own number */
 function _m98Req(it){if(typeof weaponReqLevel!=="function"||!game)return "";const L=weaponReqLevel(it),S=weaponReqStats(it);if(!L&&!S.length)return "";const tb=(game.cls&&game.cls.id==="tactical"&&L>1)?1:0,lv=L?[{t:"Level "+L,no:game.level<L-tb,have:"Lv "+game.level}]:[];const P=lv.concat(S.map(q=>({t:q.label+" "+q.need,no:q.have<q.need,have:q.have})));return ' &middot; Requires '+P.map(p=>p.no?'<span style="color:#ff6b5e">'+p.t+' (you: '+p.have+')</span>':p.t).join(', ');}
-function itemMeta(it){if(["weapon","armor","charm"].includes(it.kind)){let reach="";if(it.kind==="weapon"&&it.idd!==false){const r=it.reach||1;reach=' &middot; Reach '+r+' tile'+(r===1?'':'s');}if(it.kind==="weapon")reach+=_m98Req(it);return gearStat(it)+reach+(it.wear?(" ("+it.wear+")"):"")+" "+affixHTML(it);}if(it.kind==="consumable"){if(!consKnown(it))return '<span class="tag t-nothing">??? unidentified — drink it to find out, or use the Owner&rsquo;s Manual / Sticky Note of Identification</span>'+(it.throw?' &middot; throwable':'');const e=[];if(it.heal)e.push("+"+it.heal+"HP");if(it.nourish)e.push("food");if(it.hydrate)e.push("drink");if(it.cures)e.push("cures "+it.cures.join("/"));if(it.throw)e.push("throwable");return e.join(" &middot; ")+" — "+it.desc;}return (it.throw?"throwable &middot; ":"")+(it.placeable?"placeable trap &middot; ":"")+(it.desc||"");}
+function itemMeta(it){if(["weapon","armor","charm"].includes(it.kind)){let reach="";if(it.kind==="weapon"&&it.idd!==false){const r=it.reach||1;reach=' &middot; Reach '+r+' tile'+(r===1?'':'s');}if(it.kind==="weapon")reach+=_m98Req(it);if(it.idd!==false){const _dl=it.kind==="weapon"?dtWeaponLine(it.id):it.kind==="armor"?dtArmorLine(it.id):"";if(_dl)reach+=' &middot; <span class="dt-ln">'+_dl+'</span>';}/* MOB-75 */return gearStat(it)+reach+(it.wear?(" ("+it.wear+")"):"")+" "+affixHTML(it);}if(it.kind==="consumable"){if(!consKnown(it))return '<span class="tag t-nothing">??? unidentified — drink it to find out, or use the Owner&rsquo;s Manual / Sticky Note of Identification</span>'+(it.throw?' &middot; throwable':'');const e=[];if(it.heal)e.push("+"+it.heal+"HP");if(it.nourish)e.push("food");if(it.hydrate)e.push("drink");if(it.cures)e.push("cures "+it.cures.join("/"));if(it.throw)e.push("throwable"+(dtThrowName(it)?" ("+dtThrowName(it)+")":""));/* MOB-75 */return e.join(" &middot; ")+" — "+it.desc;}return (it.throw?"throwable"+(dtThrowName(it)?" ("+dtThrowName(it)+")":"")+" &middot; ":"")+(it.placeable?"placeable trap &middot; ":"")+(it.desc||"");}
 /* M9 (compact only): item detail is a bottom sheet. _m9Det = sheet open; _m9Slot = worn slot shown (else the selected bag item). */
 var _m9Det=false,_m9Slot=null;
 const M9_SLOTNAME={weapon:"Weapon",head:"Head",torso:"Torso",arms:"Arms",legs:"Legs",feet:"Feet",charm1:"Charm 1",charm2:"Charm 2"};
@@ -372,25 +387,25 @@ function _m14Body(tab,gHas){_m14Sprs=[];let list=[],head='';
  if(tab===0){head='Found: '+cnt(WEAPONS,w=>gHas("weapon",w.id))+' / '+WEAPONS.length+'. Retained across all runs, as in the Bestiary. The rest: somewhere out there, in a garage, they wait.';
   list=WEAPONS.map(w=>{if(!gHas("weapon",w.id))return {met:false,stamp:'NOT YET<br>FOUND',utag:'WEAPON'};
    const st=[['ATK',w.atk]];if(w.reach&&w.reach>1)st.push(['REACH',w.reach]);if(w.throw){st.push(['THROW',w.throw.dmg]);st.push(['TILES',(w.throw.range||8)]);}
-   const rar=w.baseRarity||'Common';return {met:true,pal:M14_PAL.weapon,tag:'WEAPON',name:w.name,spr:w.sprite,stats:st,lines:[rar+(w.throw?' &middot; throwable':'')],flav:w.desc,boss:false};});}
+   const rar=w.baseRarity||'Common';return {met:true,pal:M14_PAL.weapon,tag:'WEAPON',name:w.name,spr:w.sprite,stats:st,lines:[rar+(w.throw?' &middot; throwable':'')].concat(dtWeaponLine(w.id)?[dtWeaponLine(w.id)]:[]),flav:w.desc,boss:false};/* MOB-75 */});}
  else if(tab===1||tab===2){const arm=tab===1,arr=arm?ARMORS:CHARMS,kind=arm?"armor":"charm";
   head='Found: '+cnt(arr,x=>gHas(kind,x.id))+' / '+arr.length+'. Retained across all runs, as in the Bestiary. '+(arm?'The rest: possibly in the back of a closet. Possibly still in the box.':'The rest: rumored to exist. So is a clean junk drawer.');
   list=arr.map(a=>{if(!gHas(kind,a.id))return {met:false,stamp:'NOT YET<br>FOUND',utag:arm?'ARMOR':'CHARM'};
    const st=[];if(a.def)st.push(['DEF','+'+a.def]);if(a.atk)st.push(['ATK','+'+a.atk]);if(a.per)st.push(['PER','+'+a.per]);if(a.wis)st.push(['WIS','+'+a.wis]);if(a.cap)st.push(['SLOTS','+'+a.cap]);
-   const where=arm?a.slot:a.wear;const ln=[(arm?'Slot: ':'Worn: ')+where];if(st.length>4)ln.push(st.slice(4).map(s=>s[0]+' '+s[1]).join(', '));
+   const where=arm?a.slot:a.wear;const ln=[(arm?'Slot: ':'Worn: ')+where];if(arm&&dtArmorLine(a.id))ln.push(dtArmorLine(a.id));/* MOB-75 */if(st.length>4)ln.push(st.slice(4).map(s=>s[0]+' '+s[1]).join(', '));
    return {met:true,pal:arm?M14_PAL.armor:M14_PAL.charm,tag:(arm?'ARMOR':'CHARM')+' &middot; '+String(where||'').toUpperCase(),name:a.name,spr:a.sprite||(typeof lootSprite==="function"?lootSprite(a):null),stats:st.slice(0,4),lines:ln,flav:a.desc};});}
  else if(tab===3){const kc=(typeof game!=="undefined"&&game&&game.knownConsumables)||[];
   head='Identified this run: '+cnt(CONSUMABLES,c=>kc.includes(c.id))+' / '+CONSUMABLES.length+'. Forgotten at the start of every run, like the grocery list. Consume one or read the manual. Nobody reads the manual.';
   list=CONSUMABLES.map(c=>{if(!kc.includes(c.id))return {met:false,stamp:'NOT YET<br>IDENTIFIED',utag:'CONSUMABLE'};
    const st=[];if(c.heal)st.push(['HP','+'+c.heal]);if(c.nourish)st.push(['NOURISH',c.nourish]);if(c.hydrate)st.push(['HYDRATE',c.hydrate]);if(c.moxie)st.push(['PATIENCE','+'+c.moxie]);
-   const ln=[];if(c.cures)ln.push('Cures: '+c.cures.join('/'));if(c.causes)ln.push('Causes: '+c.causes);if(c.alcohol)ln.push('Alcohol');if(c.throw)ln.push('Throwable ('+c.throw.dmg+' dmg)');if(!st.length&&!ln.length)ln.push('No effect');
+   const ln=[];if(c.cures)ln.push('Cures: '+c.cures.join('/'));if(c.causes)ln.push('Causes: '+c.causes);if(c.alcohol)ln.push('Alcohol');if(c.throw)ln.push('Throwable ('+c.throw.dmg+' dmg'+(dtThrowName(c)?', '+dtThrowName(c):'')+')');/* MOB-75 */if(!st.length&&!ln.length)ln.push('No effect');
    return {met:true,pal:M14_PAL.cons,tag:'CONSUMABLE',name:c.name,spr:c.sprite||(typeof lootSprite==="function"?lootSprite(c):null),stats:st,lines:ln,flav:c.desc};});}
  else if(tab===4||tab===5){const boss=tab===5,arr=boss?BOSSES:CREATURES;
   head='Logged: '+cnt(arr,c=>discovered[c.id])+' / '+arr.length+'. Retained across all runs, as in the Bestiary.';
   list=arr.map(c=>{const d=discovered[c.id];if(!d)return {met:false,stamp:'NOT YET<br>ENCOUNTERED',utag:boss?'BOSS':'???'};
    const cfg=(typeof _bcCfg==="function")?_bcCfg(c):M14_PAL.beast;
    return {met:true,boss:boss,pal:cfg,tag:boss?('FLOOR '+c.floor):(cfg.tag||esc(c.biome||'')),name:esc(c.name),spr:c.sprite,stats:[['HP',c.hp],['ATK',c.atk],['DEF',c.def],['XP',c.xp]],
-    lines:['Seen <b>'+d.count+'&times;</b>','first on floor <b>'+d.firstFloor+'</b>'].concat(c.pack?['travels in packs']:[]),flav:esc(c.flavor||'')};});}
+    lines:['Seen <b>'+d.count+'&times;</b>','first on floor <b>'+d.firstFloor+'</b>'].concat(c.pack?['travels in packs']:[]).concat(boss?[]:dtCreatureLines(c.id)),/* MOB-75 */flav:esc(c.flavor||'')};});}
  else{const known=(typeof game!=="undefined"&&game&&game.knownRecipes)?game.knownRecipes:[];const R=(typeof RECIPES!=="undefined"&&RECIPES)||[];
   const shown=r=>known.includes(r.a+"+"+r.b)||(r.tier!==2&&(!!r.classes||!!r.lock));/* MOB-40 F3 */
   head='Known: '+cnt(R,shown)+' / '+R.length+'. The rest are hidden until you find a YallTube DIY Video. Recipes that build on something already crafted cannot even be attempted until you have seen their video.';
@@ -435,6 +450,7 @@ function buildCodex(){
    const extra=[];
    if(w.reach&&w.reach>1)extra.push('Reach '+w.reach);
    if(w.throw)extra.push('Throw '+w.throw.dmg+' dmg / '+((w.throw.range||8))+' tiles');
+   if(dtWeaponLine(w.id))extra.push(dtWeaponLine(w.id));/* MOB-75 */
    const rar=w.baseRarity||'Common';
    h+='<div class="cdx-card" data-wpn="'+w.id+'">'
     +'<canvas class="cdx-ic" width="64" height="64" data-spr-wpn="'+w.id+'"></canvas>'
@@ -453,7 +469,7 @@ function buildCodex(){
    h+='<div class="cdx-card">'
     +'<canvas class="cdx-ic" width="64" height="64" data-spr-item="'+a.id+'"></canvas>'
     +'<div class="cdx-nm">'+a.name+'</div>'
-    +'<div class="cdx-st">['+a.slot+'] '+(stats.join(' &bull; ')||'—')+'</div>'
+    +'<div class="cdx-st">['+a.slot+'] '+(stats.join(' &bull; ')||'—')+(dtArmorLine(a.id)?' &bull; '+dtArmorLine(a.id):'')+'</div>'/* MOB-75 */
     +'<div class="cdx-ds">'+a.desc+'</div>'
     +'</div>';
   });
@@ -487,7 +503,7 @@ function buildCodex(){
    if(c.cures)eff.push('Cures: '+c.cures.join('/'));
    if(c.causes)eff.push('Causes: '+c.causes);
    if(c.alcohol)eff.push('Alcohol');
-   if(c.throw)eff.push('Throwable ('+c.throw.dmg+' dmg)');
+   if(c.throw)eff.push('Throwable ('+c.throw.dmg+' dmg'+(dtThrowName(c)?', '+dtThrowName(c):'')+')');/* MOB-75 */
    h+='<div class="cdx-card">'
     +'<canvas class="cdx-ic" width="64" height="64" data-spr-item="'+c.id+'"></canvas>'
     +'<div class="cdx-nm">'+c.name+'</div>'
@@ -506,6 +522,7 @@ function buildCodex(){
     +'<canvas width="64" height="64" data-spr-cr="'+c.id+'"></canvas>'
     +'<div class="bn">'+c.name+'</div>'
     +'<div class="bs">'+c.biome+' &bull; HP '+c.hp+' ATK '+c.atk+' DEF '+c.def+'</div>'
+    +(dtCreatureLines(c.id).length?'<div class="bs dt-ln">'+dtCreatureLines(c.id).join(' &bull; ')+'</div>':'')/* MOB-75 */
     +'<div class="bd">'+c.flavor+'</div>'
     +'</div>';
   });

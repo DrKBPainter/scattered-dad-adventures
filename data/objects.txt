@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — OBJECTS / crafting materials & throwables
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 Half Roll of Duct Tape
@@ -78,7 +78,7 @@ Rusted Horseshoe
   throwable(6)  Throwable (6 dmg). Lucky for you. Considerably less so for whatever it lands on.
 
 Frozen Burger Patty (Single)
-  throwable(5)  Throwable (5 dmg). A discus of regret. Thaws on impact, mostly onto the target.
+  throwable(5, Chilled)  Throwable (5 dmg). A discus of regret. Thaws on impact, mostly onto the target.
 
 Range Bucket Golf Ball
   throwable(4)  Throwable (4 dmg, long range). He has a whole bucket of these. Nobody knows why. He knows why.

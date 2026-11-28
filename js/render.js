@@ -267,7 +267,7 @@ function renderStats(){return{frames:_rFrames,skipped:_rSkipped,dirty:_rDirty,an
  if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",h,true);
 }catch(e){}})();
 function drawFrame(){const CW=VIEW_W*TILE,CH=VIEW_H*TILE;try{if(ctx.setTransform)ctx.setTransform(RENDER_SCALE,0,0,RENDER_SCALE,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle="#06070b";ctx.fillRect(0,0,CW,CH);if(mode===State.PLAY&&game&&game.floor&&game.seen&&game.vis&&isFinite(game.px)&&isFinite(game.py))drawWorld();else drawMenuBackdrop();}catch(err){/* A draw error must never kill the loop (prevents the frozen-map / vanished-dad freeze). */if(typeof console!=="undefined")console.warn("render skipped frame:",err);}}
-function render(){const n=_rNow();/* MOB-03: effects advance one step per drawn frame, so keep drawing while any are playing (the scan pulse used to wait for the next tap) */const _fxOn=typeof game!=="undefined"&&game&&game.fx&&game.fx.length>0&&typeof mode!=="undefined"&&mode===State.PLAY;if(_rDirty||_fxOn||n<_rAnimUntil||n-_rLastDraw>=RENDER_IDLE_MS){_rGovern(n);_rDirty=false;_rLastDraw=n;_rFrames++;drawFrame();}else _rSkipped++;requestAnimationFrame(render);}
+function render(){const n=_rNow();/* MOB-03: effects advance one step per drawn frame, so keep drawing while any are playing (the scan pulse used to wait for the next tap) */const _fxOn=typeof game!=="undefined"&&game&&game.fx&&game.fx.length>0&&typeof mode!=="undefined"&&mode===State.PLAY;const _au=_auLive&&n>=_auNext&&typeof mode!=="undefined"&&mode===State.PLAY;/* MOB-75: aura step (about 8 a second, only while one is on screen) */if(_rDirty||_fxOn||n<_rAnimUntil||_au||n-_rLastDraw>=RENDER_IDLE_MS){if(!(_au&&!_rDirty&&!_fxOn&&n>=_rAnimUntil))_rGovern(n);/* MOB-75: aura-only frames do not count toward the M17 governor */_rDirty=false;_rLastDraw=n;_rFrames++;drawFrame();}else _rSkipped++;requestAnimationFrame(render);}
 
 /* M17: frame-rate governor. The M15 soft-light falloff is a radial-gradient fill on every lit tile; on a
    software-rasterised canvas (low-end Android, GPU blocklisted) it halves the frame rate during animation.
@@ -446,8 +446,46 @@ function drawClassPortrait(cls,CW,CH){
   ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.strokeRect(px-1,py-1,SW+2,SH+2);
 }
 function drawMenuBackdrop(){const CW=VIEW_W*TILE,CH=VIEW_H*TILE;if(typeof mode!=="undefined"&&mode===State.CLASS&&typeof classCursor!=="undefined"&&typeof CLASSES!=="undefined"&&CLASSES[classCursor]){drawClassPortrait(CLASSES[classCursor],CW,CH);}else{ctx.fillStyle="#11131a";ctx.fillRect(0,0,CW,CH);for(let i=0;i<80;i++){ctx.fillStyle="#1c2030";ctx.fillRect((i*53)%CW,(i*37)%CH,2,2);}drawDad(Math.floor(CW/2)-16,Math.floor(CH/2)-16,1);}}
+/* ===== MOB-75 (MOB-69 Run B, plan P9): damage-type auras =====
+   Drawn on top of whoever carries a MOB-69 effect (creatures, the companion, the Dad), in sprite and ASCII modes:
+   Burning = orange flames from the base; Shocked = two-frame yellow zigzag sparks; Chilled = pale-blue frost ring with
+   a slow snowflake; Frozen Solid = the ring plus a blue tint; Bleeding = red drips (one per cut, up to 3); Soaked =
+   blue droplets; Psychic = purple wavy ring with a "..." bubble. ASCII mode (no PNG for that sprite) also tints the
+   sprite in the first effect's color. With motion on, auras step every AURA_MS (about 8 a second) and only while one
+   is on screen; with motion off (MOTION toggle or reduced motion) they hold a still frame. Purely visual.
+   auraStats() for tests. */
+const AURA_MS=125;let _auLive=false,_auNext=0,_auSeen=false;const _auStats={units:0,tints:0,frames:0,last:[]};
+const AURA_COL={burn:"#ff8a1e",zap:"#ffe94a",chill:"#bfe8ff",frozensolid:"#5aa0ff",bleed:"#d0202a",soaked:"#4aa8ff",psychic:"#b070ff"};
+function auraTypes(u,who){const L=[];if(!u)return L;
+ if(who==="dad"){const S=(game&&game.statuses)||{};if(S.burn)L.push("burn");if(S.zap)L.push("zap");if(S.frozensolid)L.push("frozensolid");else if(S.chill)L.push("chill");if(S.bleed)L.push("bleed");if(S.soaked)L.push("soaked");if(S.doubt)L.push("psychic");return L;}
+ const al=who==="ally";if(u.dBurn>0)L.push("burn");if(al?u.dZap>0:(u.stun>0&&u.dZapV>0))L.push("zap");
+ if(al?u.dFrozen>0:(u.root>0&&u.dFrzV>0))L.push("frozensolid");else if(u.dChill>0)L.push("chill");
+ if(u.dBleed>0)L.push("bleed");if(u.dWet>0)L.push("soaked");if(u.dDoubt>0)L.push("psychic");return L;}
+function auraStats(){return{units:_auStats.units,tints:_auStats.tints,frames:_auStats.frames,live:_auLive,last:_auStats.last.slice()};}
+function _auTint(spr,x,y,col,a){if(!spr)return false;if(_sprCacheOK===null)_sprCacheOK=!!_sprNewCanvas(1,1);if(!_sprCacheOK)return false;const c=_sprCached(spr,null,null);if(!c||!c.cv)return false;const s=_jzSil(c.cv,col);if(!s)return false;ctx.globalAlpha=a;ctx.drawImage(s,x,y,c.w,c.h);ctx.globalAlpha=1;_auStats.tints++;return true;}
+function _auPx(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h);}
+/* u = the unit, who = "dad" | "ally" | "unit", (x,y) = its drawn top-left, spr = its sprite (for the tint) */
+function drawAura(u,who,x,y,spr){const T=auraTypes(u,who);if(!T.length)return 0;_auSeen=true;_auStats.units++;_auStats.last.push(who+":"+T.join("+"));if(_auStats.last.length>12)_auStats.last.shift();
+ const mo=(typeof juiceMotion==="function")?juiceMotion():true,ph=mo?Math.floor(_rNow()/AURA_MS):0;
+ const k=Math.max(1,Math.round(TILE/16)),P=(ox,oy,w,h,col)=>_auPx(x+ox*k,y+oy*k,w*k,h*k,col);/* the art below is laid out on a 16x16 grid and scaled to the tile */
+ const asc=!(typeof hasSpriteImage==="function"&&hasSpriteImage(spr));
+ if(T.indexOf("frozensolid")>=0)_auTint(spr,x,y,AURA_COL.frozensolid,0.45);else if(asc)_auTint(spr,x,y,AURA_COL[T[0]],0.32);
+ const stack=who==="dad"?((game.statuses.bleed&&game.statuses.bleed.n)||1):(u.dBleedN||1);
+ for(const t of T){
+  if(t==="burn"){for(let i=0;i<3;i++){const fx=3+i*4,h=2+((ph+i*2)%3);P(fx,15-h,2,h,"#ff8a1e");P(fx,15-h,1,1,"#ffe94a");P(fx+1,14,1,1,"#c8401a");}}
+  else if(t==="zap"){const f=ph%2,Z=f?[[13,1],[12,2],[13,3],[12,4],[2,9],[3,10],[2,11],[3,12]]:[[2,1],[3,2],[2,3],[3,4],[13,9],[12,10],[13,11],[12,12]];for(let i=0;i<Z.length;i++)P(Z[i][0],Z[i][1],1,1,i%4===1?"#ffffff":"#ffe94a");}
+  else if(t==="chill"||t==="frozensolid"){ctx.globalAlpha=0.85;for(let q=0;q<16;q+=3){P(q,0,1,1,"#bfe8ff");P(15-q,15,1,1,"#bfe8ff");P(0,15-q,1,1,"#bfe8ff");P(15,q,1,1,"#bfe8ff");}ctx.globalAlpha=1;
+   const q=Math.floor(ph/4)%4,sx=(q===1||q===2?12:1),sy=(q>=2?11:1);P(sx+1,sy,1,3,"#e8f6ff");P(sx,sy+1,3,1,"#e8f6ff");if(t==="frozensolid")P(sx+1,sy+1,1,1,"#5aa0ff");}
+  else if(t==="bleed"){const xs=[4,11,8],n=Math.max(1,Math.min(3,stack));for(let i=0;i<n;i++){const dy=(ph*2+i*5)%10;P(xs[i],5+dy,1,2,"#d0202a");P(xs[i],7+dy,1,1,"#7a0d14");}}
+  else if(t==="soaked"){const a=ph%4,b=(ph+2)%4;P(3,1+a,1,2,"#4aa8ff");P(3,1+a,1,1,"#bfe0ff");P(12,2+b,1,2,"#4aa8ff");P(12,2+b,1,1,"#bfe0ff");}
+  else if(t==="psychic"){for(let i=0;i<6;i++){const ang=i*Math.PI/3+ph*0.35;P(8+Math.round(Math.cos(ang)*6),2+Math.round(Math.sin(ang)*2+Math.sin(ang*2+ph)*0.6),1,1,"#b070ff");}
+   P(10,-2,6,4,"#1a1030");P(11,0,1,1,"#e8dcff");if(!mo||ph%3>0)P(13,0,1,1,"#e8dcff");if(!mo||ph%3>1)P(15,0,1,1,"#e8dcff");}
+ }
+ return T.length;}
+function _auBegin(){_auSeen=false;}
+function _auEnd(){const mo=(typeof juiceMotion==="function")?juiceMotion():true;_auLive=_auSeen&&mo;if(_auLive)_auNext=_rNow()+AURA_MS;_auStats.frames++;}
 function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,Math.min(MAP_W-VIEW_W,game.px-Math.floor(VIEW_W/2)));camY=VIEW_H>MAP_H?-Math.floor((VIEW_H-MAP_H)/2):Math.max(0,Math.min(MAP_H-VIEW_H,game.py-Math.floor(VIEW_H/2)));/* MOB-04: a view wider/taller than the floor centers it */
- const _J=_jzBegin();/* M15 */
+ const _J=_jzBegin();/* M15 */_auBegin();/* MOB-75 */
  const [flrSpr,wallSpr]=(typeof getBiomeSprites==="function")?getBiomeSprites(game.depth):[SPR_FLOOR,SPR_WALL];const _tset=_tileSet(game.depth);/* M14 */
  const _ext=_J&&_J.mo?1:0;/* M15: one spare ring of tiles for the camera glide */const _jzMd=!!(_J&&(_J.md[0]||_J.md[1]));
  for(let vy=-_ext;vy<VIEW_H+_ext;vy++)for(let vx=-_ext;vx<VIEW_W+_ext;vx++){const mx=camX+vx,my=camY+vy;if(mx<0||my<0||mx>=MAP_W||my>=MAP_H)continue;const px=vx*TILE,py=vy*TILE;if(!game.seen[my][mx]){ctx.fillStyle="#06070b";ctx.fillRect(px,py,TILE,TILE);continue;}const _tg=game.floor.grid[my][mx];if(!_tset||!_drawTileArt(_tset,_tg,mx,my,px,py))drawSprite(_tg===1?((typeof SPR_WALL_CONCRETE!=="undefined"&&_m37cw(mx,my))?SPR_WALL_CONCRETE:wallSpr):_tg===2?SPR_WATER:flrSpr,px,py,1);const dr=doorAt(mx,my);if(dr){if(dr.gate&&typeof SPR_GATE!=="undefined")drawSprite(dr.open?SPR_GATE_OPEN:SPR_GATE,px,py,1);/* MOB-37 */else if(!dr.open)drawSprite(dr.locked?SPR_DOOR_L:SPR_DOOR,px,py,1);else drawSprite(SPR_DOOR_OPEN,px,py,1);}if(_jzMd)continue;if(!game.vis[my][mx]){ctx.fillStyle="rgba(4,5,9,0.55)";ctx.fillRect(px,py,TILE,TILE);}else if(_J)_jzLight(_J,px,py);}
@@ -458,15 +496,15 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  if(game.vendor&&game.seen[game.vendor.y][game.vendor.x])drawSprite(SPR_VENDOR,(game.vendor.x-camX)*TILE,(game.vendor.y-camY)*TILE,1);
  if(game.fountains)for(const fn of game.fountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'B':'S','b':'s','C':'m'});}}
  if(game.healFountains)for(const fn of game.healFountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'r':'m','R':'M','O':'s','o':'m'});}}
- for(const e of game.enemies){if(!game.vis[e.y][e.x])continue;const [px,py]=_jzPos(_J,e,(e.x-camX)*TILE,(e.y-camY)*TILE);drawSprite(e.def.sprite,px,py,1);_jzFlash(_J,e,px,py);if(typeof _tgtMark!=="undefined"&&_tgtMark===e)_tgtDrawMark(px,py);/* MOB-08 */if(showEnemyHP(e)){const w=TILE-2;ctx.fillStyle="#3a0d0d";ctx.fillRect(px+1,py-3,w,2);ctx.fillStyle=e.isBoss?"#f0a040":"#5fbf4f";ctx.fillRect(px+1,py-3,Math.max(0,w*e.hp/e.maxhp),2);}}
+ for(const e of game.enemies){if(!game.vis[e.y][e.x])continue;const [px,py]=_jzPos(_J,e,(e.x-camX)*TILE,(e.y-camY)*TILE);drawSprite(e.def.sprite,px,py,1);_jzFlash(_J,e,px,py);drawAura(e,"unit",px,py,e.def.sprite);/* MOB-75 */if(typeof _tgtMark!=="undefined"&&_tgtMark===e)_tgtDrawMark(px,py);/* MOB-08 */if(showEnemyHP(e)){const w=TILE-2;ctx.fillStyle="#3a0d0d";ctx.fillRect(px+1,py-3,w,2);ctx.fillStyle=e.isBoss?"#f0a040":"#5fbf4f";ctx.fillRect(px+1,py-3,Math.max(0,w*e.hp/e.maxhp),2);}}
  // Draw unrecruited ally on map (solid cyan bar = friendly)
- if(game.ally&&!game.ally.following){const [ax,ay]=_jzAllyPos(_J,(game.ally.x-camX)*TILE,(game.ally.y-camY)*TILE);if(game.vis[game.ally.y]&&game.vis[game.ally.y][game.ally.x]){const adef=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;if(adef)drawAllyAnim(adef.sprite,ax,ay);/* MOB-61 */ctx.fillStyle="#37b0b0";ctx.fillRect(ax+1,ay-3,TILE-2,2);}}
+ if(game.ally&&!game.ally.following){const [ax,ay]=_jzAllyPos(_J,(game.ally.x-camX)*TILE,(game.ally.y-camY)*TILE);if(game.vis[game.ally.y]&&game.vis[game.ally.y][game.ally.x]){const adef=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;if(adef){drawAllyAnim(adef.sprite,ax,ay);drawAura(game.ally,"ally",ax,ay,adef.sprite);}/* MOB-61, MOB-75 */ctx.fillStyle="#37b0b0";ctx.fillRect(ax+1,ay-3,TILE-2,2);}}
  // Draw active following ally with HP bar
- if(game.ally&&game.ally.following){const [ax,ay]=_jzAllyPos(_J,(game.ally.x-camX)*TILE,(game.ally.y-camY)*TILE);if(game.vis[game.ally.y]&&game.vis[game.ally.y][game.ally.x]){const adef=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;if(adef){drawAllyAnim(adef.sprite,ax,ay);/* MOB-61 */const w=TILE-2;ctx.fillStyle="#1a3a1a";ctx.fillRect(ax+1,ay-3,w,2);ctx.fillStyle="#37b0b0";ctx.fillRect(ax+1,ay-3,Math.max(0,w*game.ally.hp/game.ally.maxhp),2);}}}
- {const _dp=_jzDadPos(_J,(game.px-camX)*TILE,(game.py-camY)*TILE);drawDadAnim(_dp[0],_dp[1],1);}/* N29 + M15 glide */
+ if(game.ally&&game.ally.following){const [ax,ay]=_jzAllyPos(_J,(game.ally.x-camX)*TILE,(game.ally.y-camY)*TILE);if(game.vis[game.ally.y]&&game.vis[game.ally.y][game.ally.x]){const adef=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;if(adef){drawAllyAnim(adef.sprite,ax,ay);drawAura(game.ally,"ally",ax,ay,adef.sprite);/* MOB-61, MOB-75 */const w=TILE-2;ctx.fillStyle="#1a3a1a";ctx.fillRect(ax+1,ay-3,w,2);ctx.fillStyle="#37b0b0";ctx.fillRect(ax+1,ay-3,Math.max(0,w*game.ally.hp/game.ally.maxhp),2);}}}
+ {const _dp=_jzDadPos(_J,(game.px-camX)*TILE,(game.py-camY)*TILE);drawDadAnim(_dp[0],_dp[1],1);drawAura(game,"dad",_dp[0],_dp[1],dadSprite());}/* N29 + M15 glide; MOB-75 aura */
  drawFX();_jzWorldFx(_J);
  if(inspectOn){const px=(insX-camX)*TILE,py=(insY-camY)*TILE;ctx.strokeStyle="#f4c430";ctx.lineWidth=1;ctx.strokeRect(px+0.5,py+0.5,TILE-1,TILE-1);}
- drawAimPreview();_jzEnd(_J);}
+ drawAimPreview();_auEnd();/* MOB-75 */_jzEnd(_J);}
 /* M7: touch aiming preview. aimTgt is set by a tap/swipe while aiming/placing; the aim bar CONFIRM fires it. */
 function drawAimPreview(){if(typeof aimTgt==="undefined"||!aimTgt||!(aiming||placing)||!game)return;
  ctx.fillStyle="rgba(244,196,48,0.22)";ctx.strokeStyle="#f4c430";ctx.lineWidth=2;let last=null;

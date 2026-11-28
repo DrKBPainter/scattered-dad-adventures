@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — ARMOR (slots: head/torso/arms/legs/feet)
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 Construction Hard Hat  [head]
@@ -11,7 +11,7 @@ Dad Cap  [head]
   Faded logo. High perception bonus from years of suspicious squinting.
 
 Chest Pad (Catcher's)  [torso]
-  +3 def
+  +3 def   Resists: Bleeding
   From youth baseball. Still fits. Barely.
 
 Fleece Vest  [torso]
@@ -39,7 +39,7 @@ Tube Socks (Pulled Up)  [feet]
   +1 DEF. They come up to the knee. He is aware.
 
 Steel-Toe Boots  [feet]
-  +2 def, +1 atk
+  +2 def, +1 atk   Resists: Bleeding
   +2 DEF, +1 ATK. Safety certified. Impact tested on a Wednesday.
 
 Steel-Toe Boot (The Single One)  [feet]
@@ -47,11 +47,11 @@ Steel-Toe Boot (The Single One)  [feet]
   +1 DEF, +2 ATK. OSHA approved. OSHA impressed. The other one is somewhere in the garage. It is footwear; it has always been footwear.
 
 Wraparound Sunglasses  [head]
-  +2 per
+  +2 per   Resists: Psychic
   +2 PER. He can see everything. He is judging everything. SPF: unlimited.
 
 Hearing Protection Muffs  [head]
-  +1 def, +1 wis
+  +1 def, +1 wis   Resists: Psychic
   Blocks sound. Deepens wisdom through selective deafness.
 
 Dad Bandana (Forehead)  [head]
@@ -67,11 +67,11 @@ Denim Shirt (Buttoned Wrong)  [torso]
   +DEF, +WIS. The top button is incorrect. He knows. He stays the course.
 
 Windbreaker (Circa 2001)  [torso]
-  +1 def, +1 per
+  +1 def, +1 per   Resists: Chilled
   Makes a sound with every movement. Enemies hear him approach. Somehow still effective.
 
 Grilling Apron  [torso]
-  +2 def, +1 atk
+  +2 def, +1 atk   Resists: Burning
   +DEF, +ATK. 'Kiss the Cook.' Nobody is kissing the cook. He presses on.
 
 Knee Brace (Right Knee)  [legs]
@@ -83,7 +83,7 @@ Elastic-Waist Sweatpants  [legs]
   +1 slot, +1 Dadism power. Comfort is a tactical advantage.
 
 Relaxed-Fit Jeans  [legs]
-  +1 def, +1 cap
+  +1 def, +1 cap   Resists: Bleeding
   Relaxed fit. Dad approved. Structurally sound at exactly one wash temperature.
 
 Sandals with Socks  [feet]
@@ -99,7 +99,7 @@ Work Boots (Broken-In)  [feet]
   +3 DEF. 20 years of wear. Resoled twice. His sons will inherit them.
 
 Rubber Dishwashing Gloves  [arms]
-  +2 def
+  +2 def   Resists: Shocked
   +2 DEF. Waterproof. Designed for dishes. Repurposed for combat.
 
 Utility Belt (Dad-Configured)  [arms]
@@ -115,25 +115,25 @@ Safety Glasses (Scratched)  [head]
   +1 PER. Mandatory eye protection. Worn on the forehead 90% of the time. "You can't hear boobies." Wise advice from countless dads before.
 
 Winter Beanie (Worn Indoors)  [head]
-  +1 def, +1 wis
+  +1 def, +1 wis   Resists: Chilled
   +1 DEF, +1 Dadism power. The thermostat is at 64. He has made his choice. The beanie is the consequence and the comfort.
 
 Lumberjack Flannel (Unbuttoned)  [torso]
-  +2 def, +1 atk
+  +2 def, +1 atk   Resists: Chilled
   +2 DEF, +1 ATK. He has never felled a tree. The flannel does not know this. The flannel believes in him.
 
 Elbow Pads (Just In Case)  [arms]
-  +2 def
+  +2 def   Resists: Bleeding
   +2 DEF. Purchased for a hobby that never started. Deployed for a war that never ended.
 
 Painter's Overalls (Three Projects Old)  [legs]
-  +1 def, +1 cap
+  +1 def, +1 cap   Resists: Burning
   +1 DEF, +1 slot. Every stain is a memory. Every pocket holds a forgotten brush. Structurally: mostly dried paint.
 
 Crocs (Sport Mode Engaged)  [feet]
-  +1 def, +1 per
+  +1 def, +1 per   Resists: Shocked
   +1 DEF, +1 PER. The strap is back. He means business. The ventilation is a tactical liability he accepts.
 
 Emergency Rain Poncho (From the Glovebox)  [torso]
-  +1 def, +1 per
+  +1 def, +1 per   Resists: Soaked
   +1 DEF, +1 PER. Folded since the 2018 game that got rained out. Smells of the glovebox. Deploys with a defiant crinkle.

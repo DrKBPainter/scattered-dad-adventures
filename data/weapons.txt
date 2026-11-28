@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — WEAPONS
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 Spatula
@@ -19,7 +19,7 @@ Caulk Gun
   Point at enemy. Express opinions firmly.
 
 Mini Blowtorch
-  Base ATK 7
+  Base ATK 7   Deals: Burning (30% of hits)
   For the creme brulee. And now this.
 
 Broom Handle
@@ -27,7 +27,7 @@ Broom Handle
   The broom part is gone. The handle remains. The handle is enough.
 
 The Flame Spatula
-  Base ATK 9
+  Base ATK 9   Deals: Burning (30% of hits)
   OSHA has questions. The burgers do not.
 
 Half a Brick
@@ -47,15 +47,15 @@ The Socketweaver's Doomchain
   A legendary ratchet capable of summoning exactly the socket size you don't have. Entire civilizations have collapsed searching for the missing 10mm.
 
 The Pressure Wand of Aquatic Judgment
-  Base ATK 5
+  Base ATK 5   Deals: Soaked (30% of hits)
   A hydrokinetic staff that reveals the true color of all surfaces and accidentally strips paint from neighboring dimensions.
 
 Orbital Sander of Reckoning
-  Base ATK 6
+  Base ATK 6   Deals: Shocked (30% of hits)
   Spins at 12,000 RPM. Intended for drywall. The enemy counts as drywall now.
 
 The Extension Cord of Endless Horizons
-  Base ATK 4
+  Base ATK 4   Deals: Shocked (25% of hits)
   A serpentine cable-beast stretching across battlefields, driveways, and occasionally international borders.
 
 The Ladder of Ascendant Peril
@@ -63,7 +63,7 @@ The Ladder of Ascendant Peril
   A towering relic whose wielders gain temporary flight, followed by immediate wisdom regarding gravity.
 
 The Orbital Edger of Property-Line Wars
-  Base ATK 10
+  Base ATK 10   Deals: Bleeding (25% of hits)
   Said to carve trenches so precise they have started blood feuds lasting generations.
 
 The Hexhammer of Weekend Intentions
@@ -71,7 +71,7 @@ The Hexhammer of Weekend Intentions
   Every strike repairs one thing and reveals three new projects.
 
 The Great PTO Reaper
-  Base ATK 14
+  Base ATK 14   Deals: Bleeding (30% of hits)
   A chainsaw of mythic power whose roar awakens ancient spirits and prompts neighbors to inspect trees they weren't worried about five minutes earlier.
 
 The Justin Case Bucket of Miscellaneous Screws
@@ -83,21 +83,21 @@ The Shop-Vac of Infinite Suction
   A roaring drum-beast that inhales sawdust, loose screws, and the occasional sock. Filter status: unknown for years.
 
 The Pizza Cutter of a Thousand Slices
-  Base ATK 5
+  Base ATK 5   Deals: Bleeding (25% of hits)
   A wheeled blade forged for Friday nights. Cuts crust, cardboard, and ambition in perfectly uneven portions.
 
 The Snow Shovel of Seasonal Vengeance
-  Base ATK 6
+  Base ATK 6   Deals: Chilled (25% of hits)
   Lives in the garage eleven months a year, dreaming of the twelfth. The driveway remembers. So does his back.
 
 The Backyard Tiki Torch of Ambient Menace
-  Base ATK 7
+  Base ATK 7   Deals: Burning (30% of hits)
   Citronella-scented and faintly threatening. Keeps mosquitoes, raccoons, and party guests at a respectful distance.
 
 The Garden Hose of Unspooling Doom
-  Base ATK 4
+  Base ATK 4   Deals: Soaked (25% of hits)
   A serpent that kinks at the precise moment of maximum need. Never rewinds correctly. Vengeance comes in PSI.
 
 The Pry Bar of Last Resort
   Base ATK 8
-  When persuasion fails and the WD-40 is empty, the realm turns to leverage. Leverage does not negotiate.
+  When persuasion fails and the WG-40 is empty, the realm turns to leverage. Leverage does not negotiate.
