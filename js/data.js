@@ -1353,13 +1353,13 @@ const KEY_HOLDERS = {
    have:false = the loop file is not in the project yet: the player never requests it, so nothing plays and nothing errors.
    MOB-80: tools/tools_make_loops.js cut the loops to assets/music/<slug>-<role>.mp3 (about 23-26 s, mono 40 kbps) from the
    source files in assets/music/source/ (not pushed); len = the exact loop length in seconds (js/audio.js loopStart/loopEnd).
-   lowe rare (Investigations) has no source file yet: have:false, so those rare floors play the Lowe main loop instead.
+   lowe rare: "What Is Love" replaced "Investigations" (MOB-79, KBP 2026-11-28: no Investigations source file).
    The House loops are in sw.js ASSETS (first download); the rest are cached the first time they play. */
 const MUSIC_AUTHOR="Kevin MacLeod (incompetech.com)",MUSIC_LICENSE="Creative Commons: By Attribution 4.0";
 const MUSIC_RARE_CHANCE=0.1;
 const MUSIC={
  house: {biome:"The House",            main:{title:"Monkeys Spinning Monkeys",file:"assets/music/house-main.mp3",have:true,len:23.2996}, boss:{title:"Fluffing a Duck",file:"assets/music/house-boss.mp3",have:true,len:23.6874}, rare:{title:"Carefree",file:"assets/music/house-rare.mp3",have:true,len:24.9102}},
- lowe:  {biome:"Lowe & Behold",        main:{title:"Sneaky Snitch",file:"assets/music/lowe-main.mp3",have:true,len:24.9217}, boss:{title:"Scheming Weasel (faster version)",file:"assets/music/lowe-boss.mp3",have:true,len:23.6061}, rare:{title:"Investigations",file:"assets/music/lowe-rare.mp3",have:false}},
+ lowe:  {biome:"Lowe & Behold",        main:{title:"Sneaky Snitch",file:"assets/music/lowe-main.mp3",have:true,len:24.9217}, boss:{title:"Scheming Weasel (faster version)",file:"assets/music/lowe-boss.mp3",have:true,len:23.6061}, rare:{title:"What Is Love",file:"assets/music/lowe-rare.mp3",have:true,len:24.7087}},
  park:  {biome:"The Park",             main:{title:"Wallpaper",file:"assets/music/park-main.mp3",have:true,len:23.1569}, boss:{title:"Poofy Reel",file:"assets/music/park-boss.mp3",have:true,len:23.2469}, rare:{title:"Bushwick Tarantella Loop",file:"assets/music/park-rare.mp3",have:true,len:23.4182}},
  vastco:{biome:"Vastco",               main:{title:"Local Forecast - Elevator",file:"assets/music/vastco-main.mp3",have:true,len:24.0562}, boss:{title:"Lobby Time",file:"assets/music/vastco-boss.mp3",have:true,len:22.511}, rare:{title:"Hustle",file:"assets/music/vastco-rare.mp3",have:true,len:24.0086}},
  soccer:{biome:"Soccer Complex",       main:{title:"Pixelland",file:"assets/music/soccer-main.mp3",have:true,len:23.0549}, boss:{title:"Itty Bitty 8 Bit",file:"assets/music/soccer-boss.mp3",have:true,len:24.7803}, rare:{title:"Run Amok",file:"assets/music/soccer-rare.mp3",have:true,len:22.8368}},

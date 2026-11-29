@@ -21,7 +21,7 @@ const SR=32000,HOP=512,CROSS=0.35,KBPS=40,MAX_BYTES=200*1024,MAX_TOTAL=4.6*1024*
 /* slug:role -> source file name in --src (titles and roles: js/data.js MUSIC, from the MOB-47 list) */
 const SRC={
  "house:main":"Monkeys Spinning Monkeys.mp3","house:boss":"Fluffing a Duck.mp3","house:rare":"Carefree.mp3",
- "lowe:main":"Sneaky Snitch.mp3","lowe:boss":"Scheming Weasel faster.mp3","lowe:rare":"Investigations.mp3",
+ "lowe:main":"Sneaky Snitch.mp3","lowe:boss":"Scheming Weasel faster.mp3","lowe:rare":"What Is Love.mp3",
  "park:main":"Wallpaper.mp3","park:boss":"Poofy Reel.mp3","park:rare":"Bushwick Tarantella Loop.mp3",
  "vastco:main":"Local Forecast - Elevator.mp3","vastco:boss":"Lobby Time.mp3","vastco:rare":"Hustle.mp3",
  "soccer:main":"Pixelland.mp3","soccer:boss":"Itty Bitty 8 Bit.mp3","soccer:rare":"Run Amok.mp3",
