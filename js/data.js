@@ -1399,3 +1399,48 @@ var TALKERS={
  lingering_board_member:{type:"yn",q:"Do you have a minute?",opts:[{t:"Yes"},{t:"No",ok:true}],calm:"Nobody has ever said no. He is so startled he leaves.",up:"He has forty minutes. He spends them on you."}
 };
 var TALK_SILENCE="Silence is also an answer. It is the wrong one.";
+
+/* MOB-73 (2026-11-28): creature motion by lore, read by drawCreatureAnim() in js/render.js (draw-time only; no game
+   effect). Format "idle+idle|attack[:modifier]"; an empty idle part = no idle move (the 7 creatures that get a new
+   sprite frame in MOB-73 run 2 wait for it). Idle: bob[:fast] breathe[:slow|:vslow|:heavy] wobble[:slow|:tiny]
+   jitter[:fast] hover flutter fade[:<min %>] glint puff:<green|stink|steam|volcano|fog|exhaust>[:rare|:steady]
+   face[:scan] stride[:always] skitter creep tint beam rage. Attack: lunge|ram|slam|swarm|hop, modifiers slow short
+   tiny veer card. Bosses are keyed "boss:<id>". A creature missing here lunges and has no idle move. */
+var CREATURE_MOTION={
+ /* The House */
+ morning_obligation:"breathe:slow|lunge:slow", unread_text:"bob|lunge", rogue_roomba:"skitter|ram", laundry_pile:"wobble|slam",
+ permission_slip:"flutter|lunge", thermostat_phantom:"hover+tint|lunge", mystery_leftovers:"jitter+puff:green:rare|slam",
+ overflowing_diaper:"wobble+puff:stink|slam", unknown_substance:"breathe|slam", mrs_kowalski_fish:"bob+face|lunge",
+ /* Lowe & Behold */
+ shopping_cart:"wobble+face|ram:veer", weekend_warrior:"stride+face|lunge", selfcheckout_sentinel:"|lunge",
+ unfindable_associate:"stride+fade|lunge", paint_swatch_swarm:"flutter|swarm", aisle12_forklift:"jitter|ram",
+ /* The Park */
+ park_soccer_coach:"stride+face|lunge", park_offleash_dog:"bob:fast|hop", park_headphone_jogger:"stride:always|lunge",
+ park_event_coordinator:"stride|lunge", youth_soccer_swarm:"jitter:fast|swarm", birthday_party:"bob|slam",
+ /* Vastco */
+ warranty_wraith:"hover+fade|lunge", sale_sign_golem:"wobble:slow|slam", vastco_sample_station:"bob+puff:steam|lunge",
+ vastco_flatbed:"jitter|ram", vastco_membership:"breathe|lunge", vastco_bulk_spirit:"hover+breathe|slam",
+ /* Soccer Complex */
+ sideline_parent:"bob|lunge", the_trophy:"wobble+glint|slam", the_waterboy:"stride|lunge", chair_fortress:"wobble:tiny|lunge:short",
+ stats_dad:"breathe|lunge", snack_stand_line:"breathe:vslow|lunge:tiny",
+ /* The School */
+ permission_form:"flutter|lunge", science_fair_project:"wobble+puff:volcano|slam", car_pool_line:"jitter+creep|ram:slow",
+ fog_machine:"jitter+puff:fog:steady|lunge", trophy_case:"glint|slam", welcoming_committee:"bob|lunge",
+ /* The Family Restaurant */
+ the_wait:"breathe:vslow|lunge", childrens_menu:"flutter|lunge", the_check:"flutter|lunge", restaurant_buzzer:"jitter|lunge",
+ invisible_server:"fade:30|lunge", tip_calculation:"hover+jitter|lunge",
+ /* IDKEA */
+ assembly_instructions:"flutter|lunge", missing_dowel:"wobble|lunge", idkea_employee:"stride+face:scan|lunge",
+ jugs_of_bedazzlement:"wobble+glint|slam", comfortable_sectional:"breathe|slam", plush_avalanche:"wobble|slam",
+ /* The Neighborhood */
+ lawnmower_peak:"jitter+puff:exhaust|ram", neighborhood_newsletter:"flutter|lunge", nextdoor_post:"bob|lunge",
+ dog_walker:"stride+face|lunge", extended_wave:"|lunge", persistent_entrepreneur:"bob|lunge",
+ /* The HOA Dominion */
+ the_covenant:"breathe:heavy|slam", violation_notice:"flutter|lunge", annual_meeting:"breathe:slow|slam",
+ hall_monitor:"stride+face|lunge", motion_sensor_light:"|lunge", lingering_board_member:"stride+bob|lunge",
+ /* Bosses */
+ "boss:garage_entity":"breathe:heavy+jitter|slam", "boss:asst_manager":"stride|lunge", "boss:floor_manager":"stride|lunge",
+ "boss:permit_inspector":"breathe|lunge", "boss:tournament_director":"bob|lunge", "boss:black_friday_formation":"jitter|swarm",
+ "boss:referee_final_whistle":"stride|lunge:card", "boss:pta_president":"breathe|lunge", "boss:birthday_party_deployment":"bob:fast+jitter|swarm",
+ "boss:assembly_instructions_final":"flutter+hover|slam", "boss:neighborhood_watch_captain":"face:scan+beam|lunge", "boss:hoa_president":"breathe+rage|slam"
+};

@@ -127,6 +127,101 @@ function drawAllyAnim(spr,dx,dy){_alTrack();const f=_alFrame();if(!f||!spr){draw
  const g=_daLegs(spr),W=e.w,H=e.h,lt=Math.max(0,g.top-Math.max(0,-(f.b+f.by))),ox=dx+f.x,oy=dy+f.y;ctx.imageSmoothingEnabled=false;_alFrames++;
  _daBlit(e,0,lt,g.split,H-lt,ox,oy+f.l,1);_daBlit(e,g.split,lt,W-g.split,H-lt,ox,oy+f.r,1);
  _daBlit(e,0,0,W,g.top,ox+f.bx,oy+f.b+f.by,1);}
+/* MOB-73 CREATURE MOTION (2026-11-28, run 1 of 2: the draw-time kit; the 7 new sprite frames are run 2).
+   Every creature and boss gets an idle move and an attack move by lore, from CREATURE_MOTION in js/data.js
+   ("idle+idle|attack" tokens; bosses keyed "boss:<id>"). Purely visual and drawn at draw time, as M15/N29: no game
+   state changes, no Math.random (each creature's phase and jitter come from its uid via _tileHash), so seeded floors,
+   saves and the harness are untouched.
+   Idle kit: bob, breathe, wobble, jitter, hover (shadow stays on the floor), flutter, fade, glint, puff (smoke/steam/
+   stink), face (mirror toward Dad; face:scan looks left and right), stride (the N29 walk cycle cut from the creature's
+   own sprite when it steps; stride:always walks in place), plus a few lore extras: skitter (Robo-Vac), creep (Car Pool
+   Line), tint (Thermostat Phantom warm/cold), beam (Watch Captain flashlight), rage (HOA President in her last phase).
+   Attacks (about 200 ms, once per hit): lunge (default), ram, slam (with a dust puff), swarm, hop; ram:veer drifts left.
+   An attack is detected when the turn advances and a creature next to Dad held its tile (in enemyTurn an adjacent
+   creature attacks instead of moving); calm talkers, the family dog and stunned creatures do not lunge.
+   Idle motion steps every CM_IDLE_MS (8 a second) and only while an animated creature is in view in PLAY with the page
+   visible; it is off with MOTION off, reduced motion, ?noanim or ?nojuice, and for the page load once the M17 governor
+   trips (attacks still play). Idle-only frames do not count toward the governor (as MOB-75 auras). The Bestiary cards
+   (protected) are drawn elsewhere and stay still. creatureMotionStats() for tests. */
+const CM_IDLE_MS=125,CM_ATK_MS=210;let _cmLive=false,_cmNext=0,_cmSeen=false,_cmSpec=new Map(),_cmRec=new WeakMap(),_cmTint=new WeakMap(),_cmGlint=new WeakMap();
+const _cmStats={drawn:0,idle:0,attacks:0,strides:0,frames:0,last:[]};
+const CM_PUFF={green:"#8fbf5a",stink:"#a39a52",steam:"#e9edf2",volcano:"#b7a58f",fog:"#d3dae4",exhaust:"#7a7a7a"};
+function _cmParse(s){const o={idle:{},atk:"lunge",am:""};if(typeof s!=="string")return o;const p=s.split("|");
+ for(const t of (p[0]||"").split("+")){if(!t)continue;const q=t.split(":");o.idle[q[0]]=q.slice(1).join(":")||true;}
+ if(p[1]){const q=p[1].split(":");o.atk=q[0]||"lunge";o.am=q[1]||"";}return o;}
+function _cmFor(e){const d=e&&e.def;if(!d)return null;const k=(e.isBoss?"boss:":"")+d.id;let s=_cmSpec.get(k);if(s!==undefined)return s;
+ const T=(typeof CREATURE_MOTION!=="undefined")?CREATURE_MOTION:null;s=T&&T[k]!==undefined?_cmParse(T[k]):(e.isDog?null:_cmParse("|lunge"));_cmSpec.set(k,s);return s;}
+function _cmIdleOn(){if(!_daOn()||!juiceOn())return false;if(typeof _rGov!=="undefined"&&_rGov.tripped)return false;try{if(typeof document!=="undefined"&&document.visibilityState&&document.visibilityState!=="visible")return false;}catch(e){}return true;}
+function _cmH(e,i){return _tileHash((e.uid|0)+7,i|0,73);}
+function _cmSin(t,per,ph){return Math.sin(((t+ph)%per)/per*Math.PI*2);}
+function _cmBegin(){_cmSeen=false;}
+function _cmEnd(){_cmLive=_cmSeen&&_cmIdleOn();if(_cmLive)_cmNext=_rNow()+CM_IDLE_MS;_cmStats.frames++;}
+function creatureMotionStats(){return{on:_daOn()&&juiceOn(),idleOn:_cmIdleOn(),live:_cmLive,drawn:_cmStats.drawn,idle:_cmStats.idle,attacks:_cmStats.attacks,strides:_cmStats.strides,frames:_cmStats.frames,last:_cmStats.last.slice()};}
+function creatureMotionSpec(e){return _cmFor(e);}
+/* attack + step detection against what the previous drawn frame saw */
+function _cmTrack(e,S){if(typeof game==="undefined"||!game)return null;const r=_cmRec.get(e),n=_rNow(),T=game.turn|0;let a=r&&r.atk||null,w=r&&r.walk||null;
+ if(r&&r.d===game.depth&&r.g===game){const mv=e.x!==r.x||e.y!==r.y;
+  if(mv&&S&&S.idle.stride&&Math.abs(e.x-r.x)<=1&&Math.abs(e.y-r.y)<=1&&_daOn()){w={t0:n,left:!(r.walk&&r.walk.left)};_cmStats.strides++;requestAnim(DAD_WALK_MS+40);}
+  if(T!==r.t&&!mv&&_daOn()&&S&&S.atk!=="none"&&!e.isDog&&e.mood!=="calm"&&!(e.stun>0)&&e.hp>0&&Math.max(Math.abs(e.x-game.px),Math.abs(e.y-game.py))===1){
+   const dl=(typeof _daAtk!=="undefined"&&_daAtk)?Math.max(0,DAD_ATK_MS-(n-_daAtk.t0)-40):0;/* let Dad's own swing land first */
+   a={t0:n+dl,dx:Math.sign(game.px-e.x),dy:Math.sign(game.py-e.y)};_cmStats.attacks++;requestAnim(dl+CM_ATK_MS+60);}}
+ else{a=null;w=null;}
+ const o={g:game,d:game.depth,x:e.x,y:e.y,t:T,atk:a,walk:w};_cmRec.set(e,o);return o;}
+/* attack offsets: {x,y,sy (squash, 1 = none),j (jitter px)} */
+function _cmAtkPose(S,a,n,e){const t=n-a.t0;if(t<0)return null;const slow=S.am==="slow";const D=CM_ATK_MS*(slow?1.5:1);if(t>=D)return false;const p=t/D;let L=S.am==="short"?3:S.am==="tiny"?2:5,x=0,y=0,sy=1,jx=0,jy=0,dust=false;
+ const k=S.atk;const out=p<0.62?p/0.62:1-(p-0.62)/0.38;
+ if(k==="ram"){L=7;x=a.dx*L*out;y=a.dy*L*out;jx=(_cmH(e,t>>5)&1)?1:-1;if(S.am==="veer")x-=2*out;}
+ else if(k==="slam"){if(p<0.4){sy=1-0.2*(p/0.4);}else if(p<0.7){sy=1;y=-3*Math.sin((p-0.4)/0.3*Math.PI);}else dust=true;}
+ else if(k==="swarm"){if(p<0.4){jx=(_cmH(e,t>>4)&1)?1:-1;jy=(_cmH(e,(t>>4)+9)&1)?1:-1;}else{const q=(p-0.4)/0.6,o2=q<0.6?q/0.6:1-(q-0.6)/0.4;x=a.dx*L*o2;y=a.dy*L*o2;}}
+ else if(k==="hop"){x=a.dx*L*out;y=a.dy*L*out-4*Math.sin(Math.min(1,p/0.62)*Math.PI);}
+ else{x=a.dx*L*out;y=a.dy*L*out;}
+ return{x:Math.round(x+jx),y:Math.round(y+jy),sy:sy,dust:dust,p:p};}
+function _cmTinted(e,col){let m=_cmTint.get(e.cv);if(!m){m={};_cmTint.set(e.cv,m);}if(m[col]!==undefined)return m[col];
+ const W=_sprImgDims(e.cv).w||e.w,H=_sprImgDims(e.cv).h||e.h,o=_sprNewCanvas(W,H);if(!o){m[col]=null;return null;}
+ try{o.x.drawImage(e.cv,0,0);o.x.globalCompositeOperation="source-atop";o.x.globalAlpha=0.32;o.x.fillStyle=col;o.x.fillRect(0,0,W,H);o.x.globalAlpha=1;o.x.globalCompositeOperation="source-over";}catch(err){m[col]=null;return null;}
+ m[col]={cv:o.c,w:e.w,h:e.h};return m[col];}
+function _cmGlintSpot(spr){let g=_cmGlint.get(spr);if(g)return g;g={x:22,y:8};for(let y=0;y<spr.length;y++){const r=spr[y]||"";let hit=-1;for(let x=r.length-1;x>=0;x--)if(r[x]!=="."){hit=x;break;}if(hit>=0){g={x:Math.max(2,hit-3),y:y+2};break;}}_cmGlint.set(spr,g);return g;}
+/* draws one creature; returns the drawn top-left [x,y] so the M15 flash, the MOB-75 aura and the HP bar follow it */
+function drawCreatureAnim(e,px,py){const spr=e.def&&e.def.sprite;const S=_cmFor(e);if(!S||!spr){drawSprite(spr,px,py,1);return[px,py];}
+ _cmStats.drawn++;const r=_cmTrack(e,S);const n=_rNow(),I=S.idle,idleOn=_cmIdleOn();
+ let anyIdle=false;for(const k in I){if(k!=="stride"||I[k]==="always"){anyIdle=true;break;}}if(I.face||I.rage)anyIdle=true;
+ if(_sprCacheOK===null)_sprCacheOK=!!_sprNewCanvas(1,1);let E=_sprCacheOK?_sprCached(spr,null,null):null;
+ let ap=null;if(r&&r.atk){ap=_cmAtkPose(S,r.atk,n,e);if(ap===false){r.atk=null;ap=null;}}
+ let wf=null;if(r&&r.walk){const t=n-r.walk.t0;if(t>=0&&t<DAD_WALK_MS)wf=t<DAD_STEP_MS?(r.walk.left?{l:-2,r:0,b:-1}:{l:0,r:-2,b:-1}):{l:0,r:0,b:1};else r.walk=null;}
+ const tq=Math.floor(n/CM_IDLE_MS)*CM_IDLE_MS,ph=_cmH(e,1)%4000;let ox=0,oy=0,rot=0,sy=1,fx=false,al=1,shadow=false,tint=null;
+ if(idleOn&&anyIdle){_cmSeen=true;_cmStats.idle++;
+  if(I.bob){oy-=Math.round((1+_cmSin(tq,I.bob==="fast"?600:1200,ph))/2);}
+  if(I.breathe){const per=I.breathe==="slow"?2000:I.breathe==="vslow"?3200:I.breathe==="heavy"?2400:1600;sy*=1+(I.breathe==="heavy"?0.05:0.035)*_cmSin(tq,per,ph);}
+  if(I.wobble){const A=I.wobble==="tiny"?2:I.wobble==="slow"?3:4,per=I.wobble==="slow"?2400:I.wobble==="tiny"?2000:1400;rot+=A*Math.PI/180*_cmSin(tq,per,ph);}
+  if(I.jitter||(I.rage&&e.hoaPhase>=3)){const s=Math.floor(tq/CM_IDLE_MS);if(I.jitter==="fast"||I.rage||(_cmH(e,s)%3)!==0){ox+=(_cmH(e,s*2)%3)-1;oy+=(_cmH(e,s*2+1)%3)-1;}}
+  if(I.hover){oy+=-1-Math.round(_cmSin(tq,1800,ph));shadow=true;}
+  if(I.flutter){oy-=(Math.floor((tq+ph)/250)&1);rot+=3*Math.PI/180*_cmSin(tq,500,ph);}
+  if(I.fade){const mn=I.fade===true?0.6:Math.max(0.2,Math.min(0.9,(+I.fade||60)/100));al*=mn+(1-mn)*(0.5+0.5*_cmSin(tq,2600,ph));}
+  if(I.skitter){ox+=Math.round(1.5*_cmSin(tq,1000,ph));rot+=6*Math.PI/180*_cmSin(tq,700,ph);}
+  if(I.creep){ox+=Math.round(_cmSin(tq,3000,ph));}
+  if(I.tint)tint=_cmSin(tq,3000,ph)>=0?"#ff7a3a":"#58a8ff";
+  if(I.stride==="always"&&!wf){const t=(tq+ph)%400;wf=t<200?(Math.floor((tq+ph)/400)&1?{l:-2,r:0,b:-1}:{l:0,r:-2,b:-1}):{l:0,r:0,b:1};}}
+ if(I.face&&idleOn&&typeof game!=="undefined"&&game){if(I.face==="scan")fx=idleOn?(Math.floor((tq+ph)/2500)&1)===1:false;else fx=game.px<e.x;}
+ if(ap){ox+=ap.x;oy+=ap.y;sy*=ap.sy;}
+ if(wf&&!I.stride)wf=null;
+ const X=px+ox,Y=py+oy;
+ if(shadow){ctx.fillStyle="rgba(0,0,0,0.28)";ctx.fillRect(px+9,py+30,14,2);}
+ if(!E||!E.cv){drawSprite(spr,X,Y,1);}
+ else{if(tint){const T2=_cmTinted(E,tint);if(T2)E=T2;}ctx.imageSmoothingEnabled=false;
+  const tr=rot||sy!==1||fx||al!==1;if(tr){ctx.save();if(al!==1)ctx.globalAlpha=al;ctx.translate(X+16,Y+32);if(rot)ctx.rotate(rot);if(sy!==1||fx)ctx.scale(fx?-1:1,sy);ctx.translate(-16,-32);}
+  const bx=tr?0:X,by=tr?0:Y;
+  if(wf){const g=_daLegs(spr),W=E.w,H=E.h,lt=Math.max(0,g.top-Math.max(0,-wf.b));_daBlit(E,0,lt,g.split,H-lt,bx,by+wf.l,1);_daBlit(E,g.split,lt,W-g.split,H-lt,bx,by+wf.r,1);_daBlit(E,0,0,W,g.top,bx,by+wf.b,1);}
+  else ctx.drawImage(E.cv,bx,by,E.w,E.h);
+  if(tr)ctx.restore();}
+ /* extras drawn on top */
+ if(idleOn&&I.glint){const c=Math.floor((tq+ph)/CM_IDLE_MS)%13;if(c<2){const g=_cmGlintSpot(spr);ctx.fillStyle="#ffffff";const gx=X+g.x,gy=Y+g.y;ctx.fillRect(gx,gy,1,1);if(c===0){ctx.fillRect(gx-1,gy,3,1);ctx.fillRect(gx,gy-1,1,3);}}}
+ if(idleOn&&I.puff){const q=String(I.puff).split(":"),col=CM_PUFF[q[0]]||"#d0d0d0",mode2=q[1]||"",cyc=Math.floor((tq+ph)/1200);
+  if(mode2!=="rare"||cyc%4===0){const np=mode2==="steady"?3:2;ctx.globalAlpha=0.7;ctx.fillStyle=col;for(let i=0;i<np;i++){const t=((tq+ph+i*400)%1200)/1200,hx=(_cmH(e,cyc*5+i)%9)-4;ctx.fillRect(Math.round(X+15+hx+t*3),Math.round(Y+6-t*9),t<0.5?2:3,t<0.5?2:3);}ctx.globalAlpha=1;}}
+ if(I.beam){ctx.fillStyle="rgba(255,236,140,0.22)";ctx.beginPath();const d=fx?-1:1,bx0=X+16+d*10,by0=Y+14;ctx.moveTo(bx0,by0);ctx.lineTo(bx0+d*20,by0-7);ctx.lineTo(bx0+d*20,by0+9);ctx.closePath();ctx.fill();}
+ if(ap&&ap.dust){ctx.fillStyle="rgba(190,180,160,0.8)";ctx.fillRect(X+5,Y+29,2,2);ctx.fillRect(X+25,Y+29,2,2);ctx.fillRect(X+2,Y+27,1,1);ctx.fillRect(X+29,Y+27,1,1);}
+ if(ap&&S.am==="card"&&ap.p<0.7){ctx.fillStyle="#f4d020";ctx.fillRect(X+22,Y-2,5,7);}
+ if(_cmStats.last.length>=8)_cmStats.last.shift();_cmStats.last.push({id:e.def.id,ox:ox,oy:oy,rot:+rot.toFixed(3),sy:+sy.toFixed(3),fx:fx,al:+al.toFixed(2),atk:ap?S.atk:null,walk:!!wf});
+ return[X,Y];}
 /* ===== M15 GAME FEEL ("juice", mobile plan) =====
    Purely visual: no game state is changed and Math.random is never called (all jitter comes from _tileHash), so
    seeded runs and the harness are unaffected. Everything is detected at draw time in drawWorld by comparing each
@@ -267,7 +362,7 @@ function renderStats(){return{frames:_rFrames,skipped:_rSkipped,dirty:_rDirty,an
  if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",h,true);
 }catch(e){}})();
 function drawFrame(){const CW=VIEW_W*TILE,CH=VIEW_H*TILE;try{if(ctx.setTransform)ctx.setTransform(RENDER_SCALE,0,0,RENDER_SCALE,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle="#06070b";ctx.fillRect(0,0,CW,CH);if(mode===State.PLAY&&game&&game.floor&&game.seen&&game.vis&&isFinite(game.px)&&isFinite(game.py))drawWorld();else drawMenuBackdrop();}catch(err){/* A draw error must never kill the loop (prevents the frozen-map / vanished-dad freeze). */if(typeof console!=="undefined")console.warn("render skipped frame:",err);}}
-function render(){const n=_rNow();/* MOB-03: effects advance one step per drawn frame, so keep drawing while any are playing (the scan pulse used to wait for the next tap) */const _fxOn=typeof game!=="undefined"&&game&&game.fx&&game.fx.length>0&&typeof mode!=="undefined"&&mode===State.PLAY;const _au=_auLive&&n>=_auNext&&typeof mode!=="undefined"&&mode===State.PLAY;/* MOB-75: aura step (about 8 a second, only while one is on screen) */if(_rDirty||_fxOn||n<_rAnimUntil||_au||n-_rLastDraw>=RENDER_IDLE_MS){if(!(_au&&!_rDirty&&!_fxOn&&n>=_rAnimUntil))_rGovern(n);/* MOB-75: aura-only frames do not count toward the M17 governor */_rDirty=false;_rLastDraw=n;_rFrames++;drawFrame();}else _rSkipped++;requestAnimationFrame(render);}
+function render(){const n=_rNow();/* MOB-03: effects advance one step per drawn frame, so keep drawing while any are playing (the scan pulse used to wait for the next tap) */const _fxOn=typeof game!=="undefined"&&game&&game.fx&&game.fx.length>0&&typeof mode!=="undefined"&&mode===State.PLAY;const _au=((_auLive&&n>=_auNext)||(_cmLive&&n>=_cmNext))&&typeof mode!=="undefined"&&mode===State.PLAY;/* MOB-73: creature idle steps share the aura cadence *//* MOB-75: aura step (about 8 a second, only while one is on screen) */if(_rDirty||_fxOn||n<_rAnimUntil||_au||n-_rLastDraw>=RENDER_IDLE_MS){if(!(_au&&!_rDirty&&!_fxOn&&n>=_rAnimUntil))_rGovern(n);/* MOB-75: aura-only frames do not count toward the M17 governor */_rDirty=false;_rLastDraw=n;_rFrames++;drawFrame();}else _rSkipped++;requestAnimationFrame(render);}
 
 /* M17: frame-rate governor. The M15 soft-light falloff is a radial-gradient fill on every lit tile; on a
    software-rasterised canvas (low-end Android, GPU blocklisted) it halves the frame rate during animation.
@@ -485,7 +580,7 @@ function drawAura(u,who,x,y,spr){const T=auraTypes(u,who);if(!T.length)return 0;
 function _auBegin(){_auSeen=false;}
 function _auEnd(){const mo=(typeof juiceMotion==="function")?juiceMotion():true;_auLive=_auSeen&&mo;if(_auLive)_auNext=_rNow()+AURA_MS;_auStats.frames++;}
 function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,Math.min(MAP_W-VIEW_W,game.px-Math.floor(VIEW_W/2)));camY=VIEW_H>MAP_H?-Math.floor((VIEW_H-MAP_H)/2):Math.max(0,Math.min(MAP_H-VIEW_H,game.py-Math.floor(VIEW_H/2)));/* MOB-04: a view wider/taller than the floor centers it */
- const _J=_jzBegin();/* M15 */_auBegin();/* MOB-75 */
+ const _J=_jzBegin();/* M15 */_auBegin();/* MOB-75 */_cmBegin();/* MOB-73 */
  const [flrSpr,wallSpr]=(typeof getBiomeSprites==="function")?getBiomeSprites(game.depth):[SPR_FLOOR,SPR_WALL];const _tset=_tileSet(game.depth);/* M14 */
  const _ext=_J&&_J.mo?1:0;/* M15: one spare ring of tiles for the camera glide */const _jzMd=!!(_J&&(_J.md[0]||_J.md[1]));
  for(let vy=-_ext;vy<VIEW_H+_ext;vy++)for(let vx=-_ext;vx<VIEW_W+_ext;vx++){const mx=camX+vx,my=camY+vy;if(mx<0||my<0||mx>=MAP_W||my>=MAP_H)continue;const px=vx*TILE,py=vy*TILE;if(!game.seen[my][mx]){ctx.fillStyle="#06070b";ctx.fillRect(px,py,TILE,TILE);continue;}const _tg=game.floor.grid[my][mx];if(!_tset||!_drawTileArt(_tset,_tg,mx,my,px,py))drawSprite(_tg===1?((typeof SPR_WALL_CONCRETE!=="undefined"&&_m37cw(mx,my))?SPR_WALL_CONCRETE:wallSpr):_tg===2?SPR_WATER:flrSpr,px,py,1);const dr=doorAt(mx,my);if(dr){if(dr.gate&&typeof SPR_GATE!=="undefined")drawSprite(dr.open?SPR_GATE_OPEN:SPR_GATE,px,py,1);/* MOB-37 */else if(!dr.open)drawSprite(dr.locked?SPR_DOOR_L:SPR_DOOR,px,py,1);else drawSprite(SPR_DOOR_OPEN,px,py,1);}if(_jzMd)continue;if(!game.vis[my][mx]){ctx.fillStyle="rgba(4,5,9,0.55)";ctx.fillRect(px,py,TILE,TILE);}else if(_J)_jzLight(_J,px,py);}
@@ -496,7 +591,7 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  if(game.vendor&&game.seen[game.vendor.y][game.vendor.x])drawSprite(SPR_VENDOR,(game.vendor.x-camX)*TILE,(game.vendor.y-camY)*TILE,1);
  if(game.fountains)for(const fn of game.fountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'B':'S','b':'s','C':'m'});}}
  if(game.healFountains)for(const fn of game.healFountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'r':'m','R':'M','O':'s','o':'m'});}}
- for(const e of game.enemies){if(!game.vis[e.y][e.x])continue;const [px,py]=_jzPos(_J,e,(e.x-camX)*TILE,(e.y-camY)*TILE);drawSprite(e.def.sprite,px,py,1);_jzFlash(_J,e,px,py);drawAura(e,"unit",px,py,e.def.sprite);/* MOB-75 */if(typeof _tgtMark!=="undefined"&&_tgtMark===e)_tgtDrawMark(px,py);/* MOB-08 */if(showEnemyHP(e)){const w=TILE-2;ctx.fillStyle="#3a0d0d";ctx.fillRect(px+1,py-3,w,2);ctx.fillStyle=e.isBoss?"#f0a040":"#5fbf4f";ctx.fillRect(px+1,py-3,Math.max(0,w*e.hp/e.maxhp),2);}}
+ for(const e of game.enemies){if(!game.vis[e.y][e.x])continue;const [_qx,_qy]=_jzPos(_J,e,(e.x-camX)*TILE,(e.y-camY)*TILE);const [px,py]=drawCreatureAnim(e,_qx,_qy);/* MOB-73 */_jzFlash(_J,e,px,py);drawAura(e,"unit",px,py,e.def.sprite);/* MOB-75 */if(typeof _tgtMark!=="undefined"&&_tgtMark===e)_tgtDrawMark(px,py);/* MOB-08 */if(showEnemyHP(e)){const w=TILE-2;ctx.fillStyle="#3a0d0d";ctx.fillRect(px+1,py-3,w,2);ctx.fillStyle=e.isBoss?"#f0a040":"#5fbf4f";ctx.fillRect(px+1,py-3,Math.max(0,w*e.hp/e.maxhp),2);}}
  // Draw unrecruited ally on map (solid cyan bar = friendly)
  if(game.ally&&!game.ally.following){const [ax,ay]=_jzAllyPos(_J,(game.ally.x-camX)*TILE,(game.ally.y-camY)*TILE);if(game.vis[game.ally.y]&&game.vis[game.ally.y][game.ally.x]){const adef=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;if(adef){drawAllyAnim(adef.sprite,ax,ay);drawAura(game.ally,"ally",ax,ay,adef.sprite);}/* MOB-61, MOB-75 */ctx.fillStyle="#37b0b0";ctx.fillRect(ax+1,ay-3,TILE-2,2);}}
  // Draw active following ally with HP bar
@@ -504,7 +599,7 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  {const _dp=_jzDadPos(_J,(game.px-camX)*TILE,(game.py-camY)*TILE);drawDadAnim(_dp[0],_dp[1],1);drawAura(game,"dad",_dp[0],_dp[1],dadSprite());}/* N29 + M15 glide; MOB-75 aura */
  drawFX();_jzWorldFx(_J);
  if(inspectOn){const px=(insX-camX)*TILE,py=(insY-camY)*TILE;ctx.strokeStyle="#f4c430";ctx.lineWidth=1;ctx.strokeRect(px+0.5,py+0.5,TILE-1,TILE-1);}
- drawAimPreview();_auEnd();/* MOB-75 */_jzEnd(_J);}
+ drawAimPreview();_auEnd();/* MOB-75 */_cmEnd();/* MOB-73 */_jzEnd(_J);}
 /* M7: touch aiming preview. aimTgt is set by a tap/swipe while aiming/placing; the aim bar CONFIRM fires it. */
 function drawAimPreview(){if(typeof aimTgt==="undefined"||!aimTgt||!(aiming||placing)||!game)return;
  ctx.fillStyle="rgba(244,196,48,0.22)";ctx.strokeStyle="#f4c430";ctx.lineWidth=2;let last=null;
