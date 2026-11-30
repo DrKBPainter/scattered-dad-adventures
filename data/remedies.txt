@@ -137,3 +137,35 @@ Flat Ginger Ale
 All-Day Slow Cooker Stew
   +20 HP, nourish 55
   In since 6 a.m. He told everyone about it. Repeatedly. It was, in fact, worth it.
+
+Vegan Cold Pizza
+  -8 HP (healthy alternative), nourish 35
+  -8 HP. Looks exactly like breakfast. Is not breakfast.
+
+Turkey Bacon Jerky
+  -4 HP (healthy alternative), nourish 16
+  -4 HP. Salty in the same way. Satisfying in no way.
+
+Plant-Based Gas Station Hot Dog
+  -5 HP (healthy alternative), nourish 28
+  -5 HP. Gray where it should be red. Confident where it should be ashamed.
+
+Cauliflower Casserole
+  -6 HP (healthy alternative), nourish 30
+  -6 HP. Pale. Earnest. Brought to the potluck with a speech.
+
+Kale Protein Bar
+  -5 HP (healthy alternative), nourish 24
+  -5 HP. Green wrapper. Green bar. Green outlook on life, reluctantly.
+
+Rice Cake Granola Bar
+  -3 HP (healthy alternative), nourish 18
+  -3 HP. Beige. Crunchy. Technically food.
+
+Zero-Sugar Sports Drink
+  -3 HP (healthy alternative), hydrate 40
+  -3 HP. Clear where it should be neon. Hydrating, resentfully.
+
+Non-Alcoholic Light Beer
+  -3 HP (healthy alternative), hydrate 10
+  -3 HP. Feeds no Thirst. Satisfies no one.

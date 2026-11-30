@@ -843,7 +843,16 @@ const CONSUMABLES=[
  {id:"epsom",name:"Epsom Salt Soak (Travel Packet)",heal:8,cures:["back"],desc:"+8 HP. A grown man's bath bomb. He earned this and he will tell you why.",sprite:SPR_Q_EPSOM},
  {id:"coconut_water",name:"Coconut Water (Impulse Buy)",heal:4,hydrate:42,cures:["hangover"],desc:"He read it was good for you. He did not enjoy it. He finished it on principle.",sprite:SPR_Q_COCONUTWATER},
  {id:"ginger_ale",name:"Flat Ginger Ale",heal:5,hydrate:20,cures:["hangry","hangover"],desc:"The household cure for the flu, a bad mood, and existential dread. Carbonation: a memory.",sprite:SPR_Q_GINGERALE},
- {id:"crockpot",name:"All-Day Slow Cooker Stew",heal:20,nourish:55,desc:"In since 6 a.m. He told everyone about it. Repeatedly. It was, in fact, worth it.",sprite:SPR_Q_STEW}
+ {id:"crockpot",name:"All-Day Slow Cooker Stew",heal:20,nourish:55,desc:"In since 6 a.m. He told everyone about it. Repeatedly. It was, in fact, worth it.",sprite:SPR_Q_STEW},
+ // -- MOB-85 (2026-11-30): "healthy alternatives". Each looks like its good twin with one color shifted. harm = HP lost (never below 1 HP). Loot only; no vendor sells them.
+ {id:"vegan_pizza",name:"Vegan Cold Pizza",harm:8,nourish:35,twin:"coldpizza",harmLine:"The cheese was a suggestion. The suggestion was declined.",desc:"-8 HP. Looks exactly like breakfast. Is not breakfast.",sprite:SPR_H_VEGANPIZZA},
+ {id:"turkey_jerky",name:"Turkey Bacon Jerky",harm:4,nourish:16,saltdry:3,twin:"jerky",harmLine:"It tasted like a decision someone else made for you.",desc:"-4 HP. Salty in the same way. Satisfying in no way.",sprite:SPR_H_TURKEYJERKY},
+ {id:"plant_hotdog",name:"Plant-Based Gas Station Hot Dog",harm:5,nourish:28,twin:"hotdog",harmLine:"It rolled on the same roller. It learned nothing from the experience.",desc:"-5 HP. Gray where it should be red. Confident where it should be ashamed.",sprite:SPR_H_PLANTDOG},
+ {id:"cauli_casserole",name:"Cauliflower Casserole",harm:6,nourish:30,twin:"casserole",harmLine:"Someone at the potluck called it 'just as good.' Someone at the potluck lied.",desc:"-6 HP. Pale. Earnest. Brought to the potluck with a speech.",sprite:SPR_H_CAULICASSEROLE},
+ {id:"kale_bar",name:"Kale Protein Bar",harm:5,nourish:24,twin:"proteinbar",harmLine:"Chewing it was a workout. The workout won.",desc:"-5 HP. Green wrapper. Green bar. Green outlook on life, reluctantly.",sprite:SPR_H_KALEBAR},
+ {id:"ricecake_bar",name:"Rice Cake Granola Bar",harm:3,nourish:18,twin:"granola",harmLine:"It had the texture of packing material and the flavor of the box it came in.",desc:"-3 HP. Beige. Crunchy. Technically food.",sprite:SPR_H_RICECAKEBAR},
+ {id:"zero_sports",name:"Zero-Sugar Sports Drink",harm:3,hydrate:40,twin:"sportsdrink",harmLine:"Zero sugar. Zero color. Zero reasons to have done that.",desc:"-3 HP. Clear where it should be neon. Hydrating, resentfully.",sprite:SPR_H_ZEROSPORTS},
+ {id:"na_beer",name:"Non-Alcoholic Light Beer",harm:3,hydrate:10,twin:"lightbeer",harmLine:"All of the regret. None of the reasons.",desc:"-3 HP. Feeds no Thirst. Satisfies no one.",sprite:SPR_H_NABEER}
 ];
 
 /* ===== KEYS ===== */

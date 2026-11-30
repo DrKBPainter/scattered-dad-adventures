@@ -446,6 +446,8 @@ function dropItem(e){const it=e.it;let dx=game.px,dy=game.py;if(onStairs(dx,dy))
 function useConsumable(e){const it=e.it;let did=false;
  if(!consKnown(it)){revealConsumable(it.id);log("You try the "+consAlias(it.id)+". It turns out to be "+it.name+".","blu");}
  if(it.heal){game.hp=Math.min(game.maxhp,game.hp+it.heal);log("You consume "+it.name+". +"+it.heal+" HP.","grn");did=true;}
+ /* MOB-85: healthy alternatives hurt Dad (never below 1 HP; Maximum Dad Relief blocks it) */
+ if(it.harm){if(hasStatus("invincible")){log("You consume "+it.name+". Maximum Dad Relief refuses to acknowledge it.","dim");}else{const _hd=Math.max(0,Math.min(it.harm,game.hp-1));game.hp-=_hd;log("You consume "+it.name+". -"+_hd+" HP.","red");if(it.harmLine)log(it.harmLine,"dim");if(_hd<it.harm)log("Your body refused to let a "+it.name+" be the thing that finished you.","dim");}did=true;}
  if(it.nourish){game.hunger=Math.max(0,game.hunger-it.nourish);game.drunkStack=0;game.foodEaten=(game.foodEaten||0)+1;log("Hunger eased.","blu");did=true;}
  if(it.hydrate){game.hydra=Math.max(0,game.hydra-it.hydrate);game.drunkStack=0;game.drinksTaken=(game.drinksTaken||0)+1;log("Thirst quenched (hydration).","blu");did=true;}
  if(it.moxie){game.moxie=Math.min(game.maxmoxie,game.moxie+it.moxie);log("+"+it.moxie+" Patience.","blu");did=true;}

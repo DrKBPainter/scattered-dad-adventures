@@ -340,7 +340,7 @@ function _m53Pal(it){return it.kind==="weapon"?M14_PAL.weapon:it.kind==="armor"?
 function _m53Entry(it,o){const gear=["weapon","armor","charm"].includes(it.kind);const unid=gear&&it.idd===false;const cunk=!o.buy&&it.kind==="consumable"&&!consKnown(it);/* stock is named and shown in full, as the old list did; buying identifies it */const st=[],ln=[];
  if(gear){if(it.atk)st.push(['ATK',(it.kind==="weapon"?'':'+')+it.atk]);if(it.def)st.push(['DEF','+'+it.def]);if(it.per)st.push(['PER','+'+it.per]);if(it.wis)st.push(['WIS','+'+it.wis]);if(it.cap)st.push(['SLOTS','+'+it.cap]);
   if(unid)ln.push('??? unidentified');else{ln.push(it.rarity||'Common');if(it.kind==="weapon"){const r=it.reach||1;if(r>1)ln.push('Reach '+r);}const af=(it.affixes||[]).map(a=>(a.type==="help"?"Upgrade: ":a.type==="hinder"?"Learning Exp: ":"")+esc(a.name));if(af.length)ln.push(af.join(', '));if(isCursed(it))ln.push('<b style="color:#b0021b">CURSED</b> (hex-tax)');}}
- else if(it.kind==="consumable"){if(cunk)ln.push('??? unidentified');else{if(it.heal)st.push(['HP','+'+it.heal]);if(it.nourish)st.push(['FOOD',it.nourish]);if(it.hydrate)st.push(['DRINK',it.hydrate]);if(it.cures)ln.push('Cures: '+it.cures.join('/'));}if(it.throw)ln.push('throwable');}
+ else if(it.kind==="consumable"){if(cunk)ln.push('??? unidentified');else{if(it.heal)st.push(['HP','+'+it.heal]);if(it.harm)st.push(['HP','-'+it.harm]);if(it.nourish)st.push(['FOOD',it.nourish]);if(it.hydrate)st.push(['DRINK',it.hydrate]);if(it.cures)ln.push('Cures: '+it.cures.join('/'));}if(it.throw)ln.push('throwable');}
  else{if(it.throw)ln.push('throwable');if(it.placeable)ln.push('placeable trap');}
  ln.push(o.note);const slot=itemSlotLabel(it);
  return {met:true,pal:_m53Pal(it),tag:o.tag,name:esc(o.buy?it.name:itemDisplayName(it))+(o.qty>1?' &times;'+o.qty:''),spr:(o.buy&&it.kind==="consumable"&&it.sprite)?it.sprite/* MOB-62: stock is named in full */:itemIconSprite(it),stats:st.slice(0,4),lines:ln,flav:(unid||cunk)?'':(it.desc||''),
@@ -398,7 +398,7 @@ function _m14Body(tab,gHas){_m14Sprs=[];let list=[],head='';
  else if(tab===3){const kc=(typeof game!=="undefined"&&game&&game.knownConsumables)||[];
   head='Identified this run: '+cnt(CONSUMABLES,c=>kc.includes(c.id))+' / '+CONSUMABLES.length+'. Forgotten at the start of every run, like the grocery list. Consume one or read the manual. Nobody reads the manual.';
   list=CONSUMABLES.map(c=>{if(!kc.includes(c.id))return {met:false,stamp:'NOT YET<br>IDENTIFIED',utag:'CONSUMABLE'};
-   const st=[];if(c.heal)st.push(['HP','+'+c.heal]);if(c.nourish)st.push(['NOURISH',c.nourish]);if(c.hydrate)st.push(['HYDRATE',c.hydrate]);if(c.moxie)st.push(['PATIENCE','+'+c.moxie]);
+   const st=[];if(c.heal)st.push(['HP','+'+c.heal]);if(c.harm)st.push(['HP','-'+c.harm]);if(c.nourish)st.push(['NOURISH',c.nourish]);if(c.hydrate)st.push(['HYDRATE',c.hydrate]);if(c.moxie)st.push(['PATIENCE','+'+c.moxie]);
    const ln=[];if(c.cures)ln.push('Cures: '+c.cures.join('/'));if(c.causes)ln.push('Causes: '+c.causes);if(c.alcohol)ln.push('Alcohol');if(c.throw)ln.push('Throwable ('+c.throw.dmg+' dmg'+(dtThrowName(c)?', '+dtThrowName(c):'')+')');/* MOB-75 */if(!st.length&&!ln.length)ln.push('No effect');
    return {met:true,pal:M14_PAL.cons,tag:'CONSUMABLE',name:c.name,spr:c.sprite||(typeof lootSprite==="function"?lootSprite(c):null),stats:st,lines:ln,flav:c.desc};});}
  else if(tab===4||tab===5){const boss=tab===5,arr=boss?BOSSES:CREATURES;
@@ -497,7 +497,7 @@ function buildCodex(){
   CONSUMABLES.forEach(c=>{
    if(!_kc.includes(c.id)){h+='<div class="cdx-card" style="opacity:.5"><canvas class="cdx-ic" width="64" height="64"></canvas><div class="cdx-nm">??? ? ?</div><div class="cdx-st">Not yet identified this run</div><div class="cdx-ds">Consume one or read the manual. Nobody reads the manual.</div></div>';return;}
    const eff=[];
-   if(c.heal)eff.push('+'+c.heal+' HP');
+   if(c.heal)eff.push('+'+c.heal+' HP');if(c.harm)eff.push('-'+c.harm+' HP');
    if(c.nourish)eff.push('Nourish '+c.nourish);
    if(c.hydrate)eff.push('Hydrate '+c.hydrate);
    if(c.moxie)eff.push('+'+c.moxie+' Patience');
