@@ -691,6 +691,29 @@ body.m-compact .m43-grid{grid-template-columns:1fr 1fr;gap:9px}
 #m81snd .m81-vol input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold);touch-action:pan-x}
 #m81snd .m81-vv{flex:none;width:30px;text-align:right;color:var(--gold)}
 #m81snd .m81-note{color:#f0c86a;font-style:italic;transform:rotate(-1deg);margin:12px 2px 0}
+#m83mug{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#m83mug.show{display:flex}
+#m83mug .m83-panel{width:100%;max-width:560px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:0 14px 14px;font:13px/1.45 monospace}
+#m83mug .m83-head{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:var(--panel);padding:12px 0 8px;border-bottom:1px solid var(--gold);margin-bottom:6px;z-index:1}
+#m83mug .m83-head b{flex:1;color:var(--gold);font-size:15px;letter-spacing:1px}
+#m83mug .m83-close{font:bold 12px monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--border);border-radius:5px;min-height:44px;min-width:44px;padding:4px 12px;cursor:pointer;touch-action:manipulation}
+#m83mug p{margin:4px 0}
+#m83mug .dim{color:var(--dim)}
+#m83mug .m83-count{color:var(--dim);margin:6px 0 2px}
+#m83mug .m83-count b{color:var(--gold)}
+#m83mug .m83-tier{border-bottom:1px dashed var(--border);padding:4px 0 10px}
+#m83mug .m83-tier h2{display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0 2px;color:var(--m83c)}
+#m83mug .m83-tier h2 small{color:var(--dim);font-weight:normal}
+#m83mug .m83-sw{flex:none;width:14px;height:14px;border-radius:50%;background:var(--m83c);box-shadow:inset -2px -2px 0 rgba(0,0,0,.35)}
+#m83mug .m83-bronze{--m83c:#c98a4b}
+#m83mug .m83-silver{--m83c:#c4ccd6}
+#m83mug .m83-gold{--m83c:#f0c040}
+#m83mug .m83-platinum{--m83c:#a8e6e2}
+#m83mug .m83-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:6px}
+#m83mug .m83-mug{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;background:#14161c;border:1px solid #2c303a;border-radius:6px;color:var(--m83c);opacity:.8;filter:saturate(.55)}
+#m83mug .m83-mug svg{display:block;width:34px;height:34px}
+#m83mug .m83-mug span{font:bold 10px monospace;color:#5b606e;letter-spacing:1px;margin-top:1px}
+#m83mug .m83-note{color:#f0c86a;font-style:italic;transform:rotate(-1deg);margin:12px 2px 0}
 /* MOB-42: Send Feedback sheet (js/feedback.js); same look as the Share sheet */
 #m41cmb{display:none;position:fixed;inset:0;z-index:212;background:rgba(4,6,10,.74);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #m41cmb.show{display:flex}
@@ -881,6 +904,7 @@ body.m-compact .m18-howto button{min-height:44px}
         <button type="button" data-act="backup" title="Back up or restore your saves">BACKUP</button>
         <button type="button" data-act="share" title="Share the game: QR code and link">SHARE</button>
         <button type="button" data-act="feedback" title="Report a bug or idea (opens a short form)">FEEDBACK</button>
+        <button type="button" data-act="mugs" title="Mugs of Pride: the achievement shelf">MUGS</button>
         <button type="button" class="ally-only" data-act="stance" title="Companion: stance, gear and bag">COMPANION</button>
         <button type="button" class="ms-cfg" data-act="barcfg" title="Choose and arrange the buttons on the bar">CUSTOMIZE BAR</button>
         <button type="button" class="ms-menu" data-act="quit" title="Save &amp; quit to main menu (Q)">SAVE &amp; MENU</button>
@@ -930,6 +954,8 @@ body.m-compact .m18-howto button{min-height:44px}
 <script src="js/feedback.js"></script>
 <div id="m81snd" role="dialog" aria-modal="true" aria-label="Sound and Motion"><div class="m81-panel"><div class="m81-head"><b>SOUND &amp; MOTION</b><button type="button" class="m81-close" data-m81="close" title="Close (Esc)">&#10005; Close</button></div><div id="m81body"></div></div></div>
 <script src="js/soundmotion.js"></script> <!-- MOB-81: Sound & Motion sheet (sound effects, music, motion: on/off, volume, vibration) --> <!-- MOB-42: Send Feedback sheet (opens the Google Form with game details filled in) -->
+<div id="m83mug" role="dialog" aria-modal="true" aria-label="Mugs of Pride"><div class="m83-panel"><div class="m83-head"><b>MUGS OF PRIDE</b><button type="button" class="m83-close" data-m83="close" title="Close (Esc)">&#10005; Close</button></div><div id="m83body"></div></div></div>
+<script src="js/mugs.js"></script>     <!-- MOB-83: Mugs of Pride shelf (placeholder: 100 shadowed mugs until the list is approved) -->
 <div id="swup" role="status" aria-live="polite"><b>A NEW EDITION HAS ARRIVED.</b> Fresh patch notes have been delivered to the garage. Reload when ready<span id="swupRun"> (your run is saved first)</span>.<div class="sw-row"><button class="sw-later" id="swLater">Later</button><button class="sw-go" id="swGo">Reload</button></div></div>
 <script>/* M11: register the offline service worker (sw.js). A new version installs in the background and waits;
    the banner lets the player reload when convenient, so a run is never swapped to new code mid-floor.

@@ -107,6 +107,7 @@ function doTitleAction(a){
   else if(a==="backup"){if(typeof openSaveBackup==="function")openSaveBackup();}
   else if(a==="share"){if(typeof openShare==="function")openShare();}
   else if(a==="feedback"){if(typeof openFeedback==="function")openFeedback();}
+  else if(a==="mugs"){if(typeof openMugs==="function")openMugs();}/* MOB-83 */
 }
 /* MOB-59 (2026-11-15): end-of-run actions, shared by the log rows (desktop) and the phone pop-up (#m59end). "again" = Choose Your Dad. */
 function doEndAction(a){if(mode!==State.DEAD&&mode!==State.WIN)return;
@@ -157,6 +158,7 @@ function barAction(a){
  if(a==="audio"){setMoreOpen(false);if(typeof openSoundSheet==="function")openSoundSheet();return;}/* MOB-81 */
  if(a==="share"){setMoreOpen(false);if(typeof openShare==="function")openShare();return;}
  if(a==="feedback"){setMoreOpen(false);if(typeof openFeedback==="function")openFeedback();return;}
+ if(a==="mugs"){setMoreOpen(false);if(typeof openMugs==="function")openMugs();return;}/* MOB-83 */
  if(a==="barcfg"){setMoreOpen(false);if(typeof openBarCfg==="function")openBarCfg(true);return;}
  if(a!=="pad")setMoreOpen(false);
  if(a!=="scan"&&scanPick)setScanPick(false);
