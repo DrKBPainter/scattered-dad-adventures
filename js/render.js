@@ -127,7 +127,8 @@ function drawAllyAnim(spr,dx,dy){_alTrack();const f=_alFrame();if(!f||!spr){draw
  const g=_daLegs(spr),W=e.w,H=e.h,lt=Math.max(0,g.top-Math.max(0,-(f.b+f.by))),ox=dx+f.x,oy=dy+f.y;ctx.imageSmoothingEnabled=false;_alFrames++;
  _daBlit(e,0,lt,g.split,H-lt,ox,oy+f.l,1);_daBlit(e,g.split,lt,W-g.split,H-lt,ox,oy+f.r,1);
  _daBlit(e,0,0,W,g.top,ox+f.bx,oy+f.b+f.by,1);}
-/* MOB-73 CREATURE MOTION (2026-11-28, run 1 of 2: the draw-time kit; the 7 new sprite frames are run 2).
+/* MOB-73 CREATURE MOTION (2026-11-28, run 1 of 2: the draw-time kit; run 2 = MOB-106 (2026-11-30): 7 creatures swap to a
+   second sprite frame from CREATURE_FRAMES, timed by the "frame" token; see _cmFrame).
    Every creature and boss gets an idle move and an attack move by lore, from CREATURE_MOTION in js/data.js
    ("idle+idle|attack" tokens; bosses keyed "boss:<id>"). Purely visual and drawn at draw time, as M15/N29: no game
    state changes, no Math.random (each creature's phase and jitter come from its uid via _tileHash), so seeded floors,
@@ -144,7 +145,7 @@ function drawAllyAnim(spr,dx,dy){_alTrack();const f=_alFrame();if(!f||!spr){draw
    trips (attacks still play). Idle-only frames do not count toward the governor (as MOB-75 auras). The Bestiary cards
    (protected) are drawn elsewhere and stay still. creatureMotionStats() for tests. */
 const CM_IDLE_MS=125,CM_ATK_MS=210;let _cmLive=false,_cmNext=0,_cmSeen=false,_cmSpec=new Map(),_cmRec=new WeakMap(),_cmTint=new WeakMap(),_cmGlint=new WeakMap();
-const _cmStats={drawn:0,idle:0,attacks:0,strides:0,frames:0,last:[]};
+const _cmStats={drawn:0,idle:0,attacks:0,strides:0,frames:0,frame2:0,last:[]};
 const CM_PUFF={green:"#8fbf5a",stink:"#a39a52",steam:"#e9edf2",volcano:"#b7a58f",fog:"#d3dae4",exhaust:"#7a7a7a"};
 function _cmParse(s){const o={idle:{},atk:"lunge",am:""};if(typeof s!=="string")return o;const p=s.split("|");
  for(const t of (p[0]||"").split("+")){if(!t)continue;const q=t.split(":");o.idle[q[0]]=q.slice(1).join(":")||true;}
@@ -154,9 +155,20 @@ function _cmFor(e){const d=e&&e.def;if(!d)return null;const k=(e.isBoss?"boss:":
 function _cmIdleOn(){if(!_daOn()||!juiceOn())return false;if(typeof _rGov!=="undefined"&&_rGov.tripped)return false;try{if(typeof document!=="undefined"&&document.visibilityState&&document.visibilityState!=="visible")return false;}catch(e){}return true;}
 function _cmH(e,i){return _tileHash((e.uid|0)+7,i|0,73);}
 function _cmSin(t,per,ph){return Math.sin(((t+ph)%per)/per*Math.PI*2);}
-function _cmBegin(){_cmSeen=false;}
+/* MOB-106: did Dad change tiles on the last turn? (the Motion-Sensor Light is lit while he moves, dark when he held
+   still). Tracked every drawn frame from game.turn and his position; a new floor or run counts as moved. */
+let _cmDad={g:null,d:-1,t:-1,x:0,y:0,moved:true};
+function _cmDadMoved(){if(typeof game==="undefined"||!game)return true;const T=game.turn|0;
+ if(_cmDad.g!==game||_cmDad.d!==game.depth){_cmDad={g:game,d:game.depth,t:T,x:game.px,y:game.py,moved:true};return true;}
+ if(T!==_cmDad.t){_cmDad.moved=game.px!==_cmDad.x||game.py!==_cmDad.y;_cmDad.t=T;_cmDad.x=game.px;_cmDad.y=game.py;}return _cmDad.moved;}
+/* MOB-106: which sprite frame to draw: the creature's own, or its CREATURE_FRAMES second frame per the "frame" token */
+function _cmFrame(e,S,spr,tq,ph,idleOn){const I=S&&S.idle;if(!I||!I.frame||e.isBoss)return spr;
+ const F=(typeof CREATURE_FRAMES!=="undefined"&&CREATURE_FRAMES)?CREATURE_FRAMES[e.def.id]:null;if(!Array.isArray(F))return spr;
+ if(I.frame==="moved")return(_daOn()&&juiceOn()&&!_cmDadMoved())?F:spr;
+ if(!idleOn)return spr;const ms=Math.max(CM_IDLE_MS,+I.frame||500);return(Math.floor((tq+ph)/ms)&1)?F:spr;}
+function _cmBegin(){_cmSeen=false;_cmDadMoved();}
 function _cmEnd(){_cmLive=_cmSeen&&_cmIdleOn();if(_cmLive)_cmNext=_rNow()+CM_IDLE_MS;_cmStats.frames++;}
-function creatureMotionStats(){return{on:_daOn()&&juiceOn(),idleOn:_cmIdleOn(),live:_cmLive,drawn:_cmStats.drawn,idle:_cmStats.idle,attacks:_cmStats.attacks,strides:_cmStats.strides,frames:_cmStats.frames,last:_cmStats.last.slice()};}
+function creatureMotionStats(){return{on:_daOn()&&juiceOn(),idleOn:_cmIdleOn(),live:_cmLive,drawn:_cmStats.drawn,idle:_cmStats.idle,attacks:_cmStats.attacks,strides:_cmStats.strides,frames:_cmStats.frames,frame2:_cmStats.frame2,last:_cmStats.last.slice()};}
 function creatureMotionSpec(e){return _cmFor(e);}
 /* attack + step detection against what the previous drawn frame saw */
 function _cmTrack(e,S){if(typeof game==="undefined"||!game)return null;const r=_cmRec.get(e),n=_rNow(),T=game.turn|0;let a=r&&r.atk||null,w=r&&r.walk||null;
@@ -184,11 +196,13 @@ function _cmGlintSpot(spr){let g=_cmGlint.get(spr);if(g)return g;g={x:22,y:8};fo
 /* draws one creature; returns the drawn top-left [x,y] so the M15 flash, the MOB-75 aura and the HP bar follow it */
 function drawCreatureAnim(e,px,py){const spr=e.def&&e.def.sprite;const S=_cmFor(e);if(!S||!spr){drawSprite(spr,px,py,1);return[px,py];}
  _cmStats.drawn++;const r=_cmTrack(e,S);const n=_rNow(),I=S.idle,idleOn=_cmIdleOn();
- let anyIdle=false;for(const k in I){if(k!=="stride"||I[k]==="always"){anyIdle=true;break;}}if(I.face||I.rage)anyIdle=true;
+ let anyIdle=false;for(const k in I){if((k!=="stride"||I[k]==="always")&&!(k==="frame"&&I[k]==="moved")){anyIdle=true;break;}}if(I.face||I.rage)anyIdle=true;
  if(_sprCacheOK===null)_sprCacheOK=!!_sprNewCanvas(1,1);let E=_sprCacheOK?_sprCached(spr,null,null):null;
  let ap=null;if(r&&r.atk){ap=_cmAtkPose(S,r.atk,n,e);if(ap===false){r.atk=null;ap=null;}}
  let wf=null;if(r&&r.walk){const t=n-r.walk.t0;if(t>=0&&t<DAD_WALK_MS)wf=t<DAD_STEP_MS?(r.walk.left?{l:-2,r:0,b:-1}:{l:0,r:-2,b:-1}):{l:0,r:0,b:1};else r.walk=null;}
- const tq=Math.floor(n/CM_IDLE_MS)*CM_IDLE_MS,ph=_cmH(e,1)%4000;let ox=0,oy=0,rot=0,sy=1,fx=false,al=1,shadow=false,tint=null;
+ const tq=Math.floor(n/CM_IDLE_MS)*CM_IDLE_MS,ph=_cmH(e,1)%4000;
+ const fr=_cmFrame(e,S,spr,tq,ph,idleOn&&anyIdle);if(fr!==spr){E=_sprCacheOK?_sprCached(fr,null,null):null;_cmStats.frame2++;}/* MOB-106 */
+ let ox=0,oy=0,rot=0,sy=1,fx=false,al=1,shadow=false,tint=null;
  if(idleOn&&anyIdle){_cmSeen=true;_cmStats.idle++;
   if(I.bob){oy-=Math.round((1+_cmSin(tq,I.bob==="fast"?600:1200,ph))/2);}
   if(I.breathe){const per=I.breathe==="slow"?2000:I.breathe==="vslow"?3200:I.breathe==="heavy"?2400:1600;sy*=1+(I.breathe==="heavy"?0.05:0.035)*_cmSin(tq,per,ph);}
@@ -206,7 +220,7 @@ function drawCreatureAnim(e,px,py){const spr=e.def&&e.def.sprite;const S=_cmFor(
  if(wf&&!I.stride)wf=null;
  const X=px+ox,Y=py+oy;
  if(shadow){ctx.fillStyle="rgba(0,0,0,0.28)";ctx.fillRect(px+9,py+30,14,2);}
- if(!E||!E.cv){drawSprite(spr,X,Y,1);}
+ if(!E||!E.cv){drawSprite(fr,X,Y,1);}
  else{if(tint){const T2=_cmTinted(E,tint);if(T2)E=T2;}ctx.imageSmoothingEnabled=false;
   const tr=rot||sy!==1||fx||al!==1;if(tr){ctx.save();if(al!==1)ctx.globalAlpha=al;ctx.translate(X+16,Y+32);if(rot)ctx.rotate(rot);if(sy!==1||fx)ctx.scale(fx?-1:1,sy);ctx.translate(-16,-32);}
   const bx=tr?0:X,by=tr?0:Y;
@@ -220,7 +234,7 @@ function drawCreatureAnim(e,px,py){const spr=e.def&&e.def.sprite;const S=_cmFor(
  if(I.beam){ctx.fillStyle="rgba(255,236,140,0.22)";ctx.beginPath();const d=fx?-1:1,bx0=X+16+d*10,by0=Y+14;ctx.moveTo(bx0,by0);ctx.lineTo(bx0+d*20,by0-7);ctx.lineTo(bx0+d*20,by0+9);ctx.closePath();ctx.fill();}
  if(ap&&ap.dust){ctx.fillStyle="rgba(190,180,160,0.8)";ctx.fillRect(X+5,Y+29,2,2);ctx.fillRect(X+25,Y+29,2,2);ctx.fillRect(X+2,Y+27,1,1);ctx.fillRect(X+29,Y+27,1,1);}
  if(ap&&S.am==="card"&&ap.p<0.7){ctx.fillStyle="#f4d020";ctx.fillRect(X+22,Y-2,5,7);}
- if(_cmStats.last.length>=8)_cmStats.last.shift();_cmStats.last.push({id:e.def.id,ox:ox,oy:oy,rot:+rot.toFixed(3),sy:+sy.toFixed(3),fx:fx,al:+al.toFixed(2),atk:ap?S.atk:null,walk:!!wf});
+ if(_cmStats.last.length>=8)_cmStats.last.shift();_cmStats.last.push({id:e.def.id,ox:ox,oy:oy,rot:+rot.toFixed(3),sy:+sy.toFixed(3),fx:fx,al:+al.toFixed(2),atk:ap?S.atk:null,walk:!!wf,f2:fr!==spr});
  return[X,Y];}
 /* ===== M15 GAME FEEL ("juice", mobile plan) =====
    Purely visual: no game state is changed and Math.random is never called (all jitter comes from _tileHash), so

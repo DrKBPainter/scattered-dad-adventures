@@ -45,7 +45,7 @@ function loadGame(){
  const names=[...js.matchAll(/^(?:const|let|var)\s+(SPR_[A-Z0-9_]+)\s*=/gm)].map(m=>m[1]);
  const get=n=>{try{return vm.runInContext("typeof "+n+"!=='undefined'?"+n+":undefined",sb);}catch(e){return undefined;}};
  const SPR={};for(const n of names){const v=get(n);if(Array.isArray(v))SPR[n]=v;}
- const G={};for(const n of["TILE_BIOMES","PAL","CREATURES","BOSSES","CLASSES","ALLIES","FAMILY_DOG","WEAPONS","ARMORS","CHARMS","CONSUMABLES","KEYS","OBJECTS"])G[n]=get(n);
+ const G={};for(const n of["TILE_BIOMES","PAL","CREATURES","BOSSES","CLASSES","ALLIES","FAMILY_DOG","WEAPONS","ARMORS","CHARMS","CONSUMABLES","KEYS","OBJECTS","CREATURE_FRAMES"])G[n]=get(n);
  return{SPR,G};
 }
 
@@ -75,8 +75,11 @@ function groupDefs(D){
   if(G.FAMILY_DOG){const n=byRef.get(G.FAMILY_DOG.sprite);if(n)add(n);}
   out.heroes={chunk:"N22",list};}
  out.bosses={chunk:"N23",list:(G.BOSSES||[]).filter(b=>Array.isArray(b.sprite)).map(b=>({key:"boss:"+b.id,spr:b.sprite}))};
- for(const [g,d] of Object.entries(CREATURE_GROUPS))
-  out[g]={chunk:d.chunk,list:(G.CREATURES||[]).filter(c=>d.biomes.includes(c.biome)&&Array.isArray(c.sprite)).map(c=>({key:"creature:"+c.id,spr:c.sprite}))};
+ for(const [g,d] of Object.entries(CREATURE_GROUPS)){
+  const cs=(G.CREATURES||[]).filter(c=>d.biomes.includes(c.biome)&&Array.isArray(c.sprite)),list=cs.map(c=>({key:"creature:"+c.id,spr:c.sprite}));
+  /* MOB-106: second sprite frames (CREATURE_FRAMES in js/data.js) appended after the creatures so earlier cells keep their place */
+  for(const c of cs){const f=G.CREATURE_FRAMES&&G.CREATURE_FRAMES[c.id];const n=f&&byRef.get(f);if(n)list.push({key:n,spr:f});}
+  out[g]={chunk:d.chunk,list};}
  out.tiles={chunk:"M14",list:tileGroup(D)};
  return out;
 }

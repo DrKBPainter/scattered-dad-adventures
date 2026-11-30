@@ -171,7 +171,9 @@ var SPRITE_ATLAS={version:1,sheets:[
   "creature:selfcheckout_sentinel":[396,0,32,32],
   "creature:unfindable_associate":[429,0,32,32],
   "creature:paint_swatch_swarm":[462,0,32,32],
-  "creature:aisle12_forklift":[495,0,32,32]}},
+  "creature:aisle12_forklift":[495,0,32,32],
+  "SPR_CF_UNREAD_TEXT":[0,33,32,32],
+  "SPR_CF_SELFCHECKOUT":[33,33,32,32]}},
  {src:"assets/sprites/creatures-park-vastco.png",group:"creatures-park-vastco",sprites:{
   "creature:warranty_wraith":[0,0,32,32],
   "creature:sale_sign_golem":[33,0,32,32],
@@ -184,7 +186,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "creature:park_headphone_jogger":[264,0,32,32],
   "creature:park_event_coordinator":[297,0,32,32],
   "creature:youth_soccer_swarm":[330,0,32,32],
-  "creature:birthday_party":[363,0,32,32]}},
+  "creature:birthday_party":[363,0,32,32],
+  "SPR_CF_DOG_OFFLEASH":[396,0,32,32]}},
  {src:"assets/sprites/creatures-soccer-school.png",group:"creatures-soccer-school",sprites:{
   "creature:sideline_parent":[0,0,32,32],
   "creature:the_trophy":[33,0,32,32],
@@ -210,7 +213,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "creature:invisible_server":[264,0,32,32],
   "creature:tip_calculation":[297,0,32,32],
   "creature:comfortable_sectional":[330,0,32,32],
-  "creature:plush_avalanche":[363,0,32,32]}},
+  "creature:plush_avalanche":[363,0,32,32],
+  "SPR_CF_RESTAURANT_BUZZER":[396,0,32,32]}},
  {src:"assets/sprites/creatures-hood-hoa.png",group:"creatures-hood-hoa",sprites:{
   "creature:lawnmower_peak":[0,0,32,32],
   "creature:neighborhood_newsletter":[33,0,32,32],
@@ -223,7 +227,10 @@ var SPRITE_ATLAS={version:1,sheets:[
   "creature:persistent_entrepreneur":[264,0,32,32],
   "creature:hall_monitor":[297,0,32,32],
   "creature:motion_sensor_light":[330,0,32,32],
-  "creature:lingering_board_member":[363,0,32,32]}},
+  "creature:lingering_board_member":[363,0,32,32],
+  "SPR_CF_NEXTDOOR_POST":[396,0,32,32],
+  "SPR_CF_EXTENDED_WAVE":[429,0,32,32],
+  "SPR_CF_MOTION_SENSOR_LIGHT":[462,0,32,32]}},
  {src:"assets/sprites/tiles.png",group:"tiles",sprites:{
   "tile:house:floor:0":[0,0,32,32],
   "tile:house:floor:1":[33,0,32,32],

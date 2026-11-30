@@ -1416,21 +1416,22 @@ var TALKERS={
 var TALK_SILENCE="Silence is also an answer. It is the wrong one.";
 
 /* MOB-73 (2026-11-28): creature motion by lore, read by drawCreatureAnim() in js/render.js (draw-time only; no game
-   effect). Format "idle+idle|attack[:modifier]"; an empty idle part = no idle move (the 7 creatures that get a new
-   sprite frame in MOB-73 run 2 wait for it). Idle: bob[:fast] breathe[:slow|:vslow|:heavy] wobble[:slow|:tiny]
+   effect). Format "idle+idle|attack[:modifier]"; an empty idle part = no idle move (the 7 creatures with a second
+   sprite frame use the MOB-106 frame token). Idle: bob[:fast] breathe[:slow|:vslow|:heavy] wobble[:slow|:tiny]
    jitter[:fast] hover flutter fade[:<min %>] glint puff:<green|stink|steam|volcano|fog|exhaust>[:rare|:steady]
-   face[:scan] stride[:always] skitter creep tint beam rage. Attack: lunge|ram|slam|swarm|hop, modifiers slow short
+   face[:scan] stride[:always] skitter creep tint beam rage frame:<ms>|frame:moved (MOB-106: swap to the second
+   sprite in CREATURE_FRAMES every <ms>, or, for "moved", show it only when Dad did not move on the last turn). Attack: lunge|ram|slam|swarm|hop, modifiers slow short
    tiny veer card. Bosses are keyed "boss:<id>". A creature missing here lunges and has no idle move. */
 var CREATURE_MOTION={
  /* The House */
- morning_obligation:"breathe:slow|lunge:slow", unread_text:"bob|lunge", rogue_roomba:"skitter|ram", laundry_pile:"wobble|slam",
+ morning_obligation:"breathe:slow|lunge:slow", unread_text:"bob+frame:500|lunge", rogue_roomba:"skitter|ram", laundry_pile:"wobble|slam",
  permission_slip:"flutter|lunge", thermostat_phantom:"hover+tint|lunge", mystery_leftovers:"jitter+puff:green:rare|slam",
  overflowing_diaper:"wobble+puff:stink|slam", unknown_substance:"breathe|slam", mrs_kowalski_fish:"bob+face|lunge",
  /* Lowe & Behold */
- shopping_cart:"wobble+face|ram:veer", weekend_warrior:"stride+face|lunge", selfcheckout_sentinel:"|lunge",
+ shopping_cart:"wobble+face|ram:veer", weekend_warrior:"stride+face|lunge", selfcheckout_sentinel:"frame:750|lunge",
  unfindable_associate:"stride+fade|lunge", paint_swatch_swarm:"flutter|swarm", aisle12_forklift:"jitter|ram",
  /* The Park */
- park_soccer_coach:"stride+face|lunge", park_offleash_dog:"bob:fast|hop", park_headphone_jogger:"stride:always|lunge",
+ park_soccer_coach:"stride+face|lunge", park_offleash_dog:"bob:fast+frame:250|hop", park_headphone_jogger:"stride:always|lunge",
  park_event_coordinator:"stride|lunge", youth_soccer_swarm:"jitter:fast|swarm", birthday_party:"bob|slam",
  /* Vastco */
  warranty_wraith:"hover+fade|lunge", sale_sign_golem:"wobble:slow|slam", vastco_sample_station:"bob+puff:steam|lunge",
@@ -1442,20 +1443,26 @@ var CREATURE_MOTION={
  permission_form:"flutter|lunge", science_fair_project:"wobble+puff:volcano|slam", car_pool_line:"jitter+creep|ram:slow",
  fog_machine:"jitter+puff:fog:steady|lunge", trophy_case:"glint|slam", welcoming_committee:"bob|lunge",
  /* The Family Restaurant */
- the_wait:"breathe:vslow|lunge", childrens_menu:"flutter|lunge", the_check:"flutter|lunge", restaurant_buzzer:"jitter|lunge",
+ the_wait:"breathe:vslow|lunge", childrens_menu:"flutter|lunge", the_check:"flutter|lunge", restaurant_buzzer:"jitter+frame:375|lunge",
  invisible_server:"fade:30|lunge", tip_calculation:"hover+jitter|lunge",
  /* IDKEA */
  assembly_instructions:"flutter|lunge", missing_dowel:"wobble|lunge", idkea_employee:"stride+face:scan|lunge",
  jugs_of_bedazzlement:"wobble+glint|slam", comfortable_sectional:"breathe|slam", plush_avalanche:"wobble|slam",
  /* The Neighborhood */
- lawnmower_peak:"jitter+puff:exhaust|ram", neighborhood_newsletter:"flutter|lunge", nextdoor_post:"bob|lunge",
- dog_walker:"stride+face|lunge", extended_wave:"|lunge", persistent_entrepreneur:"bob|lunge",
+ lawnmower_peak:"jitter+puff:exhaust|ram", neighborhood_newsletter:"flutter|lunge", nextdoor_post:"bob+frame:1000|lunge",
+ dog_walker:"stride+face|lunge", extended_wave:"frame:375|lunge", persistent_entrepreneur:"bob|lunge",
  /* The HOA Dominion */
  the_covenant:"breathe:heavy|slam", violation_notice:"flutter|lunge", annual_meeting:"breathe:slow|slam",
- hall_monitor:"stride+face|lunge", motion_sensor_light:"|lunge", lingering_board_member:"stride+bob|lunge",
+ hall_monitor:"stride+face|lunge", motion_sensor_light:"frame:moved|lunge", lingering_board_member:"stride+bob|lunge",
  /* Bosses */
  "boss:garage_entity":"breathe:heavy+jitter|slam", "boss:asst_manager":"stride|lunge", "boss:floor_manager":"stride|lunge",
  "boss:permit_inspector":"breathe|lunge", "boss:tournament_director":"bob|lunge", "boss:black_friday_formation":"jitter|swarm",
  "boss:referee_final_whistle":"stride|lunge:card", "boss:pta_president":"breathe|lunge", "boss:birthday_party_deployment":"bob:fast+jitter|swarm",
  "boss:assembly_instructions_final":"flutter+hover|slam", "boss:neighborhood_watch_captain":"face:scan+beam|lunge", "boss:hoa_president":"breathe+rage|slam"
 };
+/* MOB-106 (2026-11-30): the second sprite frame for the 7 creatures whose motion needs new art (approved MOB-73 review).
+   Read by drawCreatureAnim() in js/render.js through the "frame" token above; the Bestiary cards keep the first frame.
+   Each frame is baked into its creature sheet by tools/tools_make_atlas.js (appended after the creatures). */
+var CREATURE_FRAMES={unread_text:SPR_CF_UNREAD_TEXT, selfcheckout_sentinel:SPR_CF_SELFCHECKOUT, park_offleash_dog:SPR_CF_DOG_OFFLEASH,
+ restaurant_buzzer:SPR_CF_RESTAURANT_BUZZER, nextdoor_post:SPR_CF_NEXTDOOR_POST, extended_wave:SPR_CF_EXTENDED_WAVE,
+ motion_sensor_light:SPR_CF_MOTION_SENSOR_LIGHT};
