@@ -364,7 +364,7 @@ function pickLoot(rng,depth){const r=rng();
  if(r<0.46){return mkGear(pickGearTpl(ARMORS,"armor",depth,rng()),"armor",rng,false);}
  if(r<0.56){return mkGear(pickGearTpl(CHARMS,"charm",depth,rng()),"charm",rng,false);}
  if(r<0.78){return mkConsumable(CONSUMABLES[Math.floor(rng()*CONSUMABLES.length)].id);}
- if(r<0.88){return mkObject(OBJECTS[Math.floor(rng()*OBJECTS.length)].id);}
+ if(r<0.88){const _op=m82ObjPool(depth);return mkObject(_op[Math.floor(rng()*_op.length)].id);}/* MOB-82: floor-gated objects */
  if(r<0.93){return mkProtip(PROTIPS[Math.floor(rng()*PROTIPS.length)].id);}
  return {kind:"gold",amount:5+Math.floor(rng()*depth*5),name:"a fistful of Moolah"};}
 /* ===== FOV ===== */
@@ -758,7 +758,7 @@ function studfindCheck(){
   if(game.secrets&&game.secrets.some(s=>s.x===x&&s.y===y)){found=true;break;}}
  if(found&&game.turn-(game.sfLastTurn||-20)>=8){game.sfLastTurn=game.turn;log("The Studfinder of Prophecy hums. Something concealed is nearby — structural or otherwise.","gold");}}
 function closeDoor(d){d.open=false;log("You push the door shut. It creaks with quiet indignation. (1 turn)","dim");computeVis();endTurn();}
-function endTurn(){returnTick();/* MOB-40 */huntQuestSweep();/* MOB-58 */keyHolderSweep();/* MOB-22 */game.turn++;if((game.kickCd||0)>0){game.kickCd--;if(game.kickCd===0&&game.cls&&game.cls.id==="gym")log("Your legs report back for duty. Kick it down is ready again.","grn");}/* MOB-94 */tickStatuses();survivalTick();if(mode===State.PLAY)enemyTurn();if(mode===State.PLAY)allyTurn();if(mode===State.PLAY){let doorsChanged=false;for(const d of game.doors){if(d.open){const onDoor=(game.px===d.x&&game.py===d.y)||(game.ally&&game.ally.following&&game.ally.x===d.x&&game.ally.y===d.y);if(onDoor){d.playerWasOn=true;}else if(_doorOccupied(d)){/* MOB-02: something is standing (or lying) in the doorway; the door waits */}else{const turnsSinceOpen=game.turn-(d.openTurn||game.turn);if(d.playerWasOn||turnsSinceOpen>=3){d.open=false;d.playerWasOn=false;doorsChanged=true;}}}}if(doorsChanged)computeVis();}if(mode===State.PLAY)keyHolderSweep();/* MOB-22: a holder felled by the companion, a trap or the dog drops the key the same turn */if(mode===State.PLAY)hoaFinaleTick();if(mode===State.PLAY)saveRun();if(mode===State.PLAY&&game.clickPath&&game.clickPath.length)setTimeout(continueClickPath,120);if(mode===State.PLAY)offerTalentIfReady();if(mode===State.PLAY&&m74Tick())saveRun();/* MOB-74 */if(mode===State.PLAY&&comedyTick())saveRun();/* MOB-30 */syncUI();}
+function endTurn(){returnTick();/* MOB-40 */huntQuestSweep();/* MOB-58 */keyHolderSweep();/* MOB-22 */game.turn++;if((game.kickCd||0)>0){game.kickCd--;if(game.kickCd===0&&game.cls&&game.cls.id==="gym")log("Your legs report back for duty. Kick it down is ready again.","grn");}/* MOB-94 */tickStatuses();survivalTick();_m82ZoneTick();/* MOB-82 popcorn */if(mode===State.PLAY)enemyTurn();if(mode===State.PLAY)allyTurn();if(mode===State.PLAY){let doorsChanged=false;for(const d of game.doors){if(d.open){const onDoor=(game.px===d.x&&game.py===d.y)||(game.ally&&game.ally.following&&game.ally.x===d.x&&game.ally.y===d.y);if(onDoor){d.playerWasOn=true;}else if(_doorOccupied(d)){/* MOB-02: something is standing (or lying) in the doorway; the door waits */}else{const turnsSinceOpen=game.turn-(d.openTurn||game.turn);if(d.playerWasOn||turnsSinceOpen>=3){d.open=false;d.playerWasOn=false;doorsChanged=true;}}}}if(doorsChanged)computeVis();}if(mode===State.PLAY)keyHolderSweep();/* MOB-22: a holder felled by the companion, a trap or the dog drops the key the same turn */if(mode===State.PLAY)hoaFinaleTick();if(mode===State.PLAY)saveRun();if(mode===State.PLAY&&game.clickPath&&game.clickPath.length)setTimeout(continueClickPath,120);if(mode===State.PLAY)offerTalentIfReady();if(mode===State.PLAY&&m74Tick())saveRun();/* MOB-74 */if(mode===State.PLAY&&comedyTick())saveRun();/* MOB-30 */syncUI();}
 /* ===== throwing (+ trap disarm, persistent landing) ===== */
 /* MOB-11: STR sets how far Dad can throw (2 + STR/2 tiles), capped by the item's own range (default 8).
    throwLine(): the tiles a throw passes over toward a target tile (or a straight direction), cut at that range;
@@ -769,8 +769,72 @@ function throwRange(it){const ir=(it&&it.throw&&it.throw.range)||8;return Math.m
 function throwLine(it,dx,dy,tx,ty){const rg=throwRange(it);let ddx=dx*rg,ddy=dy*rg;if(tx!==undefined&&ty!==undefined&&tx!==null&&ty!==null&&(tx!==game.px||ty!==game.py)){ddx=tx-game.px;ddy=ty-game.py;}
  const n=Math.max(Math.abs(ddx),Math.abs(ddy));if(n===0)return {cells:[],over:false,range:rg};const steps=Math.min(n,rg),cells=[];
  for(let i=1;i<=steps;i++)cells.push({x:game.px+Math.round(ddx*i/n),y:game.py+Math.round(ddy*i/n)});return {cells:cells,over:n>rg,range:rg};}
-function startThrow(e){if(!e.it.throw){log(e.it.name+" isn't meant for throwing.","dim");return;}throwRef=e;aiming=true;closeOverlays();log("Throw "+e.it.name+" — up to "+throwRange(e.it)+" tiles. Pick a target.","blu");}
-function doThrow(dx,dy,tx,ty){aiming=false;const it=throwRef.it;const _tl=throwLine(it,dx,dy,tx,ty);let x=game.px,y=game.py;const path=[];let hitE=null,hitT=null;
+function startThrow(e){if(!e.it.throw){log(e.it.name+" isn't meant for throwing.","dim");return;}throwRef=e;aiming=true;closeOverlays();log("Throw "+e.it.name+" — up to "+throwRange(e.it)+" tiles. Pick a target."+(e.it.throw.boom==="area"?" The blast is "+(2*(e.it.throw.r||1)+1)+"x"+(2*(e.it.throw.r||1)+1)+" and does not check who is standing in it.":""),"blu");}
+/* ===== MOB-82 Run A (2026-11-30): explosives =====
+   Items with throw.boom go off where they land and are always used up. push: the creature hit takes the damage and is shoved
+   straight away from Dad (throw.push tiles; bosses 1 at most); a wall or closed door stops it for +2 ("meets the drywall"), another
+   creature stops it for 2 to both. single: only the creature hit (throw.skip = it loses that many turns; throw.veer = chance the
+   aim slides one tile sideways). area: everything inside the (2r+1)x(2r+1) square takes the damage, Dad and the companion included
+   (companion half); throw.pushOut shoves everything in it one tile out from the middle; throw.linger = a popping area that hits
+   everything in it at the end of each turn for that many turns (game.m82Zones, kept for the current floor only, not saved).
+   The family dog is never hurt. Uses Math.random only where doThrow already does (throws are player actions, not floor generation). */
+function _m82Sign(n){return n>0?1:n<0?-1:0;}
+var _m82PoolCache={};
+function m82Found(o,depth){const f=o.found;if(!f)return true;if(f.min&&depth<f.min)return false;if(f.bands&&!f.bands.some(b=>depth>=b[0]&&depth<=b[1]))return false;return true;}
+function m82ObjPool(depth){const k=depth|0;const c=_m82PoolCache[k];if(c&&c.n===OBJECTS.length)return c.L;const L=OBJECTS.filter(o=>m82Found(o,k));_m82PoolCache[k]={n:OBJECTS.length,L:L.length?L:OBJECTS};return _m82PoolCache[k].L;}
+function m82KindLabel(it){const T=it&&it.throw;if(!T||!T.boom)return "";if(T.boom==="push")return "knockback "+(T.push||1);if(T.boom==="single")return "single target";const n=2*(T.r||1)+1;return "area "+n+"x"+n+", hits Dad too";}
+function _m82Line(it,dx,dy,tx,ty,veer){const tl=throwLine(it,dx,dy,tx,ty);if(!veer||!tl.cells.length)return tl;const end=tl.cells[tl.cells.length-1];
+ const vx=end.x-_m82Sign(end.y-game.py)*veer,vy=end.y+_m82Sign(end.x-game.px)*veer;if(vx===game.px&&vy===game.py)return tl;const t2=throwLine(it,0,0,vx,vy);return t2.cells.length?t2:tl;}
+function _m82Path(tl){const path=[];let hitE=null;for(const c of tl.cells){const x=c.x,y=c.y;if(x<0||y<0||x>=MAP_W||y>=MAP_H||game.floor.grid[y][x]===1)break;const dr=doorAt(x,y);if(dr&&!dr.open)break;path.push({x:x,y:y});const en=game.enemies.find(e=>e.x===x&&e.y===y);if(en){hitE=en;break;}}return {path:path,hitE:hitE};}
+function _m82Cells(cx,cy,r){const L=[];for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){if(x<0||y<0||x>=MAP_W||y>=MAP_H||game.floor.grid[y][x]===1)continue;L.push({x:x,y:y});}return L;}
+function _m82In(L,x,y){return L.some(c=>c.x===x&&c.y===y);}
+/* damage a creature; true if that finished it (kill credit as for any thrown object) */
+function _m82Hurt(e,dmg,src){if(!game.enemies.includes(e))return true;e.hp-=dmg;e.shownHP=true;
+ if(e.hp<=0){game.kills=(game.kills||0)+1;const _g=e.def.gold||0;game.gold+=_g;game.moolahEarned=(game.moolahEarned||0)+_g;log(e.def.name+" is removed from the situation by "+src+". +"+e.def.xp+" XP"+(_g>0?", +"+_g+" moolah":""),"gold");gainXP(e.def.xp);game.enemies=game.enemies.filter(z=>z!==e);return true;}return false;}
+function _m82Push(e,sx,sy,n){if(!sx&&!sy)return;if(e.isBoss)n=Math.min(n,1);const x0=e.x,y0=e.y;
+ for(let i=0;i<n;i++){const nx=e.x+sx,ny=e.y+sy;const dr=(nx>=0&&ny>=0&&nx<MAP_W&&ny<MAP_H)?doorAt(nx,ny):null;
+  if(nx<0||ny<0||nx>=MAP_W||ny>=MAP_H||game.floor.grid[ny][nx]===1||(dr&&!dr.open)){log(e.def.name+" meets the drywall. +2 dmg.","gold");if(_m82Hurt(e,2,"the drywall"))return;break;}
+  const o=game.enemies.find(z=>z!==e&&z.x===nx&&z.y===ny);
+  if(o){log(e.def.name+" is introduced to "+o.def.name+" at speed. 2 dmg each.","gold");const d1=_m82Hurt(e,2,"a colleague");if(!o.isDog)_m82Hurt(o,2,"a colleague");if(d1)return;break;}
+  if(!canMoveEnemy(e,nx,ny))break;e.x=nx;e.y=ny;}
+ if(e.x!==x0||e.y!==y0)addFX({kind:"blast",cells:[{x:e.x,y:e.y}],t:0,life:8,color:"#b89a6a"});}
+/* everything standing in L takes dmg (+status); the companion takes half; returns false if Dad died */
+function _m82AreaHit(L,dmg,status,nm){
+ for(const e of game.enemies.slice()){if(!_m82In(L,e.x,e.y)||!game.enemies.includes(e))continue;if(e.isDog){log("The family dog is somehow fine. The family dog is always somehow fine.","dim");continue;}discover(e.def,game.depth);if(!_m82Hurt(e,dmg,nm)&&status)applyTo(e,status);}
+ const A=game.ally;if(A&&A.following&&A.hp>0&&_m82In(L,A.x,A.y)){const def=(typeof ALLIES!=="undefined")?ALLIES.find(a=>a.id===A.defId):null;const ad=Math.max(1,Math.floor(dmg/2));A.hp-=ad;log((def?def.name:"Your companion")+" was standing in it. -"+ad+" HP. They will mention this.","red");if(A.hp<=0){if(def)allyFall(def);}else if(status&&def&&DMG_TYPES[status])dtApplyUnit(A,status,{ally:true,def:def});}
+ if(_m82In(L,game.px,game.py)){if(hasStatus("invincible")){log("You are standing in it. Nothing happens to you. You will never be able to explain this.","dim");}
+  else{game.hp-=dmg;log("You were standing in it. You knew you were standing in it. -"+dmg+" HP.","red");if(game.hp<=0){die("his own "+nm+", thrown with confidence and caught, with equal confidence, by himself","boom");return false;}if(status&&DMG_TYPES[status])dtApplyDad(status,"your own "+nm);}}
+ return true;}
+function _m82PushOut(L,c){for(const e of game.enemies){if(e.isDog||!_m82In(L,e.x,e.y))continue;const nx=e.x+_m82Sign(e.x-c.x),ny=e.y+_m82Sign(e.y-c.y);if((nx!==e.x||ny!==e.y)&&canMoveEnemy(e,nx,ny)){e.x=nx;e.y=ny;}}
+ if(_m82In(L,game.px,game.py)){const nx=game.px+_m82Sign(game.px-c.x),ny=game.py+_m82Sign(game.py-c.y);if((nx!==game.px||ny!==game.py)&&canStep(nx,ny)&&!(game.ally&&game.ally.following&&game.ally.x===nx&&game.ally.y===ny)){game.px=nx;game.py=ny;log("The blast relocates you one tile. You meant to do that.","dim");computeVis();}}}
+function _m82Throw(it,dx,dy,tx,ty){const T=it.throw,nm=itemDisplayName(it);const veer=(T.veer&&Math.random()<T.veer)?(Math.random()<0.5?-1:1):0;
+ const P=_m82Path(_m82Line(it,dx,dy,tx,ty,veer)),path=P.path;
+ addFX({kind:"proj",cells:path.slice(),i:0,life:path.length*2+2,spr:(typeof itemIconSprite==="function"?itemIconSprite(it):lootSprite(it))});
+ if(veer)log("The "+nm+" veers. Mostly away.","blu");
+ const c=P.hitE?{x:P.hitE.x,y:P.hitE.y}:(path.length?path[path.length-1]:{x:game.px,y:game.py});
+ if(T.boom==="area"){const r=T.r||1,L=_m82Cells(c.x,c.y,r);
+  addFX({kind:"blast",cells:L,t:0,life:14,color:"#f0a040"});addFX({kind:"ring",cx:c.x,cy:c.y,r:r+0.5,t:0,life:16,big:r>=2});
+  if(!path.length)log("The "+nm+" meets the wall at point-blank range. He has made a decision, and it was this one.","red");
+  if(T.linger){if(!game.m82Zones)game.m82Zones=[];game.m82Zones.push({x:c.x,y:c.y,r:r,t:T.linger,dmg:T.dmg,depth:game.depth,name:nm});log("The "+nm+" begins to pop. It will keep popping for "+T.linger+" turns. Everyone in the area receives some.","gold");}
+  else{log("The "+nm+" goes off. The neighbors will be discussing this.","gold");if(_m82AreaHit(L,T.dmg,T.status||null,nm)&&T.pushOut)_m82PushOut(L,c);}}
+ else if(P.hitE&&P.hitE.isDog){log("The "+nm+" goes off right next to the family dog. The family dog is somehow fine. The family dog is always somehow fine.","dim");}
+ else if(P.hitE){const e=P.hitE;discover(e.def,game.depth);
+  addFX({kind:"blast",cells:[c],t:0,life:10,color:T.boom==="push"?"#f0a040":"#ffffff"});addFX({kind:"bang",x:c.x,y:c.y,t:0,life:20,text:T.boom==="push"?"FWOOSH":"BANG"});
+  log("You hurl "+nm+" at "+e.def.name+". "+T.dmg+" dmg!","gold");
+  if(!_m82Hurt(e,T.dmg,nm)){if(T.status)applyTo(e,T.status);if(T.skip){e.stun=Math.max(e.stun||0,T.skip);log(e.def.name+" loses its next turn to the smell.","blu");}if(T.push)_m82Push(e,_m82Sign(c.x-game.px),_m82Sign(c.y-game.py),T.push);}}
+ else{addFX({kind:"blast",cells:[c],t:0,life:8,color:"#f0a040"});log("The "+nm+" goes off with nothing to hit. It does it anyway, alone, for no one.","dim");}
+ removeEntry(throwRef,1);throwRef=null;if(mode!==State.PLAY){syncUI();return;}endTurn();}
+/* end of turn: popping areas hit everything in them; a zone from another floor is dropped */
+function _m82ZoneTick(){if(!game||!game.m82Zones||!game.m82Zones.length||mode!==State.PLAY)return;const keep=[];
+ for(const z of game.m82Zones){if(z.depth!==game.depth||!(z.t>0))continue;const L=_m82Cells(z.x,z.y,z.r);addFX({kind:"kern",cells:L,t:0,life:12});log("Pop. Pop pop. (The "+z.name+".)","dim");if(!_m82AreaHit(L,z.dmg,null,z.name)){game.m82Zones=[];return;}z.t--;if(z.t>0)keep.push(z);}
+ game.m82Zones=keep;}
+/* touch aim preview (render.js drawAimPreview, ui.js syncAimBar): the blast square at the tile the throw would reach,
+   stopping at walls, closed doors and creatures Dad can see. dad = Dad is inside it. */
+function m82AimArea(){if(typeof aimTgt==="undefined"||!aimTgt||!aiming||!throwRef||!throwRef.it||!throwRef.it.throw||throwRef.it.throw.boom!=="area"||!game||!game.floor)return null;
+ const it=throwRef.it,tl=throwLine(it,aimTgt.dx,aimTgt.dy,aimTgt.x,aimTgt.y);let c=null;
+ for(const q of tl.cells){if(q.x<0||q.y<0||q.x>=MAP_W||q.y>=MAP_H||game.floor.grid[q.y][q.x]===1)break;const dr=doorAt(q.x,q.y);if(dr&&!dr.open)break;c=q;if(game.vis[q.y]&&game.vis[q.y][q.x]&&game.enemies.some(e=>e.x===q.x&&e.y===q.y))break;}
+ if(!c)c={x:game.px,y:game.py};const L=_m82Cells(c.x,c.y,it.throw.r||1);return {cx:c.x,cy:c.y,r:it.throw.r||1,cells:L,dad:_m82In(L,game.px,game.py)};}
+function doThrow(dx,dy,tx,ty){aiming=false;const it=throwRef.it;if(it.throw&&it.throw.boom){_m82Throw(it,dx,dy,tx,ty);return;}/* MOB-82 */const _tl=throwLine(it,dx,dy,tx,ty);let x=game.px,y=game.py;const path=[];let hitE=null,hitT=null;
  for(const _c of _tl.cells){x=_c.x;y=_c.y;if(x<0||y<0||x>=MAP_W||y>=MAP_H||game.floor.grid[y][x]===1)break;const dr=doorAt(x,y);if(dr&&!dr.open)break;path.push({x,y});const en=game.enemies.find(e=>e.x===x&&e.y===y);if(en){hitE=en;break;}const tr=game.traps.find(t=>t.x===x&&t.y===y&&!t.sprung);if(tr){hitT=tr;break;}}
  addFX({kind:"proj",cells:path.slice(),i:0,life:path.length*2+2,spr:lootSprite(it)});
  let landed=null;
@@ -1236,7 +1300,8 @@ function die(cause,kind){mode=State.DEAD;
   knee:"You did not go down in battle. Your knee 'just went,' the way it always threatens to, and this time it committed to the bit.",
   kick:"You did not die. You 'won the argument with the door.' The door is on the floor. So are you. Historians will call it a draw.",/* MOB-94 */
   back:"You're not defeated. Your back 'locked up' bending over, and you are now flat on a dungeon floor loudly insisting you are fine.",
-  status:"You were not beaten. You 'let it run its course,' as you advise everyone to do, and it ran the whole course."
+  status:"You were not beaten. You 'let it run its course,' as you advise everyone to do, and it ran the whole course.",
+  boom:"You did not die. You 'stood a little close' to your own handiwork, which, as you have told the kids many times, is how you know it works."
  };
  const k=game.kills||0,c=game.consumed||0,m=game.moolahEarned||0,fe=game.foodEaten||0,dt=game.drinksTaken||0,itf=game.itemsFound||0;
  deathReport=[
@@ -1404,7 +1469,7 @@ function springTrapOn(e,t){t.sprung=true;const d=t.def;const dmg=d.dmg||4;e.hp-=
 function startPlace(e){if(!e||!e.it.placeable){log("That can't be placed.","dim");return;}placeRef=e;placing=true;closeOverlays();log("Place "+e.it.name+kbTxt(" — press a direction (Esc cancels)."," — tap a tile next to you, then PLACE (CANCEL backs out)."),"blu");}
 function quickPlace(){const e=game.inv.find(en=>en.it.placeable);if(!e){log("No traps to place. Craft one first (DIY/Tactical/Tech).","dim");return;}startPlace(e);}
 function quickThrow(){const list=game.inv.filter(en=>en.it.throw);if(!list.length){log("Nothing throwable in the bag. Find or craft something aerodynamic.","dim");return;}/* MOB-11: pick what to throw first */
- openMenu("THROW &mdash; pick the projectile.<br><span class=\"dim\">Your arm: "+throwArm()+" tiles (STR "+game.str+").</span>",list.map(function(en){return {label:itemDisplayName(en.it)+(en.qty>1?" x"+en.qty:"")+" &mdash; "+(en.it.throw.dmg||3)+" dmg, "+throwRange(en.it)+" tiles",fn:function(){startThrow(en);syncUI();}};}));}
+ openMenu("THROW &mdash; pick the projectile.<br><span class=\"dim\">Your arm: "+throwArm()+" tiles (STR "+game.str+").</span>",list.map(function(en){return {label:itemDisplayName(en.it)+(en.qty>1?" x"+en.qty:"")+" &mdash; "+(en.it.throw.dmg||3)+" dmg, "+throwRange(en.it)+" tiles"+(en.it.throw.boom?" &middot; "+m82KindLabel(en.it):""),fn:function(){startThrow(en);syncUI();}};}));}
 function placeTrap(dx,dy){placing=false;const e=placeRef;placeRef=null;if(!e||!e.it.placeable||!game.inv.includes(e)){log("Nothing to place.","dim");return;}const tx=game.px+dx,ty=game.py+dy;if(tx<0||ty<0||tx>=MAP_W||ty>=MAP_H||game.floor.grid[ty][tx]===1){log("Can't place a trap there.","dim");return;}if(game.traps.some(t=>t.x===tx&&t.y===ty&&!t.sprung)){log("Something's already there.","dim");return;}removeEntry(e,1);const td=TRAPS_DEF.find(t=>t.id===e.it.trapId)||TRAPS_DEF[0];game.traps.push({def:td,x:tx,y:ty,sprung:false,known:true});log("You carefully place the "+e.it.name+". Dad craftsmanship, deployed.","blu");computeVis();}
 /* ===== inspect mode ===== */
 const elInspect=document.getElementById("inspectbox");

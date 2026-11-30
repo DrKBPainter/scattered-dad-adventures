@@ -85,3 +85,24 @@ Range Bucket Golf Ball
 
 Wrinkled Dadism Scroll
   A laminated printout discovered in a coat pocket, dated 1998. Teaches a random Dadism you don't already know. He made seventeen copies. Each is slightly different. He does not know which one this is.
+
+Shaken Seltzer Can
+  throwable(3, Soaked)  Explosive, knockback (3 dmg + Soaked, shoves the target 1 tile; range 6). The can has been shaken by a child for reasons. It discharges its feelings onto the target.
+
+Cherry Bomb of Questionable Origin
+  throwable(12, Burning)  Explosive, single target (12 dmg + Burning; range 6). Purchased from a man at a cookout who would not give his last name.
+
+Bottle Rocket (Aimed Mostly Away)
+  throwable(9)  Explosive, single target (9 dmg; range 9, the longest throw there is). 1 in 10 veers a tile left or right of where he aimed and may hit something else. Never him. Mostly.
+
+The Microwave Egg Incident
+  throwable(8)  Explosive, single target (8 dmg, and the target loses its next turn to the smell; range 4). Nobody has explained why the egg was in the microwave. Nobody will.
+
+Two-Liter of Diet Cola (Room Temperature)
+  Crafting ingredient. He tried to drink it. It was flat in a way that defies chemistry. It is saving itself for something.
+
+Bag of Popcorn Kernels
+  Crafting ingredient. Unpopped. Full of potential. Like him.
+
+Gas Can (Mostly Fumes)
+  Crafting ingredient. For the mower. The mower has not started since the last administration.

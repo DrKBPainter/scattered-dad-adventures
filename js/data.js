@@ -607,18 +607,18 @@ const ALLIES = [
 
 /* ===== VENDORS (keyed by floor depth; appear every 10 floors) ===== */
 const VENDORS={
-  5:{name:"The Neighbor Who Happens to Have That",greet:"\"Oh yeah, I got one of those.\" He has seventeen. He will lend you one.",stock:["water","gatorade","key","brick","pt_legs","steeltoe","manual","dadism_scroll"]},
- 15:{name:"The Lowe & Behold Returns Desk",greet:"\"Did you keep your receipt?\" Of course you didn't. He'll deal.",stock:["water","gatorade","pedialyte","casserole","key","steeltoe","pt_measure","pt_legs","brick","manual","receipt","goopgone"]},
- 25:{name:"The Park Concession Stand",greet:"\"We're cash only.\" You have a card. He produces a card reader from 2013. The signal is weak but his resolve is not.",stock:["water","gatorade","casserole","key","pt_grip","pt_patience","manual","dadism_scroll"]},
+  5:{name:"The Neighbor Who Happens to Have That",greet:"\"Oh yeah, I got one of those.\" He has seventeen. He will lend you one.",stock:["seltzer_can","water","gatorade","key","brick","pt_legs","steeltoe","manual","dadism_scroll"]},
+ 15:{name:"The Lowe & Behold Returns Desk",greet:"\"Did you keep your receipt?\" Of course you didn't. He'll deal.",stock:["cherry_bomb","water","gatorade","pedialyte","casserole","key","steeltoe","pt_measure","pt_legs","brick","manual","receipt","goopgone"]},
+ 25:{name:"The Park Concession Stand",greet:"\"We're cash only.\" You have a card. He produces a card reader from 2013. The signal is weak but his resolve is not.",stock:["seltzer_can","bottle_rocket","water","gatorade","casserole","key","pt_grip","pt_patience","manual","dadism_scroll"]},
  30:{name:"The Estate Sale of a Man Who Had Everything",greet:"\"Everything must go.\" The man is not present. The man, it is implied, has moved on to a place with less garage. His charms and his hard-won wisdom remain, priced to clear.",fixed:["water","key"],pick:7,pool:["toothpick","dogtags","signet","earbuds","lucky_coin","fortunecookie","keychain","fishing_lure","name_badge","suspenders","fistbump_band","measure_twice","lift_legs","count_ten","stay_hydrated","warm_up","read_room","firm_handshake","pace_yourself"]},
- 35:{name:"The Vastco Membership Kiosk",greet:"\"Card, please.\" You flash a library card. He respects the hustle.",stock:["casserole","gatorade","rehab","key","chestpad","pt_patience","pt_grip","propane","receipt","dadism_scroll"]},
- 45:{name:"The Soccer Complex Snack Shack",greet:"\"We have orange slices.\" You need ammunition. He has orange slices and a truly extraordinary number of juice pouches.",stock:["water","gatorade","pedialyte","casserole","key","pt_legs","brick","manual","dadism_scroll"]},
- 55:{name:"The School Lost and Found",greet:"\"If no one claims it by Friday, it's yours.\" It is Friday. Everything in here was left in 2018. Some of it is useful.",stock:["key","brick","pt_measure","steeltoe","casserole","rehab","manual","receipt","dadism_scroll"]},
+ 35:{name:"The Vastco Membership Kiosk",greet:"\"Card, please.\" You flash a library card. He respects the hustle.",stock:["cherry_bomb","casserole","gatorade","rehab","key","chestpad","pt_patience","pt_grip","propane","receipt","dadism_scroll"]},
+ 45:{name:"The Soccer Complex Snack Shack",greet:"\"We have orange slices.\" You need ammunition. He has orange slices and a truly extraordinary number of juice pouches.",stock:["seltzer_can","bottle_rocket","water","gatorade","pedialyte","casserole","key","pt_legs","brick","manual","dadism_scroll"]},
+ 55:{name:"The School Lost and Found",greet:"\"If no one claims it by Friday, it's yours.\" It is Friday. Everything in here was left in 2018. Some of it is useful.",stock:["cherry_bomb","key","brick","pt_measure","steeltoe","casserole","rehab","manual","receipt","dadism_scroll"]},
  60:{name:"The Conference Center Vendor Hall",greet:"\"Free pens.\" There are no free pens. There is, however, a folding table of genuinely useful equipment and a man in a lanyard who has not eaten since the keynote. His stock changes by the hour; nobody knows who restocks it.",fixed:["water","gatorade","key"],pick:8,pool:["casserole","pedialyte","rehab","brick","steeltoe","chestpad","propane","manual","receipt","goopgone","dadism_scroll","pt_grip","pt_legs","pt_measure","pt_patience","lanyard","visor","watchband"]},
- 65:{name:"The Family Restaurant Manager",greet:"\"I can't do that, but I can do this.\" What he can do is unclear but the tray of bread he produces is undeniably real.",stock:["water","casserole","gatorade","pedialyte","key","pt_grip","pt_patience","manual","dadism_scroll"]},
- 75:{name:"The IDKEA As-Is Section",greet:"\"No returns. No assembly instructions. No regrets.\" This last part is a lie.",stock:["key","brick","chestpad","steeltoe","pt_measure","pt_legs","propane","rehab","receipt","goopgone","dadism_scroll"]},
- 85:{name:"The Neighborhood Garage Sale",greet:"\"Everything's a quarter.\" The item you need most is labeled $40. He will not negotiate. He has never negotiated. He will negotiate.",stock:["water","gatorade","key","brick","casserole","pt_patience","steeltoe","pt_grip","manual","dadism_scroll"]},
- 95:{name:"The HOA Emergency Dispensary",greet:"\"This is highly irregular.\" He opens a filing cabinet. Everything inside is laminated. Some of it heals. All of it is permitted under Section 22(b).",stock:["rehab","casserole","gatorade","pedialyte","chestpad","pt_measure","pt_legs","propane","key","manual","receipt","goopgone","dadism_scroll"]}
+ 65:{name:"The Family Restaurant Manager",greet:"\"I can't do that, but I can do this.\" What he can do is unclear but the tray of bread he produces is undeniably real.",stock:["bottle_rocket","water","casserole","gatorade","pedialyte","key","pt_grip","pt_patience","manual","dadism_scroll"]},
+ 75:{name:"The IDKEA As-Is Section",greet:"\"No returns. No assembly instructions. No regrets.\" This last part is a lie.",stock:["cherry_bomb","key","brick","chestpad","steeltoe","pt_measure","pt_legs","propane","rehab","receipt","goopgone","dadism_scroll"]},
+ 85:{name:"The Neighborhood Garage Sale",greet:"\"Everything's a quarter.\" The item you need most is labeled $40. He will not negotiate. He has never negotiated. He will negotiate.",stock:["seltzer_can","bottle_rocket","water","gatorade","key","brick","casserole","pt_patience","steeltoe","pt_grip","manual","dadism_scroll"]},
+ 95:{name:"The HOA Emergency Dispensary",greet:"\"This is highly irregular.\" He opens a filing cabinet. Everything inside is laminated. Some of it heals. All of it is permitted under Section 22(b).",stock:["cherry_bomb","rehab","casserole","gatorade","pedialyte","chestpad","pt_measure","pt_legs","propane","key","manual","receipt","goopgone","dadism_scroll"]}
 };
 
 /* ===== CLASSES ===== */
@@ -883,7 +883,17 @@ const OBJECTS=[
  {id:"golf_ball",name:"Range Bucket Golf Ball",throw:{dmg:4,range:7},desc:"Throwable (4 dmg, long range). He has a whole bucket of these. Nobody knows why. He knows why."}
 ,
  // ── NIGHTLY ADDITIONS (2026-06-22) N7 ──
- {id:"dadism_scroll",name:"Wrinkled Dadism Scroll",learnDadism:true,desc:"A laminated printout discovered in a coat pocket, dated 1998. Teaches a random Dadism you don't already know. He made seventeen copies. Each is slightly different. He does not know which one this is."}
+ {id:"dadism_scroll",name:"Wrinkled Dadism Scroll",learnDadism:true,desc:"A laminated printout discovered in a coat pocket, dated 1998. Teaches a random Dadism you don't already know. He made seventeen copies. Each is slightly different. He does not know which one this is."},
+ // -- MOB-82 Run A (2026-11-30): found explosives and the found ingredients for the crafted ones. found = where they turn up as
+ //    floor loot (min = from that floor down; bands = only on those floors); no found field = any floor. Explosives are objects
+ //    (always identified) thrown with THROW; throw.boom = push (knockback) | single (only the creature hit) | area (everything in it). --
+ {id:"seltzer_can",name:"Shaken Seltzer Can",sprite:SPR_X_SELTZER,throw:{dmg:3,range:6,status:"soaked",boom:"push",push:1},desc:"Explosive, knockback (3 dmg + Soaked, shoves the target 1 tile; range 6). The can has been shaken by a child for reasons. It discharges its feelings onto the target."},
+ {id:"cherry_bomb",name:"Cherry Bomb of Questionable Origin",sprite:SPR_X_CHERRY,found:{min:11},throw:{dmg:12,range:6,status:"burn",boom:"single"},desc:"Explosive, single target (12 dmg + Burning; range 6). Purchased from a man at a cookout who would not give his last name."},
+ {id:"bottle_rocket",name:"Bottle Rocket (Aimed Mostly Away)",sprite:SPR_X_ROCKET,found:{min:21},throw:{dmg:9,range:9,boom:"single",veer:0.1},desc:"Explosive, single target (9 dmg; range 9, the longest throw there is). 1 in 10 veers a tile left or right of where he aimed and may hit something else. Never him. Mostly."},
+ {id:"egg_incident",name:"The Microwave Egg Incident",sprite:SPR_X_EGG,found:{bands:[[1,10],[61,70]]},throw:{dmg:8,range:4,boom:"single",skip:1},desc:"Explosive, single target (8 dmg, and the target loses its next turn to the smell; range 4). Nobody has explained why the egg was in the microwave. Nobody will."},
+ {id:"diet_cola",name:"Two-Liter of Diet Cola (Room Temperature)",sprite:SPR_X_COLA,desc:"Crafting ingredient. He tried to drink it. It was flat in a way that defies chemistry. It is saving itself for something."},
+ {id:"popcorn_kernels",name:"Bag of Popcorn Kernels",sprite:SPR_X_KERNELS,desc:"Crafting ingredient. Unpopped. Full of potential. Like him."},
+ {id:"gas_can",name:"Gas Can (Mostly Fumes)",sprite:SPR_X_GASCAN,found:{min:11},desc:"Crafting ingredient. For the mower. The mower has not started since the last administration."}
 ];
 
 /* ===== STATUS EFFECTS ===== */
@@ -993,7 +1003,7 @@ const RECIPES=[
  {a:"meatball",b:"propane",out:{kind:"consumable",id:"charball",name:"Charred Mega-Meatball",heal:18,throw:{dmg:9},desc:"+18 HP or a 9-dmg projectile of glory."},bonus:"grill",desc:"Meatball + Propane."},
  {a:"coffee",b:"energy",out:{kind:"consumable",id:"supercoffee",name:"Double-Fisted Coffee",heal:6,moxie:8,hydrate:15,causes:"jitters",desc:"+6 HP, +8 Patience. Heart rate: academic."},desc:"Coffee + Energy Drink."},
  {a:"gatorade",b:"pedialyte",out:{kind:"consumable",id:"daderade",name:"Daderade",heal:8,hydrate:60,cures:["hangry","hangover","thirst"],desc:"Maximum electrolytes. The science is real."},desc:"Blue Electrolyte Drink + Kids' Electrolyte Solution."},
- {a:"ziptie",b:"battery",out:{kind:"object",id:"zapbundle",name:"Zip-Tied Battery Bundle",throw:{dmg:7},desc:"Throwable (7 dmg). 100% safe. 0% warranty."},desc:"Zip Ties + Battery."},
+ {a:"ziptie",b:"battery",explosive:true,out:{kind:"object",id:"zapbundle",name:"Zip-Tied Battery Bundle",throw:{dmg:7},desc:"Throwable (7 dmg). 100% safe. 0% warranty."},desc:"Zip Ties + Battery."},
  {a:"wd40",b:"blowtorch",out:{kind:"weapon",id:"flamespray",name:"WG-40 Torch",atk:8,throw:{dmg:5},desc:"Not intended for this. Definitely for this."},desc:"WG-40 + Mini Blowtorch."}
 ,
  // ── NIGHTLY ADDITIONS (2026-06-18) ──
@@ -1001,7 +1011,7 @@ const RECIPES=[
  {a:"ziptie",b:"hdmi",out:{kind:"object",id:"hdmi_flail",name:"Tangled HDMI Flail",throw:{dmg:9,range:6},desc:"Throwable (9 dmg). The cable works now that it has been weaponized."},desc:"Zip Ties + HDMI Cable."},
  {a:"ducttape",b:"aabattery",out:{kind:"consumable",id:"taped_torch",name:"Improvised Flashlight",heal:0,moxie:4,desc:"+4 Patience. Actually works. He is unreasonably proud of this.",nourish:0},desc:"Duct Tape + AA Battery."},
  {a:"coffee",b:"gatorade",out:{kind:"consumable",id:"dadboost",name:"The Dad Boost",heal:8,hydrate:30,moxie:5,causes:"jitters",desc:"+8HP, +5 Patience, hydrate 30. Also: The Jitters. You cannot have everything."},desc:"Coffee + Blue Electrolyte Drink."},
- {a:"propane",b:"wd40",out:{kind:"object",id:"flamethrower_rig",name:"The Regrettable Flamethrower Rig",throw:{dmg:12,range:7},desc:"Throwable (12 dmg). Warranty: absolutely void. OSHA: unaware.",classes:["diy","tactical"]},classes:["diy","tactical"],desc:"Propane + WG-40 (DIY / Tactical only)."},
+ {a:"propane",b:"wd40",explosive:true,out:{kind:"object",id:"flamethrower_rig",name:"The Regrettable Flamethrower Rig",throw:{dmg:12,range:7},desc:"Throwable (12 dmg). Warranty: absolutely void. OSHA: unaware.",classes:["diy","tactical"]},classes:["diy","tactical"],desc:"Propane + WG-40 (DIY / Tactical only)."},
  {a:"screws",b:"plywood",out:{kind:"object",id:"barricade",name:"Plywood Barricade",placeable:true,trapId:"barricade",desc:"Placeable. Blocks a tile. Enemies must go around. Structurally questionable. Tactically sound."},classes:["diy","tactical","tech"],desc:"Screws + Plywood (Handy classes only)."}
 ,
  // -- NIGHTLY ADDITIONS (2026-06-18 PM) -- Acetaminophen + Alcohol: a mild reaction of sorts --
@@ -1069,20 +1079,25 @@ const RECIPES=[
  {tier:2,a:"socks_sandals_final",b:"crocs",out:{kind:"armor",id:"final_final_form",name:"The Final Final Form",slot:"feet",def:3,wis:2,per:1,baseRarity:"Legendary",sprite:SPR_A_TUBESOCKS,desc:"+3 DEF, +2 WIS, +1 PER. The prophecy had a sequel."},desc:"Socks and Sandals: Final Form + Foam Clogs."},
  {tier:2,a:"grillfather_vest",b:"highvis",out:{kind:"armor",id:"grillfather_mandate",name:"The Grillfather's High-Visibility Mandate",slot:"torso",def:5,atk:2,per:1,blindOnHit:25,baseRarity:"Legendary",sprite:SPR_A_CHESTPAD,desc:"+5 DEF, +2 ATK, +1 PER. A creature that hits him has a 25% chance to be blinded for 3 turns. Seen from orbit. Respected at the grill."},desc:"Vestments of the Grillfather + High-Vis Vest."},
  {tier:2,a:"osha_helm",b:"safety_glasses",out:{kind:"armor",id:"inspector_crown",name:"The Inspector's Crown",slot:"head",def:4,wis:1,per:2,baseRarity:"Legendary",sprite:SPR_A_HARDHAT,desc:"+4 DEF, +1 WIS, +2 PER. Every corner noticed. Every corner cut, noted."},desc:"Full Compliance Helm + Safety Glasses."},
- {tier:2,a:"slick_shoe",b:"horseshoe",out:{kind:"object",id:"ringer_pair",name:"Matched Pair of Ringers",throw:{dmg:10,range:7,hits:2,keep:true},desc:"Throwable (10 dmg, range 7, hits twice). Does not break: it lands where it hits. The backyard pit has never seen such form."},desc:"Lubricated Throwing Shoe + Rusted Horseshoe."}
+ {tier:2,a:"slick_shoe",b:"horseshoe",out:{kind:"object",id:"ringer_pair",name:"Matched Pair of Ringers",throw:{dmg:10,range:7,hits:2,keep:true},desc:"Throwable (10 dmg, range 7, hits twice). Does not break: it lands where it hits. The backyard pit has never seen such form."},desc:"Lubricated Throwing Shoe + Rusted Horseshoe."},
+ /* MOB-82 Run A (2026-11-30): crafted explosives. explosive:true marks the recipes whose failures can blow up (built in MOB-82 Run B). */
+ {a:"dinnermints",b:"diet_cola",explosive:true,out:{kind:"object",id:"mint_geyser",name:"Mint-and-Cola Geyser",sprite:SPR_X_GEYSER,throw:{dmg:6,range:5,status:"soaked",boom:"push",push:2},desc:"Explosive, knockback (6 dmg + Soaked, shoves the target 2 tiles; range 5). It erupts with the confidence of an unsupervised science fair."},desc:"Restaurant Mints + Two-Liter of Diet Cola."},
+ {a:"popcorn_kernels",b:"propane",explosive:true,out:{kind:"object",id:"popcorn_grenade",name:"Popcorn Kernel Grenade",sprite:SPR_X_POPCORN,throw:{dmg:2,range:5,boom:"area",r:1,linger:3},desc:"Explosive, area (3x3: 2 dmg a turn for 3 turns to everything standing in it, him included; range 5). It pops for three turns. Everyone in the area receives some."},desc:"Bag of Popcorn Kernels + Half-Full Propane Tank."},
+ {a:"gas_can",b:"hdmi",explosive:true,out:{kind:"object",id:"mower_fuel",name:"The Lawnmower Fuel Situation",sprite:SPR_X_FUEL,throw:{dmg:10,range:5,status:"burn",boom:"area",r:1},desc:"Explosive, area (3x3: 10 dmg + Burning to everything in it, him included; range 5). The HDMI cable is the fuse. It is the only use anyone has ever found for it."},desc:"Gas Can (Mostly Fumes) + Tangled HDMI Cables."},
+ {tier:2,a:"propane",b:"mower_fuel",explosive:true,bonus:"grill",out:{kind:"object",id:"grill_flareup",name:"The Grill Flare-Up of '09",sprite:SPR_X_FLAREUP,throw:{dmg:16,range:4,status:"burn",boom:"area",r:2,pushOut:1},desc:"Explosive, area (5x5: 16 dmg + Burning, and everything in it is shoved 1 tile out from the middle, him included; range 4). He still tells this story at parties. The eyebrows grew back. Mostly."},desc:"Half-Full Propane Tank + The Lawnmower Fuel Situation."}
 ];
 
 /* MOB-40 (2026-11-17): workshop tags for the "Might combine with" hint. Two items might combine when their tags pair up
    the way some recipe's ingredients do (craftPairOK in js/game.js); some such pairs make nothing on purpose.
    Armor gets "GARMENT:<slot>" and charms "POCKET" automatically (craftTags). */
 const CRAFT_TAGS={
- TAPE:["ducttape","ziptie"],FUEL:["propane","wd40"],POWER:["battery","aabattery","hdmi","extensioncord","blowtorch","zapbundle"],
+ TAPE:["ducttape","ziptie"],FUEL:["propane","wd40","gas_can","mower_fuel"],POWER:["battery","aabattery","hdmi","extensioncord","blowtorch","zapbundle"],
  FASTENER:["screws"],LUMBER:["plywood","broomhandle"],
  GRILL:["spatula","spatula_reinforced","flamespat","frozen_burger","hotdog","coldpizza","meatball","grillburger"],
  CAFFEINE:["coffee","energy","dinnermints","supercoffee"],
- FLUIDS:["gatorade","pedialyte","applejuice","coconut_water","hose_water","sportsdrink","kombucha","ginger_ale","daderade","water"],
+ FLUIDS:["gatorade","pedialyte","applejuice","coconut_water","hose_water","sportsdrink","kombucha","ginger_ale","daderade","water","diet_cola"],
  MEDS:["ibuprofen","acetaminophen","antacid","ginger_ale","icyhot","epsom","glucosamine","tums_roll"],
- SNACK:["banana","proteinbar","crockpot","coldpizza","granola","casserole"],
+ SNACK:["banana","proteinbar","crockpot","coldpizza","granola","casserole","popcorn_kernels"],
  SPORTS:["golf_ball","bowling_ball","horseshoe","slick_shoe"],BOOZE:["flask","lightbeer","beercan"],
  TOOL:["plunger","plunger_reinforced","rake","rake_taped","caulkgun","brick","luckymace"]
 };

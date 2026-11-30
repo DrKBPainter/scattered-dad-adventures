@@ -226,3 +226,15 @@ Full Compliance Helm + Safety Glasses.  ->  The Inspector's Crown
 
 Lubricated Throwing Shoe + Rusted Horseshoe.  ->  Matched Pair of Ringers
   Result: object — Throwable (10 dmg, range 7, hits twice). Does not break: it lands where it hits. The backyard pit has never seen such form.
+
+Restaurant Mints + Two-Liter of Diet Cola.  ->  Mint-and-Cola Geyser
+  Result: object — Explosive, knockback (6 dmg + Soaked, shoves the target 2 tiles; range 5). It erupts with the confidence of an unsupervised science fair.
+
+Bag of Popcorn Kernels + Half-Full Propane Tank.  ->  Popcorn Kernel Grenade
+  Result: object — Explosive, area (3x3: 2 dmg a turn for 3 turns to everything standing in it, him included; range 5). It pops for three turns. Everyone in the area receives some.
+
+Gas Can (Mostly Fumes) + Tangled HDMI Cables.  ->  The Lawnmower Fuel Situation
+  Result: object — Explosive, area (3x3: 10 dmg + Burning to everything in it, him included; range 5). The HDMI cable is the fuse. It is the only use anyone has ever found for it.
+
+Half-Full Propane Tank + The Lawnmower Fuel Situation.  ->  The Grill Flare-Up of '09  [bonus: grill]
+  Result: object — Explosive, area (5x5: 16 dmg + Burning, and everything in it is shoved 1 tile out from the middle, him included; range 4). He still tells this story at parties. The eyebrows grew back. Mostly.
