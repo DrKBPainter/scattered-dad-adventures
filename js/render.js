@@ -564,9 +564,9 @@ function drawMenuBackdrop(){const CW=VIEW_W*TILE,CH=VIEW_H*TILE;if(typeof mode!=
    is on screen; with motion off (MOTION toggle or reduced motion) they hold a still frame. Purely visual.
    auraStats() for tests. */
 const AURA_MS=125;let _auLive=false,_auNext=0,_auSeen=false;const _auStats={units:0,tints:0,frames:0,last:[]};
-const AURA_COL={burn:"#ff8a1e",zap:"#ffe94a",chill:"#bfe8ff",frozensolid:"#5aa0ff",bleed:"#d0202a",soaked:"#4aa8ff",psychic:"#b070ff"};
+const AURA_COL={ash:"#3b3733",/* MOB-109 */burn:"#ff8a1e",zap:"#ffe94a",chill:"#bfe8ff",frozensolid:"#5aa0ff",bleed:"#d0202a",soaked:"#4aa8ff",psychic:"#b070ff"};
 function auraTypes(u,who){const L=[];if(!u)return L;
- if(who==="dad"){const S=(game&&game.statuses)||{};if(S.burn)L.push("burn");if(S.zap)L.push("zap");if(S.frozensolid)L.push("frozensolid");else if(S.chill)L.push("chill");if(S.bleed)L.push("bleed");if(S.soaked)L.push("soaked");if(S.doubt)L.push("psychic");return L;}
+ if(who==="dad"){const S=(game&&game.statuses)||{};if(S.burn)L.push("burn");if(S.zap)L.push("zap");if(S.frozensolid)L.push("frozensolid");else if(S.chill)L.push("chill");if(S.bleed)L.push("bleed");if(S.soaked)L.push("soaked");if(S.doubt)L.push("psychic");if(S.ashy)L.push("ash");/* MOB-109 */return L;}
  const al=who==="ally";if(u.dBurn>0)L.push("burn");if(al?u.dZap>0:(u.stun>0&&u.dZapV>0))L.push("zap");
  if(al?u.dFrozen>0:(u.root>0&&u.dFrzV>0))L.push("frozensolid");else if(u.dChill>0)L.push("chill");
  if(u.dBleed>0)L.push("bleed");if(u.dWet>0)L.push("soaked");if(u.dDoubt>0)L.push("psychic");return L;}
@@ -578,7 +578,8 @@ function drawAura(u,who,x,y,spr){const T=auraTypes(u,who);if(!T.length)return 0;
  const mo=(typeof juiceMotion==="function")?juiceMotion():true,ph=mo?Math.floor(_rNow()/AURA_MS):0;
  const k=Math.max(1,Math.round(TILE/16)),P=(ox,oy,w,h,col)=>_auPx(x+ox*k,y+oy*k,w*k,h*k,col);/* the art below is laid out on a 16x16 grid and scaled to the tile */
  const asc=!(typeof hasSpriteImage==="function"&&hasSpriteImage(spr));
- if(T.indexOf("frozensolid")>=0)_auTint(spr,x,y,AURA_COL.frozensolid,0.45);else if(asc)_auTint(spr,x,y,AURA_COL[T[0]],0.32);
+ if(T.indexOf("ash")>=0)_auTint(spr,x,y,AURA_COL.ash,0.58);/* MOB-109: soot gray over the whole sprite */
+ if(T.indexOf("frozensolid")>=0)_auTint(spr,x,y,AURA_COL.frozensolid,0.45);else if(asc&&T[0]!=="ash")_auTint(spr,x,y,AURA_COL[T[0]],0.32);
  const stack=who==="dad"?((game.statuses.bleed&&game.statuses.bleed.n)||1):(u.dBleedN||1);
  for(const t of T){
   if(t==="burn"){for(let i=0;i<3;i++){const fx=3+i*4,h=2+((ph+i*2)%3);P(fx,15-h,2,h,"#ff8a1e");P(fx,15-h,1,1,"#ffe94a");P(fx+1,14,1,1,"#c8401a");}}
@@ -586,6 +587,8 @@ function drawAura(u,who,x,y,spr){const T=auraTypes(u,who);if(!T.length)return 0;
   else if(t==="chill"||t==="frozensolid"){ctx.globalAlpha=0.85;for(let q=0;q<16;q+=3){P(q,0,1,1,"#bfe8ff");P(15-q,15,1,1,"#bfe8ff");P(0,15-q,1,1,"#bfe8ff");P(15,q,1,1,"#bfe8ff");}ctx.globalAlpha=1;
    const q=Math.floor(ph/4)%4,sx=(q===1||q===2?12:1),sy=(q>=2?11:1);P(sx+1,sy,1,3,"#e8f6ff");P(sx,sy+1,3,1,"#e8f6ff");if(t==="frozensolid")P(sx+1,sy+1,1,1,"#5aa0ff");}
   else if(t==="bleed"){const xs=[4,11,8],n=Math.max(1,Math.min(3,stack));for(let i=0;i<n;i++){const dy=(ph*2+i*5)%10;P(xs[i],5+dy,1,2,"#d0202a");P(xs[i],7+dy,1,1,"#7a0d14");}}
+  else if(t==="ash"){/* MOB-109: a few bright specks and a small smoke wisp; still with motion off */const sp=[[5,6,"#ffd27a"],[10,9,"#ffffff"],[7,12,"#ff9a3c"],[11,4,"#ffd27a"]];for(let i=0;i<sp.length;i++)if(!mo||(ph+i)%3)P(sp[i][0],sp[i][1],1,1,sp[i][2]);
+   const w=mo?Math.floor((ph%8)/2):0;ctx.globalAlpha=0.75;P(8,1-w,1,2,"#8a8580");P(9-(w%2),-1-w,1,1,"#b0aba5");P(7+(w%2),-2-w,1,1,"#d6d1cb");ctx.globalAlpha=1;}
   else if(t==="soaked"){const a=ph%4,b=(ph+2)%4;P(3,1+a,1,2,"#4aa8ff");P(3,1+a,1,1,"#bfe0ff");P(12,2+b,1,2,"#4aa8ff");P(12,2+b,1,1,"#bfe0ff");}
   else if(t==="psychic"){for(let i=0;i<6;i++){const ang=i*Math.PI/3+ph*0.35;P(8+Math.round(Math.cos(ang)*6),2+Math.round(Math.sin(ang)*2+Math.sin(ang*2+ph)*0.6),1,1,"#b070ff");}
    P(10,-2,6,4,"#1a1030");P(11,0,1,1,"#e8dcff");if(!mo||ph%3>0)P(13,0,1,1,"#e8dcff");if(!mo||ph%3>1)P(15,0,1,1,"#e8dcff");}

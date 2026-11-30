@@ -922,7 +922,9 @@ const STATUSES={
  chill:{icon:"CHILL",name:"Cold Shoulder",bad:true,desc:"Chilled: you act every other turn for 3 turns. A third chill while Chilled freezes you solid. Cured by Gas Station Coffee or by catching fire."},
  frozensolid:{icon:"SOLID",name:"Frozen Solid",bad:true,desc:"Cannot move for 2 turns. You can still swing. Cured by Gas Station Coffee."},
  bleed:{icon:"BLEED",name:"Paper Cut, Spiritually",bad:true,desc:"Bleeding: 1 damage a turn per cut for 5 turns; up to 3 cuts. Any healing item stops it."},
- doubt:{icon:"DOUBT",name:"Per My Previous Email",bad:true,desc:"Psychic: each turn there is a 25% chance you spend it second-guessing yourself. Higher Wisdom shortens it. Using a Dadism clears it."}
+ doubt:{icon:"DOUBT",name:"Per My Previous Email",bad:true,desc:"Psychic: each turn there is a 25% chance you spend it second-guessing yourself. Higher Wisdom shortens it. Using a Dadism clears it."},
+ /* MOB-109 (2026-11-30): look only, no stat change; given by a failed-craft blow-up (and the MOB-90 third-dud blast) for 10 turns */
+ ashy:{icon:"ASHY",name:"Covered in Ash",bad:false,desc:"Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking."}
 };
 
 /* ===== MOB-69 Run A: damage types =====
