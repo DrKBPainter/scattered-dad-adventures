@@ -101,3 +101,103 @@ The Garden Hose of Unspooling Doom
 The Pry Bar of Last Resort
   Base ATK 8
   When persuasion fails and the WG-40 is empty, the realm turns to leverage. Leverage does not negotiate.
+
+Fly Swatter of Summary Judgment
+  Base ATK 4
+  No trial. No appeal. The fly had it coming, and so, apparently, does everything else.
+
+Rolled-Up Newspaper, Yesterday's
+  Base ATK 4
+  The news was bad. The impact is worse. He still has not read the sports section.
+
+Pool Noodle, Foam, Defeated
+  Base ATK 3
+  It gave everything to three summers of cannonballs. It has nothing left but reach.
+
+Grill Tongs, the Good Ones
+  Base ATK 5
+  Clacked twice before every swing, by tradition. Nobody else is allowed to use them. Nobody else has asked.
+
+Wooden Spoon of Final Warnings
+  Base ATK 4
+  Has ended more arguments than any treaty. It has never once been used to stir anything.
+
+Half-Charged Flashlight
+  Base ATK 4
+  Heavy enough to swing, dim enough to need to. The spare batteries are in the junk drawer. Which junk drawer remains an open question.
+
+The Decoy Remote, Guest Room
+  Base ATK 4
+  Controls nothing. Dad holds it with total authority anyway. The real Remote remains at large.
+
+Ice Scraper of Windshield Grievance
+  Base ATK 4   Deals: Chilled (25% of hits)
+  Forged in the dark of a January morning, ten minutes late. It remembers every frost.
+
+Claw Hammer, Borrowed in 2017
+  Base ATK 5
+  The neighbor has stopped asking. Dad has stopped making eye contact. The hammer has chosen a side.
+
+Fireplace Poker of Hearthside Authority
+  Base ATK 6   Deals: Burning (25% of hits)
+  Only one person in the house may touch the fire. This is how everyone knows who.
+
+Golf Club, 7-Iron, Off the Garage Wall
+  Base ATK 6
+  Hung on the pegboard since the one round in 2009. Its swing is perfect. His was not.
+
+Pickleball Paddle of the Tuesday League
+  Base ATK 5
+  He took up the sport for the low impact. The league took it up as a blood feud.
+
+Cordless Drill, One Battery, 12%
+  Base ATK 6
+  The other battery has been on the charger since spring. This one has exactly one more hole in it. Choose wisely.
+
+Hedge Trimmer of Suburban Topiary
+  Base ATK 7   Deals: Bleeding (30% of hits)
+  Turns shrubs into cubes, and cubes into slightly smaller, lopsided cubes. The neighbors have noticed. They always notice.
+
+Telescoping Pole Saw That Rarely Telescopes
+  Base ATK 6   Deals: Bleeding (25% of hits)
+  It extends once a year, on its own schedule. Today it is extended. Do not ask it to retract.
+
+Nail Gun, Safety Disengaged by Accident
+  Base ATK 6
+  The safety was on when he bought it. The receipt says so. Nothing else does.
+
+Sledgehammer of Demolition Day
+  Base ATK 10
+  The wall was not load-bearing. He checked. He mostly checked.
+
+Post-Hole Digger of Fence Ambitions
+  Base ATK 9
+  Dug one hole for a fence that was going to be done by Labor Day. It is a very good hole.
+
+Weed Whacker of the Fence Line
+  Base ATK 8
+  Pull the cord nine times. Adjust the choke. Pull it nine more. After that, nothing on the fence line is safe.
+
+The Turkey Fryer Basket of Thanksgiving Hubris
+  Base ATK 8   Deals: Burning (25% of hits)
+  The fire department has a file. The turkey was, by every account, delicious.
+
+Mower Blade, Detached, Unwisely
+  Base ATK 9   Deals: Bleeding (25% of hits)
+  Came off for a routine sharpening. Has not gone back on. Should not, strictly speaking, be held like this.
+
+The Grill Brush of the First Cookout
+  Base ATK 11   Deals: Burning (25% of hits)
+  It cleaned the grates the night he first fed the whole block. Nobody remembers the burgers. Everybody remembers he was there, flipping and smiling. That was the point.
+
+The Correct Allen Wrench
+  Base ATK 12
+  It fits everything. It has never fit anything before. Scholars believe it was in the bag of parts all along.
+
+The Rototiller of Spring Ambition
+  Base ATK 13
+  Turned the whole backyard for a garden that grew one zucchini. It was a magnificent zucchini.
+
+The Wand of Sixty-Eight Degrees
+  Base ATK 11   Deals: Chilled (25% of hits)
+  The thermostat is not to be touched. This is not touching the thermostat. This is the thermostat touching you.

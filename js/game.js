@@ -355,10 +355,12 @@ function mkEnemy(t,x,y,boss){const _d=(typeof game!=="undefined"&&game&&game.dif
    never below LOOT_TIER_MIN. Floor 1: the strongest pieces are very rare; floor 100: every piece is about even.
    Still one random draw per pick, so seeded and Daily floors stay repeatable. Vendor stock is unchanged. */
 var LOOT_TIER_EXP=3,LOOT_TIER_MIN=0.02,_gearRankCache={};
+/* MOB-100: a template's dropTier (common | uncommon | rare | veryrare; missing = common) multiplies its depth weight, so a very rare piece stays very rare on every floor. Same single draw per pick. */
+var DROP_TIER_MUL={common:1,uncommon:0.5,rare:0.2,veryrare:0.06};function dropTierMul(t){return (t&&DROP_TIER_MUL[t.dropTier])||1;}
 function gearScore(t,kind){return kind==="weapon"?(t.atk||0)+(t.reqLevel||0)*0.5:(t.def||0)+(t.atk||0)+(t.per||0)+(t.wis||0)+(t.cap||0)*0.5;}
 function _gearRanks(list,kind){const c=_gearRankCache[kind];if(c&&c.list===list&&c.n===list.length)return c.r;const sc=list.map(t=>gearScore(t,kind));
  const r=sc.map(s=>{let lo=0,eq=0;for(const o of sc){if(o<s)lo++;else if(o===s)eq++;}return list.length>1?(lo+(eq-1)/2)/(list.length-1):0;});_gearRankCache[kind]={list:list,n:list.length,r:r};return r;}
-function gearWeights(list,kind,depth){const r=_gearRanks(list,kind),d=Math.max(0,Math.min(1,((depth|0)-1)/Math.max(1,MAXDEPTH-1)));return r.map(x=>Math.max(LOOT_TIER_MIN,Math.pow(1-x*(1-d),LOOT_TIER_EXP)));}
+function gearWeights(list,kind,depth){const r=_gearRanks(list,kind),d=Math.max(0,Math.min(1,((depth|0)-1)/Math.max(1,MAXDEPTH-1)));return r.map((x,i)=>Math.max(LOOT_TIER_MIN,Math.pow(1-x*(1-d),LOOT_TIER_EXP))*dropTierMul(list[i]));}
 function pickGearTpl(list,kind,depth,u){const w=gearWeights(list,kind,depth);let tot=0;for(const v of w)tot+=v;let a=u*tot;for(let i=0;i<list.length;i++){a-=w[i];if(a<0)return list[i];}return list[list.length-1];}
 function pickLoot(rng,depth){const r=rng();
  if(r<0.22){return mkGear(pickGearTpl(WEAPONS,"weapon",depth,rng()),"weapon",rng,false);}
