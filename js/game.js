@@ -224,7 +224,7 @@ function buildFloor(){game.floorTurns=0;game._kh=null;/* MOB-22 *//* MOB-30 */if
  // Family Dog: 20% chance per floor
  if(!vend&&!game.enemies.some(en=>en.def&&en.def.id==="family_dog")&&Math.random()<0.20){let dr=f.rooms[Math.floor(f.rng()*f.rooms.length)],_dtries=0;while(onStairs(dr.cx,dr.cy)&&_dtries<10){dr=f.rooms[Math.floor(f.rng()*f.rooms.length)];_dtries++;}if(!onStairs(dr.cx,dr.cy)){const dogE=mkEnemy(FAMILY_DOG,dr.cx,dr.cy,false);dogE.isDog=true;game.enemies.push(dogE);log("Something large and friendly can be heard nearby.","dim");}}
  // Ally encounter: 15% chance per floor if no active ally
- if(!game.ally&&typeof ALLIES!=="undefined"){const avail=ALLIES.filter(a=>!(game.allyMet||[]).includes(a.id));if(avail.length&&Math.random()<0.15){const adef=avail[Math.floor(Math.random()*avail.length)];let ar=_allyRoom(f);if(!ar){ar=f.rooms[1]||f.rooms[0];if(onStairs(ar.cx,ar.cy))ar=f.rooms.find(rm=>!onStairs(rm.cx,rm.cy))||ar;}game.ally={defId:adef.id,hp:adef.hp,maxhp:adef.maxhp,x:ar.cx,y:ar.cy,following:false,questDone:!adef.quest,questOffered:false};game._huntRef=null;log("A friendly presence is somewhere on this floor.","gold");
+ if(!game.ally&&typeof ALLIES!=="undefined"){const avail=ALLIES.filter(a=>!(game.allyMet||[]).includes(a.id));if(avail.length&&Math.random()<0.15){const adef=avail[Math.floor(Math.random()*avail.length)];let ar=_allyRoom(f);if(!ar){ar=f.rooms[1]||f.rooms[0];if(onStairs(ar.cx,ar.cy))ar=f.rooms.find(rm=>!onStairs(rm.cx,rm.cy))||ar;}game.ally={defId:adef.id,hp:adef.hp,maxhp:adef.maxhp,x:ar.cx,y:ar.cy,following:false,questDone:!adef.quest,questOffered:false};game._huntRef=null;game._fetchHold=null;log("A friendly presence is somewhere on this floor.","gold");
   // Recruit side quest: place the fetch item, or spawn an oversized hunt target, elsewhere on this floor.
   if(adef.quest){
    if(adef.quest.type==="fetch"){
@@ -232,7 +232,7 @@ function buildFloor(){game.floorTurns=0;game._kh=null;/* MOB-22 *//* MOB-30 */if
     if(qr){const qx=qr.x+1+Math.floor(f.rng()*Math.max(1,qr.w-2)),qy=qr.y+1+Math.floor(f.rng()*Math.max(1,qr.h-2));
      if(!onStairs(qx,qy)){const qtpl=adef.quest.itemKind==="charm"?CHARMS.find(c=>c.id===adef.quest.itemId):null;
       const qit=qtpl?mkGear(qtpl,"charm",f.rng,true):mkConsumable(adef.quest.itemId);
-      qit.questFor=adef.id;game.loot.push({x:qx,y:qy,item:qit});}}
+      qit.questFor=adef.id;game._fetchHold={id:adef.id,depth:game.depth,x:qx,y:qy,item:qit};/* MOB-111: held until the companion asks for it (same seeded draws as before) */}}
    }else if(adef.quest.type==="hunt"){
     const hr=f.rooms[f.rooms.length-1]||f.rooms[0];
     if(hr){const hx=hr.x+1+Math.floor(f.rng()*Math.max(1,hr.w-2)),hy=hr.y+1+Math.floor(f.rng()*Math.max(1,hr.h-2));
@@ -1096,6 +1096,7 @@ function allyEncounter(){
   if(!game.ally.questDone){
   if(!game.ally.questOffered){game.ally.questOffered=true;log(def.name+": "+def.intro,"gold");log(def.name+": \""+def.quest.text+"\"","gold");}
   else{log(def.name+" is still waiting on you. \""+def.quest.text+"\"","dim");}
+  if(def.quest.type==="fetch")_m111FetchHint(def);/* MOB-111 */
   if(def.quest.type==="hunt"){let el=_huntLive(def.id);const fresh=!el;if(!el)el=_spawnHuntElite(def,Math.random);
    if(el)log(def.name+(fresh?" squints into the distance. \"It moved. Big one, off to the ":" nods. \"Big one. Off to the ")+_huntDir(game.ally.x,game.ally.y,el.x,el.y)+". You'll know it when it hits you.\"","gold");}
   endTurn();return;}}
@@ -1105,6 +1106,23 @@ function allyEncounter(){
  if(def.quest)log(def.name+": \""+(def.quest.doneText||"Alright. Let's go.")+"\"","gold");
  log(def.name+" joins you. ATK "+def.atk+" DEF "+def.def+" HP "+def.hp+".","grn");
  endTurn();}
+/* MOB-111 (2026-12-01): a fetch item no longer lies on the floor before the companion asks for it (a player found and drank
+   Chad's beer first). buildFloor still makes the item with the same seeded draws but holds it in game._fetchHold (transient,
+   not saved); the first time the companion asks, it is put down at the held spot (or a free spot elsewhere if that one is
+   taken) and the companion points the way. If the item is gone later (or the hold was lost on Continue), a new one is placed.
+   Uses Math.random only, so Seeded floors keep their layout. An item already in the bag from an older floor still counts. */
+function _m111FetchItem(def){return game.loot.find(l=>l.item&&l.item.questFor===def.id)||null;}
+function _m111FetchHint(def){if(!game.ally||game.ally.questDone)return;
+ if(game.inv&&game.inv.some(e=>e&&e.it&&e.it.questFor===def.id)){game.ally.questDone=true;log(def.name+": \"Oh, you already HAVE one. Respect.\"","gold");return;}
+ let l=_m111FetchItem(def);const f=game.floor;
+ if(!l&&f&&f.rooms&&f.rooms.length){const h=game._fetchHold;game._fetchHold=null;
+  const busy=(x,y)=>!(f.grid[y]&&f.grid[y][x]===0)||onStairs(x,y)||(x===game.px&&y===game.py)||game.enemies.some(e=>e.x===x&&e.y===y)||(game.ally&&game.ally.x===x&&game.ally.y===y)||game.loot.some(o=>o.x===x&&o.y===y)||(typeof doorAt==="function"&&doorAt(x,y))||(game.vendor&&game.vendor.x===x&&game.vendor.y===y);
+  let it=(h&&h.id===def.id&&h.depth===game.depth)?h.item:null,x=-1,y=-1;
+  if(it&&!busy(h.x,h.y)){x=h.x;y=h.y;}
+  else{const rooms=f.rooms.slice().reverse();for(let t=0;t<60&&x<0;t++){const r=rooms[t%rooms.length];if(!r)continue;const cx=r.x+1+Math.floor(Math.random()*Math.max(1,r.w-2)),cy=r.y+1+Math.floor(Math.random()*Math.max(1,r.h-2));if(busy(cx,cy))continue;if(Math.max(Math.abs(cx-game.px),Math.abs(cy-game.py))<4&&t<40)continue;x=cx;y=cy;}}
+  if(x>=0){if(!it){const tpl=def.quest.itemKind==="charm"?CHARMS.find(c=>c.id===def.quest.itemId):null;it=tpl?mkGear(tpl,"charm",Math.random,true):mkConsumable(def.quest.itemId);it.questFor=def.id;}
+   l={x,y,item:it};game.loot.push(l);}}
+ if(l){const d=_huntDir(game.ally.x,game.ally.y,l.x,l.y);log(d==="right here"?def.name+" points at the floor. \"Right there. How did you miss that.\"":def.name+" points vaguely to the "+d+". \"Pretty sure I saw one over that way.\"","gold");}}
 // Fetch-quest completion check — called when the player picks up a floor item.
 function tryCompleteFetchQuest(item){
  if(!item||!item.questFor||!game.ally||game.ally.following||game.ally.questDone)return;

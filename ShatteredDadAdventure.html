@@ -75,6 +75,7 @@
   .cell .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);width:32px;height:32px;border-radius:3px;image-rendering:pixelated;image-rendering:crisp-edges;}
   .cell .nm{position:absolute;left:2px;bottom:11px;right:2px;font-size:8.5px;color:#cdd;}
   .cell.mark{box-shadow:0 0 0 2px #b87fd0;}
+  .cell .thr{position:absolute;left:1px;top:0;font-size:11px;line-height:1;color:#ff9f43;font-weight:bold;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none;}/* MOB-112: throwable marker */
   .k-weapon .ic{background:#c8c8c8;} .k-armor .ic{background:#5fa8e0;} .k-charm .ic{background:#b87fd0;}
   .k-consumable .ic{background:#5fbf4f;} .k-object .ic{background:#d97a2b;} .k-key .ic{background:#f4c430;} .k-protip .ic{background:#37b0b0;}
   .keyring{border:1px solid var(--border);background:var(--panel2);border-radius:3px;padding:5px 7px;margin:4px 0 6px;}
@@ -498,6 +499,7 @@ body.m-land #tgtbox .tb-go{display:none;} #scanpop .sp-t{color:var(--gold);font-
   body.m-compact .invgrid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;}
   body.m-compact .cell{width:auto;height:auto;aspect-ratio:1/1;min-height:56px;}
   body.m-compact .cell .q{font-size:11px;right:4px;bottom:2px;}
+  body.m-compact .cell .thr{font-size:14px;left:4px;top:2px;}
   body.m-compact .ov .detail{display:none;}
   /* Item detail = bottom sheet (opened by tapping a bag cell or a worn slot). */
   body.m-compact #ovInv .detail.m9-open{display:block;position:fixed;left:0;right:0;bottom:0;z-index:195;max-height:55vh;overflow-y:auto;overscroll-behavior:contain;margin:0;border:0;border-top:2px solid var(--gold);border-radius:12px 12px 0 0;background:var(--panel);box-shadow:0 -10px 30px rgba(0,0,0,.8);padding:8px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-size:13px;line-height:1.45;}
