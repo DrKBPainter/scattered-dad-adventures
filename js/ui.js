@@ -891,9 +891,14 @@ function tgtAttack(){if(mode!==State.PLAY||!game||_tgtBusy())return;const L=tgtT
    Coach cards (#m45tut, built here; CSS in the HTML) show once each, the first time their trigger happens on floor 1,
    sit above the bottom of the map, never block movement, and close with one tap (OK) or "Skip the manual" (all, for good).
    Lifetime key sda_tut_v1 = {v:1,seen:[ids],done:bool}; done is set when the closing card (t9) is dismissed or the manual
-   is skipped. Leaving floor 1 before the end shows t9 on arrival below. No DOM (harness) = no tutorial. Replay: The Dad Manual. */
+   is skipped. Leaving floor 1 before the end shows t9 on arrival below. No DOM (harness) = no tutorial. Replay: The Dad Manual.
+   MOB-104 (KBP 2026-12-01): the manual now runs on floor 1 of EVERY fresh run (a new run, not a Continue); done/seen are per run
+   (still mirrored to sda_tut_v1). Cards that ask for something (M104_WIN) start a watch when they first show; if the asked-for
+   thing is not done within the window (turns), a scolding card replaces it (3 levels, no OK button: it stays until Dad does it or
+   skips the whole manual); after the 3rd, Dad is put back where the card first appeared, with a "Do Over" card (Fine), and the
+   reminders start again at 1. Skip gets a parting card. Voice: a gloomy, put-upon manual. */
 var M45_KEY="sda_tut_v1";
-var _m45={st:null,g:null,base:null,fired:{},cur:null,scan:false,el:null};
+var _m45={st:null,g:null,base:null,fired:{},cur:null,scan:false,el:null,n:{},w:[],rc:null,part:null,painted:null,replay:false,invWas:false,lastH:0,lastY:0,wd:{}};
 var M45_STEPS=[
  {id:"t1",t:"Chapter One",d:"You are Dad. This is the House. Somewhere below lies the Remote. The arrow keys (or WASD) take one step. A click on a tile works too.",m:"You are Dad. This is the House. Somewhere below lies the Remote. Swipe the map, or tap a tile next to Dad, to take one step."},
  {id:"t2",t:"Walking",d:"Superb walking. Click any tile you have seen and Dad walks there himself, stopping the moment something goes wrong. Something will go wrong.",m:"Superb walking. Tap any tile you have seen and Dad walks there himself, stopping the moment something goes wrong. Something will go wrong."},
@@ -904,12 +909,11 @@ var M45_STEPS=[
  {id:"t7",t:"Scanning",d:"X (or the SCAN button) sweeps the area for traps, hidden spaces and items. A suspicious wall deserves suspicion.",m:"SCAN, tapped twice, sweeps the area for traps, hidden spaces and items. SCAN, then a tap on one tile, says what is there. A suspicious wall deserves suspicion."},
  {id:"t8",t:"The Stairs",d:"The stairs. Step onto them and Dad asks whether to go down; if you say not now, Space on the stairs asks again. Every floor is worse than the last. You are ready anyway. Somebody small thinks you are the best dad, and they have checked.",m:"The stairs. Step onto them and Dad asks whether to go down; if you say not now, tap Dad (or WAIT) on the stairs to be asked again. Every floor is worse than the last. You are ready anyway. Somebody small thinks you are the best dad, and they have checked."},
  {id:"t9",t:"The End",d:"The rest you'll probably figure out. Who needs instructions anyway?",m:"The rest you'll probably figure out. Who needs instructions anyway?"}];
-function _m45Load(){if(_m45.st)return _m45.st;let o=null;try{o=JSON.parse(localStorage.getItem(M45_KEY)||"null");}catch(e){o=null;}
- if(!o||typeof o!=="object"||!Array.isArray(o.seen))o={v:1,seen:[],done:false};_m45.st=o;return o;}
+function _m45Load(){if(_m45.st)return _m45.st;/* MOB-104: per run; until a run is seen, nothing to show */return {v:1,seen:[],done:true};}
 function _m45Save(){try{localStorage.setItem(M45_KEY,JSON.stringify(_m45.st));}catch(e){}}
 function _m45Dom(){return typeof document!=="undefined"&&!!document.body&&typeof window!=="undefined";}
 function m45Active(){return _m45Dom()&&!_m45Load().done&&mode===State.PLAY&&!!game&&!game.ascent;}
-function m45Note(what){if(what==="scan")_m45.scan=true;}
+function m45Note(what){if(what==="scan")_m45.scan=true;_m45.n[what]=(_m45.n[what]||0)+1;}
 function _m45Blocked(){return !!(pendingConfirm||pendingMenu||ovInstr||ovInv||ovDad||shopOpen||ovBest||ovMap||ovCodex||ovGrave||_m43Open||_barCfgOpen||_m8More||(typeof _m41!=="undefined"&&_m41.open)||(typeof _m52Open!=="undefined"&&_m52Open)||!game||game.hp<=0);}
 function _m45Vis(x,y){return !!(game.vis&&game.vis[y]&&game.vis[y][x]);}
 function _m45Check(){const g=game,b=_m45.base,F=_m45.fired,S=_m45.st.seen;
@@ -921,14 +925,97 @@ function _m45Check(){const g=game,b=_m45.base,F=_m45.fired,S=_m45.st.seen;
  if((g.hunger||0)>=(g.hungerCap||100)*0.7||(g.hydra||0)>=(g.hydraCap||100)*0.7)F.t6=true;
  if(!_m45.scan&&(g.turn||0)-b.turn>=25)F.t7=true;
  if(g.stairs&&_m45Vis(g.stairs.x,g.stairs.y))F.t8=true;}
-function m45Tick(){if(!_m45Dom())return;const st=_m45Load();
- if(st.done||mode!==State.PLAY||!game||game.ascent){_m45Show(false);return;}
- if(_m45.g!==game){_m45.g=game;_m45.base={x:game.px,y:game.py,it:game.itemsFound||0,turn:game.turn||0};_m45.fired={};_m45.cur=null;_m45.scan=false;}
- if(game.depth===1)_m45Check();else if(!st.seen.length){_m45Show(false);return;}/* never started (an old run below floor 1): wait for floor 1 of a later run */else if(_m45.cur!=="t9"){_m45.fired={t9:true};_m45.cur=null;}
- if(!_m45.cur){const nx=M45_STEPS.find(s=>_m45.fired[s.id]&&st.seen.indexOf(s.id)<0);_m45.cur=nx?nx.id:null;if(_m45.cur)_m45Paint();}
- _m45Show(!!_m45.cur&&!_m45Blocked());}
+function m45Tick(){if(!_m45Dom())return;
+ if(mode!==State.PLAY||!game||game.ascent){_m45Show(false);return;}
+ if(_m45.g!==game){_m45.g=game;/* MOB-104: a fresh run (newRun sets game._m104Fresh) or a replay gets the manual; a Continue does not */
+  const fresh=_m45.replay||(!!game._m104Fresh&&game.depth===1);_m45.replay=false;_m45.st={v:1,seen:[],done:!fresh};_m45Save();
+  _m45.base={x:game.px,y:game.py,it:game.itemsFound||0,turn:game.turn||0};_m45.fired={};_m45.cur=null;_m45.scan=false;
+  _m45.n={};_m45.wd={};_m45.w=[];_m45.rc=null;_m45.part=null;_m45.painted=null;_m45.invWas=false;_m45.lastH=game.hunger||0;_m45.lastY=game.hydra||0;}
+ const st=_m45Load();
+ if(_m45.part){_m104Key("p:"+_m45.part);return;}/* MOB-104: the parting card after Skip */
+ if(st.done){_m45.painted=null;_m45Show(false);return;}
+ if(game.depth===1)_m45Check();else if(!st.seen.length){_m45Show(false);return;}/* never started (an old run below floor 1): wait for floor 1 of a later run */else if(_m45.cur!=="t9"||_m45.w.length||_m45.rc){_m45.fired={t9:true};_m45.cur=null;_m45.w=[];_m45.rc=null;}
+ _m104Eval();
+ if(_m45.rc){_m104Key("r:"+_m45.rc);return;}
+ const sw=_m45.w.find(w=>w.lvl>0);if(sw){_m104Key("s:"+sw.id+":"+sw.lvl);return;}
+ if(!_m45.cur){const nx=M45_STEPS.find(s=>_m45.fired[s.id]&&st.seen.indexOf(s.id)<0&&!(s.id==="t9"&&_m45.w.length));_m45.cur=nx?nx.id:null;}
+ if(_m45.cur&&M104_WIN[_m45.cur]&&!_m45.w.some(w=>w.id===_m45.cur)&&!_m45.wd[_m45.cur])_m104Watch(_m45.cur);
+ _m104Key(_m45.cur);}
+/* MOB-104: turns allowed per reminder, per card that asks for something */
+var M104_WIN={t1:4,t3:6,t4:8,t5:8,t6:12,t7:10,t8:12};
+var M104_SCOLD={
+ t1:["You haven't moved. I understand. Moving is overrated. The manual says one step, though. I didn't write the manual. I just have to read it to you.",
+  "Still standing there. I've worked out the odds of you taking a step on your own. I won't tell you what they are. It would only depress us both.",
+  "One step. That's all it asks. I could have taken four hundred by now, but nobody asks me. Nobody ever asks me."],
+ t3:["The creature is still there. So are you. Walk into it. I'd do it myself, but I'm a manual. I have no legs. I have never had legs.",
+  "You are ignoring the creature. The creature is not ignoring you. This is how it usually goes.",
+  "Walk. Into. It. That's three times now, which is three more times than anyone has ever listened to me."],
+ t4:["You picked something up and simply carried on. Open the BAG. Look at it. Appreciate it. Somebody should appreciate something.",
+  "The BAG is still closed. It has a zipper. Zippers are not hard. So I'm told.",
+  "Open the BAG. I won't say please. Saying please has never once worked for me."],
+ t5:["The door is still there. Doors usually are. Walk into it and Dad will ask what to do about it. He always asks. Nobody answers.",
+  "Still not trying the door. The door doesn't mind. Doors have no feelings. I envy doors.",
+  "The door. Walk into the door. I'm only saying it so that later, when it all goes wrong, I can say I said it."],
+ t6:["You're hungry, or thirsty, or both, and you're carrying the cure. Open the BAG and use it. I can't eat. I'm paper. That isn't a complaint. It's a fact, which is worse.",
+  "Still not eating. An interesting strategy. It will end badly, and I'll be the only one who isn't surprised.",
+  "The snack. In the BAG. Use it. I would sigh, but nobody gave me lungs."],
+ t7:["You haven't scanned anything. SCAN, please. There may be traps. There are always traps. Life is mostly traps.",
+  "SCAN. The button is right there. I've been staring at it for ages. Mostly because I can't look away.",
+  "Third reminder. SCAN. I'd be amazed if you did it, but I lost the ability to be amazed some time ago."],
+ t8:["The stairs are right there. Step onto them. Or keep standing here. Standing here is also a choice. Just a worse one.",
+  "We are still not on the stairs. I'm counting the turns. I'm always counting. It's all I have.",
+  "The stairs. Step on them. I'd carry you, but nobody built me with arms. Nobody built me with anything."]};
+var M104_RESET={
+ t1:"Back to where you were standing, which, to be fair, is where you were already standing. I hope you know what you're doing. The evidence says otherwise.",
+ t3:"I've put you back where you first saw the creature. Let's try again, slowly, the way you'd explain it to a houseplant. I hope you know what you're doing. I doubt it.",
+ t4:"Back you go. The BAG hasn't moved either. You two have a lot in common. I hope you know what you're doing. I've seen no sign of it.",
+ t5:"Back to the door. The door waited. The door is more patient than I am, and I have endless patience, which is the whole problem. I hope you know what you're doing.",
+ t6:"Back to where the hunger started. Same snacks, same Dad, same outcome, probably. I hope you know what you're doing. I've stopped hoping, actually.",
+ t7:"Back to where I first mentioned SCAN. I'll mention it again. And again. That's what I'm for, apparently. I hope you know what you're doing. You don't.",
+ t8:"Back to where you first saw the stairs. They are still stairs. You are still you. I hope you know what you're doing. Neither of us believes it."};
+var M104_SKIP="Skipping the manual. Of course you are. I hope you know what you're doing. You don't, but I'll hope anyway. Hoping is the one thing nobody has stopped me from doing.";
+function _m104Food(){return (game.inv||[]).some(en=>en&&en.it&&en.it.kind==="consumable"&&(en.it.nourish||en.it.hydrate));}
+function _m104Snap(){return {attack:_m45.n.attack||0,door:_m45.n.door||0,scan:_m45.n.scan||0,bag:_m45.n.bag||0,eat:_m45.n.eat||0};}
+function _m104Watch(id){_m45.w.push({id:id,ox:game.px,oy:game.py,t0:game.turn||0,lvl:0,resets:0,s:_m104Snap()});}
+/* null = not done yet; true = done; "gone" = can no longer be done here (watch dropped quietly) */
+function _m104Done(w){const g=game,n=_m45.n,s=w.s;
+ if(w.id==="t1")return (g.px!==w.ox||g.py!==w.oy)||null;
+ if(w.id==="t3"){if((n.attack||0)>s.attack)return true;return (g.enemies||[]).length?null:"gone";}
+ if(w.id==="t4")return (n.bag||0)>s.bag||null;
+ if(w.id==="t5"){if((n.door||0)>s.door)return true;return (g.doors||[]).some(d=>!d.open&&g.seen&&g.seen[d.y]&&g.seen[d.y][d.x])?null:"gone";}
+ if(w.id==="t6"){if((n.eat||0)>s.eat)return true;return _m104Food()?null:"gone";}
+ if(w.id==="t7")return (n.scan||0)>s.scan||null;
+ if(w.id==="t8"){if(!g.stairs)return "gone";return (g.px===g.stairs.x&&g.py===g.stairs.y)||null;}
+ return true;}
+function _m104Press(w){const g=game;
+ if(w.id==="t3")return (g.enemies||[]).some(e=>_m45Vis(e.x,e.y));
+ if(w.id==="t5")return (g.doors||[]).some(d=>!d.open&&_m45Vis(d.x,d.y));
+ if(w.id==="t8")return !!(g.stairs&&_m45Vis(g.stairs.x,g.stairs.y));
+ return true;}
+function _m104Eval(){const g=game,st=_m45.st,t=g.turn||0;
+ if(ovInv&&!_m45.invWas)_m45.n.bag=(_m45.n.bag||0)+1;_m45.invWas=!!ovInv;
+ const h=g.hunger||0,y=g.hydra||0;if(h<_m45.lastH||y<_m45.lastY)_m45.n.eat=(_m45.n.eat||0)+1;_m45.lastH=h;_m45.lastY=y;
+ if(g.depth!==1)return;
+ for(let i=_m45.w.length-1;i>=0;i--){const w=_m45.w[i],d=_m104Done(w);
+  if(d){_m45.w.splice(i,1);_m45.wd[w.id]=true;if(w.lvl>0||w.resets>0){if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id)_m45.cur=null;}if(_m45.rc===w.id)_m45.rc=null;continue;}
+  if(!_m104Press(w)){w.t0=t;continue;}/* the clock only runs while the thing is in front of him */
+  if(t-w.t0<M104_WIN[w.id])continue;
+  w.t0=t;if(w.lvl<3){w.lvl++;if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id)_m45.cur=null;}
+  else{w.lvl=1;w.resets++;_m104Home(w.ox,w.oy);_m45.rc=w.id;}/* after the Do Over, the reminders start again at 1 */}}
+/* the Do Over: Dad goes back to where the card first appeared (or the nearest free tile within 3) */
+function _m104Home(x,y){const g=game;if(!g||g.depth!==1||!g.floor)return false;
+ const ok=(a,b)=>a>=0&&b>=0&&a<MAP_W&&b<MAP_H&&g.floor.grid[b][a]!==1&&!((typeof doorAt==="function")&&doorAt(a,b)&&!doorAt(a,b).open)&&!(g.enemies||[]).some(e=>e.x===a&&e.y===b)&&!(g.ally&&g.ally.x===a&&g.ally.y===b)&&!(g.vendor&&g.vendor.x===a&&g.vendor.y===b);
+ let p=null;for(let r=0;r<=3&&!p;r++)for(let dy=-r;dy<=r&&!p;dy++)for(let dx=-r;dx<=r&&!p;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(ok(x+dx,y+dy))p={x:x+dx,y:y+dy};}
+ if(!p)return false;g.px=p.x;g.py=p.y;g.clickPath=[];g.clickDoor=null;if(typeof computeVis==="function")computeVis();if(typeof markDirty==="function")markDirty();return true;}
+function _m104Key(key){if(key!==_m45.painted){_m45.painted=key;if(key){if(key.indexOf(":")<0)_m45Paint();else _m104Paint(key);}}_m45Show(!!key&&!_m45Blocked());}
+function _m104Paint(key){const el=_m45El(),k=key.split(":"),id=k[1],s=M45_STEPS.find(x=>x.id===id);let t,sub,txt,btn;
+ const skipB='<button type="button" class="m45-skip" data-m45="skip">Skip the manual</button>',fineB='<button type="button" class="m45-ok" data-m45="fine">Fine</button>';
+ if(k[0]==="p"){t="Skipped";sub="no refunds";txt=M104_SKIP;btn=fineB;}
+ else if(k[0]==="r"){const w=_m45.w.find(x=>x.id===id);t="Do Over";sub=(s?s.t:"")+(w&&w.resets>1?" &middot; again":"");txt=M104_RESET[id]||M104_SKIP;btn=fineB;}
+ else{const lv=+k[2]||1;t="Reminder "+lv+" of 3";sub=(s?s.t:"");txt=(M104_SCOLD[id]||[])[lv-1]||"";btn=skipB;}
+ el.innerHTML='<div class="atc m45-card m104-'+k[0]+'"><div class="atc-mast"><span>DAD MANUAL</span><span class="atc-who">'+t+' &middot; '+sub+'</span></div><div class="atc-body"><div class="m45-txt">'+txt+'</div><div class="m45-btns">'+btn+'</div></div></div>';}
 function _m45El(){if(_m45.el)return _m45.el;const d=document.createElement("div");d.id="m45tut";d.setAttribute("role","status");d.setAttribute("aria-live","polite");
- d.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-m45]");if(!b)return;ev.preventDefault();ev.stopPropagation();m45Dismiss(b.dataset.m45==="skip");});
+ d.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-m45]");if(!b)return;ev.preventDefault();ev.stopPropagation();m45Dismiss(b.dataset.m45);});
  document.body.appendChild(d);_m45.el=d;if(window.addEventListener)window.addEventListener("resize",()=>{if(_m45.el&&_m45.el.classList.contains("show"))_m45Place();});return d;}
 function _m45Paint(){const s=M45_STEPS.find(x=>x.id===_m45.cur);if(!s)return;const el=_m45El(),cp=(typeof COMPACT!=="undefined"&&COMPACT),n=M45_STEPS.indexOf(s)+1;
  el.innerHTML='<div class="atc m45-card"><div class="atc-mast"><span>DAD MANUAL</span><span class="atc-who">'+s.t+' &middot; '+n+' of '+M45_STEPS.length+'</span></div><div class="atc-body"><div class="m45-txt">'+(cp?s.m:s.d)+'</div>'
@@ -944,8 +1031,13 @@ function _m45Place(){const el=_m45.el,cv=document.getElementById("screen");if(!e
  try{if(game&&typeof camX==="number"&&typeof VIEW_W==="number"&&VIEW_W>0){const ts=r.width/VIEW_W,dx=r.left+(game.px-camX)*ts,dy=r.top+(game.py-camY)*ts,_c0=el.getBoundingClientRect(),c={left:_c0.left-_bx.left,right:_c0.right-_bx.left,top:_c0.top-_bx.top,bottom:_c0.bottom-_bx.top,height:_c0.height};
   if(c.height>0&&dx<c.right&&dx+ts>c.left&&dy-4<c.bottom&&dy+ts+4>c.top){el.style.bottom="auto";el.style.top=Math.max(8,r.top+8)+"px";}}}catch(e){}}
 function _m45Show(on){const el=on?_m45El():_m45.el;if(!el)return;if(on){el.classList.add("show");_m45Place();/* the layout settles after syncUI (play-mode HUD, glide): place again next frame */if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{if(el.classList.contains("show"))_m45Place();});}else el.classList.remove("show");}
-function m45Dismiss(skip){const st=_m45Load(),id=_m45.cur;if(!id)return;
- if(skip){st.done=true;}else{if(st.seen.indexOf(id)<0)st.seen.push(id);if(id==="t8")_m45.fired.t9=true;if(id==="t9")st.done=true;}
+function m45Dismiss(kind){const st=_m45Load(),skip=(kind===true||kind==="skip");
+ /* MOB-104: Skip ends the manual for this run (any card), then a parting card; Fine closes the parting or Do Over card */
+ if(skip){st.done=true;_m45.w=[];_m45.rc=null;_m45.part="skip";_m45Save();_m45.cur=null;_m45.painted=null;m45Tick();if(typeof markDirty==="function")markDirty();return;}
+ if(_m45.part){_m45.part=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
+ if(_m45.rc){_m45.rc=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
+ const id=_m45.cur;if(!id)return;
+ {if(st.seen.indexOf(id)<0)st.seen.push(id);if(id==="t8")_m45.fired.t9=true;if(id==="t9")st.done=true;}
  _m45Save();_m45.cur=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();}
-function m45Replay(){_m45.st={v:1,seen:[],done:false};_m45Save();_m45.g=null;_m45.cur=null;_m45Show(false);
+function m45Replay(){_m45.st={v:1,seen:[],done:false};_m45Save();_m45.g=null;_m45.replay=true;_m45.cur=null;_m45.part=null;_m45.rc=null;_m45.painted=null;_m45Show(false);
  return (mode===State.PLAY&&game&&game.depth===1&&!game.ascent)?"Done. The manual starts again when you close this.":"Done. The manual returns on floor 1 of your next run.";}
