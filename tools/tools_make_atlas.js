@@ -63,12 +63,14 @@ function groupDefs(D){
  {const seen=new Set(),list=[];const add=s=>{const n=s&&byRef.get(s);if(n&&!seen.has(n)){seen.add(n);list.push({key:n,spr:s});}};
   ["SPR_GEAR_W","SPR_GEAR_A","SPR_POTION","SPR_OBJECT","SPR_KEY","SPR_CHARM"].forEach(n=>add(SPR[n]));
   const M85_LATE=["SPR_H_VEGANPIZZA","SPR_H_TURKEYJERKY","SPR_H_PLANTDOG","SPR_H_CAULICASSEROLE","SPR_H_KALEBAR","SPR_H_RICECAKEBAR","SPR_H_ZEROSPORTS","SPR_H_NABEER"];
+  const M95_LATE=["SPR_A_SUNGLASSES","SPR_A_BANDANA","SPR_A_SAFETYGLASSES","SPR_A_EARMUFFS","SPR_A_BEANIE","SPR_A_HIGHVIS","SPR_A_APRON","SPR_A_PONCHO","SPR_A_DENIMSHIRT","SPR_A_WINDBREAKER","SPR_A_FLANNEL","SPR_A_JEANS","SPR_A_SWEATPANTS","SPR_A_KNEEBRACE","SPR_A_KNEESLEEVES","SPR_A_OVERALLS","SPR_A_SANDALS","SPR_A_FLIPFLOPS","SPR_A_CROCS","SPR_A_UTILITYBELT","SPR_WPN_SHOPVAC","SPR_WPN_PIZZACUTTER","SPR_WPN_SANDER","SPR_WPN_SNOWSHOVEL","SPR_WPN_TIKITORCH","SPR_WPN_GARDENHOSE","SPR_WPN_PRYBAR","SPR_C_TOOTHPICK","SPR_C_DOGTAGS","SPR_C_OPENERRING","SPR_C_EARBUD"];/* MOB-95 own pictures for borrowed-picture gear/charms: appended last so earlier cells keep their place */
   const M82_LATE=["SPR_X_SELTZER","SPR_X_GEYSER","SPR_X_CHERRY","SPR_X_ROCKET","SPR_X_EGG","SPR_X_POPCORN","SPR_X_FUEL","SPR_X_FLAREUP","SPR_X_COLA","SPR_X_KERNELS","SPR_X_GASCAN"];/* MOB-82 explosives: appended after the MOB-62 cells so earlier cells keep their place */
-  for(const a of["WEAPONS","ARMORS","CHARMS","CONSUMABLES","KEYS","OBJECTS"])for(const it of(G[a]||[])){if(it&&it.sprite&&(M82_LATE.includes(byRef.get(it.sprite))||M85_LATE.includes(byRef.get(it.sprite))))continue;add(it&&it.sprite);}
+  for(const a of["WEAPONS","ARMORS","CHARMS","CONSUMABLES","KEYS","OBJECTS"])for(const it of(G[a]||[])){if(it&&it.sprite&&(M82_LATE.includes(byRef.get(it.sprite))||M85_LATE.includes(byRef.get(it.sprite))||M95_LATE.includes(byRef.get(it.sprite))))continue;add(it&&it.sprite);}
   add(SPR.SPR_FRIDGE_NOTE);/* M16 floor pickup (appended last so earlier cells keep their place) */
   ["SPR_U_FOOD","SPR_U_DRINK","SPR_U_MEDICINE","SPR_U_ODD","SPR_U_WEAPON","SPR_U_HEAD","SPR_U_TORSO","SPR_U_ARMS","SPR_U_LEGS","SPR_U_FEET","SPR_U_CHARM"].forEach(n=>add(SPR[n]));
   M82_LATE.forEach(n=>add(SPR[n]));
-  M85_LATE.forEach(n=>add(SPR[n]));/* MOB-85 healthy alternatives: appended last so earlier cells keep their place *//* MOB-62: shared unidentified pictures */
+  M85_LATE.forEach(n=>add(SPR[n]));
+  M95_LATE.forEach(n=>add(SPR[n]));/* MOB-85 healthy alternatives: appended last so earlier cells keep their place *//* MOB-62: shared unidentified pictures */
   out.items={chunk:"M13",list};}
  /* heroes: generic dad + one per class (dadSprite() naming), allies, family dog */
  {const list=[],seen=new Set();const add=n=>{if(SPR[n]&&!seen.has(n)){seen.add(n);list.push({key:n,spr:SPR[n]});}};

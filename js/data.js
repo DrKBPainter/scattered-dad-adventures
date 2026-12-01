@@ -720,7 +720,7 @@ const WEAPONS=[
  {id:"tapemeasure",name:"Grondar's Measure of Reckoning",atk:4,reach:3,sprite:SPR_WPN_TAPEMEASURE,throw:{dmg:5,range:3},desc:"A cursed tape measure that extends infinitely until reality itself is found to be 'just a quarter-inch off.'"},
  {id:"ratchet",name:"The Socketweaver's Doomchain",atk:6,reach:1,sprite:SPR_WPN_RATCHET,reqLevel:4,throw:{dmg:7,range:5},desc:"A legendary ratchet capable of summoning exactly the socket size you don't have. Entire civilizations have collapsed searching for the missing 10mm."},
  {id:"pressurewand",powered:true,name:"The Pressure Wand of Aquatic Judgment",atk:5,reach:3,sprite:SPR_WPN_PRESSUREWAND,throw:{dmg:4,range:4},desc:"A hydrokinetic staff that reveals the true color of all surfaces and accidentally strips paint from neighboring dimensions."},
- {id:"orbital_sander",powered:true,name:"Orbital Sander of Reckoning",atk:6,sprite:SPR_WPN_RATCHET,reqLevel:4,desc:"Spins at 12,000 RPM. Intended for drywall. The enemy counts as drywall now."},
+ {id:"orbital_sander",powered:true,name:"Orbital Sander of Reckoning",atk:6,sprite:SPR_WPN_SANDER,reqLevel:4,desc:"Spins at 12,000 RPM. Intended for drywall. The enemy counts as drywall now."},
  {id:"extensioncord",name:"The Extension Cord of Endless Horizons",atk:4,reach:4,sprite:SPR_WPN_EXTENSIONCORD,throw:{dmg:3,range:6},desc:"A serpentine cable-beast stretching across battlefields, driveways, and occasionally international borders."},
  {reqLevel:5,reqStat:{str:7},id:"ladder",name:"The Ladder of Ascendant Peril",atk:8,reach:2,sprite:SPR_WPN_LADDER,desc:"A towering relic whose wielders gain temporary flight, followed by immediate wisdom regarding gravity."},
  // --- Legendary weapons (rare drops; baseRarity forces Legendary tier) ---
@@ -729,12 +729,12 @@ const WEAPONS=[
  {reqLevel:10,reqStat:{str:11},id:"ptoreaper",powered:true,name:"The Great PTO Reaper",atk:14,reach:1,baseRarity:"Legendary",sprite:SPR_WPN_PTOREAPER,desc:"A chainsaw of mythic power whose roar awakens ancient spirits and prompts neighbors to inspect trees they weren't worried about five minutes earlier."},
  {reqLevel:10,reqStat:{wis:6},id:"justincase",name:"The Justin Case Bucket of Miscellaneous Screws",atk:4,reach:1,baseRarity:"Legendary",sprite:SPR_WPN_JUSTINCASE,throw:{dmg:10,range:7},desc:"Contains every fastener required to save the realm except the one currently needed."},
  // ── NIGHTLY ADDITIONS N5 (2026-06-18) ──
- {id:"shopvac",powered:true,name:"The Shop-Vac of Infinite Suction",atk:6,reach:2,sprite:SPR_WPN_LEAFBLOWER,throw:{dmg:5,range:3},desc:"A roaring drum-beast that inhales sawdust, loose screws, and the occasional sock. Filter status: unknown for years."},
- {id:"pizzacutter",name:"The Pizza Cutter of a Thousand Slices",atk:5,sprite:SPR_WPN_RATCHET,desc:"A wheeled blade forged for Friday nights. Cuts crust, cardboard, and ambition in perfectly uneven portions."},
- {id:"snowshovel",name:"The Snow Shovel of Seasonal Vengeance",atk:6,reach:2,sprite:SPR_WPN_RAKE,desc:"Lives in the garage eleven months a year, dreaming of the twelfth. The driveway remembers. So does his back."},
- {reqLevel:4,reqStat:{per:4},id:"tikitorch",powered:true,name:"The Backyard Tiki Torch of Ambient Menace",atk:7,reach:2,sprite:SPR_WPN_BLOWTORCH,desc:"Citronella-scented and faintly threatening. Keeps mosquitoes, raccoons, and party guests at a respectful distance."},
- {id:"gardenhose",name:"The Garden Hose of Unspooling Doom",atk:4,reach:4,sprite:SPR_WPN_EXTENSIONCORD,throw:{dmg:3,range:5},desc:"A serpent that kinks at the precise moment of maximum need. Never rewinds correctly. Vengeance comes in PSI."},
- {reqLevel:5,reqStat:{str:7},id:"crowbar",name:"The Pry Bar of Last Resort",atk:8,reach:1,sprite:SPR_WPN_HEXHAMMER,throw:{dmg:7,range:3},desc:"When persuasion fails and the WG-40 is empty, the realm turns to leverage. Leverage does not negotiate."}
+ {id:"shopvac",powered:true,name:"The Shop-Vac of Infinite Suction",atk:6,reach:2,sprite:SPR_WPN_SHOPVAC,throw:{dmg:5,range:3},desc:"A roaring drum-beast that inhales sawdust, loose screws, and the occasional sock. Filter status: unknown for years."},
+ {id:"pizzacutter",name:"The Pizza Cutter of a Thousand Slices",atk:5,sprite:SPR_WPN_PIZZACUTTER,desc:"A wheeled blade forged for Friday nights. Cuts crust, cardboard, and ambition in perfectly uneven portions."},
+ {id:"snowshovel",name:"The Snow Shovel of Seasonal Vengeance",atk:6,reach:2,sprite:SPR_WPN_SNOWSHOVEL,desc:"Lives in the garage eleven months a year, dreaming of the twelfth. The driveway remembers. So does his back."},
+ {reqLevel:4,reqStat:{per:4},id:"tikitorch",powered:true,name:"The Backyard Tiki Torch of Ambient Menace",atk:7,reach:2,sprite:SPR_WPN_TIKITORCH,desc:"Citronella-scented and faintly threatening. Keeps mosquitoes, raccoons, and party guests at a respectful distance."},
+ {id:"gardenhose",name:"The Garden Hose of Unspooling Doom",atk:4,reach:4,sprite:SPR_WPN_GARDENHOSE,throw:{dmg:3,range:5},desc:"A serpent that kinks at the precise moment of maximum need. Never rewinds correctly. Vengeance comes in PSI."},
+ {reqLevel:5,reqStat:{str:7},id:"crowbar",name:"The Pry Bar of Last Resort",atk:8,reach:1,sprite:SPR_WPN_PRYBAR,throw:{dmg:7,range:3},desc:"When persuasion fails and the WG-40 is empty, the realm turns to leverage. Leverage does not negotiate."}
 ];
 
 /* ===== ARMOR (slots: head/torso/arms/legs/feet) ===== */
@@ -752,31 +752,31 @@ const ARMORS=[
  {id:"steeltoe",name:"Steel-Toe Boot (The Single One)",slot:"feet",def:1,atk:2,desc:"+1 DEF, +2 ATK. OSHA approved. OSHA impressed. The other one is somewhere in the garage. It is footwear; it has always been footwear.",sprite:SPR_A_STEELBOOTS}
 ,
  // ── NIGHTLY ADDITIONS (2026-06-18) ──
- {id:"sunglasses",name:"Wraparound Sunglasses",slot:"head",per:2,desc:"+2 PER. He can see everything. He is judging everything. SPF: unlimited.",sprite:SPR_A_DADCAP},
- {id:"earprotection",name:"Hearing Protection Muffs",slot:"head",def:1,wis:1,desc:"Blocks sound. Deepens wisdom through selective deafness.",sprite:SPR_A_HARDHAT},
- {id:"bandana",name:"Dad Bandana (Forehead)",slot:"head",atk:1,desc:"+1 ATK. He means business. The business is unclear.",sprite:SPR_A_DADCAP},
- {id:"highvis",name:"High-Vis Safety Vest",slot:"torso",def:2,per:1,desc:"Seen from space. Enemies see him coming and somehow still lose.",sprite:SPR_A_CHESTPAD},
- {id:"denimshirt",name:"Denim Shirt (Buttoned Wrong)",slot:"torso",def:2,wis:1,desc:"+DEF, +WIS. The top button is incorrect. He knows. He stays the course.",sprite:SPR_A_FLEECE},
- {id:"windbreaker",name:"Windbreaker (Circa 2001)",slot:"torso",def:1,per:1,desc:"Makes a sound with every movement. Enemies hear him approach. Somehow still effective.",sprite:SPR_A_FLEECE},
- {id:"apron",name:"Grilling Apron",slot:"torso",def:2,atk:1,desc:"+DEF, +ATK. 'Kiss the Cook.' Nobody is kissing the cook. He presses on.",sprite:SPR_A_CHESTPAD},
- {id:"kneebrace",name:"Knee Brace (Right Knee)",slot:"legs",def:2,desc:"+2 DEF. Braced. Reinforced. The right knee will outlast the man who wears it. The left knee is on its own.",sprite:SPR_A_CARGOSHORTS},
- {id:"sweatpants",name:"Elastic-Waist Sweatpants",slot:"legs",cap:1,wis:1,desc:"+1 slot, +1 Dadism power. Comfort is a tactical advantage.",sprite:SPR_A_KHAKIPANTS},
- {id:"jeans",name:"Relaxed-Fit Jeans",slot:"legs",def:1,cap:1,desc:"Relaxed fit. Dad approved. Structurally sound at exactly one wash temperature.",sprite:SPR_A_CARGOSHORTS},
- {id:"sandals",name:"Sandals with Socks",slot:"feet",wis:1,per:1,desc:"Maximum comfort. Minimum dignity. He has made his peace.",sprite:SPR_A_TUBESOCKS},
- {id:"flipflops",name:"Garage Flip-Flops",slot:"feet",def:0,per:1,desc:"+1 PER. Slaps on every surface. The sound announces him. His enemies prepare. Somehow still.",sprite:SPR_A_TUBESOCKS},
+ {id:"sunglasses",name:"Wraparound Sunglasses",slot:"head",per:2,desc:"+2 PER. He can see everything. He is judging everything. SPF: unlimited.",sprite:SPR_A_SUNGLASSES},
+ {id:"earprotection",name:"Hearing Protection Muffs",slot:"head",def:1,wis:1,desc:"Blocks sound. Deepens wisdom through selective deafness.",sprite:SPR_A_EARMUFFS},
+ {id:"bandana",name:"Dad Bandana (Forehead)",slot:"head",atk:1,desc:"+1 ATK. He means business. The business is unclear.",sprite:SPR_A_BANDANA},
+ {id:"highvis",name:"High-Vis Safety Vest",slot:"torso",def:2,per:1,desc:"Seen from space. Enemies see him coming and somehow still lose.",sprite:SPR_A_HIGHVIS},
+ {id:"denimshirt",name:"Denim Shirt (Buttoned Wrong)",slot:"torso",def:2,wis:1,desc:"+DEF, +WIS. The top button is incorrect. He knows. He stays the course.",sprite:SPR_A_DENIMSHIRT},
+ {id:"windbreaker",name:"Windbreaker (Circa 2001)",slot:"torso",def:1,per:1,desc:"Makes a sound with every movement. Enemies hear him approach. Somehow still effective.",sprite:SPR_A_WINDBREAKER},
+ {id:"apron",name:"Grilling Apron",slot:"torso",def:2,atk:1,desc:"+DEF, +ATK. 'Kiss the Cook.' Nobody is kissing the cook. He presses on.",sprite:SPR_A_APRON},
+ {id:"kneebrace",name:"Knee Brace (Right Knee)",slot:"legs",def:2,desc:"+2 DEF. Braced. Reinforced. The right knee will outlast the man who wears it. The left knee is on its own.",sprite:SPR_A_KNEEBRACE},
+ {id:"sweatpants",name:"Elastic-Waist Sweatpants",slot:"legs",cap:1,wis:1,desc:"+1 slot, +1 Dadism power. Comfort is a tactical advantage.",sprite:SPR_A_SWEATPANTS},
+ {id:"jeans",name:"Relaxed-Fit Jeans",slot:"legs",def:1,cap:1,desc:"Relaxed fit. Dad approved. Structurally sound at exactly one wash temperature.",sprite:SPR_A_JEANS},
+ {id:"sandals",name:"Sandals with Socks",slot:"feet",wis:1,per:1,desc:"Maximum comfort. Minimum dignity. He has made his peace.",sprite:SPR_A_SANDALS},
+ {id:"flipflops",name:"Garage Flip-Flops",slot:"feet",def:0,per:1,desc:"+1 PER. Slaps on every surface. The sound announces him. His enemies prepare. Somehow still.",sprite:SPR_A_FLIPFLOPS},
  {id:"worklaces",name:"Work Boots (Broken-In)",slot:"feet",def:3,desc:"+3 DEF. 20 years of wear. Resoled twice. His sons will inherit them.",sprite:SPR_A_STEELBOOTS},
  {id:"rubbergloves",name:"Rubber Dishwashing Gloves",slot:"arms",def:2,desc:"+2 DEF. Waterproof. Designed for dishes. Repurposed for combat.",sprite:SPR_A_WORKGLOVES},
- {id:"utility_belt",name:"Utility Belt (Dad-Configured)",slot:"arms",cap:2,per:1,desc:"+2 slots, +1 PER. Contains one of everything needed for almost any situation. Weight: heroic.",sprite:SPR_A_TAPEMEASURE},
+ {id:"utility_belt",name:"Utility Belt (Dad-Configured)",slot:"arms",cap:2,per:1,desc:"+2 slots, +1 PER. Contains one of everything needed for almost any situation. Weight: heroic.",sprite:SPR_A_UTILITYBELT},
  // ── NIGHTLY ADDITIONS (2026-06-18 PM) ──
- {id:"knee_sleeves",name:"Compression Knee Sleeves",slot:"legs",def:1,kneeRelief:true,desc:"+1 DEF. While worn, the knees do not crack and do not buckle. He bought them for 'working out.' He wears them on stairs.",sprite:SPR_A_CARGOSHORTS},
- {id:"safety_glasses",name:"Safety Glasses (Scratched)",slot:"head",per:1,desc:"+1 PER. Mandatory eye protection. Worn on the forehead 90% of the time. \"You can't hear boobies.\" Wise advice from countless dads before.",sprite:SPR_A_DADCAP},
+ {id:"knee_sleeves",name:"Compression Knee Sleeves",slot:"legs",def:1,kneeRelief:true,desc:"+1 DEF. While worn, the knees do not crack and do not buckle. He bought them for 'working out.' He wears them on stairs.",sprite:SPR_A_KNEESLEEVES},
+ {id:"safety_glasses",name:"Safety Glasses (Scratched)",slot:"head",per:1,desc:"+1 PER. Mandatory eye protection. Worn on the forehead 90% of the time. \"You can't hear boobies.\" Wise advice from countless dads before.",sprite:SPR_A_SAFETYGLASSES},
  // ── NIGHTLY ADDITIONS N5 (2026-06-18) ──
- {id:"beanie",name:"Winter Beanie (Worn Indoors)",slot:"head",def:1,wis:1,desc:"+1 DEF, +1 Dadism power. The thermostat is at 64. He has made his choice. The beanie is the consequence and the comfort.",sprite:SPR_A_HARDHAT},
- {id:"flannel",name:"Lumberjack Flannel (Unbuttoned)",slot:"torso",def:2,atk:1,desc:"+2 DEF, +1 ATK. He has never felled a tree. The flannel does not know this. The flannel believes in him.",sprite:SPR_A_FLEECE},
+ {id:"beanie",name:"Winter Beanie (Worn Indoors)",slot:"head",def:1,wis:1,desc:"+1 DEF, +1 Dadism power. The thermostat is at 64. He has made his choice. The beanie is the consequence and the comfort.",sprite:SPR_A_BEANIE},
+ {id:"flannel",name:"Lumberjack Flannel (Unbuttoned)",slot:"torso",def:2,atk:1,desc:"+2 DEF, +1 ATK. He has never felled a tree. The flannel does not know this. The flannel believes in him.",sprite:SPR_A_FLANNEL},
  {id:"elbowpads",name:"Elbow Pads (Just In Case)",slot:"arms",def:2,desc:"+2 DEF. Purchased for a hobby that never started. Deployed for a war that never ended.",sprite:SPR_A_WORKGLOVES},
- {id:"overalls",name:"Painter's Overalls (Three Projects Old)",slot:"legs",def:1,cap:1,desc:"+1 DEF, +1 slot. Every stain is a memory. Every pocket holds a forgotten brush. Structurally: mostly dried paint.",sprite:SPR_A_CARGOSHORTS},
- {id:"crocs",name:"Crocs (Sport Mode Engaged)",slot:"feet",def:1,per:1,desc:"+1 DEF, +1 PER. The strap is back. He means business. The ventilation is a tactical liability he accepts.",sprite:SPR_A_TUBESOCKS},
- {id:"poncho",name:"Emergency Rain Poncho (From the Glovebox)",slot:"torso",def:1,per:1,desc:"+1 DEF, +1 PER. Folded since the 2018 game that got rained out. Smells of the glovebox. Deploys with a defiant crinkle.",sprite:SPR_A_CHESTPAD}
+ {id:"overalls",name:"Painter's Overalls (Three Projects Old)",slot:"legs",def:1,cap:1,desc:"+1 DEF, +1 slot. Every stain is a memory. Every pocket holds a forgotten brush. Structurally: mostly dried paint.",sprite:SPR_A_OVERALLS},
+ {id:"crocs",name:"Crocs (Sport Mode Engaged)",slot:"feet",def:1,per:1,desc:"+1 DEF, +1 PER. The strap is back. He means business. The ventilation is a tactical liability he accepts.",sprite:SPR_A_CROCS},
+ {id:"poncho",name:"Emergency Rain Poncho (From the Glovebox)",slot:"torso",def:1,per:1,desc:"+1 DEF, +1 PER. Folded since the 2018 game that got rained out. Smells of the glovebox. Deploys with a defiant crinkle.",sprite:SPR_A_PONCHO}
 ];
 
 /* ===== CHARMS (worn neck/ring/hair; max 2) ===== */
@@ -799,10 +799,10 @@ const CHARMS=[
  {id:"fishing_lure",name:"Lucky Fishing Lure",wear:"hair",per:2,desc:"+2 PER. Attached to the hat band. Has never caught a fish. The intent has always been there.",sprite:SPR_C_FISHINGLURE},
  {id:"name_badge",name:"Expired Conference Badge",wear:"neck",wis:1,per:1,desc:"+1 WIS, +1 PER. From TechConnect 2017. He still knows someone there. Probably.",sprite:SPR_C_NAMEBADGE},
  // ── NIGHTLY ADDITIONS N5 (2026-06-18) ──
- {id:"toothpick",name:"Ever-Present Toothpick",wear:"hair",atk:1,per:1,desc:"+1 ATK, +1 PER. Migrates from corner to corner of the mouth. Sees all. Says little. Has been the same toothpick for a concerning duration.",sprite:SPR_C_PENCIL},
- {id:"dogtags",name:"Old Dog Tags (Not Military)",wear:"neck",def:1,wis:1,desc:"+1 DEF, +1 Dadism power. From a 5K in 2011. He kept them. They confer no rank. They confer resolve.",sprite:SPR_C_LANYARD},
- {id:"signet",name:"Bottle-Opener Ring",wear:"ring",atk:1,def:1,desc:"+1 ATK, +1 DEF. Solves exactly one problem, perfectly, forever. The most reliable tool he owns.",sprite:SPR_C_CLASSRING},
- {id:"earbuds",name:"One Working Earbud",wear:"neck",wis:1,per:1,desc:"+1 WIS, +1 PER. The left one died in 2020. The right one carries the entire podcast. He hears half the world and judges all of it.",sprite:SPR_C_READERS}
+ {id:"toothpick",name:"Ever-Present Toothpick",wear:"hair",atk:1,per:1,desc:"+1 ATK, +1 PER. Migrates from corner to corner of the mouth. Sees all. Says little. Has been the same toothpick for a concerning duration.",sprite:SPR_C_TOOTHPICK},
+ {id:"dogtags",name:"Old Dog Tags (Not Military)",wear:"neck",def:1,wis:1,desc:"+1 DEF, +1 Dadism power. From a 5K in 2011. He kept them. They confer no rank. They confer resolve.",sprite:SPR_C_DOGTAGS},
+ {id:"signet",name:"Bottle-Opener Ring",wear:"ring",atk:1,def:1,desc:"+1 ATK, +1 DEF. Solves exactly one problem, perfectly, forever. The most reliable tool he owns.",sprite:SPR_C_OPENERRING},
+ {id:"earbuds",name:"One Working Earbud",wear:"neck",wis:1,per:1,desc:"+1 WIS, +1 PER. The left one died in 2020. The right one carries the entire podcast. He hears half the world and judges all of it.",sprite:SPR_C_EARBUD}
 ];
 
 /* ===== CONSUMABLES (incl. healing, throwables, cures, alcohol) ===== */
