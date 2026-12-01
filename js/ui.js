@@ -896,7 +896,9 @@ function tgtAttack(){if(mode!==State.PLAY||!game||_tgtBusy())return;const L=tgtT
    (still mirrored to sda_tut_v1). Cards that ask for something (M104_WIN) start a watch when they first show; if the asked-for
    thing is not done within the window (turns), a scolding card replaces it (3 levels, no OK button: it stays until Dad does it or
    skips the whole manual); after the 3rd, Dad is put back where the card first appeared, with a "Do Over" card (Fine), and the
-   reminders start again at 1. Skip gets a parting card. Voice: a gloomy, put-upon manual. */
+   reminders start again at 1. Skip gets a parting card. Voice: a gloomy, put-upon manual.
+   MOB-104 follow-up (KBP 2026-12-01): no card has an OK button any more; each closes only when Dad does what it asks (t2 Walking:
+   a tap-to-walk path, noted from input.js) or it can no longer be done, or with Skip. Only the closing card (t9) has Fine. */
 var M45_KEY="sda_tut_v1";
 var _m45={st:null,g:null,base:null,fired:{},cur:null,scan:false,el:null,n:{},w:[],rc:null,part:null,painted:null,replay:false,invWas:false,lastH:0,lastY:0,wd:{}};
 var M45_STEPS=[
@@ -942,11 +944,14 @@ function m45Tick(){if(!_m45Dom())return;
  if(_m45.cur&&M104_WIN[_m45.cur]&&!_m45.w.some(w=>w.id===_m45.cur)&&!_m45.wd[_m45.cur])_m104Watch(_m45.cur);
  _m104Key(_m45.cur);}
 /* MOB-104: turns allowed per reminder, per card that asks for something */
-var M104_WIN={t1:4,t3:6,t4:8,t5:8,t6:12,t7:10,t8:12};
+var M104_WIN={t1:4,t2:8,t3:6,t4:8,t5:8,t6:12,t7:10,t8:12};
 var M104_SCOLD={
  t1:["You haven't moved. I understand. Moving is overrated. The manual says one step, though. I didn't write the manual. I just have to read it to you.",
   "Still standing there. I've worked out the odds of you taking a step on your own. I won't tell you what they are. It would only depress us both.",
   "One step. That's all it asks. I could have taken four hundred by now, but nobody asks me. Nobody ever asks me."],
+ t2:["Tap a tile further away. Dad will walk there by himself. It saves steps. Not mine. I don't get to take any.",
+  "Still walking one square at a time. Very thorough. Tap somewhere far away and let Dad do the walking. I'll wait. Waiting is my best thing.",
+  "Tap. A. Distant. Tile. I've asked three times now. I'd ask a fourth, but I can already see how that goes."],
  t3:["The creature is still there. So are you. Walk into it. I'd do it myself, but I'm a manual. I have no legs. I have never had legs.",
   "You are ignoring the creature. The creature is not ignoring you. This is how it usually goes.",
   "Walk. Into. It. That's three times now, which is three more times than anyone has ever listened to me."],
@@ -967,6 +972,7 @@ var M104_SCOLD={
   "The stairs. Step on them. I'd carry you, but nobody built me with arms. Nobody built me with anything."]};
 var M104_RESET={
  t1:"Back to where you were standing, which, to be fair, is where you were already standing. I hope you know what you're doing. The evidence says otherwise.",
+ t2:"Back where we started. Tap a tile far away this time and watch Dad walk there on his own. It's like magic, only sadder. I hope you know what you're doing.",
  t3:"I've put you back where you first saw the creature. Let's try again, slowly, the way you'd explain it to a houseplant. I hope you know what you're doing. I doubt it.",
  t4:"Back you go. The BAG hasn't moved either. You two have a lot in common. I hope you know what you're doing. I've seen no sign of it.",
  t5:"Back to the door. The door waited. The door is more patient than I am, and I have endless patience, which is the whole problem. I hope you know what you're doing.",
@@ -975,11 +981,12 @@ var M104_RESET={
  t8:"Back to where you first saw the stairs. They are still stairs. You are still you. I hope you know what you're doing. Neither of us believes it."};
 var M104_SKIP="Skipping the manual. Of course you are. I hope you know what you're doing. You don't, but I'll hope anyway. Hoping is the one thing nobody has stopped me from doing.";
 function _m104Food(){return (game.inv||[]).some(en=>en&&en.it&&en.it.kind==="consumable"&&(en.it.nourish||en.it.hydrate));}
-function _m104Snap(){return {attack:_m45.n.attack||0,door:_m45.n.door||0,scan:_m45.n.scan||0,bag:_m45.n.bag||0,eat:_m45.n.eat||0};}
+function _m104Snap(){return {walk:_m45.n.walk||0,attack:_m45.n.attack||0,door:_m45.n.door||0,scan:_m45.n.scan||0,bag:_m45.n.bag||0,eat:_m45.n.eat||0};}
 function _m104Watch(id){_m45.w.push({id:id,ox:game.px,oy:game.py,t0:game.turn||0,lvl:0,resets:0,s:_m104Snap()});}
 /* null = not done yet; true = done; "gone" = can no longer be done here (watch dropped quietly) */
 function _m104Done(w){const g=game,n=_m45.n,s=w.s;
  if(w.id==="t1")return (g.px!==w.ox||g.py!==w.oy)||null;
+ if(w.id==="t2")return (n.walk||0)>(s.walk||0)||null;
  if(w.id==="t3"){if((n.attack||0)>s.attack)return true;return (g.enemies||[]).length?null:"gone";}
  if(w.id==="t4")return (n.bag||0)>s.bag||null;
  if(w.id==="t5"){if((n.door||0)>s.door)return true;return (g.doors||[]).some(d=>!d.open&&g.seen&&g.seen[d.y]&&g.seen[d.y][d.x])?null:"gone";}
@@ -997,7 +1004,7 @@ function _m104Eval(){const g=game,st=_m45.st,t=g.turn||0;
  const h=g.hunger||0,y=g.hydra||0;if(h<_m45.lastH||y<_m45.lastY)_m45.n.eat=(_m45.n.eat||0)+1;_m45.lastH=h;_m45.lastY=y;
  if(g.depth!==1)return;
  for(let i=_m45.w.length-1;i>=0;i--){const w=_m45.w[i],d=_m104Done(w);
-  if(d){_m45.w.splice(i,1);_m45.wd[w.id]=true;if(w.lvl>0||w.resets>0){if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id)_m45.cur=null;}if(_m45.rc===w.id)_m45.rc=null;continue;}
+  if(d){_m45.w.splice(i,1);_m45.wd[w.id]=true;/* MOB-104 (KBP 2026-12-01): no OK button, so doing the thing (or it becoming impossible) is what closes the card */if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id){_m45.cur=null;_m45.painted=null;}if(_m45.rc===w.id)_m45.rc=null;continue;}
   if(!_m104Press(w)){w.t0=t;continue;}/* the clock only runs while the thing is in front of him */
   if(t-w.t0<M104_WIN[w.id])continue;
   w.t0=t;if(w.lvl<3){w.lvl++;if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id)_m45.cur=null;}
@@ -1019,7 +1026,7 @@ function _m45El(){if(_m45.el)return _m45.el;const d=document.createElement("div"
  document.body.appendChild(d);_m45.el=d;if(window.addEventListener)window.addEventListener("resize",()=>{if(_m45.el&&_m45.el.classList.contains("show"))_m45Place();});return d;}
 function _m45Paint(){const s=M45_STEPS.find(x=>x.id===_m45.cur);if(!s)return;const el=_m45El(),cp=(typeof COMPACT!=="undefined"&&COMPACT),n=M45_STEPS.indexOf(s)+1;
  el.innerHTML='<div class="atc m45-card"><div class="atc-mast"><span>DAD MANUAL</span><span class="atc-who">'+s.t+' &middot; '+n+' of '+M45_STEPS.length+'</span></div><div class="atc-body"><div class="m45-txt">'+(cp?s.m:s.d)+'</div>'
- +'<div class="m45-btns">'+(s.id!=="t9"?'<button type="button" class="m45-skip" data-m45="skip">Skip the manual</button>':'')+'<button type="button" class="m45-ok" data-m45="ok">'+(s.id==="t9"?'Fine':'OK')+'</button></div></div></div>';}
+ +'<div class="m45-btns">'+(s.id!=="t9"?'<button type="button" class="m45-skip" data-m45="skip">Skip the manual</button>':'<button type="button" class="m45-ok" data-m45="ok">Fine</button>')+'</div></div></div>';}/* MOB-104 (KBP 2026-12-01): no OK button; a card closes when Dad does what it asks, or with Skip; only the closing card (t9) has Fine */
 function _m45Place(){const el=_m45.el,cv=document.getElementById("screen");if(!el||!cv)return;const _bx=typeof m101Box==="function"?m101Box():{left:0,top:0,width:window.innerWidth||1200,height:window.innerHeight||800};
  /* MOB-101: rects are window-relative; the card is placed inside m101Box() (the phone column on a computer) */
  const _r0=cv.getBoundingClientRect(),r={left:_r0.left-_bx.left,right:_r0.right-_bx.left,top:_r0.top-_bx.top,bottom:_r0.bottom-_bx.top,width:_r0.width,height:_r0.height},H=_bx.height||800,W=_bx.width||1200;
@@ -1036,7 +1043,7 @@ function m45Dismiss(kind){const st=_m45Load(),skip=(kind===true||kind==="skip");
  if(skip){st.done=true;_m45.w=[];_m45.rc=null;_m45.part="skip";_m45Save();_m45.cur=null;_m45.painted=null;m45Tick();if(typeof markDirty==="function")markDirty();return;}
  if(_m45.part){_m45.part=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
  if(_m45.rc){_m45.rc=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
- const id=_m45.cur;if(!id)return;
+ const id=_m45.cur;if(!id)return;if(M104_WIN[id])return;/* MOB-104: only the closing card closes with a button */
  {if(st.seen.indexOf(id)<0)st.seen.push(id);if(id==="t8")_m45.fired.t9=true;if(id==="t9")st.done=true;}
  _m45Save();_m45.cur=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();}
 function m45Replay(){_m45.st={v:1,seen:[],done:false};_m45Save();_m45.g=null;_m45.replay=true;_m45.cur=null;_m45.part=null;_m45.rc=null;_m45.painted=null;_m45Show(false);
