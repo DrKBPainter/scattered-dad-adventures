@@ -491,7 +491,8 @@ function giveToAlly(e){const A=game.ally;if(!e||!allyCanTakeHeal(e.it)){log("Nob
 /* ===== MOB-60: companion kit and carry bag =====
    A following companion can wear one weapon plus head, torso, legs and feet armor (no charms) and carries a small bag sized by the companion
    (ALLIES[].carry: Little Timmy 2, most adults 4, Officer Doug 6). Worn gear adds its ATK/DEF (affixes included) to the companion's own.
-   Cursed gear sticks to the companion too. Handing things over or taking them back costs no turn and needs the companion on one of the 8
+   MOB-118: the companion only wears identified gear that is not cursed (anything else goes in its bag); a cursed piece already worn
+   (older saves) can still be taken back or swapped out. Handing things over or taking them back costs no turn and needs the companion on one of the 8
    tiles next to Dad. When the companion falls, everything worn or carried drops on its tile. Saved in game.ally.kit / game.ally.bag
    (older saves load with an empty kit and bag). Opened by tapping or clicking the companion, the COMPANION button, or O. */
 var ALLY_KIT_SLOTS=["weapon","head","torso","legs","feet"];
@@ -506,30 +507,32 @@ function allyGearSum(stat){const k=(game&&game.ally&&game.ally.kit)||{};let s=0;
 function allyAtk(d){return Math.max(1,((d&&d.atk)||0)+allyGearSum("atk"));}
 function allyDefStat(d){return Math.max(0,((d&&d.def)||0)+allyGearSum("def"));}
 function allyKitSlot(it){if(!it)return null;if(it.kind==="weapon")return "weapon";if(it.kind==="armor"&&ALLY_KIT_SLOTS.indexOf(it.slot)>=0)return it.slot;return null;}
+// MOB-118: the slot the companion will actually wear this in: null for unidentified or cursed gear (it is carried instead).
+function allyWearSlot(it){const sl=allyKitSlot(it);if(!sl)return null;if(it.idd===false||isCursed(it))return null;return sl;}
 function allyNear(){const A=game&&game.ally;return !!(A&&A.following&&A.hp>0&&Math.max(Math.abs(A.x-game.px),Math.abs(A.y-game.py))<=1);}
 function _m60Copy(it){return JSON.parse(JSON.stringify(it));}
 // Put one item in the companion's bag (stacks like Dad's bag); false when the bag is full.
 function _m60Stow(it){const B=allyBag();if(stackable(it)){const ms=maxStack(it);const b=B.find(b=>b.it.kind===it.kind&&b.it.id===it.id&&b.qty<ms);if(b){b.qty++;return true;}}if(B.length>=allyBagCap())return false;B.push({it:it,qty:1});return true;}
 // Hand one of Dad's bag entries to the companion: wearable gear goes on (the piece it replaces goes to the companion's bag, else Dad's bag, else the floor); anything else goes in the companion's bag.
-function allyGive(e){const A=game.ally,d=allyDefOf();if(!A||!A.following||!d||!e||game.inv.indexOf(e)<0)return false;const nm=d.name,it=e.it,sl=allyKitSlot(it);
+function allyGive(e){const A=game.ally,d=allyDefOf();if(!A||!A.following||!d||!e||game.inv.indexOf(e)<0)return false;const nm=d.name,it=e.it,sl=allyWearSlot(it),_m118=!sl&&!!allyKitSlot(it);
  if(!allyNear()){log(nm+" is too far away. Hand-offs happen at arm's length. Get next to them first.","dim");syncUI();return false;}
  if(sl){const K=allyKit(),old=K[sl];
-  if(old&&isCursed(old)){log("The "+old.name+" will not come off "+nm+". It is cursed, and it has decided this is home now. Find a receipt.","red");syncUI();return false;}
   removeEntry(e,1);K[sl]=it;noteGearSeen(it);
   log("You hand "+nm+" the "+it.name+". "+M60_WEAR_LINES[(game.turn||0)%M60_WEAR_LINES.length].replace("{n}",nm)+" ("+nm+": ATK "+allyAtk(d)+", DEF "+allyDefStat(d)+")","grn");
-  if(isCursed(it))log("The "+it.name+" tightens its grip on "+nm+". It is cursed. They are being very brave about it.","red");
+  if(old&&isCursed(old))log(nm+" peels off the "+old.name+". It was cursed, but it never really fit them. It is your problem now, in a bag.","gold");
   if(old){if(_m60Stow(old))log(nm+" keeps the "+old.name+" in their bag.","dim");else{log(nm+" hands the "+old.name+" back to you.","dim");_m71KeepOld(old);}}
  }else{const one=(e.qty>1)?_m60Copy(it):it;
   if(!_m60Stow(one)){log(nm+"'s hands are full ("+allyBagCap(d)+" of "+allyBagCap(d)+"). Take something back first.","dim");syncUI();return false;}
-  removeEntry(e,1);log("You hand "+nm+" the "+it.name+". "+M60_GIVE_LINES[(game.turn||0)%M60_GIVE_LINES.length].replace("{n}",nm),"grn");}
+  removeEntry(e,1);log("You hand "+nm+" the "+it.name+". "+M60_GIVE_LINES[(game.turn||0)%M60_GIVE_LINES.length].replace("{n}",nm),"grn");
+  if(_m118)log(nm+" will carry it, but will not wear it. "+(it.idd===false?"Nobody knows what it does yet, and "+nm+" has read the warnings.":"It is cursed. "+nm+" can tell. Everyone can tell."),"dim");}
  saveRun();syncUI();return true;}
 // Take back a worn piece ({slot}) or a whole bag stack ({bag:index}) into Dad's bag.
 function allyTake(ref){const A=game.ally,d=allyDefOf();if(!A||!A.following||!d||!ref)return false;const nm=d.name;
  if(!allyNear()){log(nm+" is too far away to hand anything back. Get next to them first.","dim");syncUI();return false;}
  if(ref.slot){const K=allyKit(),it=K[ref.slot];if(!it)return false;
-  if(isCursed(it)){log("The "+it.name+" refuses to come off "+nm+". It is cursed. "+nm+" says it is fine. It is not fine.","red");syncUI();return false;}
   if(game.inv.length>=invCap()){log("Inventory full ("+invCap()+" slots). Make room before taking the "+it.name+" back.","red");syncUI();return false;}
-  delete K[ref.slot];addItem(it);log(nm+" hands back the "+it.name+". ("+nm+": ATK "+allyAtk(d)+", DEF "+allyDefStat(d)+")","grn");}
+  delete K[ref.slot];addItem(it);log(nm+" hands back the "+it.name+". ("+nm+": ATK "+allyAtk(d)+", DEF "+allyDefStat(d)+")","grn");
+  if(isCursed(it))log("It was cursed. It came off "+nm+" anyway. Curses, like most things, give up when nobody is impressed.","dim");}
  else{const B=allyBag(),b=B[ref.bag];if(!b)return false;let got=0;
   while(b.qty>0){const one=(b.qty>1)?_m60Copy(b.it):b.it;if(!addItem(one))break;b.qty--;got++;}
   if(b.qty<=0)B.splice(ref.bag,1);
@@ -567,7 +570,7 @@ function openAllyCard(){if(!game||!game.ally||!game.ally.following)return _m60St
 function _m60GiveList(){const d=allyDefOf();if(!d||!allyNear())return openAllyCard();const A=game.ally,opts=[];
  for(const e of game.inv){const it=e.it,sl=allyKitSlot(it);const nmq=itemNameSlot(it)+(e.qty>1?" x"+e.qty:"");
   if(allyCanTakeHeal(it)&&(A.hp<A.maxhp||A.dBleed>0))opts.push({label:"Feed: "+nmq+" <span class=\"dim\">(+"+it.heal+" HP now, takes a turn)</span>",fn:function(){giveToAlly(e);}});
-  opts.push({label:(sl?"Wear: ":"Carry: ")+nmq+(sl&&allyKit()[sl]?' <span class="dim">(swaps out the '+allyKit()[sl].name+')</span>':''),fn:function(){allyGive(e);openAllyCard();}});}
+  const ws=allyWearSlot(it);opts.push({label:(ws?"Wear: ":"Carry: ")+nmq+(ws&&allyKit()[ws]?' <span class="dim">(swaps out the '+allyKit()[ws].name+')</span>':'')+(sl&&!ws?' <span class="dim">('+(it.idd===false?'unidentified':'cursed')+': carry only)</span>':''),fn:function(){allyGive(e);openAllyCard();}});}
  if(!opts.length){log("Your bag is empty. There is nothing to give but encouragement. You give that. It is received.","dim");syncUI();return openAllyCard();}
  opts.push({label:"Back",fn:openAllyCard});
  openMenu("Give "+d.name+" what? <span class=\"dim\">(their bag: "+allyBag().length+" / "+allyBagCap(d)+")</span>",opts);}
