@@ -530,6 +530,21 @@ function m89Sweep(){if(typeof game==="undefined"||!game)return;const T=game._m89
 function allyKitSlot(it){if(!it)return null;if(it.kind==="weapon")return "weapon";if(it.kind==="armor"&&ALLY_KIT_SLOTS.indexOf(it.slot)>=0)return it.slot;return null;}
 // MOB-118: the slot the companion will actually wear this in: null for unidentified or cursed gear (it is carried instead).
 function allyWearSlot(it){const sl=allyKitSlot(it);if(!sl)return null;if(it.idd===false||isCursed(it))return null;return sl;}
+// MOB-118 (KBP 2026-12-02): each companion's own line when handed unidentified ("u") or cursed ("c") gear; {it} = the item name.
+var M118_ALLY_LINES={
+ chad:{u:'Chad turns the {it} over twice. "Bro, there are no instructions. I do not wear gear without a tutorial video." He bags it gently, like it might also be a bro.',
+  c:'Chad holds the {it} at arm\'s length. "Bro. This is cursed. I can feel it in my traps." He bags it. He will tell everyone at the gym.'},
+ karen_s:{u:'Sharon reads the {it} like a nutrition label. "No ingredients listed. I do not put anything on my body I cannot pronounce." It goes in her bag, next to a spare casserole.',
+  c:'Sharon sniffs the {it}. "Cursed. I can always tell. Same smell as a timeshare presentation." She seals it in a freezer bag and writes the date on it.'},
+ uncle_ron:{u:'Uncle Ron squints at the {it}. "Don\'t know what it does, don\'t put it on. That is how I lost a thumbnail in \'94." He tucks it in his bag beside a sack of oranges.',
+  c:'Uncle Ron hefts the {it}. "Cursed. Had a boat like this once." He will carry it. He will not wear it. He will tell you about the boat.'},
+ little_timmy:{u:'Little Timmy holds the {it} with both hands. "Dad, what does it do?" You do not know. He puts it in his backpack, next to a rock he has named Gerald.',
+  c:'Little Timmy looks at the {it}, then at you. "You said we don\'t put on stuff that\'s cursed." You did say that. He listened. That one counts, Dad.'},
+ officer_doug:{u:'Officer Doug bags the {it} like evidence. "Unidentified item. Cannot wear what I cannot write up." He labels it UNKNOWN #1. There will be paperwork.',
+  c:'Officer Doug reads the {it} its rights. It does not have the right to be worn. He cuffs it to the inside of his bag and notes the time.'}};
+function m118Line(d,it){const L=d&&M118_ALLY_LINES[d.id],k=(it.idd===false)?"u":"c",nm=d?d.name:"Your companion";
+ if(L&&L[k])return L[k].split("{it}").join(it.name);
+ return nm+" will carry it, but will not wear it. "+(k==="u"?"Nobody knows what it does yet, and "+nm+" has read the warnings.":"It is cursed. "+nm+" can tell. Everyone can tell.");}
 function allyNear(){const A=game&&game.ally;return !!(A&&A.following&&A.hp>0&&Math.max(Math.abs(A.x-game.px),Math.abs(A.y-game.py))<=1);}
 function _m60Copy(it){return JSON.parse(JSON.stringify(it));}
 // Put one item in the companion's bag (stacks like Dad's bag); false when the bag is full.
@@ -545,7 +560,7 @@ function allyGive(e){const A=game.ally,d=allyDefOf();if(!A||!A.following||!d||!e
  }else{const one=(e.qty>1)?_m60Copy(it):it;
   if(!_m60Stow(one)){log(nm+"'s hands are full ("+allyBagCap(d)+" of "+allyBagCap(d)+"). Take something back first.","dim");syncUI();return false;}
   removeEntry(e,1);log("You hand "+nm+" the "+it.name+". "+M60_GIVE_LINES[(game.turn||0)%M60_GIVE_LINES.length].replace("{n}",nm),"grn");
-  if(_m118)log(nm+" will carry it, but will not wear it. "+(it.idd===false?"Nobody knows what it does yet, and "+nm+" has read the warnings.":"It is cursed. "+nm+" can tell. Everyone can tell."),"dim");}
+  if(_m118)log(m118Line(d,it),"dim");}
  saveRun();syncUI();return true;}
 // Take back a worn piece ({slot}) or a whole bag stack ({bag:index}) into Dad's bag.
 function allyTake(ref){const A=game.ally,d=allyDefOf();if(!A||!A.following||!d||!ref)return false;const nm=d.name;

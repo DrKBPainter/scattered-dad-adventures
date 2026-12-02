@@ -5,6 +5,7 @@
    ({e:{"B01":"YYYY-MM-DD",...}, c:{lifetime counters}}; added to Save Backup in js/durable.js); per-run counters
    live in game.mugRun (saved with the run; a missing field reads as {}). The game files report events through
    mugEv(name,arg) -> mugNote(name,arg); run 2a wires the 40 bronze mugs, later runs wire silver, gold and platinum.
+   Unearned mugs of every tier show only "???" (KBP 2026-12-02); name, line and date appear once earned.
    A new mug shows a small "MUG EARNED" card (#m110card), once, never while a pop-up, sheet or boss fight is on screen.
    No Math.random anywhere in this file (seeded floors stay the same).
    Opened by openMugs() from: the desktop title row [M], The Dad Manual (a page button), and the MORE drawer (MUGS).
@@ -126,14 +127,13 @@ const M83_SVG=_m110Svg(false);
 function _m83Render(){
  const b=document.getElementById("m83body");if(!b)return;
  const E=_m110Load().e,tot=mugTotal(),got=mugEarnedCount();
- let h='<p>Every mug on this shelf is earned. The shadowed ones say how. The platinum ones prefer to stay mysterious.</p>'+
+ let h='<p>Every mug on this shelf is earned. The shadowed ones will not say how. You will know it when it happens. Probably.</p>'+
   '<p class="m83-count"><b>'+got+'</b> of <b>'+tot+'</b> earned</p>';
  for(const r of MUG_TIERS){const L=_m110Tier(r.k),g=L.filter(m=>E[m.n]).length;
   h+='<section class="m83-tier m83-'+r.k+'" aria-label="'+r.name+' mugs"><h2><span class="m83-sw"></span>'+r.name+' <small>'+g+' / '+L.length+' mugs</small></h2><p class="dim">'+_m83Esc(r.sub)+'</p><div class="m83-grid">';
   for(const m of L){const on=!!E[m.n];
    if(on)h+='<div class="m83-mug m110-on" title="'+_m83Esc(m.name+": "+m.line)+'" aria-label="'+_m83Esc(r.name.toLowerCase()+' mug '+m.n+', '+m.name+', earned '+E[m.n])+'">'+_m110Svg(true)+'<span class="m110-nm">'+_m83Esc(m.name)+'</span><span class="m110-ln">'+_m83Esc(m.line)+'</span><span class="m110-dt">'+_m83Esc(E[m.n])+'</span></div>';
-   else if(r.k==="platinum")h+='<div class="m83-mug" title="??? (not earned)" aria-label="platinum mug '+m.n+': not earned">'+M83_SVG+'<span>???</span></div>';
-   else h+='<div class="m83-mug m110-off" title="'+_m83Esc(m.name+" (not earned): "+m.how)+'" aria-label="'+_m83Esc(r.name.toLowerCase()+' mug '+m.n+', '+m.name+', not earned: '+m.how)+'">'+M83_SVG+'<span class="m110-nm">'+_m83Esc(m.name)+'</span><span class="m110-how">'+_m83Esc(m.how)+'</span></div>';}
+   else h+='<div class="m83-mug" title="??? (not earned)" aria-label="'+r.name.toLowerCase()+' mug '+m.n+': not earned">'+M83_SVG+'<span>???</span></div>';}/* MOB-110 (KBP 2026-12-02): every mug stays "???" until earned */
   h+='</div></section>';}
  h+='<p class="m83-note">'+_m83Esc(M83_NOTES[Date.now()%M83_NOTES.length])+'</p>';
  b.innerHTML=h;}
