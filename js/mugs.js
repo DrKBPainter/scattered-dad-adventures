@@ -6,6 +6,8 @@
    live in game.mugRun (saved with the run; a missing field reads as {}). The game files report events through
    mugEv(name,arg) -> mugNote(name,arg); run 2a wires the 40 bronze mugs, later runs wire silver, gold and platinum.
    Unearned mugs of every tier show only "???" (KBP 2026-12-02); name, line and date appear once earned.
+   An earned mug is a flash card (KBP 2026-12-02): tapping it turns it over to show what it was earned for and when;
+   tapping again turns it back. Unearned mugs do not flip. Flips are not saved (the shelf opens with every mug front up).
    A new mug shows a small "MUG EARNED" card (#m110card), once, never while a pop-up, sheet or boss fight is on screen.
    No Math.random anywhere in this file (seeded floors stay the same).
    Opened by openMugs() from: the desktop title row [M], The Dad Manual (a page button), and the MORE drawer (MUGS).
@@ -127,16 +129,25 @@ const M83_SVG=_m110Svg(false);
 function _m83Render(){
  const b=document.getElementById("m83body");if(!b)return;
  const E=_m110Load().e,tot=mugTotal(),got=mugEarnedCount();
- let h='<p>Every mug on this shelf is earned. The shadowed ones will not say how. You will know it when it happens. Probably.</p>'+
+ let h='<p>Every mug on this shelf is earned. The shadowed ones will not say how. You will know it when it happens. Probably. Tap an earned mug to turn it over and read the fine print.</p>'+
   '<p class="m83-count"><b>'+got+'</b> of <b>'+tot+'</b> earned</p>';
  for(const r of MUG_TIERS){const L=_m110Tier(r.k),g=L.filter(m=>E[m.n]).length;
   h+='<section class="m83-tier m83-'+r.k+'" aria-label="'+r.name+' mugs"><h2><span class="m83-sw"></span>'+r.name+' <small>'+g+' / '+L.length+' mugs</small></h2><p class="dim">'+_m83Esc(r.sub)+'</p><div class="m83-grid">';
   for(const m of L){const on=!!E[m.n];
-   if(on)h+='<div class="m83-mug m110-on" title="'+_m83Esc(m.name+": "+m.line)+'" aria-label="'+_m83Esc(r.name.toLowerCase()+' mug '+m.n+', '+m.name+', earned '+E[m.n])+'">'+_m110Svg(true)+'<span class="m110-nm">'+_m83Esc(m.name)+'</span><span class="m110-ln">'+_m83Esc(m.line)+'</span><span class="m110-dt">'+_m83Esc(E[m.n])+'</span></div>';
+   if(on)h+=_m110Fc(r,m,E[m.n]);/* MOB-110 (KBP 2026-12-02): earned mugs flip like flash cards */
    else h+='<div class="m83-mug" title="??? (not earned)" aria-label="'+r.name.toLowerCase()+' mug '+m.n+': not earned">'+M83_SVG+'<span>???</span></div>';}/* MOB-110 (KBP 2026-12-02): every mug stays "???" until earned */
   h+='</div></section>';}
  h+='<p class="m83-note">'+_m83Esc(M83_NOTES[Date.now()%M83_NOTES.length])+'</p>';
  b.innerHTML=h;}
+/* MOB-110 flash card: front = mug, name, line, date (unchanged look); back = what it was earned for */
+function _m110How(t){t=String(t||"").trim();return t?t.charAt(0).toUpperCase()+t.slice(1)+(/[.!?]$/.test(t)?"":"."):"Reasons unclear. The mug is not giving them up.";}
+function _m110Fc(r,m,dt){
+ const lbl=r.name.toLowerCase()+' mug '+m.n+', '+m.name+', earned '+dt;
+ return '<button type="button" class="m83-mug m110-on m110-fc" data-m110f="'+_m83Esc(m.n)+'" aria-pressed="false" title="'+_m83Esc(m.name+": "+m.line+" (tap to turn over)")+'" aria-label="'+_m83Esc(lbl+'. Tap to read what it was earned for.')+'">'+
+  '<span class="m110-in"><span class="m110-face m110-front">'+_m110Svg(true)+'<span class="m110-nm">'+_m83Esc(m.name)+'</span><span class="m110-ln">'+_m83Esc(m.line)+'</span><span class="m110-dt">'+_m83Esc(dt)+'</span></span>'+
+  '<span class="m110-face m110-back" aria-hidden="true"><span class="m110-bh">EARNED FOR</span><span class="m110-bw">'+_m83Esc(_m110How(m.how))+'</span><span class="m110-bd">Shelved <b>'+_m83Esc(dt)+'</b></span><span class="m110-bt">'+_m83Esc(m.n)+' &middot; '+r.name+'</span></span></span></button>';}
+function _m110Flip(c){if(!c)return;const on=!c.classList.contains("m110-flip");c.classList.toggle("m110-flip",on);c.setAttribute("aria-pressed",on?"true":"false");
+ const f=c.querySelector(".m110-front"),b=c.querySelector(".m110-back");if(f)f.setAttribute("aria-hidden",on?"true":"false");if(b)b.setAttribute("aria-hidden",on?"false":"true");}
 function openMugs(){
  const s=document.getElementById("m83mug");if(!s)return;
  if(typeof setMoreOpen==="function"&&typeof _m8More!=="undefined"&&_m8More)setMoreOpen(false);
@@ -147,7 +158,7 @@ function closeMugs(){const s=document.getElementById("m83mug");if(!s)return;_m83
 (function(){
  const s=document.getElementById("m83mug");
  if(s){
-  s.addEventListener("click",ev=>{if(ev.target===s){closeMugs();return;}const b=ev.target.closest("[data-m83]");if(b&&b.dataset.m83==="close")closeMugs();});
+  s.addEventListener("click",ev=>{if(ev.target===s){closeMugs();return;}const b=ev.target.closest("[data-m83]");if(b&&b.dataset.m83==="close"){closeMugs();return;}const f=ev.target.closest("[data-m110f]");if(f&&s.contains(f))_m110Flip(f);});
   s.addEventListener("keydown",ev=>{if(ev.key==="Escape"){closeMugs();ev.preventDefault();}ev.stopPropagation();});}
  /* While the shelf is open, game keys must not leak to the document handler. */
  document.addEventListener("keydown",ev=>{if(_m83Open&&s&&!s.contains(ev.target)){if(ev.key==="Escape")closeMugs();ev.stopImmediatePropagation();ev.preventDefault();}},true);

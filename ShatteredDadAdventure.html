@@ -734,6 +734,20 @@ body.m-compact .m43-grid{grid-template-columns:1fr 1fr;gap:9px}
 #m110card .m110-mug{flex:none;color:var(--m110c)}
 #m110card .m110-mug svg{display:block;width:44px;height:44px}
 #m110card .m110-txt{display:flex;flex-direction:column;min-width:0}
+/* MOB-110: earned mugs are flash cards (front = mug, back = what it was earned for) */
+#m83mug .m83-mug.m110-fc{display:block;padding:0;font:inherit;color:var(--m83c);background:none;border:0;cursor:pointer;touch-action:manipulation;perspective:600px;-webkit-tap-highlight-color:transparent;text-align:center;min-height:62px}
+#m83mug .m110-fc .m110-in,#m83mug .m110-fc .m110-face{margin:0;font:13px/1.45 monospace;letter-spacing:normal;color:var(--m83c)}
+#m83mug .m110-fc .m110-in{display:grid;height:100%;min-height:62px;transition:transform .45s ease;transform-style:preserve-3d}
+#m83mug .m110-fc.m110-flip .m110-in{transform:rotateY(180deg)}
+#m83mug .m110-fc .m110-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 4px;box-sizing:border-box;border-radius:6px;background:#1b1e26;border:1px solid var(--m83c);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#m83mug .m110-fc .m110-back{transform:rotateY(180deg);background:#232017;border-style:dashed}
+#m83mug .m110-fc .m110-bh{font:bold 9px monospace;letter-spacing:1px;color:var(--m83c)}
+#m83mug .m110-fc .m110-bw{font:10px/1.3 monospace;letter-spacing:0;color:var(--ink);margin-top:3px}
+#m83mug .m110-fc .m110-bd{font:9px monospace;letter-spacing:0;color:#d8c48e;margin-top:3px}
+#m83mug .m110-fc .m110-bd b{font:inherit;white-space:nowrap}
+#m83mug .m110-fc .m110-bt{font:9px monospace;letter-spacing:0;color:#6f7484;margin-top:2px}
+#m83mug .m110-fc:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){#m83mug .m110-fc .m110-in{transition:none}}
 #m110card .m110-txt b{color:var(--m110c);letter-spacing:1px}
 #m110card .m110-tier{font-size:10px;color:#9aa0ae;letter-spacing:1px}
 #m110card .m110-name{font-weight:bold}
