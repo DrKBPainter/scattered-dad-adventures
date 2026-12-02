@@ -104,7 +104,7 @@ function openOverlayByName(name){
  if((name==="inv"||name==="dad"||name==="map")&&mode!==State.PLAY)return;
  if(name==="inv"){ovInv=!ovInv;if(ovInv){closeOverlays();ovInv=true;invSel=Math.min(invSel,Math.max(0,game.inv.length-1));buildInv();}syncOverlays();return;}
  if(name==="dad"){ovDad=!ovDad;if(ovDad){closeOverlays();ovDad=true;dadSel=0;buildDad();}syncOverlays();return;}
- if(name==="map"){ovMap=!ovMap;if(ovMap){closeOverlays();ovMap=true;buildMap();}syncOverlays();return;}
+ if(name==="map"){ovMap=!ovMap;if(ovMap){closeOverlays();ovMap=true;buildMap();if(typeof mugNote==="function")try{mugNote("map");}catch(_e){}/* MOB-110 */}syncOverlays();return;}
  if(name==="instr"){ovInstr=!ovInstr;if(ovInstr){closeOverlays();ovInstr=true;buildInstr();}syncOverlays();return;}
  if(name==="best"){ovBest=!ovBest;if(ovBest){closeOverlays();ovBest=true;buildBest();}syncOverlays();return;}
  if(name==="codex"){ovCodex=!ovCodex;if(ovCodex){closeOverlays();ovCodex=true;buildCodex();}syncOverlays();return;}
@@ -156,7 +156,7 @@ function barSetRows(n){let L=barLayout();if(n===1&&L.length!==3)L=L.slice(0,3);e
 /* Tap a slot to select it; tap a tool to put it there (a tool already in another slot swaps places with it); selection moves on. */
 function barCfgTap(t){if(!t||!t.closest)return;const s=t.closest("[data-bqslot]"),p=t.closest("[data-bqact]"),c=t.closest("[data-bq]");
  if(s){_barCfgSel=+s.dataset.bqslot;renderBarCfg();return;}
- if(p){const L=barLayout(),a=p.dataset.bqact,j=L.indexOf(a);if(j!==_barCfgSel){if(j>=0)L[j]=L[_barCfgSel];L[_barCfgSel]=a;saveBarLayout(L);_barCfgChanged=true;}_barCfgSel=(_barCfgSel+1)%L.length;renderBarCfg();return;}
+ if(p){const L=barLayout(),a=p.dataset.bqact,j=L.indexOf(a);if(j!==_barCfgSel){if(j>=0)L[j]=L[_barCfgSel];L[_barCfgSel]=a;saveBarLayout(L);_barCfgChanged=true;if(typeof mugNote==="function")try{mugNote("belt");}catch(_e){}/* MOB-110 */}_barCfgSel=(_barCfgSel+1)%L.length;renderBarCfg();return;}
  if(c&&(c.dataset.bq==="rows1"||c.dataset.bq==="rows2")){barSetRows(c.dataset.bq==="rows1"?1:2);return;}
  if(c){if(c.dataset.bq==="reset"){try{localStorage.removeItem(BAR_KEY);}catch(e){}applyBarLayout();_barCfgSel=0;_barCfgChanged=true;renderBarCfg();}else if(c.dataset.bq==="done")openBarCfg(false);return;}
  if(t.id==="barcfg")openBarCfg(false);}
@@ -192,7 +192,9 @@ function setMoreOpen(on){on=!!on&&(typeof COMPACT!=="undefined"&&COMPACT)&&mode=
 // Aim/place bar: visible only while aiming a throw or placing a trap. Prompts the player to click a target tile.
 function syncAimBar(){const ab=document.getElementById("aimbar");if(!ab)return;const on=mode===State.PLAY&&(aiming||placing);if(!on)aimTgt=null;ab.style.display=on?"flex":"none";const go=document.getElementById("aimGo");if(go){go.style.display=(on&&aimTgt)?"":"none";go.textContent=aiming?"THROW":"PLACE";}if(on){const lbl=document.getElementById("aimlabel");const cp=(typeof COMPACT!=="undefined"&&COMPACT);const _m82dad=!!(aiming&&aimTgt&&typeof m82AimArea==="function"&&(m82AimArea()||{}).dad);/* MOB-82 */if(lbl)lbl.classList.toggle("m82-dad",_m82dad);if(lbl)lbl.textContent=cp?(aiming?(aimTgt?("Throw there?"+(_m82dad?" INCLUDES DAD":""))/* MOB-11 (2026-11-13): no "too far" warning; the aim preview and the red box show the reach */:"Aiming throw — tap a tile or swipe"):(aimTgt?"Place it there?":"Placing trap — tap an adjacent tile")):(aiming?"Aiming throw — click a tile":"Placing trap — click an adjacent tile");}}
 // Zoom helper shared by +/- keys and the on-screen ZOOM buttons (respects ZOOM_STEPS cap). MOB-04: below 100% it widens the view (zoomOut) up to the whole floor.
-function doZoom(dir){if(dir>0&&zoomOut>0){zoomOut--;fitCanvas();log(zoomOut?"Zoom: a little closer. The floor plan regains some detail.":"Zoom: 100%. Back to the view he was issued.","dim");return;}if(dir>0){if(zoomStep<ZOOM_STEPS.length-1){zoomStep++;fitCanvas();log("Zoom: "+Math.round(ZOOM_STEPS[zoomStep]*100)+"%. His reading glasses are no longer required.","dim");}else{log("Maximum zoom. The tiles are as large as they can be without becoming a safety concern.","dim");}}else{if(zoomStep>0){zoomStep--;fitCanvas();log("Zoom: "+Math.round(ZOOM_STEPS[zoomStep]*100)+"%. He can now see slightly more of his impending doom.","dim");}else if(canZoomOut()){zoomOut++;fitCanvas();log(zoomOutIsFull()?"Zoom: the whole floor. He surveys his domain like a man on a ladder he was told not to climb.":"Zoom: wider view. He steps back from the problem, which is also how he paints.","dim");}else{log("The whole floor is already in view. There is no further back to stand.","dim");}}}
+/* MOB-110: the mug check reads the zoom state after each zoom */
+function doZoom(dir){_m110DoZoom(dir);if(typeof mugNote==="function")try{mugNote("zoom");}catch(_e){}}
+function _m110DoZoom(dir){if(dir>0&&zoomOut>0){zoomOut--;fitCanvas();log(zoomOut?"Zoom: a little closer. The floor plan regains some detail.":"Zoom: 100%. Back to the view he was issued.","dim");return;}if(dir>0){if(zoomStep<ZOOM_STEPS.length-1){zoomStep++;fitCanvas();log("Zoom: "+Math.round(ZOOM_STEPS[zoomStep]*100)+"%. His reading glasses are no longer required.","dim");}else{log("Maximum zoom. The tiles are as large as they can be without becoming a safety concern.","dim");}}else{if(zoomStep>0){zoomStep--;fitCanvas();log("Zoom: "+Math.round(ZOOM_STEPS[zoomStep]*100)+"%. He can now see slightly more of his impending doom.","dim");}else if(canZoomOut()){zoomOut++;fitCanvas();log(zoomOutIsFull()?"Zoom: the whole floor. He surveys his domain like a man on a ladder he was told not to climb.":"Zoom: wider view. He steps back from the problem, which is also how he paints.","dim");}else{log("The whole floor is already in view. There is no further back to stand.","dim");}}}
 // Quit-to-menu (save + return to title) shared by the Q key and the on-screen MENU button.
 function quitToMenu(){closeOverlays();openConfirm("Abandon the descent and return to the main menu? Your progress is saved — you can Continue this run later.",()=>{if(typeof saveRun==="function")saveRun();closeOverlays();mode=State.TITLE;messages=[];syncUI();});}
 function closeOverlays(){if(_m43Open&&typeof closeManualPage==="function")closeManualPage();ovInv=ovDad=ovBest=ovInstr=ovMap=ovCodex=ovGrave=shopOpen=false;combineMark=null;_m9Det=false;_m9Slot=null;syncOverlays();}
@@ -238,14 +240,14 @@ function buildInstr(){const cp=(typeof COMPACT!=="undefined"&&COMPACT),K=(d,m)=>
  +(typeof openSaveBackup==="function"?pg('data-m12open="1" title="Back up, restore, or install"',' m43-util','Save Backup &amp; Install','Copy your saves to a code or file, restore them on another device, or install the game.'):'')
  +pg('data-m18open="1" title="QR code and link"',' m43-util','Share the Game','A QR code and a link, for recruiting other dads.')
  +(typeof openFeedback==="function"?pg('data-m42open="1" title="Report a bug or idea"',' m43-util','Send Feedback','Found a bug or have an idea? Opens a short form; the game fills in its version, floor and screen size.'):'')
- +(typeof openMugs==="function"?pg('data-m83open="1" title="The achievement shelf"',' m43-util','Mugs of Pride','A shelf of 100 achievement mugs, bronze to platinum. Still shadowed: the list is at the kiln.'):'')/* MOB-83 */
+ +(typeof openMugs==="function"?pg('data-m83open="1" title="The achievement shelf"',' m43-util','Mugs of Pride','A shelf of 101 achievement mugs, bronze to platinum. Earn one and it fills with coffee.'):'')/* MOB-83 */
  +(typeof m45Replay==="function"?pg('data-m45replay="1" title="Show the floor-1 tutorial again"',' m43-util','Replay the Tutorial','The floor-1 coach cards, again, for the dad who skipped them. Every dad skips them.'):'')/* MOB-45 */
  +'</div><p class="m43-note">'+M43_NOTE+'</p>'+_m80Credit()+K('<p class="dim">Press H or Esc to return.</p>','<p class="dim">Tap &#10005; Close to return.</p>');
  _m43Wire();}
 /* MOB-80: CC BY 4.0 credit for the background music (titles from the MUSIC table, only loops present in the game) */
 function _m80Credit(){if(typeof MUSIC==="undefined")return "";const t=[];Object.keys(MUSIC).forEach(k=>["main","boss","rare"].forEach(r=>{const m=MUSIC[k][r];if(m&&m.have&&t.indexOf(m.title)<0)t.push(m.title);}));if(!t.length)return "";
  return '<p class="m43-note dim m80-credit">Music: '+(typeof MUSIC_AUTHOR!=="undefined"?MUSIC_AUTHOR:"Kevin MacLeod (incompetech.com)")+', licensed under '+(typeof MUSIC_LICENSE!=="undefined"?MUSIC_LICENSE:"Creative Commons: By Attribution 4.0")+' (creativecommons.org/licenses/by/4.0). Tracks, shortened to loops: '+t.join(', ')+'.</p>';}
-function openManualPage(n){const P=_m43Last||_m43Pages(),p=P[n],s=typeof document!=="undefined"&&document.getElementById("m43man");if(!p||!s)return;
+function openManualPage(n){const P=_m43Last||_m43Pages(),p=P[n],s=typeof document!=="undefined"&&document.getElementById("m43man");if(!p||!s)return;if(typeof mugNote==="function")try{mugNote("manual",{n:n,of:P.length});}catch(_e){}/* MOB-110 */
  _m43Wire();_m43Open=true;document.getElementById("m43title").innerHTML=p.t;
  document.getElementById("m43body").innerHTML='<div class="atc m43-card"><div class="atc-mast"><span>DAD MANUAL</span><span class="atc-who">Page '+(n+1)+' of '+P.length+'</span></div><div class="atc-body">'+p.h+'</div></div>';
  s.classList.add("show");const pn=s.querySelector(".m43-panel");if(pn)pn.scrollTop=0;const c=s.querySelector(".m43-close");if(c)try{c.focus({preventScroll:true});}catch(e){}
@@ -646,7 +648,7 @@ document.addEventListener("keydown",(e)=>{const k=e.key;
  if(k==="b"||k==="B"){ovBest=!ovBest;if(ovBest){closeOverlays();ovBest=true;buildBest();}syncOverlays();e.preventDefault();return;}
  if(k==="g"||k==="G"){ovGrave=!ovGrave;if(ovGrave){closeOverlays();ovGrave=true;buildGraveyard();}syncOverlays();e.preventDefault();return;}
  if(k==="j"||k==="J"){ovCodex=!ovCodex;if(ovCodex){closeOverlays();ovCodex=true;buildCodex();}syncOverlays();e.preventDefault();return;}
- if(mode===State.PLAY&&(k==="m"||k==="M")){ovMap=!ovMap;if(ovMap){closeOverlays();ovMap=true;buildMap();}syncOverlays();e.preventDefault();return;}
+ if(mode===State.PLAY&&(k==="m"||k==="M")){ovMap=!ovMap;if(ovMap){closeOverlays();ovMap=true;buildMap();if(typeof mugNote==="function")try{mugNote("map");}catch(_e){}/* MOB-110 */}syncOverlays();e.preventDefault();return;}
  if(mode===State.PLAY&&(k==="i"||k==="I")){ovInv=!ovInv;if(ovInv){closeOverlays();ovInv=true;invSel=Math.min(invSel,Math.max(0,game.inv.length-1));buildInv();}syncOverlays();e.preventDefault();return;}
  if(mode===State.PLAY&&(k==="k"||k==="K")){ovDad=!ovDad;if(ovDad){closeOverlays();ovDad=true;dadSel=0;buildDad();}syncOverlays();e.preventDefault();return;}
  if(mode===State.PLAY&&(k==="q"||k==="Q")){quitToMenu();e.preventDefault();return;}
@@ -682,7 +684,7 @@ oShop.addEventListener("click",(ev)=>{
  const buyRow=ev.target.closest("[data-shop]");if(!buyRow)return;
  const bidx=+buyRow.dataset.shop;const it=mkById(game.vendor.def.stock[bidx]);if(!it)return;const price=shopPrice(it);
  if(!shopLeft(bidx,it)){log("Sold out. He checks the back. He returns with nothing and a long story about his supplier.","dim");syncUI();return;}/* MOB-72 */
- openConfirm("Buy "+it.name+" for "+price+" moolah?"+kbTxt(" ([Y] confirm / [N] cancel)",""),()=>{if(!shopLeft(bidx,it)){syncUI();return;}if(game.gold<price){log("Not enough moolah. Need "+price+" moolah.","red");syncUI();return;}if(!addItem(it)){syncUI();return;}game.gold-=price;shopNoteSold(bidx);if(it.kind==="consumable")revealConsumable(it.id);log("Purchased: "+it.name+" for "+price+" moolah.","grn");buildShop();syncUI();});
+ openConfirm("Buy "+it.name+" for "+price+" moolah?"+kbTxt(" ([Y] confirm / [N] cancel)",""),()=>{if(!shopLeft(bidx,it)){syncUI();return;}if(game.gold<price){log("Not enough moolah. Need "+price+" moolah.","red");syncUI();return;}if(!addItem(it)){syncUI();return;}game.gold-=price;shopNoteSold(bidx);if(typeof mugNote==="function")try{mugNote("buy",{left:shopLeft(bidx,it)});}catch(_e){}/* MOB-110 */if(it.kind==="consumable")revealConsumable(it.id);log("Purchased: "+it.name+" for "+price+" moolah.","grn");buildShop();syncUI();});
 });
 oInv.addEventListener("click",(ev)=>{const sl=ev.target.closest("[data-slot]");if(sl){const slot=sl.dataset.slot;if(typeof COMPACT!=="undefined"&&COMPACT){_m9Slot=game.equip[slot]?slot:null;_m9Det=!!_m9Slot;buildInv();return;}if(ev.shiftKey){markCombineEquip(slot);return;}unequip(slot);buildInv();syncUI();}});
 function markCombineEquip(slot){if(!game.equip[slot]){log("Nothing worn there to combine.","dim");return;}combineMark=null;openCombineCard({src:"equip",slot});/* MOB-41 */}
@@ -1040,7 +1042,7 @@ function _m45Place(){const el=_m45.el,cv=document.getElementById("screen");if(!e
 function _m45Show(on){const el=on?_m45El():_m45.el;if(!el)return;if(on){el.classList.add("show");_m45Place();/* the layout settles after syncUI (play-mode HUD, glide): place again next frame */if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{if(el.classList.contains("show"))_m45Place();});}else el.classList.remove("show");}
 function m45Dismiss(kind){const st=_m45Load(),skip=(kind===true||kind==="skip");
  /* MOB-104: Skip ends the manual for this run (any card), then a parting card; Fine closes the parting or Do Over card */
- if(skip){st.done=true;_m45.w=[];_m45.rc=null;_m45.part="skip";_m45Save();_m45.cur=null;_m45.painted=null;m45Tick();if(typeof markDirty==="function")markDirty();return;}
+ if(skip){if(typeof mugNote==="function")try{mugNote("tutSkip");}catch(_e){}/* MOB-110 */st.done=true;_m45.w=[];_m45.rc=null;_m45.part="skip";_m45Save();_m45.cur=null;_m45.painted=null;m45Tick();if(typeof markDirty==="function")markDirty();return;}
  if(_m45.part){_m45.part=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
  if(_m45.rc){_m45.rc=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
  const id=_m45.cur;if(!id)return;if(M104_WIN[id])return;/* MOB-104: only the closing card closes with a button */

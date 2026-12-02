@@ -30,6 +30,7 @@ function _m18Render(){
  _m18Msg("");}
 function openShare(){
  const s=document.getElementById("m18share");if(!s)return;
+ if(typeof mugNote==="function")try{mugNote("share");}catch(_e){}/* MOB-110 */
  if(typeof setMoreOpen==="function"&&typeof _m8More!=="undefined"&&_m8More)setMoreOpen(false);
  _m18Open=true;_m18Render();s.classList.add("show");
  const c=s.querySelector(".m18-close");if(c)try{c.focus({preventScroll:true});}catch(e){}}

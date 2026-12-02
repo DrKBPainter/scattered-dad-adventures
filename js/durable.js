@@ -13,7 +13,7 @@
    Hooks: syncDurable() from syncUI (ui.js); openSaveBackup() from the desktop title row [S],
    How To, and the MORE drawer (BACKUP). ======================================================= */
 "use strict";
-const M12_KEYS=[SAVE_KEY,BESTIARY_KEY,GRAVEYARD_KEY,DAILY_KEY,"sda_mute","sda_dpad","sda_bar_v1","sda_codex_v1","sda_music","sda_motion","sda_sfx_vol","sda_music_vol","sda_sfx_vibe","sda_music_vibe","sda_tut_v1"];/* MOB-45: tutorial progress *//* MOB-78: sda_music; MOB-81: motion, volumes, vibration */
+const M12_KEYS=[SAVE_KEY,BESTIARY_KEY,GRAVEYARD_KEY,DAILY_KEY,"sda_mute","sda_dpad","sda_bar_v1","sda_codex_v1","sda_music","sda_motion","sda_sfx_vol","sda_music_vol","sda_sfx_vibe","sda_music_vibe","sda_tut_v1","sda_mugs_v1"];/* MOB-110: earned mugs + lifetime mug counters *//* MOB-45: tutorial progress *//* MOB-78: sda_music; MOB-81: motion, volumes, vibration */
 const M12_SNOOZE_KEY="sda_install_snooze",M12_IOS_KEY="sda_a2hs_seen";
 let _m12SaveOpen=false,_m12Pending=null;
 let _m12Prompt=null,_m12Installed=false,_m12Persist=null,_m12PersistAsked=false,_m12BarHidden=false,_m12IosShown=false;
@@ -143,11 +143,11 @@ function _m12Today(){const d=new Date();return d.getFullYear()+"-"+String(d.getM
 async function _m12Do(a){
  try{
   if(a==="close"){closeSaveBackup();return;}
-  if(a==="copy"){const code=await m12ExportCode();const o=document.getElementById("m12out");o.value=code;let ok=false;
+  if(a==="copy"){const code=await m12ExportCode();if(typeof mugNote==="function")try{mugNote("backup");}catch(_e){}/* MOB-110 */const o=document.getElementById("m12out");o.value=code;let ok=false;
    try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(code);ok=true;}}catch(e){}
    if(!ok){try{o.focus();o.select();ok=document.execCommand&&document.execCommand("copy");}catch(e){}}
    _m12Msg(ok?"Copied ("+code.length.toLocaleString()+" characters). Paste it into a note, an email to yourself, or the family group text.":"Select the code above and copy it.",ok?"ok":"");return;}
-  if(a==="file"){const code=await m12ExportCode();document.getElementById("m12out").value=code;
+  if(a==="file"){const code=await m12ExportCode();if(typeof mugNote==="function")try{mugNote("backup");}catch(_e){}/* MOB-110 */document.getElementById("m12out").value=code;
    const url=URL.createObjectURL(new Blob([code+"\n"],{type:"text/plain"}));const l=document.createElement("a");l.href=url;l.download="scattered-dad-save-"+_m12Today()+".txt";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(url);l.remove();},1000);
    _m12Msg("Backup file saved to your downloads.","ok");return;}
   if(a==="load"){const t=(document.getElementById("m12in")||{}).value||"";if(!t.trim()){_m12Msg("Paste a backup code first.","warn");return;}await _m12Stage(t);return;}

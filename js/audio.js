@@ -137,7 +137,7 @@ function _muApplyVol(){if(!_muCur||!_ac)return;try{const t=_ac.currentTime;_muCu
 let _muCur=null,_muBuf={},_muLoading={},_muBad={},_muWant=null,_muHidden=false;
 function musicOn(){let v=null;try{v=localStorage.getItem(MUSIC_KEY);}catch(e){}return v!=="0";}
 function musicSetOn(on){try{localStorage.setItem(MUSIC_KEY,on?"1":"0");}catch(e){}syncMusicBtn();musicUpdate();}
-function musicToggle(){const on=!musicOn();musicSetOn(on);return on;}
+function musicToggle(){const on=!musicOn();musicSetOn(on);if(!on)if(typeof mugNote==="function")try{mugNote("musicOff");}catch(_e){}/* MOB-110 */return on;}
 function syncMusicBtn(){try{if(typeof document==="undefined"||!document.querySelectorAll)return;const on=musicOn();document.querySelectorAll('[data-act="music"]').forEach(b=>{b.textContent=on?"MUSIC":"MUSIC ✕";b.title=(on?"Turn off":"Turn on")+" background music (L)";});}catch(e){}}
 function _muSlug(depth){const B=(typeof TILE_BIOMES!=="undefined")?TILE_BIOMES:["house","lowe","park","vastco","soccer","school","resto","idkea","hood","hoa"];return B[Math.max(0,Math.min(B.length-1,Math.floor((Math.max(1,depth)-1)/10)))];}
 function musicRareFloor(seed,depth){if(typeof mulberry32!=="function")return false;const r=mulberry32(((seed|0)^0x6D75)+depth*104729)();return r<(typeof MUSIC_RARE_CHANCE!=="undefined"?MUSIC_RARE_CHANCE:0.1);}

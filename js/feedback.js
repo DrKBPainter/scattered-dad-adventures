@@ -81,7 +81,7 @@ function closeFeedback(){const s=document.getElementById("m42fb");if(!s)return;_
  if(s){
   s.addEventListener("click",ev=>{if(ev.target===s){closeFeedback();return;}
    const b=ev.target.closest("[data-m42]");if(b&&b.dataset.m42==="close"){closeFeedback();return;}
-   const a=ev.target.closest("#m42go");if(a){a.href=feedbackUrl();/* newest floor/build at the moment of the tap */
+   const a=ev.target.closest("#m42go");if(a){a.href=feedbackUrl();if(typeof mugNote==="function")try{mugNote("feedback");}catch(_e){}/* MOB-110 *//* newest floor/build at the moment of the tap */
     if(typeof saveRun==="function"&&typeof game!=="undefined"&&game&&mode===State.PLAY)try{saveRun();}catch(e){}
     _m42Msg("Form opened in a new tab. Come back here when you are done; Dad will keep the seat warm.","ok");}});
   s.addEventListener("keydown",ev=>{if(ev.key==="Escape"){closeFeedback();ev.preventDefault();}ev.stopPropagation();});}

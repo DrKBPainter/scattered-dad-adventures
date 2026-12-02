@@ -139,13 +139,13 @@ var scanPick=false;// var, not let: syncUI (ui.js) may read it before this line 
 /* MOB-36 (KBP 2026-11-10): the armed SCAN tap shows what is there in a pop-up card (#scanpop) in the middle of the map, e.g. "A Wall / Load-bearing. Probably. Do not test this.".
    The next tap anywhere (or any key) closes it; a closing tap on the map does nothing else. This is the only identify pop-up on touch screens. */
 var elScanPop=document.getElementById("scanpop");
-function showScanPop(x,y){if(!elScanPop||!game)return;const r=inspectAt(x,y)||{t:"Too Dark to Tell",b:"Dad squints at it. It squints back. Get a little closer first."};const t=elScanPop.querySelector(".sp-t"),b=elScanPop.querySelector(".sp-b");if(t)t.innerHTML=r.t;if(b)b.innerHTML=r.b;elScanPop.classList.add("show");if(typeof markDirty==="function")markDirty();}
+function showScanPop(x,y){if(!elScanPop||!game)return;if(typeof mugNote==="function")try{mugNote("scan");}catch(_e){}/* MOB-110 */const r=inspectAt(x,y)||{t:"Too Dark to Tell",b:"Dad squints at it. It squints back. Get a little closer first."};const t=elScanPop.querySelector(".sp-t"),b=elScanPop.querySelector(".sp-b");if(t)t.innerHTML=r.t;if(b)b.innerHTML=r.b;elScanPop.classList.add("show");if(typeof markDirty==="function")markDirty();}
 function hideScanPop(){if(elScanPop&&elScanPop.classList&&elScanPop.classList.contains("show")){elScanPop.classList.remove("show");if(typeof markDirty==="function")markDirty();return true;}return false;}
 function _m36NoWay(){log("Dad cannot find a way there. To see what it is, tap SCAN, then tap it.","dim");syncUI();}
 document.addEventListener("pointerdown",(ev)=>{if(!hideScanPop())return;const t=ev.target;if(t===canvas||(elScanPop&&elScanPop.contains&&elScanPop.contains(t))||(t&&t.closest&&t.closest("#tgtbox"))){/* MOB-08: a tap on the target box only closes the card too */ev.stopPropagation();ev.preventDefault();}},true);
 document.addEventListener("keydown",()=>{hideScanPop();},true);
 function setScanPick(on){scanPick=!!on;try{document.querySelectorAll('#actionbar [data-act="scan"]').forEach(b=>b.classList.toggle("scan-armed",scanPick));}catch(e){}if(typeof markDirty==="function")markDirty();}
-function barAction(a){
+function barAction(a){if(typeof mugNote==="function")try{mugNote("btn",a);}catch(_e){}/* MOB-110 */
  // Mute is a global toggle (like its key) — handle it BEFORE the play-mode guard so it always works when the bar is visible.
  if(a==="mute"){if(typeof sfxToggleMute==="function"){sfxToggleMute();syncMuteBtn();if(mode===State.PLAY)log("Sound "+(SFX_MUTED?"muted":"unmuted")+". Click SOUND or press [U] to toggle.","dim");}return;}
  // M15: MOTION (screen shake, glides, damage numbers, walk frames) is a global preference like SOUND; the drawer stays open.
