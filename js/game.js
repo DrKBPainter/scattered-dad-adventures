@@ -1497,6 +1497,7 @@ function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return 
    the MOB-95 pictures. Only the picture changes; stats, affixes and identification are untouched. */
 function _m95Relink(o,d){if(!o||typeof o!=="object"||d>6)return;if(Array.isArray(o)){if(o.length&&typeof o[0]==="string")return;for(const v of o)_m95Relink(v,d+1);return;}
  if((o.kind==="weapon"||o.kind==="armor"||o.kind==="charm")&&typeof o.id==="string"&&Array.isArray(o.sprite)){const L=o.kind==="weapon"?WEAPONS:o.kind==="armor"?ARMORS:CHARMS;const t=L.find(x=>x.id===o.id);if(t&&Array.isArray(t.sprite))o.sprite=t.sprite;return;}
+ if(o.kind==="object"&&typeof o.id==="string"&&(!o.sprite||Array.isArray(o.sprite))){const r=RECIPES.find(x=>x.out&&x.out.kind==="object"&&x.out.id===o.id&&Array.isArray(x.out.sprite));if(r)o.sprite=r.out.sprite;return;}/* MOB-114: crafted objects get their own picture (old saves had none) */
  for(const k in o){const v=o[k];if(v&&typeof v==="object")_m95Relink(v,d+1);}}
 function continueRun(){let s;try{s=JSON.parse(localStorage.getItem(SAVE_KEY));}catch(e){return false;}if(!s)return false;
  const cls=CLASSES.find(c=>c.id===s.clsId)||CLASSES[0];
