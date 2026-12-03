@@ -190,7 +190,10 @@ var SPRITE_ATLAS={version:1,sheets:[
   "SPR_WPN_GRILLBRUSH":[198,330,32,32],
   "SPR_WPN_ALLENWRENCH":[231,330,32,32],
   "SPR_WPN_ROTOTILLER":[264,330,32,32],
-  "SPR_WPN_THERMOWAND":[297,330,32,32]}},
+  "SPR_WPN_THERMOWAND":[297,330,32,32],
+  "SPR_K_DUCTTAPE":[330,330,32,32],
+  "SPR_K_FABRICSPRAY":[363,330,32,32],
+  "SPR_K_ADAPTER":[396,330,32,32]}},
  {src:"assets/sprites/heroes.png",group:"heroes",sprites:{
   "SPR_DAD":[0,0,32,32],
   "SPR_DAD_GRILL":[33,0,32,32],

@@ -106,3 +106,12 @@ Bag of Popcorn Kernels
 
 Gas Can (Mostly Fumes)
   Crafting ingredient. For the mower. The mower has not started since the last administration.
+
+Duct Tape of Destiny
+  Upgrade kit: any weapon, +1 ATK (up to +3 a piece). Use it, then pick the weapon. If it moves and shouldn't, tape it. If it hits and should hit harder, also tape it.
+
+Spray-On Fabric Armor
+  Upgrade kit: any armor piece, +1 DEF (up to +3 a piece). Use it, then pick the piece. As seen on late-night TV. Works on denim, flannel and, the label admits, the dog.
+
+Universal Adapter Kit
+  Rare upgrade kit: any weapon or armor piece, +1 to its main stat (up to +3 a piece). Forty-one tips, one of which fits. He will find it on the fortieth try.

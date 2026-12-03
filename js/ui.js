@@ -812,11 +812,13 @@ function _m41Ref(it){if(!it)return null;for(const e of game.inv)if(e.it===it)ret
 function _m41Unid(it){return !!it&&((["weapon","armor","charm"].includes(it.kind)&&it.idd===false)||(it.kind==="consumable"&&!consKnown(it)));}
 function combinePartners(top){const it=refItem(top);if(!it)return[];let L=[];
  if(it.identifySingle){for(const e of game.inv)if(!e.it.identifySingle&&_m41Unid(e.it))L.push(e.it);for(const k in game.equip){const g=game.equip[k];if(g&&_m41Unid(g))L.push(g);}}
- else{L=(typeof craftPartners==="function"?craftPartners(it):[]).slice();if(_m41Unid(it))for(const e of game.inv)if(e.it.identifySingle)L.push(e.it);}
+ else if(it.upgradeKit&&typeof m97Targets==="function"){for(const t of m97Targets(it))if((t.g.up||0)<M97_MAX)L.push(t.g);}/* MOB-97 */
+ else{L=(typeof craftPartners==="function"?craftPartners(it):[]).slice();if(_m41Unid(it))for(const e of game.inv)if(e.it.identifySingle)L.push(e.it);if(typeof m97Fits==="function"&&(it.up||0)<M97_MAX)for(const e of game.inv)if(m97Fits(e.it,it))L.push(e.it);/* MOB-97 */}
  const out=[];for(const x of L){if(x===it||out.some(p=>p.it===x))continue;const r=_m41Ref(x);if(!r)continue;if(r.src==="equip"&&isCursed(x))continue;out.push({it:x,ref:r});}return out;}
 /* {known:true,name} for a result the player already knows, else {known:false} ("???"). */
 function combineResult(top,pick){const a=refItem(top),b=refItem(pick);if(!a||!b)return null;
  if(a.identifySingle||b.identifySingle){const t=a.identifySingle?b:a;return{known:true,name:"The truth about the "+itemDisplayName(t)};}
+ if(a.upgradeKit||b.upgradeKit){const k=a.upgradeKit?a:b,t=k===a?b:a;return{known:true,name:(t.baseName||t.name)+" +"+((t.up||0)+1)+" (+"+(k.upgradeKit.amt||1)+" "+m97Stat(k,t).toUpperCase()+")"};}/* MOB-97 */
  const x=craftId(a),y=craftId(b);const rec=RECIPES.find(r=>(r.a===x&&r.b===y)||(r.a===y&&r.b===x));
  if(rec&&craftKnown(rec)){let who="";if(rec.lock&&game.cls.id!==rec.lock){const c=CLASSES.find(c=>c.id===rec.lock);who=" (only "+(c?c.name:"one Dad")+" can make it)";}else if(rec.classes&&!rec.classes.includes(game.cls.id))who=" (only the handy sorts can rig it)";return{known:true,name:rec.out.name,who,out:rec.out};}
  return{known:false};}
@@ -855,6 +857,7 @@ function _m41Confirm(){if(!_m41.open||_m41.res||!_m41.top||!_m41.pick)return;con
  const cr=res.lines.find(m=>/^CRAFTED: /.test(m.t)),idl=res.lines.find(m=>/^You stick the note/.test(m.t));
  if(cr){res.ok=true;res.name=cr.t.replace(/^CRAFTED: /,"").replace(/!$/,"");const all=game.inv.map(e=>e.it).concat(Object.values(game.equip||{}));res.made=all.filter(x=>x&&x.crafted&&x.name===res.name).pop()||null;}
  else if(idl){res.ok=true;res.name="Identified";}
+ else{const up=res.lines.find(m=>/^UPGRADED: /.test(m.t));if(up){res.ok=true;res.name=up.t.replace(/^UPGRADED: /,"").replace(/!$/,"");res.made=(iA.upgradeKit?iB:iA);}}/* MOB-97 */
  if(!res.lines.length)res.lines=[{t:"Nothing happens. Not even a noise. Somehow that is worse.",c:"dim"}];
  invSel=Math.min(invSel,Math.max(0,game.inv.length-1));if(typeof _m9Det!=="undefined"){_m9Det=false;_m9Slot=null;}if(typeof ovInv!=="undefined"&&ovInv)buildInv();syncUI();
  const s=document.getElementById("m41cmb");if(!s){closeCombineCard();return;}

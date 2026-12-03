@@ -1077,6 +1077,8 @@ function tryCraft(refA,refB){
    else if(["weapon","armor","charm"].includes(tgt.kind)){if(tgt.idd){log("Already identified. The note has nothing to reveal.","dim");return;}tgt.idd=true;log("You stick the note to: "+tgt.name+". Revealed: "+((tgt.affixes||[]).length?tgt.affixes.map(a=>a.name).join(", "):"completely unmodified. Anticlimactic.")+".","gold");}
    else{log("The Sticky Note only identifies gear and consumables.","dim");return;}
    refConsume(noteRef);combineMark=null;if(typeof ovInv!=="undefined"&&ovInv)buildInv();syncUI();endTurn();return;}}
+ {const kA=itA.upgradeKit?refA:(itB.upgradeKit?refB:null);/* MOB-97: a kit combined with a piece upgrades it */
+  if(kA){const gR=kA===refA?refB:refA,gt=refItem(gR);combineMark=null;if(kA.src!=="inv"||!kA.e||!gt||gt.upgradeKit){log("Two upgrade kits. They upgrade each other into a mess. Nothing is learned.","dim");return;}m97Apply(kA.e,gt);return;}}
  if((refA.src==="equip"&&isCursed(itA))||(refB.src==="equip"&&isCursed(itB))){log("You cannot pry a cursed item off to combine it. The curse has opinions. (Remove the curse first.)","red");return;}
  const a=craftId(itA),b=craftId(itB);const rec=RECIPES.find(r=>(r.a===a&&r.b===b)||(r.a===b&&r.b===a));
  if(!rec){/* MOB-40 S3: pairs that make nothing are remembered (never shown); a repeat attempt gets teased. No items are used. */const _pk=[a,b].sort().join("+");if(!game.triedPairs)game.triedPairs=[];
@@ -1509,6 +1511,7 @@ function gearWorth(it){let v=0;const W={atk:3,def:3,per:2,wis:2,cap:4,reach:2};f
 function shopPrice(it){if(it.societyItem&&it.sellValue)return it.sellValue;
  if(it.kind==="consumable")return Math.max(4,8+Math.floor(game.depth*1.5)+(it.heal||0)+Math.floor(((it.nourish||0)+(it.hydrate||0))/6)+(it.cures?6:0)+(it.moxie||0)*2);
  if(it.kind==="key"||it.kind==="protip")return 10+Math.floor(game.depth*2);
+ if(it.upgradeKit)return 20+Math.floor(game.depth*1.5)+(it.upgradeKit.to==="any"?25:0);/* MOB-97 */
  if(it.kind==="weapon")return Math.max(6,15+Math.floor(game.depth*2)+gearWorth(it));
  if(it.kind==="armor")return Math.max(6,12+Math.floor(game.depth*2)+gearWorth(it));
  if(it.kind==="charm")return Math.max(6,10+Math.floor(game.depth*1.5)+gearWorth(it));
@@ -1543,11 +1546,33 @@ function useObject(e){const it=e.it;
  if(it.identify){closeOverlays();identifyAll();removeEntry(e,1);endTurn();return;}
  if(it.uncurse){uncurseSelected(e);return;}
  if(it.identifySingle){closeOverlays();identifySingleItem(e);return;}
+ if(it.upgradeKit){closeOverlays();m97Pick(e);return;}/* MOB-97 */
  if(it.revealRecipe){closeOverlays();revealRecipe(e);return;}
  if(it.attrBoost){closeOverlays();applyAttrBoost(it.attrBoost,e);return;}
  if(it.learnDadism){closeOverlays();const learnable=DADISMS.filter(d=>d.learnable&&!game.dadisms.includes(d.id));if(!learnable.length){log("You already know every Dadism on this scroll. The scroll folds itself back, impressed.","dim");return;}const ld=learnable[Math.floor(Math.random()*learnable.length)];if(gainDadism(ld.id)){removeEntry(e,1);endTurn();}return;}
  if(it.societyItem){log("You examine "+it.name+". I guess someone might find this useful. (Sell at a vendor for "+it.sellValue+"g.)","dim");return;}
  log(it.name+": "+it.desc,"dim");}
+/* ===== MOB-97 (KBP 2026-11-26): universal upgrade kits (OBJECTS with upgradeKit {to:"weapon"|"armor"|"any", stat, amt}).
+   The piece's own stat goes up and it keeps the count in g.up (and its plain name in g.baseName); both ride in the run save
+   with the item, so an old sda_save_v4 save simply has no upgrades. At most M97_MAX a piece; a refused try costs nothing. ===== */
+var M97_MAX=3;
+function m97Fits(kit,g){if(!kit||!kit.upgradeKit||!g)return false;const t=kit.upgradeKit.to;return (g.kind==="weapon"&&(t==="weapon"||t==="any"))||(g.kind==="armor"&&(t==="armor"||t==="any"));}
+function m97Stat(kit,g){if(kit.upgradeKit.stat)return kit.upgradeKit.stat;if(g.kind==="weapon")return "atk";let best="def",bv=g.def||0;for(const k of["atk","per","wis"])if((g[k]||0)>bv){best=k;bv=g[k];}return best;}
+function m97Targets(kit){const L=[];for(const k of SLOTS){const g=game.equip[k];if(m97Fits(kit,g))L.push({g:g,worn:true});}for(const en of game.inv)if(m97Fits(kit,en.it))L.push({g:en.it,worn:false});return L;}
+function m97Pick(e){const kit=e.it;const L=m97Targets(kit);
+ if(!L.length){log("Nothing here for the "+kit.name+" to improve. It needs a "+(kit.upgradeKit.to==="any"?"weapon or armor piece":kit.upgradeKit.to==="armor"?"armor piece":"weapon")+".","dim");return;}
+ openMenu("UPGRADE &mdash; pick the gear.<br><span class=\"dim\">"+kit.name+": +"+(kit.upgradeKit.amt||1)+" "+(kit.upgradeKit.stat?kit.upgradeKit.stat.toUpperCase():"to the main stat")+", up to +"+M97_MAX+" a piece. Takes a turn.</span>",
+  L.map(function(t){const n=t.g.up||0;return {label:itemNameSlot(t.g)+(t.worn?" (worn)":"")+(n>=M97_MAX?" &mdash; maxed":" &mdash; +"+(kit.upgradeKit.amt||1)+" "+m97Stat(kit,t.g).toUpperCase()),fn:function(){m97Apply(e,t.g);}};}));}
+function m97Apply(e,g){const kit=e&&e.it;if(!kit||!kit.upgradeKit||!game.inv.includes(e)){log("The kit is gone. Somebody borrowed it.","dim");return false;}
+ if(!m97Fits(kit,g)){log("The "+kit.name+" does not fit that. Very little fits that.","dim");return false;}
+ const n=g.up||0;if(n>=M97_MAX){log("The "+(g.baseName||g.name)+" is already +"+M97_MAX+". The "+kit.name+" has reached structural capacity. So has the "+(g.baseName||g.name)+".","dim");return false;}
+ const st=m97Stat(kit,g),amt=kit.upgradeKit.amt||1;g[st]=(g[st]||0)+amt;g.up=n+1;if(!g.baseName)g.baseName=g.name;g.name=g.baseName+" +"+g.up;
+ removeEntry(e,1);
+ const L=["You apply the "+kit.name+" to the "+g.baseName+" with the confidence of a man who skipped the instructions. +"+amt+" "+st.toUpperCase()+". It is now the "+g.name+".",
+  "The "+g.baseName+" is upgraded: +"+amt+" "+st.toUpperCase()+". It is now the "+g.name+". It has never been more itself.",
+  "+"+amt+" "+st.toUpperCase()+". The "+g.name+" is a better tool than it was this morning. So, for the record, is he."];
+ log("UPGRADED: "+g.name+"!","gold");log(L[(g.up-1)%L.length],"gold");if(g.up>=M97_MAX)log("That is as far as it goes. Any more and it becomes a different, worse object.","dim");
+ mugEv("upgrade");if(typeof ovInv!=="undefined"&&ovInv)buildInv();syncUI();endTurn();return true;}
 /* ===== Sticky Note / YallTube / AttrBoost helpers ===== */
 function identifySingleItem(e){
  const target=game.inv.find(en=>en!==e&&((["weapon","armor","charm"].includes(en.it.kind)&&!en.it.idd)||(en.it.kind==="consumable"&&!consKnown(en.it))));
