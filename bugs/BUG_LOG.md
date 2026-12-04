@@ -49,6 +49,7 @@
 | BUG-038 | Continued run: gear keeps the picture it was saved with and loses its atlas art | `js/game.js` | resolved | 2026-12-01 |
 | BUG-039 | Companion fetch item lies on the floor before the companion asks for it | `js/game.js` | resolved | 2026-12-01 |
 | BUG-040 | Companion wears unidentified or cursed gear, and a cursed piece can never come off | `js/game.js` | resolved | 2026-12-02 |
+| BUG-041 | A trap death is recorded twice (second time as thirst) | `js/game.js` | open | 2026-12-04 |
 
 ---
 
@@ -152,6 +153,18 @@
 ---
 
 
+
+### BUG-041 — A trap death is recorded twice (second time as thirst)
+
+- **File:** `js/game.js`
+- **Status:** open
+- **Logged:** 2026-12-04
+
+**Description:** When Dad steps on a trap that takes his last HP, springTrap() calls die(...,"trap"), then tryMove continues into endTurn(), where survivalTick() sees hp<=0 and calls die() again with kind "thirst" (or "hunger"). Result: two Graveyard entries for one run, the end screen headline says he declined to drink water, and every die-time mug check runs twice. Found while verifying MOB-116 S09 (2026-12-04, nightly run 2). Mugs now count only the first death per run (js/mugs.js); the double die() itself is not fixed.
+
+**Repro steps:** Floor 1, hp 1, kneeChance 0: step onto a known Scattered Building Bricks trap (dmg 4). The Graveyard gains 2 entries; deathReport[0] is the thirst headline.
+
+---
 ## Resolved Bugs
 
 ### BUG-034 — Weapon level requirements never applied (mkGear does not copy reqLevel)
