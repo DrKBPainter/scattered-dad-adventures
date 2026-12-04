@@ -137,3 +137,67 @@ Crocs (Sport Mode Engaged)  [feet]
 Emergency Rain Poncho (From the Glovebox)  [torso]
   +1 def, +1 per   Resists: Soaked
   +1 DEF, +1 PER. Folded since the 2018 game that got rained out. Smells of the glovebox. Deploys with a defiant crinkle.
+
+Bucket Hat, Bought for Fishing, Never Fished  [head]
+  +1 def
+  +1 DEF. Bought for a fishing trip that was discussed at length. The lure is still hooked in the band. It has caught nothing, including fish.
+
+Headlamp, Strap Too Tight  [head]
+  +1 def, +1 per
+  +1 DEF, +1 PER. Lights whatever he looks at, including the face of anyone he is talking to. The strap was adjusted once, in 2011, to its tightest setting.
+
+Bike Helmet from the Garage Rafters  [head]
+  +3 def
+  +3 DEF. Retrieved from the rafters, where it lived above the canoe. Still certified. The certification expired in a previous decade. The protection did not get the memo.
+
+Golf Polo, Tucked Aggressively  [torso]
+  +2 def
+  +2 DEF. Tucked with the force of a man who has been told he looks nice. The belt is doing structural work.
+
+Hunting Vest of Many Pockets  [torso]
+  +4 def
+  +4 DEF. Twenty-two pockets. Contains everything. Locates nothing. Somewhere in here are his keys, his reading glasses and a receipt from 2014 he swears he needs.
+
+Matching Wrist Sweatbands  [arms]
+  +1 def
+  +1 DEF. Purchased for tennis. Worn for yard work. They have absorbed more sweat than any towel in the house, and they have never once been washed on purpose.
+
+Mismatched Oven Mitts  [arms]
+  +2 def
+  +2 DEF. One is a lobster. One is a cactus. Neither came from the same set, and neither has ever lost an argument with a casserole dish.
+
+Fitness Tracker That Judges Your Steps  [arms]
+  +1 per
+  +1 PER. It counts every step and approves of none of them. It buzzes at him every hour. He has started buzzing back.
+
+Welding Gloves, Elbow-Length  [arms]
+  +3 def
+  +3 DEF. Rated for molten metal. Used mostly to pick up the hot dish. He has never welded. He knows a guy who has.
+
+The Pitmaster's Sleeves, Heat-Rated to 900  [arms]
+  +4 def, +1 atk
+  +4 DEF, +1 ATK. Rated to 900 degrees. The smoker has never gone above 225. He wears them anyway, because the brisket deserves respect, and so does he.
+
+Swim Trunks Worn as Shorts  [legs]
+  
+  No DEF. The mesh lining is doing its best. He has worn them to the pool, the hardware store, a funeral and a parent-teacher conference. Only the pool objected.
+
+Zip-Off Hiking Pants  [legs]
+  +3 def
+  +3 DEF. Pants. Shorts. Pants again. The zippers have opinions about which. He has hiked in them twice and explained the zippers to strangers forty times.
+
+Bib Snow Pants, Unflattering  [legs]
+  +3 def
+  +3 DEF. Insulated to a rating meant for mountains. Worn to shovel a driveway of ninety feet. The straps hold up the pants and, somehow, his spirits.
+
+Lawn-Mowing Sneakers, Blinding White  [feet]
+  +2 def
+  +2 DEF. Factory white above the sole. Grass green below it. Pilots have reported the glare. He has reported nothing, because he is mowing.
+
+Thigh-High Fishing Waders  [feet]
+  +3 def
+  +3 DEF. Waterproof to the thigh. There is a small leak at the knee, which means they are, technically, bucket-proof. He has never been fishing in them. He has been in the creek.
+
+The Golden Orthopedic Insoles  [feet]
+  +2 def
+  +2 DEF. While worn, the back does not go out when he bends down, and the knees crack in silence. The podiatrist called them life-changing. For once, the podiatrist undersold it.

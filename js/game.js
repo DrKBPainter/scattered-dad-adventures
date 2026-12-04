@@ -134,7 +134,7 @@ function gearTags(tpl,kind){const t=new Set();if(!tpl)return t;const L=(typeof G
  if(tpl.powered)t.add("powered");if(kind==="weapon"){t.add("workgear");t.add("grip");}else if(kind==="armor"||kind==="charm")t.add("worn");
  if(typeof GEAR_GRIP_IDS!=="undefined"&&GEAR_GRIP_IDS.includes(tpl.id))t.add("grip");return t;}
 function affixFits(a,tags){const need=a.fit||(a.req?[a.req]:null);return !need||need.some(x=>tags.has(x));}
-function mkGear(tpl,kind,rng,clean){rng=rng||Math.random;const g={uid:uid(),kind,id:tpl.id,name:tpl.name,desc:tpl.desc,affixes:[]};for(const k of["atk","def","per","wis","cap","slot","wear","reach","throw","sprite","kneeRelief","critPct","blindOnHit","breakOnRemove"])if(tpl[k]!==undefined)g[k]=tpl[k];if(!clean){const n=rng()<0.45?1:(rng()<0.6?2:0);const _tg=gearTags(tpl,kind);const pool=AFFIXES.filter(a=>affixFits(a,_tg));for(let i=0;i<n&&pool.length;i++)g.affixes.push(pool.splice(Math.floor(rng()*pool.length),1)[0]);
+function mkGear(tpl,kind,rng,clean){rng=rng||Math.random;const g={uid:uid(),kind,id:tpl.id,name:tpl.name,desc:tpl.desc,affixes:[]};for(const k of["atk","def","per","wis","cap","slot","wear","reach","throw","sprite","kneeRelief","backRelief","critPct","blindOnHit","breakOnRemove"])if(tpl[k]!==undefined)g[k]=tpl[k];if(!clean){const n=rng()<0.45?1:(rng()<0.6?2:0);const _tg=gearTags(tpl,kind);const pool=AFFIXES.filter(a=>affixFits(a,_tg));for(let i=0;i<n&&pool.length;i++)g.affixes.push(pool.splice(Math.floor(rng()*pool.length),1)[0]);
   // Armor is cursed 25% less often: each rolled Learning-Experience (hinder) affix on armor has a 25% chance to be dropped.
   if(kind==="armor"&&g.affixes.length)g.affixes=g.affixes.filter(a=>a.type!=="hinder"||rng()>=0.25);}g.rarity=tpl.baseRarity||rarityFromAffixes(g.affixes);g.idd=!!clean;return g;}
 function mkConsumable(id){return Object.assign({kind:"consumable"},CONSUMABLES.find(x=>x.id===id));}
@@ -799,6 +799,8 @@ function badStatusCount(){if(!game||!game.statuses)return 0;let n=0;for(const id
 function napBlocked(){if(hasStatus("backlock")){log("Your back has locked up. You cannot move. You wait for it to pass, as you always do.","dim");endTurn();return true;}if(hasStatus("nap")){log("You are one with the recliner. Cannot act.","dim");endTurn();return true;}if(hasStatus("coma")&&Math.random()<0.5){log("Free samples cloud your mind. Turn lost.","dim");endTurn();return true;}if(dtDadBlocked())return true;/* MOB-69 */return false;}
 /* ===== inherent Dad-body pain: knee (on movement) + back (on bending to pick up) ===== */
 function hasKneeRelief(){return eqList().some(g=>g&&g.kneeRelief);}
+/* MOB-115: The Golden Orthopedic Insoles (backRelief): the back never goes out on a pickup and the knee-crack Dad Noise is silent. Both dice are still rolled, so seeded/Daily runs keep the same random sequence. */
+function hasBackRelief(){return eqList().some(g=>g&&g.backRelief);}
 // Pain odds grow PER FLOOR ONLY. Deeper into the suburbs, the body deteriorates further.
 // No per-step escalation, no reset on each twinge — the floor sets the toll. Meds (line ~162) can still buy relief for the current floor.
 function painChanceForFloor(depth){return Math.min(0.95,0.05+0.012*((depth||1)-1));}
@@ -806,11 +808,11 @@ function updatePainChances(){const c=painChanceForFloor(game.depth);game.kneeCha
 var KNEE_BUCKLE_GAP=20;
 function kneePainTick(){
  if(hasKneeRelief())return; // Knee Sleeves spare the knees their cracks and their toll
- if(Math.random()<0.10){log("*knee crack* (Dad Noise)","dim");if(typeof sfxKneeCrack==="function")sfxKneeCrack();}
+ if(Math.random()<0.10&&!hasBackRelief()){log("*knee crack* (Dad Noise)","dim");if(typeof sfxKneeCrack==="function")sfxKneeCrack();}
  // MOB-33: at most one buckle per KNEE_BUCKLE_GAP turns unless The Knee status is active. The roll is always made so seeded/Daily floors keep the same random sequence; _kneeLast is not saved (Continue resets it).
  if(Math.random()<(game.kneeChance||0.05)&&(hasStatus("knee")||!(game._kneeLast>=0)||game.turn-game._kneeLast>=KNEE_BUCKLE_GAP)){game._kneeLast=game.turn;game.hp=Math.max(0,game.hp-1);log("The knee buckles. -1 HP. It comes when it comes.","red");if(game.hp<=0){die("a knee that finally filed for early retirement, mid-step, on a floor that did nothing to deserve the blame","knee");return;}}}
 function backPainTick(){
- if(Math.random()<(game.backChance||0.05)){game.hp=Math.max(0,game.hp-1);log("Your back goes out as you straighten up. -1 HP. Of course it's now.","red");if(game.hp<=0){die("a back that gave out while bending down to pick up something that, in hindsight, was not worth it","back");return;}
+ if(Math.random()<(game.backChance||0.05)&&!hasBackRelief()){game.hp=Math.max(0,game.hp-1);log("Your back goes out as you straighten up. -1 HP. Of course it's now.","red");if(game.hp<=0){die("a back that gave out while bending down to pick up something that, in hindsight, was not worth it","back");return;}
   if(Math.random()<0.10){applyStatus("backlock",3);log("It SEIZES. You are paralyzed for 3 turns. You do not call for help. A man does not.","red");}}}
 function waitTurn(){if(mode!==State.PLAY||pendingConfirm)return;if(game.statuses.zap){dtDadBlocked();return;}/* MOB-69 */log("You wait. The dread accumulates.","dim");endTurn();}
 // Pick up a specific loot-array entry by index. Split out of tryMove so a tile piled with
