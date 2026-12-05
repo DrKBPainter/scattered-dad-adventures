@@ -987,6 +987,9 @@ const STATUSES={
  bleed:{icon:"BLEED",name:"Paper Cut, Spiritually",bad:true,desc:"Bleeding: 1 damage a turn per cut for 5 turns; up to 3 cuts. Any healing item stops it."},
  doubt:{icon:"DOUBT",name:"Per My Previous Email",bad:true,desc:"Psychic: each turn there is a 25% chance you spend it second-guessing yourself. Higher Wisdom shortens it. Using a Dadism clears it."},
  /* MOB-109 (2026-11-30): look only, no stat change; given by a failed-craft blow-up (and the MOB-90 third-dud blast) for 10 turns */
+ /* MOB-119 (2026-12-05): boss statuses (the Referee's Yellow Card, the Neighborhood Watch Captain's binder) */
+ cautioned:{icon:"CAUTN",name:"Cautioned",bad:true,desc:"Yellow card. Your attacks deal half damage. A second card from the same Referee is red."},
+ binder:{icon:"BINDER",name:"In The Binder",bad:true,desc:"You are documented. Every creature on the floor knows where you are and is on its way."},
  ashy:{icon:"ASHY",name:"Covered in Ash",bad:false,desc:"Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking."}
 };
 
