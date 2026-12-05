@@ -74,5 +74,11 @@ Paper Cut, Spiritually  [DEBUFF]
 Per My Previous Email  [DEBUFF]
   Psychic: each turn there is a 25% chance you spend it second-guessing yourself. Higher Wisdom shortens it. Using a Dadism clears it.
 
+Cautioned  [DEBUFF]
+  Yellow card. Your attacks deal half damage. A second card from the same Referee is red.
+
+In The Binder  [DEBUFF]
+  You are documented. Every creature on the floor knows where you are and is on its way.
+
 Covered in Ash  [BUFF]
   Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking.
