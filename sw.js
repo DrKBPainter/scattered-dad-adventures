@@ -6,7 +6,7 @@
    A changed sw.js installs in the background and WAITS; the page shows a
    "New version available" banner and only swaps when the player taps Reload,
    so a run in progress is never switched to new code mid-floor. */
-const BUILD="1.0.0-8738ead62c";
+const BUILD="1.0.0-3adac8da29";
 const CACHE="sda-shell-"+BUILD;
 const ASSETS=[
  "./",

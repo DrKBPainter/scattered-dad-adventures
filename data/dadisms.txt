@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — DADISMS (Book of Dadvice; cast with Patience)
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 Char It
@@ -109,3 +109,7 @@ Count Heads
 Found A Shortcut
   Classes:    Cost: 4 Patience   Type: rootall
   This is not a shortcut. It has never been a shortcut. The announcement of it has confused all nearby enemies for 2 turns while they process the claim.
+
+Ask Your Doctor
+  Classes:    Cost: 2 Patience   Type: buff
+  +2 DEF for 4 turns. He has seen the ad four hundred times. He recites the side effects out loud, in order, at speed. Everything nearby keeps its distance, mostly out of concern. (MOB-127)

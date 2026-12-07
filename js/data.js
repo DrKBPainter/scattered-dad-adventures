@@ -608,17 +608,17 @@ const ALLIES = [
 /* ===== VENDORS (keyed by floor depth; appear every 10 floors) ===== */
 const VENDORS={
   5:{name:"The Neighbor Who Happens to Have That",greet:"\"Oh yeah, I got one of those.\" He has seventeen. He will lend you one.",stock:["seltzer_can","water","gatorade","key","brick","pt_legs","steeltoe","manual","dadism_scroll"]},
- 15:{name:"The Lowe & Behold Returns Desk",greet:"\"Did you keep your receipt?\" Of course you didn't. He'll deal.",stock:["cherry_bomb","water","gatorade","pedialyte","casserole","key","steeltoe","pt_measure","pt_legs","brick","manual","receipt","goopgone","kit_ducttape","kit_fabricspray"]},
+ 15:{name:"The Lowe & Behold Returns Desk",greet:"\"Did you keep your receipt?\" Of course you didn't. He'll deal.",stock:["cherry_bomb","water","gatorade","pedialyte","casserole","key","steeltoe","pt_measure","pt_legs","brick","manual","receipt","goopgone","kit_ducttape","kit_fabricspray","vitality_caps"]},
  25:{name:"The Park Concession Stand",greet:"\"We're cash only.\" You have a card. He produces a card reader from 2013. The signal is weak but his resolve is not.",stock:["seltzer_can","bottle_rocket","water","gatorade","casserole","key","pt_grip","pt_patience","manual","dadism_scroll"]},
  30:{name:"The Estate Sale of a Man Who Had Everything",greet:"\"Everything must go.\" The man is not present. The man, it is implied, has moved on to a place with less garage. His charms and his hard-won wisdom remain, priced to clear.",fixed:["water","key"],pick:7,pool:["toothpick","dogtags","signet","earbuds","lucky_coin","fortunecookie","keychain","fishing_lure","name_badge","suspenders","fistbump_band","measure_twice","lift_legs","count_ten","stay_hydrated","warm_up","read_room","firm_handshake","pace_yourself"]},
- 35:{name:"The Vastco Membership Kiosk",greet:"\"Card, please.\" You flash a library card. He respects the hustle.",stock:["cherry_bomb","casserole","gatorade","rehab","key","chestpad","pt_patience","pt_grip","propane","receipt","dadism_scroll","kit_ducttape","kit_fabricspray"]},
+ 35:{name:"The Vastco Membership Kiosk",greet:"\"Card, please.\" You flash a library card. He respects the hustle.",stock:["cherry_bomb","casserole","gatorade","rehab","key","chestpad","pt_patience","pt_grip","propane","receipt","dadism_scroll","kit_ducttape","kit_fabricspray","vitality_caps"]},
  45:{name:"The Soccer Complex Snack Shack",greet:"\"We have orange slices.\" You need ammunition. He has orange slices and a truly extraordinary number of juice pouches.",stock:["seltzer_can","bottle_rocket","water","gatorade","pedialyte","casserole","key","pt_legs","brick","manual","dadism_scroll"]},
  55:{name:"The School Lost and Found",greet:"\"If no one claims it by Friday, it's yours.\" It is Friday. Everything in here was left in 2018. Some of it is useful.",stock:["cherry_bomb","key","brick","pt_measure","steeltoe","casserole","rehab","manual","receipt","dadism_scroll","kit_fabricspray"]},
  60:{name:"The Conference Center Vendor Hall",greet:"\"Free pens.\" There are no free pens. There is, however, a folding table of genuinely useful equipment and a man in a lanyard who has not eaten since the keynote. His stock changes by the hour; nobody knows who restocks it.",fixed:["water","gatorade","key"],pick:8,pool:["casserole","pedialyte","rehab","brick","steeltoe","chestpad","propane","manual","receipt","goopgone","dadism_scroll","pt_grip","pt_legs","pt_measure","pt_patience","lanyard","visor","watchband"]},
- 65:{name:"The Family Restaurant Manager",greet:"\"I can't do that, but I can do this.\" What he can do is unclear but the tray of bread he produces is undeniably real.",stock:["bottle_rocket","water","casserole","gatorade","pedialyte","key","pt_grip","pt_patience","manual","dadism_scroll"]},
+ 65:{name:"The Family Restaurant Manager",greet:"\"I can't do that, but I can do this.\" What he can do is unclear but the tray of bread he produces is undeniably real.",stock:["bottle_rocket","water","casserole","gatorade","pedialyte","key","pt_grip","pt_patience","manual","dadism_scroll","vitality_caps"]},
  75:{name:"The IDKEA As-Is Section",greet:"\"No returns. No assembly instructions. No regrets.\" This last part is a lie.",stock:["cherry_bomb","key","brick","chestpad","steeltoe","pt_measure","pt_legs","propane","rehab","receipt","goopgone","dadism_scroll","kit_ducttape","kit_adapter"]},
- 85:{name:"The Neighborhood Garage Sale",greet:"\"Everything's a quarter.\" The item you need most is labeled $40. He will not negotiate. He has never negotiated. He will negotiate.",stock:["seltzer_can","bottle_rocket","water","gatorade","key","brick","casserole","pt_patience","steeltoe","pt_grip","manual","dadism_scroll"]},
- 95:{name:"The HOA Emergency Dispensary",greet:"\"This is highly irregular.\" He opens a filing cabinet. Everything inside is laminated. Some of it heals. All of it is permitted under Section 22(b).",stock:["cherry_bomb","rehab","casserole","gatorade","pedialyte","chestpad","pt_measure","pt_legs","propane","key","manual","receipt","goopgone","dadism_scroll","kit_ducttape","kit_fabricspray","kit_adapter"]}
+ 85:{name:"The Neighborhood Garage Sale",greet:"\"Everything's a quarter.\" The item you need most is labeled $40. He will not negotiate. He has never negotiated. He will negotiate.",stock:["seltzer_can","bottle_rocket","water","gatorade","key","brick","casserole","pt_patience","steeltoe","pt_grip","manual","dadism_scroll","vitality_caps"]},
+ 95:{name:"The HOA Emergency Dispensary",greet:"\"This is highly irregular.\" He opens a filing cabinet. Everything inside is laminated. Some of it heals. All of it is permitted under Section 22(b).",stock:["cherry_bomb","rehab","casserole","gatorade","pedialyte","chestpad","pt_measure","pt_legs","propane","key","manual","receipt","goopgone","dadism_scroll","kit_ducttape","kit_fabricspray","kit_adapter","vitality_caps"]}
 };
 
 /* ===== CLASSES ===== */
@@ -901,7 +901,9 @@ const CONSUMABLES=[
  {id:"kale_bar",name:"Kale Protein Bar",harm:5,nourish:24,twin:"proteinbar",harmLine:"Chewing it was a workout. The workout won.",desc:"-5 HP. Green wrapper. Green bar. Green outlook on life, reluctantly.",sprite:SPR_H_KALEBAR},
  {id:"ricecake_bar",name:"Rice Cake Granola Bar",harm:3,nourish:18,twin:"granola",harmLine:"It had the texture of packing material and the flavor of the box it came in.",desc:"-3 HP. Beige. Crunchy. Technically food.",sprite:SPR_H_RICECAKEBAR},
  {id:"zero_sports",name:"Zero-Sugar Sports Drink",harm:3,hydrate:40,twin:"sportsdrink",harmLine:"Zero sugar. Zero color. Zero reasons to have done that.",desc:"-3 HP. Clear where it should be neon. Hydrating, resentfully.",sprite:SPR_H_ZEROSPORTS},
- {id:"na_beer",name:"Non-Alcoholic Light Beer",harm:3,hydrate:10,twin:"lightbeer",harmLine:"All of the regret. None of the reasons.",desc:"-3 HP. Feeds no Thirst. Satisfies no one.",sprite:SPR_H_NABEER}
+ {id:"na_beer",name:"Non-Alcoholic Light Beer",harm:3,hydrate:10,twin:"lightbeer",harmLine:"All of the regret. None of the reasons.",desc:"-3 HP. Feeds no Thirst. Satisfies no one.",sprite:SPR_H_NABEER},
+ // -- MOB-127 (2026-12-07): supplement-ad parody. Vendor only (vendorOnly keeps it out of the loot pool, so seeded floors are unchanged); priced at a suspicious discount (shopPrice).
+ {id:"vitality_caps",name:"Gas Station Vitality Capsules (Proprietary Blend)",vitality:true,vendorOnly:true,suspiciousPrice:true,shopLine:"The price was suspiciously low. That should have been the first clue. It was not the first clue he noticed.",desc:"Proprietary Blend. Clinically tested on at least one guy named Steve. Results may vary. Results may not occur. Side effects may include.",sprite:SPR_Q_VITALITY}
 ];
 
 /* ===== KEYS ===== */
@@ -990,6 +992,10 @@ const STATUSES={
  /* MOB-119 (2026-12-05): boss statuses (the Referee's Yellow Card, the Neighborhood Watch Captain's binder) */
  cautioned:{icon:"CAUTN",name:"Cautioned",bad:true,desc:"Yellow card. Your attacks deal half damage. A second card from the same Referee is red."},
  binder:{icon:"BINDER",name:"In The Binder",bad:true,desc:"You are documented. Every creature on the floor knows where you are and is on its way."},
+ /* MOB-127 (2026-12-07): Gas Station Vitality Capsules and the over-40 Spam Folder */
+ vigor:{icon:"VIGOR",name:"Proprietary Vigor",bad:false,desc:"+2 STR (+2 ATK, throws a little farther). He feels twenty-five. His knees have not been informed. When it wears off: The Crash."},
+ crash:{icon:"CRASH",name:"The Crash",bad:true,desc:"-2 ATK and -1 DEF. The proprietary blend has left the building. It took his motivation with it."},
+ spam:{icon:"SPAM",name:"Spam Folder",bad:true,desc:"Something has landed in his Spam Folder. It opens the next quiet moment. Dismissing it costs a turn."},
  ashy:{icon:"ASHY",name:"Covered in Ash",bad:false,desc:"Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking."}
 };
 
@@ -1056,7 +1062,8 @@ const DADISMS=[
  {id:"dad_joke_power",name:"Dad Joke (Deployed)",learnable:true,classes:[],cost:4,kind:"aoe",power:5,desc:"He tells it. The whole floor hears it. The groan travels 3 tiles and deals 5 damage to all nearby enemies. The joke was poor. The damage is real."},
  {id:"its_fine",name:"It's Fine",learnable:true,classes:[],cost:2,kind:"buff",status:"regen",turns:5,desc:"Everything is fine. He is regenerating HP. This is fine. It is all fine. The situation is fine and he is fine."},
  {id:"count_heads",name:"Count Heads",learnable:true,classes:[],cost:3,kind:"scan",desc:"He counts. Then counts again. Then counts the exits, the threats, and the ceiling tiles. Everything on this floor: revealed."},
- {id:"found_shortcut",name:"Found A Shortcut",learnable:true,classes:[],cost:4,kind:"rootall",turns:2,desc:"This is not a shortcut. It has never been a shortcut. The announcement of it has confused all nearby enemies for 2 turns while they process the claim."}
+ {id:"found_shortcut",name:"Found A Shortcut",learnable:true,classes:[],cost:4,kind:"rootall",turns:2,desc:"This is not a shortcut. It has never been a shortcut. The announcement of it has confused all nearby enemies for 2 turns while they process the claim."},
+ {id:"ask_your_doctor",name:"Ask Your Doctor",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF for 4 turns. He has seen the ad four hundred times. He recites the side effects out loud, in order, at speed. Everything nearby keeps its distance, mostly out of concern. (MOB-127)"}
 
 ];
 
@@ -1251,9 +1258,9 @@ const FLOORBLURBS={
  36:"The food section. The rotisserie chicken. Also the giant muffins. These were not on the list.",
  37:"Electronics. Dad does not need electronics. Dad is now standing in front of a 75-inch television.",
  38:"Clothing. Dad's fleece is fine. Dad now has two new fleeces.",
- 39:"The checkout line. Six lanes, fourteen carts each. Self-checkout is fifteen items. Dad has thirty-one.",
+ 39:"The checkout line. Six lanes, fourteen carts each. Self-checkout is fifteen items. Dad has thirty-one. The impulse rack holds Vitality Capsules in a blister pack. They are, the rack insists, proprietary.",
  40:"She controls the desk, the returns, and the renewals. The Membership Desk Guardian controls Dad.",
- 41:"The soccer complex. Twenty-four fields. The bracket is in font size 8. The QR code is in the group chat.",
+ 41:"The soccer complex. Twenty-four fields. The bracket is in font size 8. The QR code is in the group chat. A banner by the snack stand reads OVER 40? IT'S PROBABLY YOUR T. Dad walks past it faster than he has walked all day.",
  42:"Dad was told his son is on Field 7B. Fields 1 through 6 are visible. Field 7 is conceptual.",
  43:"The snack stand is a beacon. The prices are audacious. Dad buys everything.",
  44:"The team is here. Dad's son needs his shin guards. The shin guards are in the car. The car is now far away.",
@@ -1537,6 +1544,22 @@ var CREATURE_FRAMES={unread_text:SPR_CF_UNREAD_TEXT, selfcheckout_sentinel:SPR_C
 /* MOB-110 (KBP approved 2026-12-01, with his 24 changes and G21): the 101 Mugs of Pride (40 bronze, 30 silver, 21 gold, 10 platinum).
    n = mug number, t = tier, name, how = how it is earned (shown on the shelf), line = the line on the mug.
    Earn checks live in js/mugs.js (mugNote); run 2a wires the bronze mugs, later runs the silver, gold and platinum. */
+/* MOB-127 (2026-12-07): supplement-ad parody. Side effects of the Vitality Capsules; the over-40 Spam Folder (from floor 41, a level-up may
+   land an ad in it: M127_SPAM_CHANCE; 1 card in M127_KID_EVERY is a text from his kid instead). Text stays PG-13. */
+var M127_SPAM_CHANCE=1/3,M127_KID_EVERY=4;
+var M127_SIDEFX=[
+ {id:"soaked",t:6,line:"Excessive sweating. He is now Soaked. From the inside."},
+ {id:"jitters",t:8,line:"A racing heart and a sudden urge to reorganize the garage."},
+ {id:"saltdry",t:5,line:"Dry mouth. Extremely dry mouth. Desert mouth."},
+ {id:"hangover",t:6,line:"Headache, fogginess and the distinct feeling of having been sold something."}];
+var M127_SPAM=[
+ {from:"VIGOR-MAX 9000",subj:"RE: RE: RE: your vitality",body:"Dear Valued Man, our records show you have recently leveled up. Our records also show you are over 40. Our records are concerned."},
+ {from:"Dr. Max Vigor (Not That Kind of Doctor)",subj:"A personal message (sent to four million people)",body:"Feeling tired? Grumpy? Over 40? It's probably your T. It could also be the stairs. Buy the capsules either way."},
+ {from:"Proprietary Blend Customer Care",subj:"Your FREE trial has shipped!",body:"You did not order a free trial. That has never stopped us. Your first box ships Tuesday. Your second box also ships Tuesday."},
+ {from:"Deals for Men of a Certain Age",subj:"Remember when you could sleep on a floor?",body:"Your back remembers. Ask about our capsules. Ask about our pillows. Ask about our capsule-shaped pillows."},
+ {from:"noreply@vigor-after-40.biz",subj:"Real Dads. Real Results.*",body:"*Results not typical. Dads not real. Side effects may include confidence, overconfidence, and buying a boat."},
+ {from:"Gas Station Wellness Rewards",subj:"You have 3,000 unclaimed Vigor Points",body:"Redeem them for one capsule, one hot dog from the roller, or the feeling of having been noticed."}];
+var M127_KID=["dad your already strong. love you.","dad mom says your doing great. also where is the remote","dad i told my whole class you can lift a car. dont prove me wrong. love you","you dont need pills dad. you have us. and snacks"];
 var MUGS=[
  {n:"B01",t:"bronze",name:"First Floor Down",how:"finish floor 1",line:"One floor. Ninety-nine to go. He has already told three people."},
  {n:"B02",t:"bronze",name:"Tapped Out",how:"your first death, any cause",line:"He let it win. He will tell you he let it win."},

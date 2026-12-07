@@ -221,7 +221,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "SPR_A_BIBSNOW":[165,396,32,32],
   "SPR_A_MOWSNEAKERS":[198,396,32,32],
   "SPR_A_WADERS":[231,396,32,32],
-  "SPR_A_GOLDINSOLES":[264,396,32,32]}},
+  "SPR_A_GOLDINSOLES":[264,396,32,32],
+  "SPR_Q_VITALITY":[297,396,32,32]}},
  {src:"assets/sprites/heroes.png",group:"heroes",sprites:{
   "SPR_DAD":[0,0,32,32],
   "SPR_DAD_GRILL":[33,0,32,32],

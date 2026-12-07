@@ -80,5 +80,14 @@ Cautioned  [DEBUFF]
 In The Binder  [DEBUFF]
   You are documented. Every creature on the floor knows where you are and is on its way.
 
+Proprietary Vigor  [BUFF]
+  +2 STR (+2 ATK, throws a little farther). He feels twenty-five. His knees have not been informed. When it wears off: The Crash.
+
+The Crash  [DEBUFF]
+  -2 ATK and -1 DEF. The proprietary blend has left the building. It took his motivation with it.
+
+Spam Folder  [DEBUFF]
+  Something has landed in his Spam Folder. It opens the next quiet moment. Dismissing it costs a turn.
+
 Covered in Ash  [BUFF]
   Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking.

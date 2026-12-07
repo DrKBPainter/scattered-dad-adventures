@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — PER-FLOOR NARRATIVE BLURBS (shown on descend)
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 Floor 1
@@ -117,13 +117,13 @@ Floor 38
   Clothing. Dad's fleece is fine. Dad now has two new fleeces.
 
 Floor 39
-  The checkout line. Six lanes, fourteen carts each. Self-checkout is fifteen items. Dad has thirty-one.
+  The checkout line. Six lanes, fourteen carts each. Self-checkout is fifteen items. Dad has thirty-one. The impulse rack holds Vitality Capsules in a blister pack. They are, the rack insists, proprietary.
 
 Floor 40
   She controls the desk, the returns, and the renewals. The Membership Desk Guardian controls Dad.
 
 Floor 41
-  The soccer complex. Twenty-four fields. The bracket is in font size 8. The QR code is in the group chat.
+  The soccer complex. Twenty-four fields. The bracket is in font size 8. The QR code is in the group chat. A banner by the snack stand reads OVER 40? IT'S PROBABLY YOUR T. Dad walks past it faster than he has walked all day.
 
 Floor 42
   Dad was told his son is on Field 7B. Fields 1 through 6 are visible. Field 7 is conceptual.
