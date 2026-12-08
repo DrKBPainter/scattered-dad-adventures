@@ -19,82 +19,82 @@ const DEFEAT_FLAVOR = [
 
 const CREATURES = [
   {
-    id:"morning_obligation", defeatMsg:"He acknowledges its defeat. Tomorrow it will return. This has been understood by both parties for decades.", name:"Morning Obligation", biome:"The House",
+    id:"morning_obligation", rarity:"common", defeatMsg:"He acknowledges its defeat. Tomorrow it will return. This has been understood by both parties for decades.", name:"Morning Obligation", biome:"The House",
     hp:8, atk:2, def:0, xp:4, gold:1, speed:1,
     sprite:SPR_C_MORNING_OBLIGATION,
     flavor:"Slow. Persistent. It does not chase you so much as it is simply always there. Cannot be reasoned with before coffee."
   },
   {
-    id:"unread_text", defeatMsg:"Thirty-seven messages go unanswered. He feels nothing but relief.", name:"The Unread Text", biome:"The House",
+    id:"unread_text", rarity:"common", defeatMsg:"Thirty-seven messages go unanswered. He feels nothing but relief.", name:"The Unread Text", biome:"The House",
     hp:4, atk:3, def:0, xp:3, gold:0, speed:1, pack:true,
     sprite:SPR_C_UNREAD_TEXT,
     flavor:"Spawns in groups. Multiplies if ignored. Each one insists it is 'just a quick question.' None of them are."
   },
   {
-    id:"rogue_roomba", defeatMsg:"It will charge itself. It will be back. He cannot prevent this. He has made peace with it.", name:"Rogue Robo-Vac", biome:"The House",
+    id:"rogue_roomba", rarity:"uncommon", defeatMsg:"It will charge itself. It will be back. He cannot prevent this. He has made peace with it.", name:"Rogue Robo-Vac", biome:"The House",
     hp:10, atk:3, def:1, xp:6, gold:2, speed:1,
     sprite:SPR_C_ROGUE_ROOMBA,
     flavor:"Charts a path known only to itself. Has eaten a sock, a phone charger, and the family's sense of security. Bumps your ankles at 3 AM."
   },
   {
-    id:"shopping_cart", defeatMsg:"He guides it back to the corral with the quiet dignity of a man who has always returned his carts.", name:"Shopping Cart Ambush", biome:"Lowe & Behold",
+    id:"shopping_cart", rarity:"common", defeatMsg:"He guides it back to the corral with the quiet dignity of a man who has always returned his carts.", name:"Shopping Cart Ambush", biome:"Lowe & Behold",
     hp:14, atk:4, def:1, xp:8, gold:3, speed:1,
     sprite:SPR_C_SHOPPING_CART,
     flavor:"One wheel possessed. Veers left under all circumstances. Always contains one item nobody placed there."
   },
   {
-    id:"weekend_warrior", defeatMsg:"The project remains unfinished. This is, he realizes, also true of his own project. He does not dwell on this.", name:"Weekend Warrior", biome:"Lowe & Behold",
+    id:"weekend_warrior", rarity:"common", defeatMsg:"The project remains unfinished. This is, he realizes, also true of his own project. He does not dwell on this.", name:"Weekend Warrior", biome:"Lowe & Behold",
     hp:16, atk:5, def:2, xp:10, gold:4, speed:1,
     sprite:SPR_C_WEEKEND_WARRIOR,
     flavor:"Owns every tool. Has used three. Will explain the project to you whether or not you ask. Lumbar Injury III imminent."
   },
   {
-    id:"warranty_wraith", defeatMsg:"He did not need the warranty. He has never needed the warranty. The warranty is never needed until it is.", name:"Extended Warranty Wraith", biome:"Vastco",
+    id:"warranty_wraith", rarity:"common", defeatMsg:"He did not need the warranty. He has never needed the warranty. The warranty is never needed until it is.", name:"Extended Warranty Wraith", biome:"Vastco",
     hp:20, atk:6, def:2, xp:14, gold:6, speed:1,
     sprite:SPR_C_WARRANTY_WRAITH,
     flavor:"Materializes at checkout. Asks if you would like to protect your purchase. There is no correct answer. There has never been a correct answer."
   },
   {
-    id:"sale_sign_golem", defeatMsg:"He calculates the savings. He does not need what he saved on. He feels good about this anyway.", name:"Sale Sign Golem", biome:"Vastco",
+    id:"sale_sign_golem", rarity:"uncommon", defeatMsg:"He calculates the savings. He does not need what he saved on. He feels good about this anyway.", name:"Sale Sign Golem", biome:"Vastco",
     hp:26, atk:7, def:4, xp:18, gold:8, speed:1,
     sprite:SPR_C_SALE_SIGN_GOLEM,
     flavor:"Constructed entirely of percentages. Each sign contradicts the one beside it. The real price is a closely guarded secret."
   },
   /* --- N1: The House additions --- */
   {
-    id:"laundry_pile", defeatMsg:"He moves it to a different chair. This counts.", name:"The Laundry Pile", biome:"The House",
+    id:"laundry_pile", rarity:"common", defeatMsg:"He moves it to a different chair. This counts.", name:"The Laundry Pile", biome:"The House",
     hp:12, atk:3, def:1, xp:7, gold:1, speed:1,
     sprite:SPR_C_LAUNDRY_PILE,
     flavor:"Has been on the chair since before the current presidency. It knows every secret the family has whispered near it. It is waiting for the right moment."
   },
   {
-    id:"permission_slip", defeatMsg:"He signs it, dates it wrong, and submits it with confidence. Close enough is a form of victory.", name:"The Permission Slip", biome:"The House",
+    id:"permission_slip", rarity:"uncommon", defeatMsg:"He signs it, dates it wrong, and submits it with confidence. Close enough is a form of victory.", name:"The Permission Slip", biome:"The House",
     hp:6, atk:4, def:0, xp:5, gold:0, speed:2, pack:true,
     sprite:SPR_C_PERMISSION_SLIP,
     flavor:"Due last Tuesday. Technically still valid. The consequences of not returning it remain implied but severe. It has found you."
   },
   {
-    id:"thermostat_phantom", defeatMsg:"He sets it to 68. It will be 74 by morning. He will not find out until morning.", name:"The Thermostat Phantom", biome:"The House",
-    hp:14, atk:4, def:2, xp:9, gold:2, speed:1,
+    id:"thermostat_phantom", rarity:"rare", defeatMsg:"He sets it to 68. It will be 74 by morning. He will not find out until morning.", name:"The Thermostat Phantom", biome:"The House",
+    hp:14, atk:4, def:2, xp:14, gold:3, speed:1,
     sprite:SPR_C_THERMOSTAT_PHANTOM,
     flavor:"Nobody touched it. Nobody ever touches it. Yet the temperature is always wrong. The Phantom is always right. You are always wrong."
   },
   {
-    id:"mystery_leftovers", defeatMsg:"He does not open it. This is the correct decision. He will never know what it was. This is also correct.", name:"The Mystery Leftovers", biome:"The House",
-    hp:18, atk:5, def:1, xp:12, gold:3, speed:1,
+    id:"mystery_leftovers", rarity:"veryrare", defeatMsg:"He does not open it. This is the correct decision. He will never know what it was. This is also correct.", name:"The Mystery Leftovers", biome:"The House",
+    hp:18, atk:5, def:1, xp:24, gold:6, speed:1,
     sprite:SPR_C_MYSTERY_LEFTOVERS,
     flavor:"Sealed in a container dated November. Which November is unclear. Do not open it. Do not make eye contact. Whatever is inside has been evolving."
   },
   /* --- Baby Chaos additions (The House) --- */
   {
-    id:"overflowing_diaper", defeatMsg:"Vanquished. He has won, but at a cost that cannot be articulated to anyone who wasn't there.", name:"The Overflowing Diaper of Stench",
+    id:"overflowing_diaper", rarity:"rare", defeatMsg:"Vanquished. He has won, but at a cost that cannot be articulated to anyone who wasn't there.", name:"The Overflowing Diaper of Stench",
     biome:"The House",
-    hp:10, atk:4, def:0, xp:6, gold:1, speed:1,
+    hp:10, atk:4, def:0, xp:9, gold:2, speed:1,
     sprite:SPR_C_OVERFLOWING_DIAPER,
     flavor:"The ancient enemy. Biological warfare at its purest. The smell precedes it by two rooms and lingers for three. It has never been changed. It cannot be changed. It will not be changed. It approaches with the unhurried confidence of an entity that knows its own power."
   },
   {
-    id:"unknown_substance", defeatMsg:"He declares it chocolate. This resolves nothing. He feels better.", name:"The Unknown Brown Substance",
+    id:"unknown_substance", rarity:"uncommon", defeatMsg:"He declares it chocolate. This resolves nothing. He feels better.", name:"The Unknown Brown Substance",
     biome:"The House",
     hp:6, atk:3, def:2, xp:5, gold:0, speed:1,
     sprite:SPR_C_UNKNOWN_SUBSTANCE,
@@ -108,75 +108,75 @@ const CREATURES = [
   },
   /* --- N2: Lowe & Behold additions --- */
   {
-    id:"selfcheckout_sentinel", defeatMsg:"Unexpected item in victory area. He presses continue. He is approved.", name:"Self-Checkout Sentinel", biome:"Lowe & Behold",
+    id:"selfcheckout_sentinel", rarity:"uncommon", defeatMsg:"Unexpected item in victory area. He presses continue. He is approved.", name:"Self-Checkout Sentinel", biome:"Lowe & Behold",
     hp:13, atk:4, def:2, xp:9, gold:3, speed:1,
     sprite:SPR_C_SELFCHECKOUT,
     flavor:"Four open lanes. All closed. This one is open, and it has chosen you. 'Unexpected item in bagging area.' There is no item. There has never been an item. It is waiting for an associate who will never come."
   },
   {
-    id:"unfindable_associate", defeatMsg:"Found at last. They did not make eye contact. This was mutual and correct.", name:"The Unfindable Associate", biome:"Lowe & Behold",
+    id:"unfindable_associate", rarity:"uncommon", defeatMsg:"Found at last. They did not make eye contact. This was mutual and correct.", name:"The Unfindable Associate", biome:"Lowe & Behold",
     hp:11, atk:5, def:1, xp:9, gold:2, speed:1,
     sprite:SPR_C_UNFINDABLE_ASSOCIATE,
     flavor:"Always two aisles over. Always helping someone else. The moment you stop looking, it materializes behind you to ask if you're finding everything okay. You were not. You are not. You never will be."
   },
   {
-    id:"paint_swatch_swarm", defeatMsg:"He sweeps them into the waste bin. His spouse will choose Accessible Beige. This was always going to happen.", name:"Paint Swatch Swarm", biome:"Lowe & Behold",
+    id:"paint_swatch_swarm", rarity:"common", defeatMsg:"He sweeps them into the waste bin. His spouse will choose Accessible Beige. This was always going to happen.", name:"Paint Swatch Swarm", biome:"Lowe & Behold",
     hp:6, atk:3, def:0, xp:5, gold:1, speed:1, pack:true,
     sprite:SPR_C_PAINT_SWATCHES,
     flavor:"Two hundred shades of off-white, each with a name like 'Accessible Beige' and 'Agreeable Gray.' They drift. They multiply. Your spouse will reject all of them and choose the first one you suggested."
   },
   {
-    id:"aisle12_forklift", defeatMsg:"The pallet remains. He does not take the display item. He is not that kind of man. He nearly is.", name:"Aisle 12 Forklift", biome:"Lowe & Behold",
+    id:"aisle12_forklift", rarity:"uncommon", defeatMsg:"The pallet remains. He does not take the display item. He is not that kind of man. He nearly is.", name:"Aisle 12 Forklift", biome:"Lowe & Behold",
     hp:18, atk:5, def:3, xp:12, gold:5, speed:1,
     sprite:SPR_C_FORKLIFT,
     flavor:"Beeps when it reverses. Beeps when it advances. Beeps, you suspect, for the sheer joy of beeping. The pallet it carries contains the thing you came for, marked DO NOT SELL -- DISPLAY ONLY."
   },
   /* --- N3: Vastco additions --- */
   {
-    id:"vastco_sample_station", defeatMsg:"He has eaten eleven samples and purchased nothing in the sample category. He considers this discipline.", name:"The Sample Station", biome:"Vastco",
+    id:"vastco_sample_station", rarity:"common", defeatMsg:"He has eaten eleven samples and purchased nothing in the sample category. He considers this discipline.", name:"The Sample Station", biome:"Vastco",
     hp:8, atk:3, def:0, xp:5, gold:3, speed:1, pack:true,
     sprite:SPR_C_SAMPLE_STATION,
     flavor:"Appears at the end of every aisle. You came in for paper towels. You will now taste seventeen varieties of cheese and purchase a $40 air fryer. Statistics show the conversion rate is 100%. There are no statistics. There are only more samples."
   },
   {
-    id:"vastco_flatbed", defeatMsg:"He returns the flatbed to the corral with immense personal satisfaction. Nobody was watching. This does not diminish it.", name:"The Vastco Flatbed", biome:"Vastco",
+    id:"vastco_flatbed", rarity:"uncommon", defeatMsg:"He returns the flatbed to the corral with immense personal satisfaction. Nobody was watching. This does not diminish it.", name:"The Vastco Flatbed", biome:"Vastco",
     hp:22, atk:4, def:5, xp:14, gold:5, speed:1,
     sprite:SPR_C_VASTCO_FLATBED,
     flavor:"Not a cart. A vehicle. Twelve feet long, carrying thirty boxes of paper towels and one confused dad who picked it up because all the regular carts were gone. Turns radius: approximately the parking lot."
   },
   {
-    id:"vastco_membership", defeatMsg:"His card is expired, renewed, and expired again. He is through. He is not sure how.", name:"The Membership Card Inspector", biome:"Vastco",
+    id:"vastco_membership", rarity:"common", defeatMsg:"His card is expired, renewed, and expired again. He is through. He is not sure how.", name:"The Membership Card Inspector", biome:"Vastco",
     hp:18, atk:5, def:2, xp:12, gold:4, speed:1,
     sprite:SPR_C_MEMBERSHIP_INSPECTOR,
     flavor:"Stands at the entrance. Stands at the exit. Your card is expired. Your card has always been expired. You do not have a card. You have never had a card. Without a card you cannot enter. Without entering you cannot buy a card. The Inspector is aware of this paradox and considers it your problem."
   },
   {
-    id:"vastco_bulk_spirit", defeatMsg:"He has bought forty-eight of something he will not finish. He feels this was the right call.", name:"The Spirit of Bulk Savings", biome:"Vastco",
+    id:"vastco_bulk_spirit", rarity:"uncommon", defeatMsg:"He has bought forty-eight of something he will not finish. He feels this was the right call.", name:"The Spirit of Bulk Savings", biome:"Vastco",
     hp:16, atk:6, def:1, xp:12, gold:8, speed:2,
     sprite:SPR_C_BULK_SPIRIT,
     flavor:"Manifests as a certainty. The per-unit cost is better in bulk. The per-unit cost is always better in bulk. You will need this eventually. You will never need forty-eight of this. You will buy forty-eight of this. You will feel good about it until the move."
   },
   /* --- N3: The Park additions --- */
   {
-    id:"park_soccer_coach", defeatMsg:"He nods respectfully at the fallen coach. Both men know the U8 season was going to be rough regardless.", name:"The Youth Soccer Coach", biome:"The Park",
+    id:"park_soccer_coach", rarity:"uncommon", defeatMsg:"He nods respectfully at the fallen coach. Both men know the U8 season was going to be rough regardless.", name:"The Youth Soccer Coach", biome:"The Park",
     hp:20, atk:6, def:1, xp:14, gold:3, speed:1,
     sprite:SPR_C_SOCCER_COACH,
     flavor:"Has been coaching the U8 team for nine seasons. Has never played soccer. Has absolute opinions about positioning. Carries a clipboard, a whistle, and a blood pressure reading that his doctor would prefer not to know about."
   },
   {
-    id:"park_offleash_dog", defeatMsg:"The dog looks at him. He looks at the dog. They have reached an understanding that neither can explain.", name:"The Off-Leash Dog", biome:"The Park",
+    id:"park_offleash_dog", rarity:"common", defeatMsg:"The dog looks at him. He looks at the dog. They have reached an understanding that neither can explain.", name:"The Off-Leash Dog", biome:"The Park",
     hp:10, atk:5, def:0, xp:8, gold:1, speed:2, pack:true,
     sprite:SPR_C_DOG_OFFLEASH,
     flavor:"Friendly. So friendly. Incredibly friendly. Cannot be redirected. Cannot be called back. Its owner is somewhere behind you shouting a name and the dog will not respond to that name because it never has. Targets the cleanest clothes."
   },
   {
-    id:"park_headphone_jogger", defeatMsg:"The jogger passes him twice more at full speed, apologizing sincerely each time. He stops counting.", name:"The Jogger (Headphones In)", biome:"The Park",
+    id:"park_headphone_jogger", rarity:"common", defeatMsg:"The jogger passes him twice more at full speed, apologizing sincerely each time. He stops counting.", name:"The Jogger (Headphones In)", biome:"The Park",
     hp:14, atk:4, def:0, xp:10, gold:2, speed:2,
     sprite:SPR_C_JOGGER,
     flavor:"Cannot hear you. Will not hear you. Moving at a speed that suggests urgency but no particular destination. Will make eye contact at the last possible moment, apologize with genuine sincerity, and continue at the same speed in the same direction. The collision is simply a consequence of the headphones."
   },
   {
-    id:"park_event_coordinator", defeatMsg:"She will be back next weekend for the 5K. She is already planning the 5K.", name:"The Event Coordinator", biome:"The Park",
+    id:"park_event_coordinator", rarity:"uncommon", defeatMsg:"She will be back next weekend for the 5K. She is already planning the 5K.", name:"The Event Coordinator", biome:"The Park",
     hp:16, atk:5, def:2, xp:12, gold:5, speed:1,
     sprite:SPR_C_EVENT_COORDINATOR,
     flavor:"The 5K finisher chute is closing in three minutes and she needs everyone to move back. She has a radio. She has a floor plan. She has opinions about your parking. Her vest has seventeen pockets and a lanyard and a look that suggests she has been awake since 4:30 AM and will remain awake until the bounce house deflates. You are standing in the wrong place. You are always standing in the wrong place."
@@ -188,19 +188,19 @@ const CREATURES = [
      Target pool size: 6-8 creatures. Current: 3.
      ================================================================ */
   {
-    id:"sideline_parent", defeatMsg:"He says nothing. He looks at the scoreboard. He looks at the sideline parent. He says nothing.", name:"The Sideline Parent", biome:"Soccer Complex",
+    id:"sideline_parent", rarity:"common", defeatMsg:"He says nothing. He looks at the scoreboard. He looks at the sideline parent. He says nothing.", name:"The Sideline Parent", biome:"Soccer Complex",
     hp:22, atk:7, def:1, xp:16, gold:4, speed:1,
     sprite:SPR_C_SIDELINE_PARENT,
     flavor:"Has been on the sideline since the U6 years. Has opinions about every substitution, every offside call, and every other parent's parenting. The clipboard is decorative. The volume is not."
   },
   {
-    id:"the_trophy", defeatMsg:"He picks it up. It says PARTICIPANT. He sets it back down. Both parties accept this outcome.", name:"The Trophy", biome:"Soccer Complex",
+    id:"the_trophy", rarity:"uncommon", defeatMsg:"He picks it up. It says PARTICIPANT. He sets it back down. Both parties accept this outcome.", name:"The Trophy", biome:"Soccer Complex",
     hp:30, atk:6, def:4, xp:18, gold:12, speed:1,
     sprite:SPR_C_TROPHY,
     flavor:"Has not moved from the display case since 1987. This season it escaped. Nobody is taking responsibility. The engraving reads 'PARTICIPANT.' It does not find this funny."
   },
   {
-    id:"the_waterboy", defeatMsg:"He takes the orange slices. You always take the orange slices. The orange slices are not optional.", name:"The Waterboy", biome:"Soccer Complex",
+    id:"the_waterboy", rarity:"uncommon", defeatMsg:"He takes the orange slices. You always take the orange slices. The orange slices are not optional.", name:"The Waterboy", biome:"Soccer Complex",
     hp:20, atk:6, def:0, xp:14, gold:3, speed:1,
     sprite:SPR_C_WATERBOY,
     flavor:"Has a cooler, a ladle, and a sense of purpose that cannot be redirected. Does not care if you are not thirsty. The orange slices are non-negotiable. Inflicts SOAKED on contact."
@@ -212,19 +212,19 @@ const CREATURES = [
      Target pool size: 6-8 creatures. Current: 3.
      ================================================================ */
   {
-    id:"permission_form", defeatMsg:"He signs it with a confidence that suggests he read it. He did not read it. He has never read one.", name:"The Permission Form", biome:"The School",
+    id:"permission_form", rarity:"common", defeatMsg:"He signs it with a confidence that suggests he read it. He did not read it. He has never read one.", name:"The Permission Form", biome:"The School",
     hp:8, atk:8, def:0, xp:12, gold:0, speed:1,
     sprite:SPR_C_PERMISSION_FORM,
     flavor:"Due last Tuesday. Technically still valid in a legal grey area nobody wants to test. The parent signature line has been filled in with a scribble and a prayer. It has found you. It will always find you."
   },
   {
-    id:"science_fair_project", defeatMsg:"He is proud of the methodology. The methodology was his idea. He added the graph at midnight. He stands by the graph.", name:"The Science Fair Project", biome:"The School",
+    id:"science_fair_project", rarity:"uncommon", defeatMsg:"He is proud of the methodology. The methodology was his idea. He added the graph at midnight. He stands by the graph.", name:"The Science Fair Project", biome:"The School",
     hp:28, atk:8, def:2, xp:20, gold:5, speed:1,
     sprite:SPR_C_SCIENCE_FAIR,
     flavor:"Built the night before. The hypothesis was generated at 11:47 PM. The data was collected at 11:52. The graph was drawn in marker. It has achieved consciousness. It is angry about the methodology."
   },
   {
-    id:"car_pool_line", defeatMsg:"He has advanced one car length. He has been here since 2:45. He will be back Thursday.", name:"The Car Pool Line", biome:"The School",
+    id:"car_pool_line", rarity:"uncommon", defeatMsg:"He has advanced one car length. He has been here since 2:45. He will be back Thursday.", name:"The Car Pool Line", biome:"The School",
     hp:40, atk:7, def:5, xp:22, gold:2, speed:1,
     sprite:SPR_C_CARPOOL_LINE,
     flavor:"Begins forming at 2:45 PM. Has never moved faster than 0.3 miles per hour. The child who needs picking up is in the building. You are in the line. These facts have nothing to do with each other."
@@ -236,19 +236,19 @@ const CREATURES = [
      Target pool size: 6-8 creatures. Current: 3.
      ================================================================ */
   {
-    id:"the_wait", defeatMsg:"The pager has finally buzzed. The table it assigns is next to the kitchen. He takes it without complaint. This is who he is.", name:"The Wait", biome:"The Family Restaurant",
+    id:"the_wait", rarity:"common", defeatMsg:"The pager has finally buzzed. The table it assigns is next to the kitchen. He takes it without complaint. This is who he is.", name:"The Wait", biome:"The Family Restaurant",
     hp:35, atk:9, def:3, xp:20, gold:0, speed:1,
     sprite:SPR_C_THE_WAIT,
     flavor:"Not a delay. A being. The pager has not buzzed. The pager will never buzz. The name was called thirteen minutes ago while you were parking. You were not there. The Wait has always been there."
   },
   {
-    id:"childrens_menu", defeatMsg:"Four noodles eaten. He calls this a win. Any parent would call this a win. This is a win.", name:"The Children's Menu", biome:"The Family Restaurant",
+    id:"childrens_menu", rarity:"common", defeatMsg:"Four noodles eaten. He calls this a win. Any parent would call this a win. This is a win.", name:"The Children's Menu", biome:"The Family Restaurant",
     hp:18, atk:8, def:0, xp:16, gold:0, speed:1,
     sprite:SPR_C_CHILDRENS_MENU,
     flavor:"Twelve options. The child refuses all of them and orders plain pasta. Four noodles will be eaten. The crayons have been eaten. The puzzle on the back has been solved incorrectly and the child is proud of this."
   },
   {
-    id:"the_check", defeatMsg:"He pays it. He tips twenty percent. He does the math wrong. He tips twenty-two percent. He does not correct this.", name:"The Check", biome:"The Family Restaurant",
+    id:"the_check", rarity:"uncommon", defeatMsg:"He pays it. He tips twenty percent. He does the math wrong. He tips twenty-two percent. He does not correct this.", name:"The Check", biome:"The Family Restaurant",
     hp:30, atk:10, def:2, xp:22, gold:20, speed:1,
     sprite:SPR_C_THE_CHECK,
     flavor:"Nobody remembers what they ordered. Nobody has exact change. The gratuity has already been added. Split four ways, it comes out to a number that ends in a moral judgment."
@@ -260,25 +260,25 @@ const CREATURES = [
      Target pool size: 6-8 creatures. Current: 3.
      ================================================================ */
   {
-    id:"assembly_instructions", defeatMsg:"Step 17 is completed. He does not know how. He does not look at what he built. He cannot look at Step 17 again.", name:"The Assembly Instructions", biome:"IDKEA",
+    id:"assembly_instructions", rarity:"common", defeatMsg:"Step 17 is completed. He does not know how. He does not look at what he built. He cannot look at Step 17 again.", name:"The Assembly Instructions", biome:"IDKEA",
     hp:25, atk:10, def:1, xp:20, gold:5, speed:1,
     sprite:SPR_C_ASSEMBLY_INSTRUCTIONS,
     flavor:"Step 17 makes no sense. Step 17 has never made sense. The English translation omits it entirely and picks up at Step 18 as though nothing happened. The Swedish original describes 'The Decisive Moment.' You are in it."
   },
   {
-    id:"missing_dowel", defeatMsg:"Found under the couch cushion. It was never in the bag. It was always under the couch cushion.", name:"The Missing Dowel", biome:"IDKEA",
+    id:"missing_dowel", rarity:"common", defeatMsg:"Found under the couch cushion. It was never in the bag. It was always under the couch cushion.", name:"The Missing Dowel", biome:"IDKEA",
     hp:15, atk:9, def:0, xp:18, gold:3, speed:1,
     sprite:SPR_C_MISSING_DOWEL,
     flavor:"Part 7 of 16. Not in the bag. Not on the floor. Not under the instructions. Not in the bag a second time, even though you checked. The entire structural integrity of the BILVAK bookcase depends on it. The bookcase knows this."
   },
   {
-    id:"idkea_employee", defeatMsg:"The employee was found. They were not in the correct department. This was never going to change.", name:"The IDKEA Employee", biome:"IDKEA",
+    id:"idkea_employee", rarity:"uncommon", defeatMsg:"The employee was found. They were not in the correct department. This was never going to change.", name:"The IDKEA Employee", biome:"IDKEA",
     hp:45, atk:9, def:7, xp:25, gold:5, speed:1,
     sprite:SPR_C_IDKEA_EMPLOYEE,
     flavor:"Wearing the yellow vest. Is not sure what department this is. Will find someone who knows. Has been looking since 2019. The someone has not been found. The vest's DEF bonus is not a metaphor."
   },
   {
-    id:"jugs_of_bedazzlement", defeatMsg:"He leaves them where they are. They are display only. He respects this.", name:"Jugs of Bedazzlement", biome:"IDKEA",
+    id:"jugs_of_bedazzlement", rarity:"common", defeatMsg:"He leaves them where they are. They are display only. He respects this.", name:"Jugs of Bedazzlement", biome:"IDKEA",
     hp:30, atk:8, def:3, xp:19, gold:5, speed:1,
     sprite:SPR_C_JUGS_OF_BEDAZZLEMENT,
     flavor:"Display items from the seasonal home accents section. Large. Ornate. Absolutely covered in rhinestones. The label reads: 'Tuscany Collection, Decorative Only.' They have been placed at eye level. This was a deliberate choice by the merchandising team."
@@ -290,25 +290,25 @@ const CREATURES = [
      Target pool size: 6-8 creatures. Current: 3.
      ================================================================ */
   {
-    id:"lawnmower_peak", defeatMsg:"Quiet hours began four minutes ago. He made it. He made it with four minutes to spare.", name:"The Lawnmower (Peak Hours)", biome:"The Neighborhood",
+    id:"lawnmower_peak", rarity:"uncommon", defeatMsg:"Quiet hours began four minutes ago. He made it. He made it with four minutes to spare.", name:"The Lawnmower (Peak Hours)", biome:"The Neighborhood",
     hp:50, atk:11, def:4, xp:28, gold:6, speed:1,
     sprite:SPR_C_LAWNMOWER,
     flavor:"Starts at 7:55 AM on Saturday. Quiet hours begin at 8:00 AM. The owner is aware of the ordinance. The owner has always been aware of the ordinance. The new mower is louder than the last one. This was intentional."
   },
   {
-    id:"neighborhood_newsletter", defeatMsg:"He reads the correction notice. It is also incorrect. He does not submit a correction to the correction.", name:"The Neighborhood Newsletter", biome:"The Neighborhood",
+    id:"neighborhood_newsletter", rarity:"common", defeatMsg:"He reads the correction notice. It is also incorrect. He does not submit a correction to the correction.", name:"The Neighborhood Newsletter", biome:"The Neighborhood",
     hp:22, atk:10, def:0, xp:20, gold:2, speed:1,
     sprite:SPR_C_NEIGHBORHOOD_NEWSLETTER,
     flavor:"Published monthly. Seventeen passive-aggressive items, one recipe nobody asked for, and a lost cat that has been found for six months. The correction is pending editorial review."
   },
   {
-    id:"nextdoor_post", defeatMsg:"He closes the tab. He opens the tab again. He closes it for good. He opens it one more time. He closes it.", name:"The Neighbor-Net Post", biome:"The Neighborhood",
+    id:"nextdoor_post", rarity:"uncommon", defeatMsg:"He closes the tab. He opens the tab again. He closes it for good. He opens it one more time. He closes it.", name:"The Neighbor-Net Post", biome:"The Neighborhood",
     hp:35, atk:12, def:2, xp:24, gold:3, speed:1,
     sprite:SPR_C_NEXTDOOR_POST,
     flavor:"Begins: 'Does anyone else notice...' By the time you reach the comments, forty-seven neighbors have responded. Three are correct. None are agreeable. The original poster has not returned."
   },
   {
-    id:"dog_walker", defeatMsg:"She does not make eye contact. He does not make eye contact. The neighborhood contract holds.", name:"The Dog Walker", biome:"The Neighborhood",
+    id:"dog_walker", rarity:"common", defeatMsg:"She does not make eye contact. He does not make eye contact. The neighborhood contract holds.", name:"The Dog Walker", biome:"The Neighborhood",
     hp:26, atk:8, def:1, xp:18, gold:4, speed:1,
     sprite:SPR_C_DOG_WALKER,
     isDogWalker:true,
@@ -321,19 +321,19 @@ const CREATURES = [
      Target pool size: 6-8 creatures. Current: 3.
      ================================================================ */
   {
-    id:"the_covenant", defeatMsg:"Section 12.4 has been satisfied. Section 14.8 is now pending. He will hear about this.", name:"The Covenant", biome:"The HOA Dominion",
+    id:"the_covenant", rarity:"uncommon", defeatMsg:"Section 12.4 has been satisfied. Section 14.8 is now pending. He will hear about this.", name:"The Covenant", biome:"The HOA Dominion",
     hp:55, atk:12, def:9, xp:30, gold:8, speed:1,
     sprite:SPR_C_THE_COVENANT,
     flavor:"Forty-seven pages. Signed in 2006. Section 12.4 prohibits what you have done. Section 12.4 has always prohibited what you have done. That owner is gone. The Covenant remains."
   },
   {
-    id:"violation_notice", defeatMsg:"Fine paid. The grass is now 3.9 inches. He bought a ruler for this. He keeps the ruler.", name:"The Violation Notice", biome:"The HOA Dominion",
+    id:"violation_notice", rarity:"common", defeatMsg:"Fine paid. The grass is now 3.9 inches. He bought a ruler for this. He keeps the ruler.", name:"The Violation Notice", biome:"The HOA Dominion",
     hp:20, atk:13, def:0, xp:26, gold:0, speed:1,
     sprite:SPR_C_VIOLATION_NOTICE,
     flavor:"Found on the door at 6:47 AM. Yellow. Official. Offense: grass length 4.2 inches. Allowable: 4.0 inches. The difference is 0.2 inches. The fine is $175. A photograph has been filed. The photograph is better composed than your family photos."
   },
   {
-    id:"annual_meeting", defeatMsg:"Item one has been tabled again. He voted. The vote was not counted. He voted again. He left.", name:"The Annual Meeting", biome:"The HOA Dominion",
+    id:"annual_meeting", rarity:"uncommon", defeatMsg:"Item one has been tabled again. He voted. The vote was not counted. He voted again. He left.", name:"The Annual Meeting", biome:"The HOA Dominion",
     hp:60, atk:11, def:6, xp:32, gold:10, speed:1,
     sprite:SPR_C_ANNUAL_MEETING,
     flavor:"Scheduled since February. The agenda has twenty-three items. Item one has been tabled since 2018. There is no listed end time. There has never been a listed end time. The meeting does not end. The meeting transitions."
@@ -341,109 +341,109 @@ const CREATURES = [
 
   /* ===== N19: full 10-biome rosters (LEVEL_DESIGN.md) ===== */
   {
-    id:"chair_fortress", defeatMsg:"The fortress yields a single folding chair's width of passage. Nobody makes eye contact. This is as close to victory as the sideline allows.", name:"The Chair Fortress", biome:"Soccer Complex",
+    id:"chair_fortress", rarity:"uncommon", defeatMsg:"The fortress yields a single folding chair's width of passage. Nobody makes eye contact. This is as close to victory as the sideline allows.", name:"The Chair Fortress", biome:"Soccer Complex",
     hp:24, atk:4, def:3, xp:16, gold:5, speed:1,
     sprite:SPR_C_CHAIR_FORTRESS,
     flavor:"A perimeter of folding chairs, canopies, and parents who arrived at 6:40 AM. It does not attack so much as it declines to acknowledge your right to exist here."
   },
   {
-    id:"stats_dad", defeatMsg:"He retreats to update the spreadsheet. Your encounter has been logged as an 'unforced error.' His, not yours. It is always someone else's.", name:"The Stats Dad", biome:"Soccer Complex",
+    id:"stats_dad", rarity:"common", defeatMsg:"He retreats to update the spreadsheet. Your encounter has been logged as an 'unforced error.' His, not yours. It is always someone else's.", name:"The Stats Dad", biome:"Soccer Complex",
     hp:16, atk:6, def:1, xp:14, gold:6, speed:1,
     sprite:SPR_C_STATS_DAD,
     flavor:"Has tracked every touch, pass, and hustle metric for three seasons. His son is nine. The spreadsheet has conditional formatting."
   },
   {
-    id:"snack_stand_line", defeatMsg:"You reach the front. They are out of everything except a sports drink flavor called 'Glacier Situation.' You buy two.", name:"The Snack Stand Line", biome:"Soccer Complex",
+    id:"snack_stand_line", rarity:"common", defeatMsg:"You reach the front. They are out of everything except a sports drink flavor called 'Glacier Situation.' You buy two.", name:"The Snack Stand Line", biome:"Soccer Complex",
     hp:20, atk:5, def:2, xp:15, gold:8, speed:1,
     sprite:SPR_C_SNACK_STAND_LINE,
     flavor:"It has not moved in eleven minutes. The menu board shows no prices until you are too deep to retreat. Somewhere ahead, a child is ordering for a family of nine, one item at a time."
   },
   {
-    id:"fog_machine", defeatMsg:"The fog disperses to reveal a gymnasium that was, if anything, better with the fog.", name:"The Fog Machine", biome:"The School",
+    id:"fog_machine", rarity:"common", defeatMsg:"The fog disperses to reveal a gymnasium that was, if anything, better with the fog.", name:"The Fog Machine", biome:"The School",
     hp:14, atk:6, def:1, xp:15, gold:5, speed:1,
     sprite:SPR_C_FOG_MACHINE,
     flavor:"Nobody knows who authorized it. Nobody knows who owns it. It is running at full capacity in a middle-school gymnasium, and it has strong opinions about visibility."
   },
   {
-    id:"trophy_case", defeatMsg:"You tear yourself away. Somewhere in that case is a name you almost recognize, and it is safer not to check.", name:"The Trophy Case", biome:"The School",
+    id:"trophy_case", rarity:"uncommon", defeatMsg:"You tear yourself away. Somewhere in that case is a name you almost recognize, and it is safer not to check.", name:"The Trophy Case", biome:"The School",
     hp:26, atk:5, def:4, xp:18, gold:7, speed:1,
     sprite:SPR_C_TROPHY_CASE,
     flavor:"Regional. Division II. 1987. It pulls at a specific corner of a dad's memory and does not let go. Two full turns are lost to nostalgic review. Minimum."
   },
   {
-    id:"welcoming_committee", defeatMsg:"You escape uncommitted. Your name, however, has been written down 'just in case.' It is always 'just in case.'", name:"The Welcoming Committee", biome:"The School",
+    id:"welcoming_committee", rarity:"common", defeatMsg:"You escape uncommitted. Your name, however, has been written down 'just in case.' It is always 'just in case.'", name:"The Welcoming Committee", biome:"The School",
     hp:18, atk:8, def:1, xp:17, gold:6, speed:1,
     sprite:SPR_C_WELCOMING_COMMITTEE,
     flavor:"Two PTA moms who are DELIGHTED to see a dad at the meeting. Their delight is a weapon. There is a sign-up sheet, and it is already moving toward you."
   },
   {
-    id:"restaurant_buzzer", defeatMsg:"It buzzes. Your table is ready. It is next to the kitchen door and one leg is shorter than the others, but it is yours.", name:"The Buzzer", biome:"The Family Restaurant",
+    id:"restaurant_buzzer", rarity:"common", defeatMsg:"It buzzes. Your table is ready. It is next to the kitchen door and one leg is shorter than the others, but it is yours.", name:"The Buzzer", biome:"The Family Restaurant",
     hp:16, atk:7, def:2, xp:17, gold:6, speed:1,
     sprite:SPR_C_RESTAURANT_BUZZER,
     flavor:"Heavy. Ugly. Flashing red in a pattern that means either 'table ready' or 'low battery.' It has been 'about ten minutes' for forty-five minutes."
   },
   {
-    id:"invisible_server", defeatMsg:"They reappear, radiant, unhurried. 'Sorry about the wait!' The apology is sincere. The wait was still forty minutes.", name:"The Invisible Server", biome:"The Family Restaurant",
+    id:"invisible_server", rarity:"uncommon", defeatMsg:"They reappear, radiant, unhurried. 'Sorry about the wait!' The apology is sincere. The wait was still forty minutes.", name:"The Invisible Server", biome:"The Family Restaurant",
     hp:22, atk:6, def:3, xp:19, gold:7, speed:1,
     sprite:SPR_C_INVISIBLE_SERVER,
     flavor:"Made eye contact once, said 'I'll be right back,' and entered a dimension unreachable by science. Water refills arrive only for other tables."
   },
   {
-    id:"tip_calculation", defeatMsg:"You land on a number, second-guess it twice, and commit. It is, by every measure, slightly wrong. So is everyone else's.", name:"The Tip Calculation", biome:"The Family Restaurant",
+    id:"tip_calculation", rarity:"uncommon", defeatMsg:"You land on a number, second-guess it twice, and commit. It is, by every measure, slightly wrong. So is everyone else's.", name:"The Tip Calculation", biome:"The Family Restaurant",
     hp:28, atk:8, def:2, xp:21, gold:10, speed:1,
     sprite:SPR_C_TIP_CALCULATION,
     flavor:"A number that must be produced under social observation, involving percentages, guilt, the quality of the service, and a pen that does not work. Dad math at its most public."
   },
   {
-    id:"comfortable_sectional", defeatMsg:"You rise from the sectional through sheer force of obligation. Part of you remains seated. Part of you always will.", name:"The Comfortable Sectional", biome:"IDKEA",
+    id:"comfortable_sectional", rarity:"uncommon", defeatMsg:"You rise from the sectional through sheer force of obligation. Part of you remains seated. Part of you always will.", name:"The Comfortable Sectional", biome:"IDKEA",
     hp:30, atk:6, def:5, xp:23, gold:8, speed:1,
     sprite:SPR_C_COMFORTABLE_SECTIONAL,
     flavor:"It is so, so comfortable. Sitting is easier than standing. The price seems reasonable until Dad does the math on 'per seat,' and by then he is already horizontal."
   },
   {
-    id:"plush_avalanche", defeatMsg:"The plush settle into a new, equally unstable configuration. You leave holding one shark. You do not remember picking it up.", name:"The Plush Animal Avalanche", biome:"IDKEA",
+    id:"plush_avalanche", rarity:"uncommon", defeatMsg:"The plush settle into a new, equally unstable configuration. You leave holding one shark. You do not remember picking it up.", name:"The Plush Animal Avalanche", biome:"IDKEA",
     hp:20, atk:8, def:1, xp:21, gold:7, speed:1, pack:true,
     sprite:SPR_C_PLUSH_AVALANCHE,
     flavor:"The display was never stable. One shark was load-bearing. It travels as a wave of soft, smiling casualties, and it knows your kid's birthday is coming up."
   },
   {
-    id:"extended_wave", defeatMsg:"'Anyway—' you say, for the fourth time, and this time the spell breaks. You part warmly. Twenty minutes are gone forever.", name:"The Extended Wave", biome:"The Neighborhood",
+    id:"extended_wave", rarity:"common", defeatMsg:"'Anyway—' you say, for the fourth time, and this time the spell breaks. You part warmly. Twenty minutes are gone forever.", name:"The Extended Wave", biome:"The Neighborhood",
     hp:26, atk:8, def:3, xp:25, gold:9, speed:1,
     sprite:SPR_C_EXTENDED_WAVE,
     flavor:"Friendly. Immovable. A neighbor mid-wave who has entered conversational range and is now delivering a comprehensive update on every household in the subdivision. There is no known exit protocol."
   },
   {
-    id:"persistent_entrepreneur", defeatMsg:"You buy the lemonade. All of it. It is warm and mostly sugar and somehow the best thing you have had all week. Business concludes with a firm nod.", name:"The Persistent Entrepreneur", biome:"The Neighborhood",
+    id:"persistent_entrepreneur", rarity:"uncommon", defeatMsg:"You buy the lemonade. All of it. It is warm and mostly sugar and somehow the best thing you have had all week. Business concludes with a firm nod.", name:"The Persistent Entrepreneur", biome:"The Neighborhood",
     hp:18, atk:10, def:1, xp:24, gold:12, speed:1,
     sprite:SPR_C_PERSISTENT_ENTREPRENEUR,
     flavor:"Age eight. Lemonade, one dollar. Will not accept 'no.' Will not accept 'later.' Has change for a five and the negotiating posture of a closing attorney."
   },
   {
-    id:"hall_monitor", defeatMsg:"You produce a signature — anyone's, really — and are waved through. The lanyard notes your passage for the record. There is always a record.", name:"The Hall Monitor Volunteer", biome:"The HOA Dominion",
+    id:"hall_monitor", rarity:"common", defeatMsg:"You produce a signature — anyone's, really — and are waved through. The lanyard notes your passage for the record. There is always a record.", name:"The Hall Monitor Volunteer", biome:"The HOA Dominion",
     hp:26, atk:9, def:3, xp:27, gold:10, speed:1,
     sprite:SPR_C_HALL_MONITOR,
     flavor:"Semi-official. Fully committed. Wears a lanyard that grants no authority and all of the confidence. Would like to know your business here, and whether you signed in."
   },
   {
-    id:"motion_sensor_light", defeatMsg:"You move beyond its cone of concern. Behind you it clicks off with the smugness of a device that believes it has, once again, kept the neighborhood safe.", name:"The Motion-Sensor Light", biome:"The HOA Dominion",
+    id:"motion_sensor_light", rarity:"common", defeatMsg:"You move beyond its cone of concern. Behind you it clicks off with the smugness of a device that believes it has, once again, kept the neighborhood safe.", name:"The Motion-Sensor Light", biome:"The HOA Dominion",
     hp:20, atk:11, def:2, xp:28, gold:8, speed:1,
     sprite:SPR_C_MOTION_SENSOR_LIGHT,
     flavor:"Activates aggressively for raccoons, wind, and moods. For you, it demands continuous, vigorous motion. Stand still to think and it plunges you into darkness, judgmentally."
   },
   {
-    id:"lingering_board_member", defeatMsg:"'We should really get going,' he agrees, not going. You leave first. It is the only way. It has always been the only way.", name:"The Lingering Board Member", biome:"The HOA Dominion",
+    id:"lingering_board_member", rarity:"uncommon", defeatMsg:"'We should really get going,' he agrees, not going. You leave first. It is the only way. It has always been the only way.", name:"The Lingering Board Member", biome:"The HOA Dominion",
     hp:34, atk:9, def:5, xp:32, gold:14, speed:1,
     sprite:SPR_C_LINGERING_BOARD_MEMBER,
     flavor:"The meeting ended forty minutes ago. He is still here, mid-conversation, and he has just spotted a fresh audience. Agenda item: you, now."
   },
   {
-    id:"youth_soccer_swarm", defeatMsg:"The swarm redirects toward a juice-box resupply point. You were never the objective. There was never an objective.", name:"The Youth Soccer Swarm", biome:"The Park",
+    id:"youth_soccer_swarm", rarity:"common", defeatMsg:"The swarm redirects toward a juice-box resupply point. You were never the objective. There was never an objective.", name:"The Youth Soccer Swarm", biome:"The Park",
     hp:12, atk:5, def:0, xp:11, gold:4, speed:1, pack:true,
     sprite:SPR_C_YOUTH_SOCCER_SWARM,
     flavor:"Seven-year-olds traveling at full speed in a formation known to physics as 'all of them, at the ball, at once.' The ball is incidental. Your shins are not."
   },
   {
-    id:"birthday_party", defeatMsg:"You are handed a slice of cake on a napkin. You did not RSVP. Attendance, it turns out, was never optional.", name:"The Birthday Party", biome:"The Park",
+    id:"birthday_party", rarity:"uncommon", defeatMsg:"You are handed a slice of cake on a napkin. You did not RSVP. Attendance, it turns out, was never optional.", name:"The Birthday Party", biome:"The Park",
     hp:20, atk:4, def:2, xp:13, gold:5, speed:1,
     sprite:SPR_C_BIRTHDAY_PARTY,
     flavor:"It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely."
@@ -465,6 +465,14 @@ const FAMILY_DOG = {
    Bosses appear on floors that are multiples of 10 (one per biome).
    Floors: 10,20,30,40,50,60,70,80,90,100
    ================================================================ */
+/* MOB-99 run A: creature rarity. Each regular creature has rarity common | uncommon | rare | veryrare (missing = common).
+   pickCreature() weights a biome's creatures by CREATURE_RARITY_W (per creature: Common 13.3, Uncommon 10, Rare 10, Very Rare 5,
+   the 40/30/20/10 split once a biome has 3/3/2/2), still one seeded draw. Rare creatures carry x1.5 XP and gold and Very Rare x2
+   (baked into their xp/gold below); a Very Rare creature always drops one item when Dad finishes it (m99Drop in js/game.js).
+   The goldfish (water) has no rarity and stays outside the biome tables. */
+var CREATURE_RARITY_W={common:40/3,uncommon:10,rare:10,veryrare:5};
+var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
+var M99_SIGHT_LINE="Something on this floor is rarely seen. He lowers his voice, which does not help.";
 const BOSSES = [
   {
     id:"garage_entity", defeatMsg:"He enters the Garage. It does not feel like victory so much as the beginning of a much larger project.", name:"The Garage (As Entity)", floor:10,

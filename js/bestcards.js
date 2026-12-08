@@ -41,6 +41,7 @@ function buildBestCards(host){const all=CREATURES.concat(BOSSES);const n=Object.
    +'<div class="bc-face bc-back"><div class="bc-bhead">'+_bcEsc(c.name)+'</div><div class="bc-bbody">'
     +'<div class="bc-stats">'+stat('HP',c.hp)+stat('ATK',c.atk)+stat('DEF',c.def)+stat('XP',c.xp)+'</div>'
     +'<div class="bc-seen">Seen <b>'+d.count+'&times;</b> &middot; first on floor <b>'+d.firstFloor+'</b>'+(c.pack?' &middot; travels in packs':'')+'</div>'
+    +(c.rarity&&typeof CREATURE_RARITY_NAME!=="undefined"&&CREATURE_RARITY_NAME[c.rarity]?'<div class="bc-seen">Rarity: <b>'+CREATURE_RARITY_NAME[c.rarity]+'</b></div>':'')/* MOB-99: rarity line (approved 2026-12-07) */
     +'<div class="bc-flav">'+_bcEsc(c.flavor||'')+'</div></div></div>'
   +'</div></div>';});
  h+='</div>';host.innerHTML=h;host.classList.add("bc-host");
