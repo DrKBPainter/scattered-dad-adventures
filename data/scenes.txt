@@ -1,0 +1,68 @@
+SCATTERED DAD ADVENTURES — ON-MAP COMEDY SCENES (MOB-92: at most one per floor, about 1 floor in 5; never boss floors, vendor floors or floors 1-2; scenes only change creatures; scene kills give half XP and leave their Moolah on the tile)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+1. The Trap Was Load-Bearing  [any biome]
+  Dad opens a door onto a closed room holding 3 or more creatures; next turn the one nearest the middle steps on a trap: 3x3 blast, each creature in it loses half its max HP.
+  start: One of them stepped on something. Everyone in the room learned about it at the same time.
+
+2. A Dispute Over Who Saw Him First  [any biome]
+  Dad opens a door onto a closed room holding 3 or more creatures; for 3 turns they attack each other instead of him, unless he comes within 2 tiles.
+  start: A dispute breaks out over who saw him first. Procedure is not followed.
+  end: The argument is tabled for a future meeting. They remember he is here.
+  hit: He has interrupted a dispute that was not about him. It is now about him.
+
+3. The Trap Review  [any biome]
+  A creature chasing Dad steps on a floor trap he has not sprung; the trap reviews it.
+  lego: {n} found the brick. The brick found it first. It hops in place for a while.
+  wet_floor: {n} hit the wet floor at speed. The physics were unkind, then contagious.
+  brown_substance_trap: {n} hit the Unknown Brown Substance at speed. The physics were unkind, then contagious.
+  wires: {n} is introduced to the Tangle of Extension Cords. The surge protector protects no one. It never has.
+  hoa_notice: {n} reads the HOA Violation Notice. It reads it again. It begins drafting a response.
+  popup_ad: {n} steps on an Unskippable Ad. Fifteen seconds. It cannot be skipped. It will not be skipped.
+  recall_notice: {n} stops to read the Product Recall Notice. It owns one of these. It has questions.
+  other: {n} steps squarely onto the {t}. It had every opportunity to scan for it. So, to be fair, did he.
+
+4. Forehead Meets Forehead  [any biome]
+  Two creatures lunge for the same tile next to Dad on the same turn: both stunned 1 turn, 1 damage each.
+  start: Both lunged for the same tile. They meet in the middle, forehead first. A moment of shared reflection follows.
+
+5. Thought You Were Greg  [any biome]
+  A creature reaches Dad, squints, and ignores him for 4 turns unless he attacks it.
+  start: {n} stops a foot away, squints, mutters "Sorry, thought you were Greg," and wanders off to find Greg.
+  hit: It turns around. He is definitely not Greg. Greg would never.
+
+6. Reply All  [any biome]
+  2 or more creatures in view: every creature in view skips 1 turn.
+  start: Every phone in the room buzzes at once. The group chat has news. Combat is paused for the reply-all.
+
+7. Halftime  [Soccer Complex]
+  2 or more creatures in view: for 2 turns they walk away to the far corner of their room, then each gets +3 HP and comes back.
+  start: A whistle blows. Somebody's mom brings orange slices. Hostilities resume at the top of the second half.
+  end: The second half begins. Everyone is hydrated, refreshed, and walking back toward him.
+  hit: He attacked during halftime. The refs saw that. Halftime is over for everyone.
+
+8. Fire Drill  [School]
+  2 or more creatures in view: for 3 turns they walk in single file toward the stairs, ignoring Dad unless he attacks one.
+  start: A bell rings. Every creature forms an orderly line. Even here, attendance is taken.
+  end: All clear. The line dissolves. Attendance has been taken. He was marked present.
+  hit: That is not how a fire drill works. A note will be sent home.
+
+9. Section 4, Paragraph 2  [Neighborhood, HOA]
+  A creature in view is cited and leaves the floor (removed, no XP, no drop).
+  start: {n} has been cited for standing in a manner inconsistent with Section 4. It leaves to file an appeal. The appeal will take years.
+
+10. The Popcorn Incident  [House, Family Restaurant]
+  3 or more creatures within 2 tiles of each other in view: a popcorn zone opens on them for 2 turns (creatures only, 2 damage a turn).
+  start: Someone left the microwave on the popcorn setting and walked away. It was not a setting. It was a dare.
+  pop: Pop. Pop pop. (Not near him. For once.)
+  end: The popping stops. The smell will remain on this floor for several business days.
+  hit: He reaches into the popcorn. The microwave stops, out of respect.
+
+11. Cleanup in Aisle Everything  [Lowe & Behold, Vastco, IDKEA]
+  A creature in view next to a wall: a stack of flat-pack boxes lands on it and the creatures next to it (half max HP each, never Dad).
+  start: The top shelf was not rated for this. Nobody was rated for this.
+
+12. A Drawing in the Wind  [Park; once per run]
+  No creature in view for 5 turns: +2 Patience (once per run).
+  start: A kid's drawing tumbles across the grass and stops at his feet. It shows him seven feet tall, holding the sun. He folds it carefully into his pocket and stands up a little straighter. (+2 Patience)
