@@ -658,7 +658,12 @@ const CLASSES=[
  {id:"yard",name:"The Yard Dad",hp:34,str:7,def:3,per:4,wis:2,moxie:5,craft:"general",
   dadisms:["mow_down","sprinkler","backinmyday","dad_sneeze"],
   blurb:"At war with the lawn, the weeds, and the neighbor's slightly greener grass. Diagonal stripes are not a choice. They are a calling.",
-  backstory:"The Yard Dad was edging the walkway when the news reached him, and he did not stop edging, because the line was nearly perfect and a man does not abandon a nearly perfect line. The Remote was gone; the thermostat sat at 81; somewhere below, the suburbs themselves had swallowed it. He considered the depths the way he considered the neighbor's suspiciously greener lawn — as a personal affront requiring correction. He shut off the trimmer. Silence fell over the cul-de-sac. 'Fine,' he said, to the grass, to the weeds, to the abyss. He went in still wearing the gloves."}
+  backstory:"The Yard Dad was edging the walkway when the news reached him, and he did not stop edging, because the line was nearly perfect and a man does not abandon a nearly perfect line. The Remote was gone; the thermostat sat at 81; somewhere below, the suburbs themselves had swallowed it. He considered the depths the way he considered the neighbor's suspiciously greener lawn — as a personal affront requiring correction. He shut off the trimmer. Silence fell over the cul-de-sac. 'Fine,' he said, to the grass, to the weeds, to the abyss. He went in still wearing the gloves."},
+ /* MOB-102 (KBP-approved 2026-12-07): the 8th Dad. Locked until any Dad Mode win (sda_unlocks_v1, js/game.js classLocked). Kept last so the other Dads keep their places. */
+ {id:"gpaw",name:"The G-paw",hp:22,str:4,def:1,per:3,wis:7,moxie:10,craft:"general",unlock:"dad_mode",
+  dadisms:["allfields","butterscotch","backinmyday","dad_sneeze"],
+  blurb:"Has seen it all, twice. Patience of a saint, bones of a breadstick. Carries hard candy and a story for every occasion.",
+  backstory:"The G-paw was asleep in the recliner when the Remote went missing, and he would like it on the record that he was resting his eyes. He has outlived three thermostats, two marriages' worth of in-laws, and every appliance the salesman swore would last forever. When he heard the youngsters had been beaten by the basement stairs, he did not say a word. He put on the cardigan. He put the butterscotch candies in the left pocket and the good handkerchief in the right. 'Back when this was all fields,' he told the hallway, 'we fetched our own Remotes.' The hallway had no answer. Nobody ever does. He took the stairs one at a time, both feet on every step, and he did not hurry, because he has never once needed to."}
 ];
 
 /* ===== AFFIXES (silly buffs: help / hinder / nothing) ===== */
@@ -1050,7 +1055,7 @@ const DADISMS=[
  {id:"preworkout",name:"Scoop of Pre-Workout",classes:["gym"],cost:2,kind:"heal",power:8,desc:"+8 HP and a tingling face."},
  {id:"dadscan",name:"Dad Scan",classes:["tactical"],cost:3,kind:"scan",desc:"Reveal the whole floor and every foe's health."},
  {id:"flashlight",name:"Tactical Flashlight",classes:["tactical"],cost:2,kind:"blind",turns:2,desc:"Blind adjacent foes. And yourself a little."},
- {id:"backinmyday",name:"Back In My Day",classes:["grill","diy","tech","gym","tactical","sports","yard"],cost:2,kind:"aoe",power:4,desc:"Nostalgia damage to all nearby. Effects increase yearly."},
+ {id:"backinmyday",name:"Back In My Day",classes:["grill","diy","tech","gym","tactical","sports","yard","gpaw"],cost:2,kind:"aoe",power:4,desc:"Nostalgia damage to all nearby. Effects increase yearly."},
  {id:"guard",name:"Assume Tactical Stance",classes:["tactical","gym"],cost:2,kind:"buff",status:"guard",turns:5,desc:"+2 DEF. You saw this coming."},
  {id:"sideline_yell",name:"Sideline Tirade",classes:["sports"],cost:3,kind:"stun",turns:3,desc:"Question the officiating at a volume that stuns an adjacent foe. The call does not change. They never do."},
  {id:"orange_slices",name:"Halftime Orange Slices",classes:["sports"],cost:2,kind:"buff",status:"regen",turns:6,desc:"Citrus, quartered, distributed at the half. Regenerate HP for a while."},
@@ -1059,7 +1064,10 @@ const DADISMS=[
 
 ,
  // ── NIGHTLY ADDITIONS (2026-06-22) N7 ──
- {id:"dad_sneeze",name:"The Dad Sneeze",classes:["grill","diy","tech","gym","tactical","sports","yard"],cost:2,kind:"knockback",power:3,desc:"An involuntary, full-body detonation that launches an adjacent foe backward. No warning. No apology. No encore. Bless you."},
+ {id:"dad_sneeze",name:"The Dad Sneeze",classes:["grill","diy","tech","gym","tactical","sports","yard","gpaw"],cost:2,kind:"knockback",power:3,desc:"An involuntary, full-body detonation that launches an adjacent foe backward. No warning. No apology. No encore. Bless you."},
+ /* MOB-102: the G-paw's own two (every Dadism costs him 1 less Patience and his Back In My Day hits +3: m102Dz in js/game.js) */
+ {id:"allfields",name:"This Was All Fields",classes:["gpaw"],cost:4,kind:"rootview",turns:2,desc:"All foes in view stop for 2 turns. He gestures at the dungeon and describes the pasture that used to be here. Everything nearby stops to picture it."},
+ {id:"butterscotch",name:"Butterscotch From the Coat Pocket",classes:["gpaw"],cost:2,kind:"heal",power:10,desc:"+10 HP. Slightly linty. Deeply restorative. He has one for you too, if you ask nicely."},
  // Learnable dadisms — acquired via dadism scrolls; not assigned at class start
  {id:"the_nod",name:"The Nod",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF. A single downward head movement communicating respect, acknowledgment, and quiet authority. No words. They were not needed."},
  {id:"walk_it_off",name:"Walk It Off",learnable:true,classes:[],cost:3,kind:"heal",power:12,desc:"+12 HP. He has been walking it off since 1987. It has never once not eventually worked."},
@@ -1380,7 +1388,8 @@ const CLASS_CLIP_TAGS={
  gym:"The Gym Dad has decided the entire dungeon is leg day. The dungeon was not consulted and would have objected.",
  tactical:"The Tactical Dad has a plan. The plan has contingencies. The contingencies have contingencies. He has packed for all of them and can lift roughly none of it.",
  sports:"The Sports Dad claps twice, hard, at no one. 'Alright. ALRIGHT. Let's GO.' There is no team. There has never been a team. He claps again.",
- yard:"The Yard Dad studies the ground with professional disappointment. Even a hundred floors down, he notes, the edging could be crisper."
+ yard:"The Yard Dad studies the ground with professional disappointment. Even a hundred floors down, he notes, the edging could be crisper.",
+ gpaw:"The G-paw takes the next step the way he takes every step: both feet, no hurry. Whatever is down here, he has outlived something worse, and he has a story about it."
 };
 /* MOB-18 (2026-11-09 KBP "just each biome"): every STORY_CLIPS entry has an objective (shown under its intro), and floor 1 gets
    its own objective card after the House clip, separate from the class backstory shown when you choose your Dad. */

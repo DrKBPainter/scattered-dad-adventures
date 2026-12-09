@@ -415,6 +415,42 @@ const SPR_DAD_YARD=S([
   ".......dddddd....dddddd........."
 ]);
 
+/* MOB-102 The G-paw: white hair, thick glasses, white mustache, brown cardigan with buttons over a white shirt, gray slacks, cane */
+const SPR_DAD_GPAW=S([
+  "................................",
+  "................................",
+  "...........SSSSSSSSS............",
+  "..........SWSSWSSWSSS...........",
+  "..........SSFFFFFFFSS...........",
+  "..........SFFFFFFFFFS...........",
+  "..........fFFFFFFFFFf...........",
+  ".........skkkkkFFkkkkks.........",
+  ".........kkWkWkkkkWkWkk.........",
+  ".........skkkkkFFkkkkks.........",
+  "..........fFFFFFFFFFf...........",
+  "..........fFSSSSSSSFf...........",
+  "...........ffFFFFfff............",
+  ".........dDDDDWWWDDDDd..........",
+  ".......fDDDDDDWWWDDDDDDf.ddd....",
+  "......fFDDDDDDdYdDDDDDDFfd.d....",
+  "......fFDDDDDDdDdDDDDDDFfd......",
+  "......fFDDDDDDdYdDDDDDDFfd......",
+  "......fFDDDDDDdDdDDDDDDFfd......",
+  "......FffDDDDDdYdDDDDDffFd......",
+  ".......mmmmmmmmmmmmmmmm..d......",
+  ".......ssssssssssssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......sssssss..sssssss..d......",
+  ".......mmmmmm....mmmmmm..d......",
+  ".......mMMMMM....mMMMMM..d......",
+  ".......kkkkkk....kkkkkk..d......"
+]);
+
 /* SPR_GEAR_W: a spatula (dad's true weapon; also acceptable for wrenches, tongs, and poorly-aimed arguments) */
 const SPR_GEAR_W=S(["................................","................................","................................","......mmmmmmmmmmmmmmmm..........","......mSSSSSSSSSSSSSSm..........","......mSWSSSSSSSSSSSSm..........","......mSSSSSSSSSSSSSSm..........","......mSSSSSSSSSSSSSSm..........","......mSSSSSSSSSSSSSSm..........","......mSWSSSSSSSSSSSSm..........","......mmmmmmmmmmmmmmmm..........","...............msssm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............msssm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mSSsm............","...............mmmm.............","................................","................................","................................"]);
 /* SPR_GEAR_A: cargo vest (the dad's ancestral armour; pockets for everything, protection for nothing) */

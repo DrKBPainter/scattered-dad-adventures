@@ -274,6 +274,11 @@
   body.m-land #dadsel .ds-side{grid-column:2;grid-row:2;justify-content:center;}
   body.m-land #dadsel .ds-btns{flex-direction:column-reverse;}
   body.m-land #dadsel .ds-go{white-space:normal;line-height:1.1;padding:6px 8px;font-size:17px;}
+  /* MOB-102: the locked G-paw card (8th card only; the other cards are unchanged) */
+  #dadsel .dc-locked .dc-spr{filter:brightness(0) drop-shadow(0 0 6px rgba(255,255,255,.35));}
+  #dadsel .dc-locked .dc-locktag{transform:none;left:6px;right:6px;text-align:center;white-space:normal;}
+  #dadsel .dc-locked .dc-skin-off{justify-content:center;font-weight:bold;letter-spacing:1px;}
+  #dadsel .dc-locked .dc-burst span{color:#111;background:#9a9a9a;}
   body.m-land #dadsel .ds-dots{flex-wrap:wrap;}
   /* ===== MOB-96 (2026-11-27): phone Choose Difficulty screen (js/ui.js syncDiffSelect). Compact layouts only. Not a protected screen; reuses the deck's .ds-btns/.ds-back/.ds-go button look. ===== */
   #m96diff{display:none;position:fixed;inset:0;z-index:150;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 50% 40%,#1d2233 0%,#0a0c12 70%);padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));--comic:Impact,Haettenschweiler,'Avenir Next Condensed','Arial Narrow Bold',sans-serif-condensed,'Arial Black',sans-serif;-webkit-user-select:none;user-select:none;box-sizing:border-box;}

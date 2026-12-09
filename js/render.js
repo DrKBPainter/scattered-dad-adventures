@@ -66,7 +66,7 @@ function drawSpriteRemap(spr,dx,dy,sc,remap,colorMap){const hasR=remap&&Object.k
    In PLAY uses game.skin; on the CLASS-select screen uses skinCursor. */
 function skinColorMap(){let idx=0;if(typeof game!=="undefined"&&game&&typeof game.skin==="number")idx=game.skin;else if(typeof skinCursor!=="undefined"&&typeof skinCursor==="number")idx=skinCursor;const list=(typeof SKIN_SWATCHES!=="undefined")?SKIN_SWATCHES:null;const s=list?list[((idx%list.length)+list.length)%list.length]:null;return s?{'f':s.f,'F':s.F}:null;}
 /* Select the 32x32 sprite for the current class */
-function dadSprite(){let id;if(typeof game==="undefined"||!game||!game.cls){if(typeof CLASSES!=="undefined"&&typeof classCursor!=="undefined"&&CLASSES[classCursor])id=CLASSES[classCursor].id;else return SPR_DAD;}else{id=game.cls.id;}if(id==="grill")return SPR_DAD_GRILL;if(id==="diy")return SPR_DAD_DIY;if(id==="tech")return SPR_DAD_TECH;if(id==="gym")return SPR_DAD_GYM;if(id==="tactical")return SPR_DAD_TACTICAL;if(id==="sports")return SPR_DAD_SPORTS;if(id==="yard")return SPR_DAD_YARD;return SPR_DAD;}
+function dadSprite(){let id;if(typeof game==="undefined"||!game||!game.cls){if(typeof CLASSES!=="undefined"&&typeof classCursor!=="undefined"&&CLASSES[classCursor])id=CLASSES[classCursor].id;else return SPR_DAD;}else{id=game.cls.id;}if(id==="grill")return SPR_DAD_GRILL;if(id==="diy")return SPR_DAD_DIY;if(id==="tech")return SPR_DAD_TECH;if(id==="gym")return SPR_DAD_GYM;if(id==="tactical")return SPR_DAD_TACTICAL;if(id==="sports")return SPR_DAD_SPORTS;if(id==="yard")return SPR_DAD_YARD;if(id==="gpaw")return SPR_DAD_GPAW;return SPR_DAD;}
 /* Build palette remap for cursed state (turns grays/blues red) */
 function dadVisRemap(){const remap={};const hasCurse=game&&game.equip&&typeof SLOTS!=="undefined"&&SLOTS.some(s=>typeof isCursed==="function"&&isCursed(game.equip[s]));if(hasCurse){remap['s']='r';remap['S']='R';remap['2']='R';}return remap;}
 /* Draw the hero sprite (32x32) with cursed remap and equipped-weapon indicator */
@@ -406,6 +406,7 @@ const PORTRAIT_CFG={
   tactical:{top:'#070d07',bot:'#111c11',accent:'#5fbf4f'},
   sports:  {top:'#050e05',bot:'#0a2010',accent:'#5fa8e0'},
   yard:    {top:'#060e04',bot:'#102808',accent:'#3a7d34'},
+  gpaw:    {top:'#140c06',bot:'#3a2414',accent:'#c8c8c8'},/* MOB-102 */
 };
 function drawPortraitScene(id,CW,CH){
   switch(id){
@@ -510,7 +511,7 @@ function m16On(){try{return !(typeof location!=="undefined"&&location&&/[?&]nosk
 const M16_PIX='Impact,Haettenschweiler,"Arial Black",sans-serif'; /* MOB-31: comic face, no pixel font */
 function _m16Txt(t,x,y,size,col,align,maxW,shadow){let z=size;ctx.font=z+'px '+M16_PIX;while(maxW&&z>8&&ctx.measureText(t).width>maxW){z-=4;ctx.font=z+'px '+M16_PIX;}ctx.textAlign=align||'center';ctx.textBaseline='top';if(shadow){ctx.fillStyle=shadow;ctx.fillText(t,x+1,y+1);}ctx.fillStyle=col;ctx.fillText(t,x,y);return z;}
 /* the card shows the Dad and skin being chosen (dadSprite()/skinColorMap() prefer a finished run's game.cls/game.skin, BUG-012) */
-function _m16ClsSprite(cls){const m={grill:SPR_DAD_GRILL,diy:SPR_DAD_DIY,tech:SPR_DAD_TECH,gym:SPR_DAD_GYM,tactical:SPR_DAD_TACTICAL,sports:SPR_DAD_SPORTS,yard:SPR_DAD_YARD};return (cls&&m[cls.id])||SPR_DAD;}
+function _m16ClsSprite(cls){const m={grill:SPR_DAD_GRILL,diy:SPR_DAD_DIY,tech:SPR_DAD_TECH,gym:SPR_DAD_GYM,tactical:SPR_DAD_TACTICAL,sports:SPR_DAD_SPORTS,yard:SPR_DAD_YARD,gpaw:SPR_DAD_GPAW};return (cls&&m[cls.id])||SPR_DAD;}
 function _m16SkinMap(){const L=(typeof SKIN_SWATCHES!=='undefined')?SKIN_SWATCHES:null;if(!L)return null;const i=(typeof skinCursor==='number')?skinCursor:0;const sw=L[((i%L.length)+L.length)%L.length];return sw?{'f':sw.f,'F':sw.F}:null;}
 function m16ClassCard(cls,CW,CH,cfg){if(!m16On()||(typeof COMPACT!=="undefined"&&COMPACT))return false;
   const bg=ctx.createLinearGradient(0,0,0,CH);bg.addColorStop(0,cfg.top);bg.addColorStop(1,cfg.bot);ctx.fillStyle=bg;ctx.fillRect(0,0,CW,CH);
@@ -538,6 +539,7 @@ function m16ClassCard(cls,CW,CH,cfg){if(!m16On()||(typeof COMPACT!=="undefined"&
   ctx.textAlign='left';ctx.textBaseline='alphabetic';return true;}
 /* Main portrait compositor: gradient BG → scene → 6× sprite → accent frame */
 function drawClassPortrait(cls,CW,CH){
+  if(typeof classLocked==="function"&&classLocked(cls)){/* MOB-102: the locked G-paw (desktop ?desktop list) */ctx.fillStyle="#0b0b0f";ctx.fillRect(0,0,CW,CH);ctx.textAlign="center";ctx.fillStyle="#ffe14a";ctx.font="bold 28px sans-serif";ctx.fillText("???",CW/2,CH/2-8);ctx.fillStyle="#c8c8c8";ctx.font="12px sans-serif";ctx.fillText("Beat Dad Mode to call Grandpa.",CW/2,CH/2+16);ctx.textAlign="left";return;}
   const cfg=PORTRAIT_CFG[cls.id]||{top:'#0d1b2a',bot:'#1b263b',accent:'#f4c430'};
   if(m16ClassCard(cls,CW,CH,cfg))return;
   const bg=ctx.createLinearGradient(0,0,0,CH);

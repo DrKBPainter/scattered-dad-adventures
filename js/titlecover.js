@@ -34,7 +34,7 @@ function _tcBuild(){if(_tcEl||typeof document==="undefined")return;const el=docu
  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-tc]");if(!b||mode!==State.TITLE)return;if(typeof doTitleAction==="function")doTitleAction(b.dataset.tc);});}
 
 /* New cover each time the title screen opens: random Dad (current skin), burst and caption. */
-function _tcReroll(){_tcCls=CLASSES[Math.floor(Math.random()*CLASSES.length)];const cfg=(typeof PORTRAIT_CFG!=="undefined"&&PORTRAIT_CFG[_tcCls.id])||{top:'#2a0d00',bot:'#6a2200',accent:'#d97a2b'};
+function _tcReroll(){const _tcP=(typeof selectableClasses==="function")?selectableClasses():CLASSES;/* MOB-102: no locked G-paw on the cover */_tcCls=_tcP[Math.floor(Math.random()*_tcP.length)];const cfg=(typeof PORTRAIT_CFG!=="undefined"&&PORTRAIT_CFG[_tcCls.id])||{top:'#2a0d00',bot:'#6a2200',accent:'#d97a2b'};
  const cov=_tcEl.querySelector(".tc-cover");cov.style.setProperty("--dc-top",cfg.top);cov.style.setProperty("--dc-bot",cfg.bot);cov.style.setProperty("--dc-acc",cfg.accent);
  if(typeof _dsDrawSprite==="function")_dsDrawSprite(_tcEl.querySelector(".tc-spr"),_tcCls.id);
  _tcEl.querySelector(".tc-burst span").textContent=TITLE_BURSTS[Math.floor(Math.random()*TITLE_BURSTS.length)];

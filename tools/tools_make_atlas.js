@@ -84,9 +84,10 @@ function groupDefs(D){
   out.items={chunk:"M13",list};}
  /* heroes: generic dad + one per class (dadSprite() naming), allies, family dog */
  {const list=[],seen=new Set();const add=n=>{if(SPR[n]&&!seen.has(n)){seen.add(n);list.push({key:n,spr:SPR[n]});}};
-  add("SPR_DAD");for(const c of(G.CLASSES||[]))add("SPR_DAD_"+String(c.id).toUpperCase());
+  add("SPR_DAD");for(const c of(G.CLASSES||[]))if(c.id!=="gpaw")add("SPR_DAD_"+String(c.id).toUpperCase());
   for(const a of(G.ALLIES||[])){const n=byRef.get(a.sprite);if(n)add(n);}
   if(G.FAMILY_DOG){const n=byRef.get(G.FAMILY_DOG.sprite);if(n)add(n);}
+  add("SPR_DAD_GPAW");/* MOB-102: appended last so earlier hero cells keep their place */
   out.heroes={chunk:"N22",list};}
  out.bosses={chunk:"N23",list:(G.BOSSES||[]).filter(b=>Array.isArray(b.sprite)).map(b=>({key:"boss:"+b.id,spr:b.sprite}))};
  for(const [g,d] of Object.entries(CREATURE_GROUPS)){

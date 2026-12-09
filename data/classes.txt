@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — HERO CLASSES
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 The Grillmaster
@@ -36,3 +36,8 @@ The Yard Dad
   HP 34  STR 7  DEF 3  PER 4  WIS 2  Patience 5
   Dadisms: Back In My Day, Mow It Down, Activate The Sprinklers, The Dad Sneeze
   At war with the lawn, the weeds, and the neighbor's slightly greener grass. Diagonal stripes are not a choice. They are a calling.
+
+The G-paw
+  HP 22  STR 4  DEF 1  PER 3  WIS 7  Patience 10
+  Dadisms: Back In My Day, The Dad Sneeze, This Was All Fields, Butterscotch From the Coat Pocket
+  Has seen it all, twice. Patience of a saint, bones of a breadstick. Carries hard candy and a story for every occasion.

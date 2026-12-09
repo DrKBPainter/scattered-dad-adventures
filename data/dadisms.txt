@@ -43,7 +43,7 @@ Tactical Flashlight
   Blind adjacent foes. And yourself a little.
 
 Back In My Day
-  Classes: grill, diy, tech, gym, tactical, sports, yard   Cost: 2 Patience   Type: aoe
+  Classes: grill, diy, tech, gym, tactical, sports, yard, gpaw   Cost: 2 Patience   Type: aoe
   Nostalgia damage to all nearby. Effects increase yearly.
 
 Assume Tactical Stance
@@ -67,8 +67,16 @@ Activate The Sprinklers
   The in-ground system engages on schedule. Everything nearby stops to get out of water it did not expect.
 
 The Dad Sneeze
-  Classes: grill, diy, tech, gym, tactical, sports, yard   Cost: 2 Patience   Type: knockback
+  Classes: grill, diy, tech, gym, tactical, sports, yard, gpaw   Cost: 2 Patience   Type: knockback
   An involuntary, full-body detonation that launches an adjacent foe backward. No warning. No apology. No encore. Bless you.
+
+This Was All Fields
+  Classes: gpaw   Cost: 4 Patience   Type: rootview
+  All foes in view stop for 2 turns. He gestures at the dungeon and describes the pasture that used to be here. Everything nearby stops to picture it.
+
+Butterscotch From the Coat Pocket
+  Classes: gpaw   Cost: 2 Patience   Type: heal
+  +10 HP. Slightly linty. Deeply restorative. He has one for you too, if you ask nicely.
 
 The Nod
   Classes:    Cost: 2 Patience   Type: buff

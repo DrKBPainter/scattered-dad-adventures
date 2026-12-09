@@ -237,7 +237,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "SPR_A_UNCLE_RON":[330,0,32,32],
   "SPR_A_LITTLE_TIMMY":[363,0,32,32],
   "SPR_A_OFFICER_DOUG":[396,0,32,32],
-  "SPR_FAMILY_DOG":[429,0,32,32]}},
+  "SPR_FAMILY_DOG":[429,0,32,32],
+  "SPR_DAD_GPAW":[462,0,32,32]}},
  {src:"assets/sprites/bosses.png",group:"bosses",sprites:{
   "boss:garage_entity":[0,0,32,32],
   "boss:asst_manager":[33,0,32,32],
