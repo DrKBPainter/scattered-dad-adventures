@@ -12,7 +12,7 @@ function canvasTap(ev,touchy){if(mode!==State.PLAY)return;
  if(aiming){const t=tileFromEvent(ev);const dx=Math.sign(t.x-game.px),dy=Math.sign(t.y-game.py);if(dx===0&&dy===0){log("Aim away from yourself — click a tile in the throw direction.","dim");return;}if(touchy){_m7SetAim(dx,dy,t.x,t.y);return;}clearMouseInspect();doThrow(dx,dy,t.x,t.y);return;}
  if(placing){const t=tileFromEvent(ev);const dx=t.x-game.px,dy=t.y-game.py;if(Math.max(Math.abs(dx),Math.abs(dy))!==1){log("Traps go on an adjacent tile — click a square right next to you.","dim");return;}if(touchy){_m7SetAim(dx,dy,t.x,t.y);return;}clearMouseInspect();placeTrap(dx,dy);return;}
  if(pendingConfirm||pendingMenu||ovInv||ovDad||ovBest||ovInstr||ovMap)return;const {x,y}=tileFromEvent(ev);if(x<0||y<0||x>=MAP_W||y>=MAP_H)return;
- if(scanPick){setScanPick(false);if(game){game.clickPath=[];game.clickDoor=null;}clearMouseInspect();showScanPop(x,y);return;}// MOB-36: armed SCAN, this tap identifies the tile in a pop-up (no turn)
+ if(scanPick){setScanPick(false);if(game){game.clickPath=[];game.clickDoor=null;}clearMouseInspect();m131TapScan(x,y);return;}// MOB-36: armed SCAN, this tap identifies the tile in a pop-up; MOB-131: 1 Patience and a turn
  // Shift+click directs the active companion: shift+click an enemy = attack it, shift+click a tile = move there.
  if(ev.shiftKey&&game&&game.ally&&game.ally.following){game.clickPath=[];orderAlly(x,y);return;}
  if(game&&game.ally&&game.ally.following&&game.ally.x===x&&game.ally.y===y&&!(x===game.px&&y===game.py)&&game.vis&&game.vis[y]&&game.vis[y][x]&&typeof openAllyCard==="function"){game.clickPath=[];game.clickDoor=null;clearMouseInspect();openAllyCard();return;}// MOB-60: tap or click the companion = its card (orders, gear, bag)
@@ -140,6 +140,10 @@ var scanPick=false;// var, not let: syncUI (ui.js) may read it before this line 
    The next tap anywhere (or any key) closes it; a closing tap on the map does nothing else. This is the only identify pop-up on touch screens. */
 var elScanPop=document.getElementById("scanpop");
 function showScanPop(x,y){if(!elScanPop||!game)return;if(typeof mugNote==="function")try{mugNote("scan");}catch(_e){}/* MOB-110 */const r=inspectAt(x,y)||{t:"Too Dark to Tell",b:"Dad squints at it. It squints back. Get a little closer first."};const t=elScanPop.querySelector(".sp-t"),b=elScanPop.querySelector(".sp-b");if(t)t.innerHTML=r.t;if(b)b.innerHTML=r.b;elScanPop.classList.add("show");if(typeof markDirty==="function")markDirty();}
+/* MOB-131: the armed SCAN tap costs 1 Patience and a turn; short of Patience, the pop-up says so and nothing is spent. */
+function m131TapScan(x,y){if(!game)return;if(typeof napBlocked==="function"&&napBlocked()){syncUI();return;}
+ if(!m131Pay(M131_TAP)){const msg=m131Nope(M131_TAP);if(elScanPop){const t=elScanPop.querySelector(".sp-t"),b=elScanPop.querySelector(".sp-b");if(t)t.innerHTML="No Time for This";if(b)b.innerHTML=msg;elScanPop.classList.add("show");if(typeof markDirty==="function")markDirty();}log(msg,"red");syncUI();return;}
+ showScanPop(x,y);endTurn();syncUI();}
 function hideScanPop(){if(elScanPop&&elScanPop.classList&&elScanPop.classList.contains("show")){elScanPop.classList.remove("show");if(typeof markDirty==="function")markDirty();return true;}return false;}
 function _m36NoWay(){log("Dad cannot find a way there. To see what it is, tap SCAN, then tap it.","dim");syncUI();}
 document.addEventListener("pointerdown",(ev)=>{if(!hideScanPop())return;const t=ev.target;if(t===canvas||(elScanPop&&elScanPop.contains&&elScanPop.contains(t))||(t&&t.closest&&t.closest("#tgtbox"))){/* MOB-08: a tap on the target box only closes the card too */ev.stopPropagation();ev.preventDefault();}},true);
@@ -165,7 +169,7 @@ function barAction(a){if(typeof mugNote==="function")try{mugNote("btn",a);}catch
  if(a==="wait"){if(game)game.clickPath=[];clearMouseInspect();tryMove(0,0);return;}
  if(a==="attrs"){if(typeof openAttributes==="function")openAttributes();return;}
  if(a==="stance"){openStanceMenu();return;}/* MOB-28 */
- if(a==="scan"){if(typeof COMPACT!=="undefined"&&COMPACT&&!scanPick){setScanPick(true);clearMouseInspect();log("Tap something to scan it. Tap SCAN again to scan the whole area.","dim");syncUI();}else{setScanPick(false);scanArea();}}else if(a==="zoomin")doZoom(1);else if(a==="zoomout")doZoom(-1);else if(a==="quit")quitToMenu();else if(a==="throw")quickThrow();else if(a==="pad")toggleDpadPref();else if(a==="place")quickPlace();else if(a==="inv"||a==="dad"||a==="map"||a==="best"||a==="codex"||a==="instr"||a==="grave")openOverlayByName(a);}
+ if(a==="scan"){if(typeof COMPACT!=="undefined"&&COMPACT&&!scanPick){setScanPick(true);clearMouseInspect();log("Tap something to scan it (1 Patience). Tap SCAN again to scan the whole area (2 Patience).","dim");syncUI();}else{setScanPick(false);scanArea();}}else if(a==="zoomin")doZoom(1);else if(a==="zoomout")doZoom(-1);else if(a==="quit")quitToMenu();else if(a==="throw")quickThrow();else if(a==="pad")toggleDpadPref();else if(a==="place")quickPlace();else if(a==="inv"||a==="dad"||a==="map"||a==="best"||a==="codex"||a==="instr"||a==="grave")openOverlayByName(a);}
 if(oAct)oAct.addEventListener("click",(ev)=>{const btn=ev.target.closest("[data-act]");if(btn)barAction(btn.dataset.act);});
 const oMore=document.getElementById("moresheet");
 /* MOB-06: apply the saved bar layout, and wire the Customize bar sheet */

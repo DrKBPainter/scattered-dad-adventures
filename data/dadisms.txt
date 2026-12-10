@@ -76,7 +76,7 @@ This Was All Fields
 
 Butterscotch From the Coat Pocket
   Classes: gpaw   Cost: 2 Patience   Type: heal
-  +10 HP. Slightly linty. Deeply restorative. He has one for you too, if you ask nicely.
+  +10 HP, and +10 HP to a companion traveling with him (no extra Patience). Slightly linty. Deeply restorative. He has one for you too, if you ask nicely.
 
 The Nod
   Classes:    Cost: 2 Patience   Type: buff

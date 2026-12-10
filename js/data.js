@@ -1067,7 +1067,7 @@ const DADISMS=[
  {id:"dad_sneeze",name:"The Dad Sneeze",classes:["grill","diy","tech","gym","tactical","sports","yard","gpaw"],cost:2,kind:"knockback",power:3,desc:"An involuntary, full-body detonation that launches an adjacent foe backward. No warning. No apology. No encore. Bless you."},
  /* MOB-102: the G-paw's own two (every Dadism costs him 1 less Patience and his Back In My Day hits +3: m102Dz in js/game.js) */
  {id:"allfields",name:"This Was All Fields",classes:["gpaw"],cost:4,kind:"rootview",turns:2,desc:"All foes in view stop for 2 turns. He gestures at the dungeon and describes the pasture that used to be here. Everything nearby stops to picture it."},
- {id:"butterscotch",name:"Butterscotch From the Coat Pocket",classes:["gpaw"],cost:2,kind:"heal",power:10,desc:"+10 HP. Slightly linty. Deeply restorative. He has one for you too, if you ask nicely."},
+ {id:"butterscotch",name:"Butterscotch From the Coat Pocket",classes:["gpaw"],cost:2,kind:"heal",power:10,desc:"+10 HP, and +10 HP to a companion traveling with him (no extra Patience). Slightly linty. Deeply restorative. He has one for you too, if you ask nicely."},
  // Learnable dadisms — acquired via dadism scrolls; not assigned at class start
  {id:"the_nod",name:"The Nod",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF. A single downward head movement communicating respect, acknowledgment, and quiet authority. No words. They were not needed."},
  {id:"walk_it_off",name:"Walk It Off",learnable:true,classes:[],cost:3,kind:"heal",power:12,desc:"+12 HP. He has been walking it off since 1987. It has never once not eventually worked."},
