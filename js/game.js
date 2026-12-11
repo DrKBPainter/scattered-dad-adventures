@@ -1717,7 +1717,10 @@ function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return 
    the MOB-95 pictures. Only the picture changes; stats, affixes and identification are untouched. */
 function _m95Relink(o,d){if(!o||typeof o!=="object"||d>6)return;if(Array.isArray(o)){if(o.length&&typeof o[0]==="string")return;for(const v of o)_m95Relink(v,d+1);return;}
  if((o.kind==="weapon"||o.kind==="armor"||o.kind==="charm")&&typeof o.id==="string"&&Array.isArray(o.sprite)){const L=o.kind==="weapon"?WEAPONS:o.kind==="armor"?ARMORS:CHARMS;const t=L.find(x=>x.id===o.id);if(t&&Array.isArray(t.sprite))o.sprite=t.sprite;return;}
- if(o.kind==="object"&&typeof o.id==="string"&&(!o.sprite||Array.isArray(o.sprite))){const r=RECIPES.find(x=>x.out&&x.out.kind==="object"&&x.out.id===o.id&&Array.isArray(x.out.sprite));if(r)o.sprite=r.out.sprite;return;}/* MOB-114: crafted objects get their own picture (old saves had none) */
+ if(o.kind==="object"&&typeof o.id==="string"&&(!o.sprite||Array.isArray(o.sprite))){const r=RECIPES.find(x=>x.out&&x.out.kind==="object"&&x.out.id===o.id&&Array.isArray(x.out.sprite));if(r){o.sprite=r.out.sprite;return;}/* MOB-114: crafted objects get their own picture (old saves had none) */
+  const t=OBJECTS.find(x=>x.id===o.id);if(t&&Array.isArray(t.sprite))o.sprite=t.sprite;return;}/* MOB-134: plain objects keep their atlas art after Continue */
+ if(o.kind==="consumable"&&typeof o.id==="string"&&Array.isArray(o.sprite)){const t=CONSUMABLES.find(x=>x.id===o.id);if(t&&Array.isArray(t.sprite)){o.sprite=t.sprite;return;}
+  const r=RECIPES.find(x=>x.out&&x.out.kind==="consumable"&&x.out.id===o.id&&Array.isArray(x.out.sprite));if(r)o.sprite=r.out.sprite;return;}/* MOB-134: a saved drink or snack used to keep a copy of its picture rows, which has no atlas art, so it looked different from a fresh one */
  for(const k in o){const v=o[k];if(v&&typeof v==="object")_m95Relink(v,d+1);}}
 function continueRun(){let s;try{s=JSON.parse(localStorage.getItem(SAVE_KEY));}catch(e){return false;}if(!s)return false;
  const cls=CLASSES.find(c=>c.id===s.clsId)||CLASSES[0];
@@ -1754,7 +1757,7 @@ function _m53Reveal(it){const af=it.affixes||[];if(!af.length)return "He holds t
 function openShop(){shopOpen=true;try{_m53Tab=0;}catch(e){}buildShop();syncOverlays();}
 /* MOB-72: vendor stock runs out. Counts are per run, per floor and per stock row, kept in memory (not in the save) */
 var _shopSold={};
-function shopStockQty(it){const r=(it.rarity||"Common");if(r==="Mythic"||r==="Legendary"||r==="Epic")return 1;if(r==="Rare")return 2;if(r==="Uncommon")return 3;return 5;}
+function shopStockQty(it){if(it.shopQty)return it.shopQty;/* MOB-135: a per-item count (YallTube videos: 1 per store) */const r=(it.rarity||"Common");if(r==="Mythic"||r==="Legendary"||r==="Epic")return 1;if(r==="Rare")return 2;if(r==="Uncommon")return 3;return 5;}
 function _shopKey(i){return (game.seed||0)+":"+(game.ascent?"a":"d")+":"+game.depth+":"+i;}
 function shopLeft(i,it){return Math.max(0,shopStockQty(it)-(_shopSold[_shopKey(i)]||0));}
 function shopNoteSold(i){const k=_shopKey(i);_shopSold[k]=(_shopSold[k]||0)+1;}
