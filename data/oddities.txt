@@ -1,0 +1,113 @@
+SCATTERED DAD ADVENTURES — STRANGE OBJECTS (MOB-125: the comedy cards open only from these; a floor that rolls a comedy break, 1 in 5 to 2 in 5 per run, never boss floors, gets one; SCAN objects open when scanned in range and in view, BUMP objects when walked into; used objects vanish)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+1. The Hallway Thermostat  [The House; SCAN]
+  A beige box on a stand, its tiny screen glowing 74. Nobody admits to touching it.
+  line 2: The smoke detector chirps once, from a location science cannot determine. It does not chirp again while he is listening.
+  line 3: A child's drawing is taped to the wall: Dad, taller than the house, holding a spatula like a sword. He stands a little straighter.
+  line 5: Someone has set the thermostat to 74. There is no one else here. The investigation is ongoing.
+
+2. The Junk Drawer (Left Open)  [The House; BUMP]
+  A pulled-out drawer on the floor, one sock draped over the edge. It hums with potential.
+  line 1: A single sock lies in the hallway. Its partner is not with it. Dad observes a moment of silence and moves on.
+  line 4: The junk drawer offers him a rubber band, a dead battery and a key to nothing. He declines all three, then takes the key.
+
+3. The Aisle 12 Endcap  [Lowe &amp; Behold; SCAN]
+  An end-of-aisle display under a blinking SALE sign. Everything on it is almost what he needs.
+  line 1: An employee in an orange-adjacent apron says "Let me know if you need anything" and is never seen again by anyone.
+  line 2: Dad finds the exact bolt he needs, in a bin labeled for a different bolt. He does not question a gift.
+  line 3: A man in Aisle 12 is also holding a broken part and looking around. They nod. No words are needed.
+
+4. Display Mower (Floor Model)  [Lowe &amp; Behold; BUMP]
+  A red push mower with a pull cord and a price tag. The cord is right there.
+  line 4: The paint-mixing machine shakes for forty seconds for no customer at all. He watches the whole thing. It is the best part of his day.
+  line 5: He pulls the cord on a display mower, just to feel something. It does not start. He feels something anyway.
+
+5. The Memorial Bench  [The Park; SCAN]
+  A green bench with a small brass plaque. The plaque is worth reading.
+  line 2: Another dad on a bench shares a sunflower seed and a weather forecast. Both are accurate. They part as brothers.
+  line 5: A bench plaque reads "In memory of a dad who always found the good parking spot." He sits for a moment. He has been that dad.
+
+6. The Lone Frisbee  [The Park; BUMP]
+  A yellow disc in the grass. Somebody will want this back.
+  line 1: A goose stands in the path and stares. He takes the long way. The goose has won, and both of them know it.
+  line 3: A frisbee lands at his feet. He throws it back with perfect form. It goes somewhere else entirely. A child applauds anyway.
+  line 4: The playground water fountain works on the first try. Nobody will believe him.
+
+7. Sample Station (Unattended)  [Vastco; SCAN]
+  A folding table, a hot plate and one toothpick. The sample lady is on break. The sample is not.
+  line 1: A sample lady offers a toothpick of something. He does not know what it was. He would buy forty pounds of it.
+  line 4: A man demonstrates a blender that can blend a phone. Dad watches the whole thing, nodding. He did not need a blender.
+  line 5: The hot dog combo still costs a dollar fifty. Somewhere, the universe remains in balance.
+
+8. Flatbed Cart (One Wobbly Wheel)  [Vastco; BUMP]
+  An orange flatbed cart, one wheel turned the wrong way. It is waiting for someone.
+  line 2: He lifts a 48-pack of batteries, remembers the 48-pack at home, and puts it back. Growth.
+  line 3: A flatbed cart with one wobbly wheel follows him for three aisles. He did not push it. It has chosen him.
+
+9. The Scoreboard (Stuck at 0-0)  [The Soccer Complex; SCAN]
+  A small scoreboard on legs. It has said 0-0 since the first season.
+  line 1: Another parent asks which kid is his. He points. It is the wrong kid. Both kids wave.
+  line 3: A referee asks him to stop coaching from the sideline. He was not coaching. He was explaining the offside rule to himself.
+  line 5: His kid finds him on the sideline mid-game and gives a thumbs-up. Nothing else on this floor matters.
+
+10. Folding Chair (Folded)  [The Soccer Complex; BUMP]
+  A camp chair in its bag. It has never once gone back into the bag this neatly.
+  line 2: The halftime orange slices arrive. For one moment, everyone is eight years old again.
+  line 4: A folding chair refuses to unfold. He wins in round three. A nearby dad gives him a slow nod of respect.
+
+11. The Hallway Bulletin Board  [The School; SCAN]
+  Cork board, construction paper, one poster. Something on it is meant for him.
+  line 2: A hallway poster reads "You are doing better than you think." It is meant for the students. He takes it personally, in a good way.
+  line 3: The intercom crackles: "Would the owner of a silver minivan..." Every dad in the building checks his pockets.
+  line 5: The pen at the front desk is chained to the desk. He understands. He would chain it too.
+
+12. Lost-and-Found Bin  [The School; BUMP]
+  A plastic tub overflowing with jackets. One of them looks familiar.
+  line 1: The lost-and-found holds three of his jackets. He did not know they were missing. He takes one and leaves two for later.
+  line 4: A science-fair volcano erupts in an empty classroom. Nobody set it off. He gives it a respectful B-plus.
+
+13. Restaurant Pager (Buzzing)  [The Family Restaurant; SCAN]
+  A black coaster pager, lights blinking. Somebody's table is ready. It might be his.
+  line 1: The staff sing happy birthday at a nearby table. Dad hums along, slightly off key, fully committed.
+  line 3: Two other dads reach for the same check at the same moment. Neither moves. The standoff is still going when he leaves.
+  line 5: The bread basket refills itself while he is not looking. He has learned not to ask questions here.
+
+14. The Empty Booth  [The Family Restaurant; BUMP]
+  A red booth with a kids' menu on the table. The crayons are still sharp.
+  line 2: A kids' menu with crayons lies on a table. He completes the maze, then the word search. He does not stop until it is finished.
+  line 4: A booth seat makes a noise as he sits. He clarifies, to no one, that it was the seat.
+
+15. Floor Arrow (Points Both Ways)  [IDKEA; SCAN]
+  A yellow arrow painted on the floor, with a head at both ends. It has strong opinions about where he should go.
+  line 3: An arrow on the floor points both ways. He follows it. It is the correct choice. It is also the wrong one.
+  line 4: A cardboard family of four smiles in a fake kitchen. He waves. He hopes they are happy.
+  line 5: The meatball smell finds him from three sections away. He has no plans to eat. His legs have made plans of their own.
+
+16. Showroom Couch (Very Soft)  [IDKEA; BUMP]
+  A gray couch with a price tag. It looks extremely sit-on-able.
+  line 1: He finds a little pencil. He already has nineteen. This one feels different.
+  line 2: A showroom couch is so comfortable that he closes his eyes for "one second." The narrator tactfully looks away for eleven minutes.
+
+17. The Open Car Hood  [The Neighborhood; SCAN]
+  A car with its hood up. Nothing has been touched. Nothing will be.
+  line 1: A neighbor waves from his lawn. Dad waves back. They have waved for nine years and neither knows the other's name.
+  line 4: A garage door across the street opens on a man staring into his own garage, then closes. Dad knows that man. Dad is that man.
+  line 5: Two dads stand over an open car hood, touching nothing. He joins them. Nothing is fixed. Everyone feels better.
+
+18. Lawn Sprinkler  [The Neighborhood; BUMP]
+  A sprinkler head, mid-arc. It is biding its time.
+  line 2: The ice cream truck plays its song three streets over. Every child in the area freezes like a deer. So does he.
+  line 3: A sprinkler catches him exactly once, then turns away as if nothing happened.
+
+19. The Lamppost Flyer  [The HOA Dominion; SCAN]
+  A lamppost with a laminated flyer. The laminating was approved by committee.
+  line 1: A flyer on a lamppost announces a meeting about the flyers on the lampposts.
+  line 4: A sign reads "Please keep off the grass." A smaller sign beneath it reads "Please keep off the sign."
+  line 5: A note in his pocket, in his kid's handwriting: "Go get em Dad. You are the best at this." He does not remember putting it there.
+
+20. Beige Mailbox (Unapproved Beige)  [The HOA Dominion; BUMP]
+  A mailbox with its flag up. The beige is under review.
+  line 2: A perfectly edged lawn gleams. He takes a moment to appreciate it, one craftsman to another, even here.
+  line 3: One mailbox is the approved beige. The next is a slightly different beige. A letter has already been sent.

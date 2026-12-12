@@ -1424,6 +1424,34 @@ var COMEDY_ENCOUNTERS={
  "Neighborhood":{name:"The Neighborhood",lines:["A neighbor waves from his lawn. Dad waves back. They have waved for nine years and neither knows the other's name.","The ice cream truck plays its song three streets over. Every child in the area freezes like a deer. So does he.","A sprinkler catches him exactly once, then turns away as if nothing happened.","A garage door across the street opens on a man staring into his own garage, then closes. Dad knows that man. Dad is that man.","Two dads stand over an open car hood, touching nothing. He joins them. Nothing is fixed. Everyone feels better."]},
  "HOA":{name:"The HOA Dominion",lines:["A flyer on a lamppost announces a meeting about the flyers on the lampposts.","A perfectly edged lawn gleams. He takes a moment to appreciate it, one craftsman to another, even here.","One mailbox is the approved beige. The next is a slightly different beige. A letter has already been sent.","A sign reads \"Please keep off the grass.\" A smaller sign beneath it reads \"Please keep off the sign.\"","A note in his pocket, in his kid's handwriting: \"Go get em Dad. You are the best at this.\" He does not remember putting it there."]}
 };
+/* MOB-125 (KBP 2026-12-04, draft approved with defaults 2026-12-08): the comedy cards above open only when Dad deals with a strange object on the
+   floor. 2 objects per biome; how: "scan" (opens when he scans with it in range and in view) or "bump" (opens when he walks into it); lines = the
+   indexes (0-4) of that biome's COMEDY_ENCOUNTERS lines the object owns. Placed by _m125Place() in js/game.js. */
+var M125_OBJECTS=[
+ {id:"thermostat",biome:"House",name:"The Hallway Thermostat",look:"A beige box on a stand, its tiny screen glowing 74. Nobody admits to touching it.",how:"scan",lines:[1,2,4],sprite:SPR_ODD_THERMOSTAT},
+ {id:"junkdrawer",biome:"House",name:"The Junk Drawer (Left Open)",look:"A pulled-out drawer on the floor, one sock draped over the edge. It hums with potential.",how:"bump",lines:[0,3],sprite:SPR_ODD_JUNKDRAWER},
+ {id:"endcap",biome:"Lowe & Behold",name:"The Aisle 12 Endcap",look:"An end-of-aisle display under a blinking SALE sign. Everything on it is almost what he needs.",how:"scan",lines:[0,1,2],sprite:SPR_ODD_ENDCAP},
+ {id:"mower",biome:"Lowe & Behold",name:"Display Mower (Floor Model)",look:"A red push mower with a pull cord and a price tag. The cord is right there.",how:"bump",lines:[3,4],sprite:SPR_ODD_MOWER},
+ {id:"bench",biome:"Park",name:"The Memorial Bench",look:"A green bench with a small brass plaque. The plaque is worth reading.",how:"scan",lines:[1,4],sprite:SPR_ODD_BENCH},
+ {id:"frisbee",biome:"Park",name:"The Lone Frisbee",look:"A yellow disc in the grass. Somebody will want this back.",how:"bump",lines:[0,2,3],sprite:SPR_ODD_FRISBEE},
+ {id:"sample",biome:"Vastco",name:"Sample Station (Unattended)",look:"A folding table, a hot plate and one toothpick. The sample lady is on break. The sample is not.",how:"scan",lines:[0,3,4],sprite:SPR_ODD_SAMPLE},
+ {id:"flatbed",biome:"Vastco",name:"Flatbed Cart (One Wobbly Wheel)",look:"An orange flatbed cart, one wheel turned the wrong way. It is waiting for someone.",how:"bump",lines:[1,2],sprite:SPR_ODD_FLATBED},
+ {id:"scoreboard",biome:"Soccer Complex",name:"The Scoreboard (Stuck at 0-0)",look:"A small scoreboard on legs. It has said 0-0 since the first season.",how:"scan",lines:[0,2,4],sprite:SPR_ODD_SCOREBOARD},
+ {id:"chairbag",biome:"Soccer Complex",name:"Folding Chair (Folded)",look:"A camp chair in its bag. It has never once gone back into the bag this neatly.",how:"bump",lines:[1,3],sprite:SPR_ODD_CHAIRBAG},
+ {id:"bulletin",biome:"School",name:"The Hallway Bulletin Board",look:"Cork board, construction paper, one poster. Something on it is meant for him.",how:"scan",lines:[1,2,4],sprite:SPR_ODD_BULLETIN},
+ {id:"lostfound",biome:"School",name:"Lost-and-Found Bin",look:"A plastic tub overflowing with jackets. One of them looks familiar.",how:"bump",lines:[0,3],sprite:SPR_ODD_LOSTFOUND},
+ {id:"pager",biome:"Family Restaurant",name:"Restaurant Pager (Buzzing)",look:"A black coaster pager, lights blinking. Somebody's table is ready. It might be his.",how:"scan",lines:[0,2,4],sprite:SPR_ODD_PAGER},
+ {id:"booth",biome:"Family Restaurant",name:"The Empty Booth",look:"A red booth with a kids' menu on the table. The crayons are still sharp.",how:"bump",lines:[1,3],sprite:SPR_ODD_BOOTH},
+ {id:"arrow",biome:"IDKEA",name:"Floor Arrow (Points Both Ways)",look:"A yellow arrow painted on the floor, with a head at both ends. It has strong opinions about where he should go.",how:"scan",lines:[2,3,4],sprite:SPR_ODD_ARROW},
+ {id:"couch",biome:"IDKEA",name:"Showroom Couch (Very Soft)",look:"A gray couch with a price tag. It looks extremely sit-on-able.",how:"bump",lines:[0,1],sprite:SPR_ODD_COUCH},
+ {id:"carhood",biome:"Neighborhood",name:"The Open Car Hood",look:"A car with its hood up. Nothing has been touched. Nothing will be.",how:"scan",lines:[0,3,4],sprite:SPR_ODD_CARHOOD},
+ {id:"sprinkler",biome:"Neighborhood",name:"Lawn Sprinkler",look:"A sprinkler head, mid-arc. It is biding its time.",how:"bump",lines:[1,2],sprite:SPR_ODD_SPRINKLER},
+ {id:"flyer",biome:"HOA",name:"The Lamppost Flyer",look:"A lamppost with a laminated flyer. The laminating was approved by committee.",how:"scan",lines:[0,3,4],sprite:SPR_ODD_FLYER},
+ {id:"mailbox",biome:"HOA",name:"Beige Mailbox (Unapproved Beige)",look:"A mailbox with its flag up. The beige is under review.",how:"bump",lines:[1,2],sprite:SPR_ODD_MAILBOX}
+];
+var M125_FIRST="Something on this floor does not belong. It could be looked at properly, or walked into. Dads have done both.";
+var M125_BUMP_SCAN="It does nothing when poked. It might respond to being looked at properly.";/* bumping a SCAN object */
+var M125_SCAN_BUMP="It is clearly waiting to be touched. Against all advice.";/* scanning a BUMP object */
 /* MOB-92: on-map comedy scenes. One per floor at most, rolled per run on its own seeded stream (js/game.js m92Plan: about 1 floor in 5;
    never boss floors, vendor floors or floors 1-2). biomes: keyBiomeFor() names; empty = any biome. Scenes only change creatures:
    they never hurt Dad, take his items or cost him a turn. Creatures taken out by a scene give half XP and leave their Moolah on the tile. */
