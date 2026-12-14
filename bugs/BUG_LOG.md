@@ -50,7 +50,7 @@
 | BUG-039 | Companion fetch item lies on the floor before the companion asks for it | `js/game.js` | resolved | 2026-12-01 |
 | BUG-040 | Companion wears unidentified or cursed gear, and a cursed piece can never come off | `js/game.js` | resolved | 2026-12-02 |
 | BUG-041 | A trap death is recorded twice (second time as thirst) | `js/game.js` | resolved | 2026-12-04 |
-| BUG-042 | Continue loses the run's water, fountain and cooler floors | `js/game.js` | open | 2026-12-09 |
+| BUG-042 | Continue loses the run's water, fountain and cooler floors | `js/game.js` | resolved | 2026-12-09 |
 | BUG-043 | After Continue, carried drinks/snacks and plain objects lose their atlas picture, so a fresh one looks different | `js/game.js` | resolved | 2026-12-11 |
 
 ---
@@ -157,18 +157,21 @@
 
 
 
+## Resolved Bugs
+
 ### BUG-042 — Continue loses the run's water, fountain and cooler floors
 
 - **File:** `js/game.js`
-- **Status:** open
+- **Status:** resolved
 - **Logged:** 2026-12-09
 
 **Description:** saveRun() does not store game.waterFloors, game.fountainFloors or game.healFountainFloors, and continueRun() sets all three to []. They are rolled once in newRun() with Math.random (not the seed, except Daily runs), so after any Continue (closing and reopening the app) the rest of the run has no flooded rooms, no water fountains and no Coolers of Restoration, including the floor he is standing on.
 
 **Repro steps:** Start a run; note game.waterFloors / fountainFloors / healFountainFloors (about 13 / 7 / 8 floors). saveRun(); continueRun(): all three are []. A floor that had a Cooler before the Continue is rebuilt without it (found 2026-12-09 by the nightly run's MOB-125 sandbox: the Cooler on seed 8919 floor 5 disappears after Continue).
 
+**Fix:** MOB-132 (2026-12-14 nightly): saveRun stores waterFloors, fountainFloors and healFountainFloors; continueRun restores them (_m132Load) before building the floor. The newRun roll moved unchanged into _m132Roll(rnd) (same draws, same order). A save made before the fix has none: a Daily run (not in Ascent) replays its seeded roll exactly; any other run re-rolls once from mulberry32(seed^0x132132) and drops the floors already visited (floor cache + current floor), so a second Continue matches and the next save keeps the lists. Save key sda_save_v4 unchanged.
+
 ---
-## Resolved Bugs
 
 ### BUG-034 — Weapon level requirements never applied (mkGear does not copy reqLevel)
 
