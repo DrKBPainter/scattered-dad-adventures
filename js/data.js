@@ -924,7 +924,7 @@ const KEYS=[{id:"key",name:"Mysterious Key",desc:"A key. For a door. Somewhere o
 
 /* ===== OBJECTS / crafting materials & throwables ===== */
 const OBJECTS=[
- {id:"ducttape",name:"Half Roll of Duct Tape",desc:"For when it moves and shouldn't. Repairs anything, temporarily permanent."},
+ {id:"ducttape",name:"Half Roll of Duct Tape",tapeIt:true,desc:"For when it moves and shouldn't. Repairs anything, temporarily permanent. TAPE IT onto any identified weapon, armor piece or charm: Reinforced w/ Duct Tape (+2 DEF), once a piece. Still combines in recipes."},/* MOB-133: tapeIt */
  {id:"screws",name:"Mystery Screws x14",desc:"For a project that no longer exists."},
  {id:"plywood",name:"Scrap Plywood",desc:"Structurally optimistic."},
  {id:"ziptie",name:"Bag of Zip Ties",desc:"The dad adhesive of last resort."},

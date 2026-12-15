@@ -143,7 +143,8 @@ function showScanPop(x,y){if(!elScanPop||!game)return;if(typeof mugNote==="funct
 /* MOB-131: the armed SCAN tap costs 1 Patience and a turn; short of Patience, the pop-up says so and nothing is spent. */
 function m131TapScan(x,y){if(!game)return;if(typeof napBlocked==="function"&&napBlocked()){syncUI();return;}
  if(!m131Pay(M131_TAP)){const msg=m131Nope(M131_TAP);if(elScanPop){const t=elScanPop.querySelector(".sp-t"),b=elScanPop.querySelector(".sp-b");if(t)t.innerHTML="No Time for This";if(b)b.innerHTML=msg;elScanPop.classList.add("show");if(typeof markDirty==="function")markDirty();}log(msg,"red");syncUI();return;}
- showScanPop(x,y);endTurn();syncUI();}
+ const _m125t=(typeof _m125At==="function"&&_m125At(x,y)&&game.vis&&game.vis[y]&&game.vis[y][x]&&(_m125Def()||{}).how==="scan");/* MOB-125 (KBP 2026-12-15): SCAN, then a tap on a SCAN object in view opens its card after the turn */
+ if(_m125t){if(typeof mugNote==="function")try{mugNote("scan");}catch(_e){}}else showScanPop(x,y);endTurn();if(_m125t&&mode===State.PLAY&&game.oddity){const _o=game.oddity;setTimeout(function(){if(game&&mode===State.PLAY&&game.oddity===_o&&!pendingMenu&&!pendingConfirm)_m125Open();},350);}/* opened a moment later, so the click that ends this tap cannot land on the card (landscape: the card sits over the map) */syncUI();}
 function hideScanPop(){if(elScanPop&&elScanPop.classList&&elScanPop.classList.contains("show")){elScanPop.classList.remove("show");if(typeof markDirty==="function")markDirty();return true;}return false;}
 function _m36NoWay(){log("Dad cannot find a way there. To see what it is, tap SCAN, then tap it.","dim");syncUI();}
 document.addEventListener("pointerdown",(ev)=>{if(!hideScanPop())return;const t=ev.target;if(t===canvas||(elScanPop&&elScanPop.contains&&elScanPop.contains(t))||(t&&t.closest&&t.closest("#tgtbox"))){/* MOB-08: a tap on the target box only closes the card too */ev.stopPropagation();ev.preventDefault();}},true);

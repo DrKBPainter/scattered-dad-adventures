@@ -1831,6 +1831,7 @@ function useObject(e){const it=e.it;
  if(it.uncurse){uncurseSelected(e);return;}
  if(it.identifySingle){closeOverlays();identifySingleItem(e);return;}
  if(it.upgradeKit){closeOverlays();m97Pick(e);return;}/* MOB-97 */
+ if(m133Is(it)){closeOverlays();m133Pick(e);return;}/* MOB-133 */
  if(it.revealRecipe){closeOverlays();revealRecipe(e);return;}
  if(it.attrBoost){closeOverlays();applyAttrBoost(it.attrBoost,e);return;}
  if(it.learnDadism){closeOverlays();const learnable=DADISMS.filter(d=>d.learnable&&!game.dadisms.includes(d.id));if(!learnable.length){log("You already know every Dadism on this scroll. The scroll folds itself back, impressed.","dim");return;}const ld=learnable[Math.floor(Math.random()*learnable.length)];if(gainDadism(ld.id)){removeEntry(e,1);endTurn();}return;}
@@ -1857,6 +1858,25 @@ function m97Apply(e,g){const kit=e&&e.it;if(!kit||!kit.upgradeKit||!game.inv.inc
   "+"+amt+" "+st.toUpperCase()+". The "+g.name+" is a better tool than it was this morning. So, for the record, is he."];
  log("UPGRADED: "+g.name+"!","gold");log(L[(g.up-1)%L.length],"gold");if(g.up>=M97_MAX)log("That is as far as it goes. Any more and it becomes a different, worse object.","dim");
  mugEv("upgrade");if(typeof ovInv!=="undefined"&&ovInv)buildInv();syncUI();endTurn();return true;}
+/* ===== MOB-133 (form 2026-12-10, KBP 2026-12-15): TAPE IT. The Half Roll of Duct Tape (OBJECTS tapeIt) adds the existing
+   "Reinforced w/ Duct Tape" affix (+2 DEF) to one identified weapon, armor piece or charm, worn or in the bag; once a piece;
+   the roll is used up; one turn. Cursed gear can be taped and stays cursed. Rarity is not changed. The affix rides in the run
+   save with the item like any rolled affix, so sda_save_v4 is unchanged. ===== */
+function m133Is(it){return !!(it&&(it.tapeIt||(it.kind==="object"&&it.id==="ducttape")));}/* a roll carried from a save made before MOB-133 has no tapeIt flag */
+function m133Has(g){return (g&&g.affixes||[]).some(function(a){return a&&a.id==="reinforced";});}
+function m133Fits(g){return !!(g&&["weapon","armor","charm"].includes(g.kind)&&g.idd&&!m133Has(g));}
+function m133Targets(){const L=[];for(const k of SLOTS){const g=game.equip[k];if(m133Fits(g))L.push({g:g,worn:true});}for(const en of game.inv)if(m133Fits(en.it))L.push({g:en.it,worn:false});return L;}
+function m133Pick(e){const L=m133Targets();
+ if(!L.length){log("Nothing here wants taping. The tape needs an identified weapon, armor piece or charm that has not already been taped.","dim");return;}
+ openMenu("TAPE IT &mdash; pick the gear.<br><span class=\"dim\">Half Roll of Duct Tape: Reinforced w/ Duct Tape (+2 DEF), once a piece. Uses up the roll. Takes a turn.</span>",
+  L.map(function(t){return {label:itemNameSlot(t.g)+(t.worn?" (worn)":"")+" &mdash; +2 DEF",fn:function(){m133Apply(e,t.g);}};}));}
+function m133Apply(e,g){if(!e||!m133Is(e.it)||!game.inv.includes(e)){log("The tape is gone. It always is, when you need it.","dim");return false;}
+ if(!m133Fits(g)){log(m133Has(g)?"The "+g.name+" is already taped. A second layer is just a cry for help.":"The tape will not stick to that. It has standards, apparently.","dim");return false;}
+ const af=AFFIXES.find(function(a){return a.id==="reinforced";});if(!af)return false;
+ g.affixes=(g.affixes||[]).concat([af]);removeEntry(e,1);
+ log("TAPED: "+g.name+" is now Reinforced w/ Duct Tape (+2 DEF).","gold");
+ log(isCursed(g)?"The tape holds. So does the curse.":["He wraps it twice, then once more for luck. It will outlive the house.","Silver, eternal and load-bearing. The "+g.name+" has never been more committed.","Three passes of tape and a firm pat. Engineers weep. The "+g.name+" does not."][((game.turn|0)%3+3)%3],"gold");
+ if(typeof ovInv!=="undefined"&&ovInv)buildInv();syncUI();endTurn();return true;}
 /* ===== Sticky Note / YallTube / AttrBoost helpers ===== */
 function identifySingleItem(e){
  const target=game.inv.find(en=>en!==e&&((["weapon","armor","charm"].includes(en.it.kind)&&!en.it.idd)||(en.it.kind==="consumable"&&!consKnown(en.it))));

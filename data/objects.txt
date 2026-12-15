@@ -3,7 +3,7 @@ Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.
 ================================================================
 
 Half Roll of Duct Tape
-  For when it moves and shouldn't. Repairs anything, temporarily permanent.
+  For when it moves and shouldn't. Repairs anything, temporarily permanent. TAPE IT onto any identified weapon, armor piece or charm: Reinforced w/ Duct Tape (+2 DEF), once a piece. Still combines in recipes.
 
 Mystery Screws x14
   For a project that no longer exists.
