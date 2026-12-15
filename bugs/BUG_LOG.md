@@ -52,6 +52,7 @@
 | BUG-041 | A trap death is recorded twice (second time as thirst) | `js/game.js` | resolved | 2026-12-04 |
 | BUG-042 | Continue loses the run's water, fountain and cooler floors | `js/game.js` | resolved | 2026-12-09 |
 | BUG-043 | After Continue, carried drinks/snacks and plain objects lose their atlas picture, so a fresh one looks different | `js/game.js` | resolved | 2026-12-11 |
+| BUG-044 | Player-facing text shows internal item IDs (MOB-127 on the Ask Your Doctor Dadism, MOB-102 on mug P01) | `js/data.js` | resolved | 2026-12-15 |
 
 ---
 
@@ -157,6 +158,20 @@
 
 
 
+
+### BUG-044 — Player-facing text shows internal item IDs (MOB-127 on the Ask Your Doctor Dadism, MOB-102 on mug P01)
+
+- **File:** `js/data.js`
+- **Status:** resolved
+- **Logged:** 2026-12-15
+
+**Description:** Form report 12/12/2026 22:57:19 (build 1.0.0-52a6c3e90c, floor 96, DIY Dad): the Ask Your Doctor Dadism description ends with '(MOB-127)'. A scan of quoted strings in js/*.js (comments excluded) also found mug P01's 'how' text, shown on the back of the mug card, ending 'in MOB-102'.
+
+**Repro steps:** Learn Ask Your Doctor (or open the Dadvice/Dad Manual list): the description ends '(MOB-127)'. MORE > MUGS, flip P01 Dad Mode Champion: 'the same win that unlocks the G-paw in MOB-102'.
+
+**Fix:** MOB-145 (2026-12-15 nightly): removed ' (MOB-127)' from the Ask Your Doctor desc and ' in MOB-102' from mug P01's how text in js/data.js; data/dadisms.txt regenerated. No other quoted string in js/*.js contains a MOB-NN id.
+
+---
 ## Resolved Bugs
 
 ### BUG-042 — Continue loses the run's water, fountain and cooler floors

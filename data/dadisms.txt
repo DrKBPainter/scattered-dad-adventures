@@ -120,4 +120,4 @@ Found A Shortcut
 
 Ask Your Doctor
   Classes:    Cost: 2 Patience   Type: buff
-  +2 DEF for 4 turns. He has seen the ad four hundred times. He recites the side effects out loud, in order, at speed. Everything nearby keeps its distance, mostly out of concern. (MOB-127)
+  +2 DEF for 4 turns. He has seen the ad four hundred times. He recites the side effects out loud, in order, at speed. Everything nearby keeps its distance, mostly out of concern.

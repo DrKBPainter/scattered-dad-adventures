@@ -1079,7 +1079,7 @@ const DADISMS=[
  {id:"its_fine",name:"It's Fine",learnable:true,classes:[],cost:2,kind:"buff",status:"regen",turns:5,desc:"Everything is fine. He is regenerating HP. This is fine. It is all fine. The situation is fine and he is fine."},
  {id:"count_heads",name:"Count Heads",learnable:true,classes:[],cost:3,kind:"scan",desc:"He counts. Then counts again. Then counts the exits, the threats, and the ceiling tiles. Everything on this floor: revealed."},
  {id:"found_shortcut",name:"Found A Shortcut",learnable:true,classes:[],cost:4,kind:"rootall",turns:2,desc:"This is not a shortcut. It has never been a shortcut. The announcement of it has confused all nearby enemies for 2 turns while they process the claim."},
- {id:"ask_your_doctor",name:"Ask Your Doctor",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF for 4 turns. He has seen the ad four hundred times. He recites the side effects out loud, in order, at speed. Everything nearby keeps its distance, mostly out of concern. (MOB-127)"}
+ {id:"ask_your_doctor",name:"Ask Your Doctor",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF for 4 turns. He has seen the ad four hundred times. He recites the side effects out loud, in order, at speed. Everything nearby keeps its distance, mostly out of concern."}
 
 ];
 
@@ -1726,7 +1726,7 @@ var MUGS=[
  {n:"G19",t:"gold",name:"Master Crafter",how:"learn every recipe",line:"He can make anything. He cannot find the scissors."},
  {n:"G20",t:"gold",name:"3 AM Boss Fight",how:"defeat a biome boss between 2 and 4 AM",line:"Everyone is asleep. Nobody will believe this."},
  {n:"G21",t:"gold",name:"By the Book",how:"finish the floor-1 manual on a fresh run without a single Reminder or Do Over card and without skipping",line:"He followed the instructions. All of them. In order. The manual needs a moment."},
- {n:"P01",t:"platinum",name:"Dad Mode Champion",how:"win on Dad Mode (the same win that unlocks the G-paw in MOB-102)",line:"He did it the hard way, because it was there."},
+ {n:"P01",t:"platinum",name:"Dad Mode Champion",how:"win on Dad Mode (the same win that unlocks the G-paw)",line:"He did it the hard way, because it was there."},
  {n:"P02",t:"platinum",name:"Round Trip, Dad Mode",how:"finish an Ascent on Dad Mode",line:"All the way down and back, uphill both ways."},
  {n:"P03",t:"platinum",name:"Did It Himself",how:"win without a companion and without crafting anything",line:"No help, no shortcuts, no instructions. As planned. Mostly."},
  {n:"P04",t:"platinum",name:"Every Dad, Every Time",how:"win with all 7 Dads on HOA Approved or harder",line:"Seven Dads, seven Remotes, one very tired couch."},
