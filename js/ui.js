@@ -935,7 +935,7 @@ function _m45Check(){const g=game,b=_m45.base,F=_m45.fired,S=_m45.st.seen;
 function m45Tick(){if(!_m45Dom())return;
  if(mode!==State.PLAY||!game||game.ascent){_m45Show(false);return;}
  if(_m45.g!==game){_m45.g=game;/* MOB-104: a fresh run (newRun sets game._m104Fresh) or a replay gets the manual; a Continue does not */
-  const fresh=_m45.replay||(!!game._m104Fresh&&game.depth===1);_m45.replay=false;_m45.st={v:1,seen:[],done:!fresh};_m45Save();
+  const fresh=_m45.replay||(!!game._m104Fresh&&game.depth===1);_m45.bk=!_m45.replay&&!!game._m104Fresh&&game.depth===1;/* MOB-121 G21: a fresh run, not a replay */_m45.replay=false;_m45.st={v:1,seen:[],done:!fresh};_m45Save();
   _m45.base={x:game.px,y:game.py,it:game.itemsFound||0,turn:game.turn||0};_m45.fired={};_m45.cur=null;_m45.scan=false;
   _m45.n={};_m45.wd={};_m45.w=[];_m45.rc=null;_m45.part=null;_m45.painted=null;_m45.invWas=false;_m45.lastH=game.hunger||0;_m45.lastY=game.hydra||0;}
  const st=_m45Load();
@@ -1012,7 +1012,7 @@ function _m104Eval(){const g=game,st=_m45.st,t=g.turn||0;
   if(d){_m45.w.splice(i,1);_m45.wd[w.id]=true;/* MOB-104 (KBP 2026-12-01): no OK button, so doing the thing (or it becoming impossible) is what closes the card */if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id){_m45.cur=null;_m45.painted=null;}if(_m45.rc===w.id)_m45.rc=null;continue;}
   if(!_m104Press(w)){w.t0=t;continue;}/* the clock only runs while the thing is in front of him */
   if(t-w.t0<M104_WIN[w.id])continue;
-  w.t0=t;if(w.lvl<3){w.lvl++;if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id)_m45.cur=null;}
+  w.t0=t;_m45.bk=false;/* MOB-121 G21: a Reminder or Do Over card */if(w.lvl<3){w.lvl++;if(st.seen.indexOf(w.id)<0)st.seen.push(w.id);if(w.id==="t8")_m45.fired.t9=true;_m45Save();if(_m45.cur===w.id)_m45.cur=null;}
   else{w.lvl=1;w.resets++;_m104Home(w.ox,w.oy);_m45.rc=w.id;}/* after the Do Over, the reminders start again at 1 */}}
 /* the Do Over: Dad goes back to where the card first appeared (or the nearest free tile within 3) */
 function _m104Home(x,y){const g=game;if(!g||g.depth!==1||!g.floor)return false;
@@ -1045,11 +1045,11 @@ function _m45Place(){const el=_m45.el,cv=document.getElementById("screen");if(!e
 function _m45Show(on){const el=on?_m45El():_m45.el;if(!el)return;if(on){el.classList.add("show");_m45Place();/* the layout settles after syncUI (play-mode HUD, glide): place again next frame */if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{if(el.classList.contains("show"))_m45Place();});}else el.classList.remove("show");}
 function m45Dismiss(kind){const st=_m45Load(),skip=(kind===true||kind==="skip");
  /* MOB-104: Skip ends the manual for this run (any card), then a parting card; Fine closes the parting or Do Over card */
- if(skip){if(typeof mugNote==="function")try{mugNote("tutSkip");}catch(_e){}/* MOB-110 */st.done=true;_m45.w=[];_m45.rc=null;_m45.part="skip";_m45Save();_m45.cur=null;_m45.painted=null;m45Tick();if(typeof markDirty==="function")markDirty();return;}
+ if(skip){if(typeof mugNote==="function")try{mugNote("tutSkip");}catch(_e){}/* MOB-110 */_m45.bk=false;/* MOB-121 */st.done=true;_m45.w=[];_m45.rc=null;_m45.part="skip";_m45Save();_m45.cur=null;_m45.painted=null;m45Tick();if(typeof markDirty==="function")markDirty();return;}
  if(_m45.part){_m45.part=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
  if(_m45.rc){_m45.rc=null;_m45.painted=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();return;}
  const id=_m45.cur;if(!id)return;if(M104_WIN[id])return;/* MOB-104: only the closing card closes with a button */
- {if(st.seen.indexOf(id)<0)st.seen.push(id);if(id==="t8")_m45.fired.t9=true;if(id==="t9")st.done=true;}
+ {if(st.seen.indexOf(id)<0)st.seen.push(id);if(id==="t8")_m45.fired.t9=true;if(id==="t9"){st.done=true;if(_m45.bk&&typeof mugNote==="function")try{mugNote("byTheBook");}catch(_e){}/* MOB-121 G21 */_m45.bk=false;}}
  _m45Save();_m45.cur=null;_m45Show(false);m45Tick();if(typeof markDirty==="function")markDirty();}
 function m45Replay(){_m45.st={v:1,seen:[],done:false};_m45Save();_m45.g=null;_m45.replay=true;_m45.cur=null;_m45.part=null;_m45.rc=null;_m45.painted=null;_m45Show(false);
  return (mode===State.PLAY&&game&&game.depth===1&&!game.ascent)?"Done. The manual starts again when you close this.":"Done. The manual returns on floor 1 of your next run.";}
