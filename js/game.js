@@ -18,7 +18,7 @@ function discover(t,floor){if(!discovered[t.id]){discovered[t.id]={count:0,first
 const State={TITLE:0,CLASS:1,PLAY:2,DEAD:3,WIN:4,DIFF:5};
 let game=null,mode=State.TITLE,classCursor=0,skinCursor=0,diffCursor=1,pendingClass=null,pendingDaily=false,messages=[],deathReport=null;
 let stationaryScanCount=0;
-function log(t,c,fromScan){messages.push({t,c:c||"ink",fromScan:!!fromScan});if(messages.length>6)messages.shift();}
+function log(t,c,fromScan){messages.push({t,c:c||"ink",fromScan:!!fromScan});if(messages.length>6)messages.shift();if(typeof m150Heard==="function")m150Heard(t);/* MOB-150: speech bubble over the speaker */}
 function clearScanMessages(){messages=messages.filter(m=>!m.fromScan);stationaryScanCount=0;}
 let ovInstr=false,ovInv=false,ovDad=false,ovBest=false,ovMap=false,ovCodex=false,ovGrave=false,codexTab=0,shopOpen=false;
 let pendingConfirm=null,pendingMenu=null,inspectOn=false,inspectKb=false,insX=0,insY=0,throwRef=null,aiming=false,placing=false,placeRef=null;
@@ -362,7 +362,7 @@ function m74Ask(e){const T=TALKERS[e.def.id];if(!T)return false;e.talk=2;M74_STA
  if(T.type==="typed"){opts=[{label:"Answer",fn:function(){const v=(typeof m74Value==="function")?m74Value():"";if(m74TypedOk(T,v))m74Calm(e,T);else m74Upset(e,T,null,null);}}];}
  else{let L=T.opts.slice();if(T.type==="mc"){for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=L[i];L[i]=L[j];L[j]=t;}}
   opts=L.map(o=>({label:o.t,fn:function(){if(o.ok)m74Calm(e,T);else m74Upset(e,T,o.up||null,o);}}));if(T.type==="yn")yn={y:0,n:1};}
- openAsk({who:e.def.name,q:T.q,type:T.type,options:opts,onCancel:hush,yn:yn});return true;}
+ openAsk({who:e.def.name,q:T.q,type:T.type,options:opts,onCancel:hush,yn:yn});if(typeof m150Talk==="function")m150Talk(e,true);/* MOB-150 */return true;}
 function m74Tick(){if(!game||mode!==State.PLAY||game.hp<=0||typeof TALKERS==="undefined"||typeof openAsk!=="function")return false;
  if(pendingMenu||pendingConfirm||aiming||placing||ovInstr||ovInv||ovDad||ovBest||ovMap||ovCodex||ovGrave||shopOpen)return false;
  if(game.depth===1&&typeof m45Active==="function"&&m45Active())return false;
@@ -1083,7 +1083,7 @@ function waitTurn(){if(mode!==State.PLAY||pendingConfirm)return;if(game.statuses
 function pickupLootAt(idx){const l=game.loot[idx];if(!l)return;if(l.item.kind==="note"){game.loot.splice(idx,1);readFridgeNote(l.item);if(typeof sfxPickup==="function")sfxPickup();syncUI();return;}/* M16 */if(l.item.kind==="gold"){game.gold+=l.item.amount;game.moolahEarned=(game.moolahEarned||0)+l.item.amount;log("Picked up "+l.item.amount+" moolah.","gold");game.loot.splice(idx,1);syncUI();return;}openConfirm("Pick up "+itemNameSlot(l.item)+"?",()=>{if(addItem(l.item)){log("Picked up "+itemNameSlot(l.item)+".","grn");if(typeof sfxPickup==="function")sfxPickup();game.itemsFound=(game.itemsFound||0)+1;mugEv("pick",l.item);tryCompleteFetchQuest(l.item);game.loot.splice(idx,1);backPainTick();}syncUI();});}
 function tryMove(dx,dy){if(mode!==State.PLAY||pendingConfirm)return;if(napBlocked())return;if(hasStatus("drunk")&&Math.random()<0.30){const rd=[[0,-1],[0,1],[-1,0],[1,0]][Math.floor(Math.random()*4)];dx=rd[0];dy=rd[1];log("Your feet navigate independently.","red");}clearScanMessages();const nx=game.px+dx,ny=game.py+dy;if(nx<0||ny<0||nx>=MAP_W||ny>=MAP_H)return;if(game.floor.grid[ny][nx]===1)return;
  const d=doorAt(nx,ny);if(d&&!d.open){openDoorMenu(d);return;}
- if(game.vendor&&game.vendor.x===nx&&game.vendor.y===ny){/* MOB-53: ask first */openConfirm("Trade with your neighbor?",()=>{openShop();},{title:game.vendor.def.name,yes:"Yes",no:"No"});return;}
+ if(game.vendor&&game.vendor.x===nx&&game.vendor.y===ny){/* MOB-53: ask first */if(typeof m150Talk==="function")m150Talk(game.vendor,true);/* MOB-150 */openConfirm("Trade with your neighbor?",()=>{openShop();},{title:game.vendor.def.name,yes:"Yes",no:"No"});return;}
  const fn=game.fountains&&game.fountains.find(f=>f.x===nx&&f.y===ny);if(fn){/* MOB-25: ask before drinking; an empty fountain just says so */if(fn.charges>0)openConfirm("Drink from the water fountain? It has "+fn.charges+" sip"+(fn.charges===1?"":"s")+" left. It has waited years for someone to ask.",()=>{useFountain(fn);syncUI();},{yes:"Drink",no:"Not now"});else useFountain(fn);return;}
  const hf=game.healFountains&&game.healFountains.find(f=>f.x===nx&&f.y===ny);if(hf){useHealFountain(hf);return;}
  if(_m125At(nx,ny)){_m125Bump();return;}/* MOB-125: walking into a strange object (no turn) */

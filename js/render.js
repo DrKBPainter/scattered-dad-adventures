@@ -618,7 +618,7 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  // Draw active following ally with HP bar
  if(game.ally&&game.ally.following){const [ax,ay]=_jzAllyPos(_J,(game.ally.x-camX)*TILE,(game.ally.y-camY)*TILE);if(game.vis[game.ally.y]&&game.vis[game.ally.y][game.ally.x]){const adef=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;if(adef){drawAllyAnim(adef.sprite,ax,ay);drawAura(game.ally,"ally",ax,ay,adef.sprite);/* MOB-61, MOB-75 */const w=TILE-2;ctx.fillStyle="#1a3a1a";ctx.fillRect(ax+1,ay-3,w,2);ctx.fillStyle="#37b0b0";ctx.fillRect(ax+1,ay-3,Math.max(0,w*game.ally.hp/game.ally.maxhp),2);}}}
  {const _dp=_jzDadPos(_J,(game.px-camX)*TILE,(game.py-camY)*TILE);drawDadAnim(_dp[0],_dp[1],1);drawAura(game,"dad",_dp[0],_dp[1],dadSprite());}/* N29 + M15 glide; MOB-75 aura */
- drawFX();_jzWorldFx(_J);
+ drawFX();_jzWorldFx(_J);_m150Draw(_J);/* MOB-150 */
  if(inspectOn){const px=(insX-camX)*TILE,py=(insY-camY)*TILE;ctx.strokeStyle="#f4c430";ctx.lineWidth=1;ctx.strokeRect(px+0.5,py+0.5,TILE-1,TILE-1);}
  drawAimPreview();_auEnd();/* MOB-75 */_cmEnd();/* MOB-73 */_jzEnd(_J);}
 /* M7: touch aiming preview. aimTgt is set by a tap/swipe while aiming/placing; the aim bar CONFIRM fires it. */
@@ -681,3 +681,37 @@ const _M76_FLOORS={"House":["Carpet","Wall-to-wall beige. It has absorbed eleven
 function _m76FloorScan(x,y){const k=typeof keyBiomeFor==="function"&&game?keyBiomeFor(game.depth|0):"";const f=_M76_FLOORS[k];if(!f)return {t:"Floor",b:"Suspiciously ordinary linoleum."};return {t:f[0],b:f[1+((x*7+y*13)%2)]};}
 /* MOB-08: gold corner marks on the enemy chosen in the target box (compact layouts only; _tgtMark is null otherwise). */
 function _tgtDrawMark(x,y){const t=TILE,l=4;ctx.fillStyle="#f4c430";ctx.fillRect(x,y,l,1);ctx.fillRect(x,y,1,l);ctx.fillRect(x+t-l,y,l,1);ctx.fillRect(x+t-1,y,1,l);ctx.fillRect(x,y+t-1,l,1);ctx.fillRect(x,y+t-l,1,l);ctx.fillRect(x+t-l,y+t-1,l,1);ctx.fillRect(x+t-1,y+t-l,1,l);}
+/* MOB-150 (KBP 2026-12-16): a speech bubble with three dots pops up over whoever is talking to Dad, so the player can see who it is.
+   m150Talk(ent,card) points it at a creature, the companion or the vendor (anything on the floor with x,y). card:true keeps it up while the
+   card it opened is showing (question card, vendor confirm, shop) and for M150_LINGER ms after it closes (the reply lines land then);
+   otherwise it stays M150_MS ms. m150Heard(t) is called by log(): a line that starts with the companion's name (full, short or first word),
+   or with the name of a creature in view, and speaks (a colon right after the name, or a quote in the line) points the bubble at it.
+   Drawing only: no game state, no RNG, nothing saved. The dots take turns with MOTION on (still with it off); redraws ride a 260 ms timer. */
+var _m150B=null,_m150T=0;var M150_MS=2600,M150_LINGER=1500,M150_STEP=260;
+function m150Talk(ent,card){if(!ent||typeof game==="undefined"||!game)return;_m150B={ent:ent,d:game.depth,t0:_rNow(),card:!!card,shut:0};_rDirty=true;}
+function m150Clear(){_m150B=null;}
+function _m150Names(n){if(!n)return[];const a=[n],s=n.split(" (")[0],f=n.split(" ")[0];if(s!==n)a.push(s);if(f!==n&&f!==s)a.push(f);return a;}
+function m150Heard(t){if(typeof game==="undefined"||!game||typeof t!=="string"||t.length<3)return;
+ const q=t.indexOf('"')>=0,says=n=>{if(t.indexOf(n)!==0)return false;const c=t.charAt(n.length);return c===":"||(q&&(c===" "||c===""));};
+ const A=game.ally;if(A&&typeof ALLIES!=="undefined"){const ad=ALLIES.find(a=>a.id===A.defId);if(ad&&_m150Names(ad.name).some(says)){m150Talk(A,false);return;}}
+ if(!game.enemies||!game.vis)return;
+ for(const e of game.enemies){if(e.hp>0&&e.def&&e.def.name&&says(e.def.name)&&game.vis[e.y]&&game.vis[e.y][e.x]){m150Talk(e,false);return;}}}
+function _m150Card(){return !!pendingMenu||!!pendingConfirm||!!shopOpen;}
+function _m150Live(){const b=_m150B;if(!b)return null;const e=b.ent,n=_rNow();
+ const here=e===game.ally||e===game.vendor||(game.enemies&&game.enemies.indexOf(e)>=0);
+ if(b.d!==game.depth||!here||(typeof e.hp==="number"&&e.hp<=0)){_m150B=null;return null;}
+ if(b.card){if(_m150Card())b.shut=0;else{if(!b.shut)b.shut=n;if(n-b.shut>M150_LINGER){_m150B=null;return null;}}}
+ else if(n-b.t0>M150_MS){_m150B=null;return null;}
+ return b;}
+function _m150Draw(J){const b=_m150Live();if(!b)return;const e=b.ent;
+ if(typeof setTimeout==="function"&&!_m150T)_m150T=setTimeout(function(){_m150T=0;_rDirty=true;},M150_STEP);
+ const g=e===game.vendor?game.seen:game.vis;if(!g||!g[e.y]||!g[e.y][e.x])return;
+ let px=(e.x-camX)*TILE,py=(e.y-camY)*TILE;
+ if(e===game.ally){const p=_jzAllyPos(J,px,py);px=p[0];py=p[1];}else if(e!==game.vendor){const p=_jzPos(J,e,px,py);px=p[0];py=p[1];}
+ const w=12,h=7,CW=VIEW_W*TILE;let bx=Math.round(px+TILE-6),up=py-10>=0,by=Math.round(up?py-10:py+TILE+3);if(bx+w+1>CW)bx=Math.round(px-w+6);if(bx<1)bx=1;
+ const ink="#1b1b22",paper="#f4f1e6";
+ ctx.fillStyle=ink;ctx.fillRect(bx,by-1,w,h+2);ctx.fillRect(bx-1,by,w+2,h);
+ const tx=bx+2;if(up){ctx.fillRect(tx,by+h,4,2);ctx.fillRect(tx-1,by+h+2,2,1);}else{ctx.fillRect(tx,by-3,4,2);ctx.fillRect(tx-1,by-4,2,1);}
+ ctx.fillStyle=paper;ctx.fillRect(bx+1,by,w-2,h);ctx.fillRect(bx,by+1,w,h-2);if(up)ctx.fillRect(tx+1,by+h,2,1);else ctx.fillRect(tx+1,by-1,2,1);
+ const on=(typeof juiceMotion==="function"&&juiceMotion())?Math.floor((_rNow()-b.t0)/M150_STEP)%3:-1;
+ for(let i=0;i<3;i++){ctx.fillStyle=(on<0||on===i)?ink:"#9a9486";ctx.fillRect(bx+2+i*3,by+2,2,2);}}
