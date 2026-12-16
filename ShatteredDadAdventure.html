@@ -837,6 +837,23 @@ body.m-compact .m43-grid{grid-template-columns:1fr 1fr;gap:9px}
 #m42fb .m42-list b{color:var(--ink)}
 .m42-howto button{font:bold 12px monospace;color:#1a1a1a;background:var(--gold);border:1px solid var(--gold);border-radius:5px;min-height:36px;padding:4px 12px;cursor:pointer}
 body.m-compact .m42-howto button{min-height:44px}
+/* MOB-147: check-in memo (js/checkin.js); same look as the Send Feedback sheet */
+#m147ci{display:none;position:fixed;inset:0;z-index:215;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#m147ci.show{display:flex}
+#m147ci .m147-panel{width:100%;max-width:520px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:0 14px 14px;font:13px/1.45 monospace}
+#m147ci .m147-head{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:var(--panel);padding:12px 0 8px;border-bottom:1px solid var(--gold);margin-bottom:6px;z-index:1}
+#m147ci .m147-head b{flex:1;color:var(--gold);font-size:14px;letter-spacing:1px}
+#m147ci p{margin:6px 0}
+#m147ci .m147-big{font-size:15px;color:var(--ink)}
+#m147ci .m147-guess{color:var(--gold);font-style:italic}
+#m147ci .m147-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#m147ci .m147-btn,#m147ci .m147-close{font:bold 12px monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--border);border-radius:5px;min-height:44px;min-width:44px;padding:4px 12px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+#m147ci .m147-pri{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+#m147ci .m147-quiet{background:transparent;color:var(--dim)}
+#m147ci textarea{width:100%;box-sizing:border-box;font:13px/1.4 monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--border);border-radius:5px;padding:6px;margin-top:4px}
+#m147ci .dim{color:var(--dim)}
+#m147ci .m147-foot{font-size:11px;margin-top:10px}
+#m147ci .m147-note{color:#f0c86a;font-style:italic;transform:rotate(-1deg);margin:10px 2px 0}
 .m18-howto button{font:bold 12px monospace;color:#1a1a1a;background:var(--gold);border:1px solid var(--gold);border-radius:5px;min-height:36px;padding:4px 12px;cursor:pointer}
 body.m-compact .m18-howto button{min-height:44px}
 /* MOB-45: first-run tutorial coach card (ui.js m45Tick); sits over the bottom of the map, never takes the keys */
@@ -1000,6 +1017,8 @@ body.m-compact .m18-howto button{min-height:44px}
 <div id="m83mug" role="dialog" aria-modal="true" aria-label="Mugs of Pride"><div class="m83-panel"><div class="m83-head"><b>MUGS OF PRIDE</b><button type="button" class="m83-close" data-m83="close" title="Close (Esc)">&#10005; Close</button></div><div id="m83body"></div></div></div>
 <div id="m110card" role="status" aria-live="polite"></div>
 <script src="js/mugs.js"></script>     <!-- MOB-83 shelf; MOB-110: earned mugs (sda_mugs_v1) + the MUG EARNED card -->
+<div id="m147ci" role="dialog" aria-modal="true" aria-label="Check-in memo"><div class="m147-panel"><div class="m147-head"><b>MEMO: DEPT. OF DAD AFFAIRS</b><button type="button" class="m147-close" data-ci="close" title="Close (Esc)">&#10005; Close</button></div><div id="m147body"></div></div></div>
+<script src="js/checkin.js"></script>   <!-- MOB-147: check-ins (stuck detectors, wrong-on-purpose guess memo, "this is fixed" line; replies go to the Field Report form) -->
 <div id="swup" role="status" aria-live="polite"><b>A NEW EDITION HAS ARRIVED.</b> Fresh patch notes have been delivered to the garage. Reload when ready<span id="swupRun"> (your run is saved first)</span>.<div class="sw-row"><button class="sw-later" id="swLater">Later</button><button class="sw-go" id="swGo">Reload</button></div></div>
 <script>/* M11: register the offline service worker (sw.js). A new version installs in the background and waits;
    the banner lets the player reload when convenient, so a run is never swapped to new code mid-floor.
