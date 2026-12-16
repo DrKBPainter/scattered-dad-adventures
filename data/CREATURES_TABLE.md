@@ -169,6 +169,19 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 ---
 
+## Speed (MOB-117, 2026-12-16)
+
+Every creature has a speed (`M117_SPEED` in `js/data.js`; missing = Normal). Each Dad turn a creature adds its speed to a counter and acts once per full 10, at most twice; no dice, so Seeded and Daily floors are unchanged. An extra action is only ever a step toward Dad: no creature attacks more than once per Dad turn. Fast and Quick creatures spawn with x0.85 HP and Slow ones with x1.25 HP (`mkEnemy`); the HP column above is the base value before that (and before difficulty and Ascent scaling). Bosses are Normal.
+
+| Speed | Value | Pace | Creatures |
+|---|---|---|---|
+| Fast | 20 | moves twice a turn | Rogue Robo-Vac, Shopping Cart Ambush, The Off-Leash Dog, The Jogger (Headphones In), The Youth Soccer Swarm |
+| Quick | 15 | 3 moves every 2 turns | Aisle 12 Forklift, Paint Swatch Swarm, The Waterboy, The Lawnmower (Peak Hours), The Invisible Server, The Neighbor-Net Post, The Motion-Sensor Light |
+| Slow | 5 | acts every other turn | The Laundry Pile, The Wait, The Car Pool Line, The Annual Meeting, The Comfortable Sectional, The Lingering Board Member, Sale Sign Golem, The Chair Fortress, The Snack Stand Line |
+| Normal | 10 | once a turn | everyone else (43 of 64) |
+
+---
+
 ## Special Creature
 
 | Name | Biome | Floors | HP | ATK | DEF | XP | Gold | Lore |

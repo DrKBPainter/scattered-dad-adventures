@@ -415,7 +415,7 @@ function pickCreature(depth,rng){const bio=depth<=10?"The House":depth<=20?"Lowe
 function m99Drop(e){if(!e||!e.def||e.def.rarity!=="veryrare"||e.m99Drop)return false;e.m99Drop=true;const dr=pickLoot(Math.random,game.depth);game.loot.push({x:e.x,y:e.y,item:dr});log(e.def.name+" leaves something behind: "+dr.name+". Rare things keep rare company.","gold");return true;}
 /* MOB-99: the first Very Rare creature Dad sees on a floor gets one log line (in memory; a Continue may say it once more) */
 function m99SightTick(){try{if(!game||!game.enemies||!game.vis||typeof M99_SIGHT_LINE==="undefined")return false;const k=(game.seed>>>0)+":"+_comedyKey();if(game._m99Sight===k)return false;for(const e of game.enemies){if(e.def&&e.def.rarity==="veryrare"&&!e.isBoss&&game.vis[e.y]&&game.vis[e.y][e.x]){game._m99Sight=k;log(M99_SIGHT_LINE,"gold");return true;}}}catch(err){}return false;}
-function mkEnemy(t,x,y,boss){const _d=(typeof game!=="undefined"&&game&&game.diff&&!boss)?game.diff:null;let _hp=_d?Math.max(1,Math.round(t.hp*_d.hpMul)):t.hp;let _atk=_d?Math.max(1,Math.round(t.atk*_d.atkMul)):t.atk;if(typeof game!=="undefined"&&game&&game.ascent){_hp=Math.max(1,Math.round(_hp*1.5));_atk=Math.max(1,Math.round(_atk*1.3));}return {def:t,x,y,hp:_hp,maxhp:_hp,scaledAtk:_atk,isBoss:!!boss,shownHP:false,uid:uid(),stun:0,root:0,blind:0};}
+function mkEnemy(t,x,y,boss){const _d=(typeof game!=="undefined"&&game&&game.diff&&!boss)?game.diff:null;let _hp=_d?Math.max(1,Math.round(t.hp*_d.hpMul)):t.hp;let _atk=_d?Math.max(1,Math.round(t.atk*_d.atkMul)):t.atk;if(typeof game!=="undefined"&&game&&game.ascent){_hp=Math.max(1,Math.round(_hp*1.5));_atk=Math.max(1,Math.round(_atk*1.3));}if(!boss){const _k=m117Kind(t);if(_k!=="normal"&&typeof M117_HP_MUL!=="undefined")_hp=Math.max(1,Math.round(_hp*(M117_HP_MUL[_k]||1)));}/* MOB-117 */return {def:t,x,y,hp:_hp,maxhp:_hp,scaledAtk:_atk,isBoss:!!boss,shownHP:false,uid:uid(),stun:0,root:0,blind:0};}
 /* MOB-16: floor loot favors weaker gear early. Each template is ranked by strength within its list (0 = weakest,
    1 = strongest); its weight is (1 - rank*(1-d))^3 with d = how deep the floor is (0 on floor 1, 1 on floor 100),
    never below LOOT_TIER_MIN. Floor 1: the strongest pieces are very rare; floor 100: every piece is about even.
@@ -965,7 +965,28 @@ function m92Unit(e){const A=m92Act;if(!A||A.key!==_m92Key()||!A.ids||A.ids.index
  return false;}
 /* attack: hitting a creature in a scene ends the scene */
 function m92Hit(e){const A=m92Act;if(!A||!e||!A.ids||A.ids.indexOf(e.uid)<0)return;_m92End("hit");}
-function enemyTurn(){const _m86=_m86Ring();for(const e of game.enemies){if(e.isDog)continue;if(e.hp<=0||!game.enemies.includes(e))continue;{const _dt=dtTickUnit(e,false);if(_dt)continue;}/* MOB-69 */if(e.mood==="calm"){_m74Wander(e);continue;}/* MOB-74 */if(m92Unit(e))continue;/* MOB-92 */
+/* ===== MOB-117 run A: creature speed =====
+   Each Dad turn a creature that is not normal adds speed x 10 / Dad's speed to e.spdC and takes one action per full 10, at most 2.
+   No dice, so Seeded and Daily runs keep their floors; only the pacing changes. Pass 1 is the old enemy turn (a slow creature with no
+   action this turn sits it out but its statuses, stun and root still count down, so they last the same number of Dad turns). Pass 2 gives
+   the creatures with a second action one more STEP toward Dad: never an attack (a creature attacks at most once per Dad turn), never
+   when it is already next to him, stunned, rooted, chilled, calm, in a comedy scene, a boss, the Dog Walker or the family dog.
+   e.spdC lives on the creature (floor cache and save copy it); missing = 0. Dad's speed is 10 until run B adds Slowed/Hasted. */
+function m117Kind(d){return (d&&typeof M117_SPEED!=="undefined"&&M117_SPEED[d.id])||"normal";}
+function m117Spd(e){if(!e||e.isBoss||e.isDog||!e.def||e.def.isDogWalker)return 10;return (typeof M117_SPD_N!=="undefined"&&M117_SPD_N[m117Kind(e.def)])||10;}
+function m117DadSpd(){return 10;}
+function m117InspectTxt(e){if(!e||e.isBoss||e.isDog||typeof M117_NAME==="undefined")return "";const k=m117Kind(e.def);return M117_NAME[k]?"Speed: "+M117_NAME[k]:"";}
+var _m117Logged="";
+function _m117Note(e){const k=game.seed+":"+game.depth+":"+(game.ascent?1:0);if(_m117Logged===k)return;if(!game.vis||!game.vis[e.y]||!game.vis[e.y][e.x])return;_m117Logged=k;const sp=m117Kind(e.def);const L=(typeof M117_LINES!=="undefined"&&M117_LINES[e.def.id])||(e.def.name+((typeof M117_GENERIC!=="undefined"&&M117_GENERIC[sp])||" takes an extra step."));log(L,"dim");}
+function _m117Extra(e,R){if(e.hp<=0||!game.enemies.includes(e))return;if(e.stun>0||e.root>0||e.dChill>0||e.mood==="calm"||e.isBoss||e.isDog||(e.def&&e.def.isDogWalker))return;
+ if(typeof m92Act!=="undefined"&&m92Act&&m92Act.ids&&m92Act.ids.indexOf(e.uid)>=0)return;
+ if(Math.max(Math.abs(e.x-game.px),Math.abs(e.y-game.py))<=1)return;/* the attack-once rule: the extra action is only a step */
+ const dist=Math.abs(e.x-game.px)+Math.abs(e.y-game.py);if(!(dist<=7||e.mood==="upset"||hasStatus("binder")))return;
+ const ox=e.x,oy=e.y;if(!_m86Step(e,R)){const sx=e.x+Math.sign(game.px-e.x),sy=e.y+Math.sign(game.py-e.y);if(canMoveEnemy(e,sx,e.y))e.x=sx;else if(canMoveEnemy(e,e.x,sy))e.y=sy;}
+ if(e.x!==ox||e.y!==oy){const _dd=doorAt(e.x,e.y);e.justCameThruDoor=!!(_dd&&_dd.open);_m117Note(e);const _pt=game.traps.find(t=>!t.sprung&&t.fromPlayer&&t.x===e.x&&t.y===e.y);if(_pt)springTrapOn(e,_pt);}}
+function enemyTurn(){const two=[],ds=m117DadSpd();for(const e of game.enemies){if(e.m117Hold)delete e.m117Hold;const s=m117Spd(e);if(s===10)continue;let c=(+e.spdC||0)+s*10/ds,n=0;while(c>=10&&n<2){c-=10;n++;}e.spdC=Math.min(c,9.99);if(n===0)e.m117Hold=true;else if(n===2&&!(e.stun>0)&&!(e.root>0))two.push(e);/* a creature stunned or rooted at the start of the turn gets no extra step */}
+ _m117Pass();for(const e of game.enemies)if(e.m117Hold)delete e.m117Hold;if(mode!==State.PLAY||!two.length)return;const R=_m86Ring();for(const e of two){_m117Extra(e,R);if(mode!==State.PLAY)return;}}
+function _m117Pass(){const _m86=_m86Ring();for(const e of game.enemies){if(e.isDog)continue;if(e.m117Hold){if(e.hp>0){const _dt=dtTickUnit(e,false);if(_dt!=="dead"){if(e.stun>0)e.stun--;else if(e.root>0)e.root--;}}continue;}/* MOB-117: a slow creature's off turn */if(e.hp<=0||!game.enemies.includes(e))continue;{const _dt=dtTickUnit(e,false);if(_dt)continue;}/* MOB-69 */if(e.mood==="calm"){_m74Wander(e);continue;}/* MOB-74 */if(m92Unit(e))continue;/* MOB-92 */
   // Dog Walker: moves and leaves poop bombs
   if(e.def&&e.def.isDogWalker){
     if(e.stun>0){e.stun--;continue;}

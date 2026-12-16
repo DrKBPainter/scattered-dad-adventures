@@ -4,4 +4,9 @@ Written by the nightly mobile notes run (see `feedback-loop/RULES.md`). Each che
 
 Row format: `- <Timestamp> | device <tag> | <Yep/Nope/Still broken>: <player text> | v<version> build <build> | floor <n> | <Dad> | <screen>`
 
-No replies yet.
+## deadtap
+
+- 12/15/2026 23:04:34 | device dhgg1303 | Nope: One of the dadisms, something with about a flash light, did not do anything. | v1.0.0 build 1.0.0-1d70468ecd | floor 2 | The Tactical Dad | 411x807 @2.63x portrait, phone layout, installed
+
+Reasons:
+- A Dadism (one about a flashlight) was tapped and did nothing; the player was not tapping the map to move Dad. Devices: dhgg1303 (1 of 3)

@@ -471,6 +471,24 @@ const FAMILY_DOG = {
    (baked into their xp/gold below); a Very Rare creature always drops one item when Dad finishes it (m99Drop in js/game.js).
    The goldfish (water) has no rarity and stays outside the biome tables. */
 var CREATURE_RARITY_W={common:40/3,uncommon:10,rare:10,veryrare:5};
+/* MOB-117 run A: creature speed by lore. Missing = normal (speed 10). Slow 5 acts every other turn; Quick 15 acts 3 times every 2 turns;
+   Fast 20 acts twice a turn. An extra action is only ever a step: no creature attacks more than once per Dad turn. Bosses stay normal.
+   Fast/Quick creatures get x0.85 HP and Slow ones x1.25 when they spawn (mkEnemy), so neither is free XP. (The old unused 'speed' field
+   on CREATURES is not read by anything.) */
+var M117_SPEED={rogue_roomba:"fast",shopping_cart:"fast",park_offleash_dog:"fast",park_headphone_jogger:"fast",youth_soccer_swarm:"fast",
+ aisle12_forklift:"quick",paint_swatch_swarm:"quick",the_waterboy:"quick",lawnmower_peak:"quick",invisible_server:"quick",nextdoor_post:"quick",motion_sensor_light:"quick",
+ laundry_pile:"slow",the_wait:"slow",car_pool_line:"slow",annual_meeting:"slow",comfortable_sectional:"slow",lingering_board_member:"slow",sale_sign_golem:"slow",chair_fortress:"slow",snack_stand_line:"slow"};
+var M117_SPD_N={slow:5,normal:10,quick:15,fast:20};
+var M117_HP_MUL={slow:1.25,normal:1,quick:0.85,fast:0.85};
+var M117_NAME={slow:"Slow (acts every other turn)",quick:"Quick (3 moves every 2 turns)",fast:"Fast (moves twice a turn)"};
+/* the first time on a floor that a creature Dad can see takes an extra step: one line (its own, or the generic one for its speed) */
+var M117_LINES={rogue_roomba:"The Rogue Robo-Vac covers more ground than should be legal for something that cannot do stairs.",
+ shopping_cart:"The Shopping Cart Ambush has found a downhill. There is no downhill. It found one anyway.",
+ park_offleash_dog:"The Off-Leash Dog is friendly, according to someone far away. It is also extremely fast.",
+ park_headphone_jogger:"The Jogger (Headphones In) did not hear you. The Jogger is already past you. Twice.",
+ youth_soccer_swarm:"The Youth Soccer Swarm moves as one. One very fast, very sticky organism.",
+ lawnmower_peak:"The Lawnmower (Peak Hours) is self-propelled. The neighbor upgraded. Of course he did."};
+var M117_GENERIC={fast:" covers more ground than should be legal. It moves twice a turn.",quick:" is quicker than it looks. Every other turn it gets a second step."};
 var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
 var M99_SIGHT_LINE="Something on this floor is rarely seen. He lowers his voice, which does not help.";
 const BOSSES = [
