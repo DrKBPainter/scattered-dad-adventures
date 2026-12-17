@@ -28,12 +28,22 @@
   if(typeof _tcEl!=="undefined"&&_tcEl&&typeof _tcCls!=="undefined"&&_tcCls&&typeof _dsDrawSprite==="function"){const cv=_tcEl.querySelector(".tc-spr");if(cv)_dsDrawSprite(cv,_tcCls.id);}
   if(typeof ovBest!=="undefined"&&ovBest&&typeof buildBest==="function")buildBest();
  }catch(e){console.warn("sprite atlas: card redraw failed",e);}}
+ const _loaded=[];/* MOB-151: [sheet, loaded image] pairs, re-cut by spriteImageReload */
  sheets.forEach(sh=>{const img=new Image();img.decoding="async";
-  img.onload=function(){st.loaded++;for(const key of Object.keys(sh.sprites)){
+  img.onload=function(){st.loaded++;_loaded.push([sh,img]);_reg(sh,img);fin();};
+  img.onerror=function(){st.failed++;console.warn("sprite sheet failed to load, using ASCII sprites: "+sh.src);fin();};
+  img.src=sh.src;});
+ /* registers every sprite and tile of one loaded sheet (first load, and MOB-151 recovery) */
+ function _reg(sh,img){for(const key of Object.keys(sh.sprites)){
     /* M14: environment tiles have no ASCII sprite object; they go to render.js registerTileImage() */
     if(/^tile:/.test(key)){if(typeof registerTileImage!=="function"){st.unknown.push(key);continue;}const c=cut(img,sh.sprites[key]);if(c&&registerTileImage(key,c)){st.registered++;st.tiles=(st.tiles||0)+1;}else st.rejected.push(key);continue;}
     const spr=resolve(key);if(!spr){st.unknown.push(key);continue;}const c=cut(img,sh.sprites[key]);if(c&&registerSpriteImage(spr,c))st.registered++;else st.rejected.push(key);}
-   if(st.unknown.length||st.rejected.length)console.warn("sprite atlas: "+st.unknown.length+" unknown key(s), "+st.rejected.length+" rejected; those stay ASCII");fin();};
-  img.onerror=function(){st.failed++;console.warn("sprite sheet failed to load, using ASCII sprites: "+sh.src);fin();};
-  img.src=sh.src;});
+   if(st.unknown.length||st.rejected.length)console.warn("sprite atlas: "+st.unknown.length+" unknown key(s), "+st.rejected.length+" rejected; those stay ASCII");}
+ /* MOB-151: phones can blank every canvas while the app is in the background. Cut the sheets already loaded again
+    (no download), re-register them, then redraw the card canvases. Returns the number of sheets re-cut. */
+ window.spriteImageReload=function(){let n=0;const keep={registered:st.registered,tiles:st.tiles,unknown:st.unknown,rejected:st.rejected};
+  st.unknown=[];st.rejected=[];
+  for(const p of _loaded){try{_reg(p[0],p[1]);n++;}catch(e){console.warn("sprite atlas: re-cut failed",e);}}
+  st.registered=keep.registered;st.tiles=keep.tiles;st.unknown=keep.unknown;st.rejected=keep.rejected;st.reloads=(st.reloads||0)+1;
+  if(typeof markDirty==="function")markDirty();if(st.registered)redrawCards();return n;};
 })();

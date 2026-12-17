@@ -715,3 +715,43 @@ function _m150Draw(J){const b=_m150Live();if(!b)return;const e=b.ent;
  ctx.fillStyle=paper;ctx.fillRect(bx+1,by,w-2,h);ctx.fillRect(bx,by+1,w,h-2);if(up)ctx.fillRect(tx+1,by+h,2,1);else ctx.fillRect(tx+1,by-1,2,1);
  const on=(typeof juiceMotion==="function"&&juiceMotion())?Math.floor((_rNow()-b.t0)/M150_STEP)%3:-1;
  for(let i=0;i<3;i++){ctx.fillStyle=(on<0||on===i)?ink:"#9a9486";ctx.fillRect(bx+2+i*3,by+2,2,2);}}
+
+/* MOB-151: canvas recovery after the app comes back from the background. Phones can throw away canvas memory while
+   the app sits unseen (Chrome fires contextlost/contextrestored; some browsers just hand back blank canvases). Every
+   sprite, tile and card picture lives in its own small offscreen canvas, so afterwards the map drew black, the creatures
+   and walls vanished and the title cover had no Dad, until the page was reloaded (form report 12/15/2026 17:45:16).
+   A 32x32 sentinel canvas holds an opaque fill. When the page comes back (visibilitychange to visible, pageshow, focus,
+   contextrestored on the sentinel or the map canvas; re-checked 0.6 s and 2 s later) and also every 5 s while visible,
+   the sentinel and one tile picture are read (one pixel each); the map canvas is read only on those return events.
+   If any reads blank, every cached picture is rebuilt: ASCII rasters regenerate on their next draw, the PNG atlas is cut
+   again from the sheets already loaded (spriteimg.js spriteImageReload), the title cover / Dad deck / Bestiary canvases
+   are redrawn, and the map canvas gets a fresh backing store. Pictures only: no game state, save data or layout. */
+let _m151S=null,_m151N=0,_m151Why="",_m151T=0;
+function _m151Fill(){try{if(!_m151S)return;_m151S.x.fillStyle="#3c78d8";_m151S.x.fillRect(0,0,32,32);}catch(e){}}
+function _m151Init(){if(_m151S!==null)return;_m151S=false;try{const o=_sprNewCanvas(32,32);if(!o||typeof o.x.getImageData!=="function")return;_m151S=o;_m151Fill();
+ if(o.c.addEventListener)o.c.addEventListener("contextrestored",function(){_m151Check("contextrestored",true);});
+ if(typeof canvas!=="undefined"&&canvas&&canvas.addEventListener)canvas.addEventListener("contextrestored",function(){_m151Check("contextrestored",true);});}catch(e){_m151S=false;}}
+function _m151Blank(cv,x,y){try{const c=cv.getContext("2d");if(!c||typeof c.getImageData!=="function")return false;const d=c.getImageData(x|0,y|0,1,1);return !!(d&&d.data&&d.data[3]===0);}catch(e){return false;}}
+function _m151Lost(withMap){if(!_m151S)return "";if(_m151Blank(_m151S.c,16,16))return "sentinel";
+ for(const t of _tileArt.values()){if(t&&t.getContext&&_m151Blank(t,(TILE/2)|0,(TILE/2)|0))return "tile";break;}
+ if(withMap&&_rFrames>0&&typeof canvas!=="undefined"&&canvas&&canvas.width>0&&_m151Blank(canvas,0,0))return "map";
+ return "";}
+function m151Recover(why){_m151N++;_m151Why=why||"manual";
+ try{for(const r of _sprKeyCache.values())r.v.clear();}catch(e){}
+ try{_tileSets.clear();}catch(e){}
+ try{_cmTint=new WeakMap();}catch(e){}
+ try{if(typeof canvas!=="undefined"&&canvas){const w=canvas.width;canvas.width=w;}if(typeof fitCanvas==="function")fitCanvas();}catch(e){}
+ try{if(typeof spriteImageReload==="function")spriteImageReload();}catch(e){}
+ _m151Fill();_rDirty=true;if(typeof requestAnim==="function")requestAnim(300);
+ try{if(typeof console!=="undefined"&&console.info)console.info("MOB-151: canvas pictures rebuilt ("+_m151Why+")");}catch(e){}}
+function _m151Check(why,withMap){_m151Init();const l=_m151Lost(!!withMap);if(l)m151Recover(why+":"+l);return l;}
+function _m151Back(why){if(typeof document!=="undefined"&&document&&document.visibilityState==="hidden")return;_m151Check(why,true);
+ if(typeof setTimeout==="function"){setTimeout(function(){_m151Check(why+"+0.6s",true);},600);setTimeout(function(){_m151Check(why+"+2s",true);},2000);}}
+function m151Stats(){return{sentinel:!!_m151S,recoveries:_m151N,last:_m151Why};}
+(function _m151Install(){try{if(typeof window==="undefined"||!window||typeof window.addEventListener!=="function")return;
+ _m151Init();
+ window.addEventListener("pageshow",function(){_m151Back("pageshow");});
+ window.addEventListener("focus",function(){_m151Back("focus");});
+ if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")_m151Back("visible");});
+ if(typeof setInterval==="function"&&!_m151T)_m151T=setInterval(function(){if(typeof document!=="undefined"&&document&&document.visibilityState==="hidden")return;_m151Check("interval",false);},5000);
+}catch(e){}})();
