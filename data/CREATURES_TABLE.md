@@ -1,6 +1,6 @@
 # SCATTERED DAD ADVENTURES — CREATURES REFERENCE TABLE
 
-Version: v1.0.0 | Updated: 2026-12-08 (MOB-99 rarity) | 100-floor structure
+Version: v1.0.0 | Updated: 2026-12-18 (MOB-130 run B: 17 new creatures) | 100-floor structure
 
 ---
 
@@ -20,17 +20,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| Morning Obligation | 14.0% (Common) | 8 | 2 | 0 | 4 | 1 | Slow. Persistent. Cannot be reasoned with before coffee. |
-| The Unread Text | 14.0% (Common) | 4 | 3 | 0 | 3 | 0 | Spawns in groups. Multiplies if ignored. Each one insists it is "just a quick question." |
-| Rogue Roomba | 10.5% (Uncommon) | 10 | 3 | 1 | 6 | 2 | Charts a path known only to itself. Has eaten a sock, a phone charger, and the family's sense of security. |
-| The Laundry Pile | 14.0% (Common) | 12 | 3 | 1 | 7 | 1 | Has been on the chair since before the current presidency. It is waiting for the right moment. |
-| The Permission Slip | 10.5% (Uncommon) | 6 | 4 | 0 | 5 | 0 | Due last Tuesday. It has found you. |
-| The Thermostat Phantom | 10.5% (Rare) | 14 | 4 | 2 | 14 | 3 | Nobody touched it. Nobody ever touches it. The Phantom is always right. You are always wrong. |
-| The Mystery Leftovers | 5.3% (Very Rare) | 18 | 5 | 1 | 24 | 6 | Sealed in a container dated November. Which November is unclear. Do not open it. |
-| The Overflowing Diaper of Stench | 10.5% (Rare) | 10 | 4 | 0 | 9 | 2 | The ancient enemy. Biological warfare at its purest. Origin: known. Composition: also known. Neither is acceptable. |
-| The Unknown Brown Substance | 10.5% (Uncommon) | 6 | 3 | 2 | 5 | 0 | Origin: unknown. Composition: under investigation. The DEF of 2 is because nobody gets close enough to hit it properly. |
+| Morning Obligation | 13.3% (Common) | 8 | 2 | 0 | 4 | 1 | Slow. Persistent. Cannot be reasoned with before coffee. |
+| The Unread Text | 13.3% (Common) | 4 | 3 | 0 | 3 | 0 | Spawns in groups. Multiplies if ignored. Each one insists it is "just a quick question." |
+| Rogue Roomba | 10.0% (Uncommon) | 10 | 3 | 1 | 6 | 2 | Charts a path known only to itself. Has eaten a sock, a phone charger, and the family's sense of security. |
+| The Laundry Pile | 13.3% (Common) | 12 | 3 | 1 | 7 | 1 | Has been on the chair since before the current presidency. It is waiting for the right moment. |
+| The Permission Slip | 10.0% (Uncommon) | 6 | 4 | 0 | 5 | 0 | Due last Tuesday. It has found you. |
+| The Thermostat Phantom | 10.0% (Rare) | 14 | 4 | 2 | 14 | 3 | Nobody touched it. Nobody ever touches it. The Phantom is always right. You are always wrong. |
+| The Mystery Leftovers | 5.0% (Very Rare) | 18 | 5 | 1 | 24 | 6 | Sealed in a container dated November. Which November is unclear. Do not open it. |
+| The Overflowing Diaper of Stench | 10.0% (Rare) | 10 | 4 | 0 | 9 | 2 | The ancient enemy. Biological warfare at its purest. Origin: known. Composition: also known. Neither is acceptable. |
+| The Unknown Brown Substance | 10.0% (Uncommon) | 6 | 3 | 2 | 5 | 0 | Origin: unknown. Composition: under investigation. The DEF of 2 is because nobody gets close enough to hit it properly. |
+| The Junk Drawer | 5.0% (Very Rare) | 21 | 5 | 2 | 24 | 6 | Contains every object ever declared 'might need this.' Opens only halfway. Throws rubber bands, dead batteries and a key to nothing. |
 
-*Pool size: 9 — added overflowing_diaper and unknown_substance (2026-06-17)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 1 with MOB-130 run B (2026-12-18)*
 
 ---
 
@@ -38,14 +39,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| Shopping Cart Ambush | 19.0% (Common) | 14 | 4 | 1 | 8 | 3 | One wheel possessed. Always contains one item nobody placed there. |
-| Weekend Warrior | 19.0% (Common) | 16 | 5 | 2 | 10 | 4 | Owns every tool. Has used three. Lumbar Injury III imminent. |
-| Self-Checkout Sentinel | 14.3% (Uncommon) | 13 | 4 | 2 | 9 | 3 | "Unexpected item in bagging area." There is no item. There has never been an item. |
-| The Unfindable Associate | 14.3% (Uncommon) | 11 | 5 | 1 | 9 | 2 | Always two aisles over. Materializes behind you to ask if you're finding everything okay. You were not. |
-| Paint Swatch Swarm | 19.0% (Common) | 6 | 3 | 0 | 5 | 1 | Two hundred shades of off-white. Your spouse will reject all and choose your first suggestion. |
-| Aisle 12 Forklift | 14.3% (Uncommon) | 18 | 5 | 3 | 12 | 5 | The pallet it carries contains the thing you came for, marked DO NOT SELL — DISPLAY ONLY. |
+| Shopping Cart Ambush | 13.3% (Common) | 14 | 4 | 1 | 8 | 3 | One wheel possessed. Always contains one item nobody placed there. |
+| Weekend Warrior | 13.3% (Common) | 16 | 5 | 2 | 10 | 4 | Owns every tool. Has used three. Lumbar Injury III imminent. |
+| Self-Checkout Sentinel | 10.0% (Uncommon) | 13 | 4 | 2 | 9 | 3 | "Unexpected item in bagging area." There is no item. There has never been an item. |
+| The Unfindable Associate | 10.0% (Uncommon) | 11 | 5 | 1 | 9 | 2 | Always two aisles over. Materializes behind you to ask if you're finding everything okay. You were not. |
+| Paint Swatch Swarm | 13.3% (Common) | 6 | 3 | 0 | 5 | 1 | Two hundred shades of off-white. Your spouse will reject all and choose your first suggestion. |
+| Aisle 12 Forklift | 10.0% (Uncommon) | 18 | 5 | 3 | 12 | 5 | The pallet it carries contains the thing you came for, marked DO NOT SELL — DISPLAY ONLY. |
+| The Key-Cutting Machine | 10.0% (Rare) | 18 | 5 | 3 | 18 | 8 | Cuts a key in eleven seconds. The key has never once opened anything. |
+| The Return Desk Line | 10.0% (Rare) | 18 | 5 | 1 | 18 | 8 | Everyone in it holds a toilet seat, no receipt, and a story. |
+| The Mystery Screw Bin | 5.0% (Very Rare) | 21 | 6 | 3 | 24 | 10 | Four thousand screws, sorted by a philosophy no one living understands. Every screw is almost the right one. |
+| The Orange-Apron Expert | 5.0% (Very Rare) | 21 | 6 | 1 | 24 | 10 | Appears only after you have found it yourself. Takes the item from your hand to show you where it was. |
 
-*Pool size: 6 (3 stub slots reserved for nightly builds)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-130 run B (2026-12-18)*
 
 ---
 
@@ -53,14 +58,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Youth Soccer Coach | 14.3% (Uncommon) | 20 | 6 | 1 | 14 | 3 | Coaching the U8 team for nine seasons. Has never played soccer. Has absolute opinions about positioning. |
-| The Off-Leash Dog | 19.0% (Common) | 10 | 5 | 0 | 8 | 1 | Friendly. So friendly. Cannot be redirected. Targets the cleanest clothes. |
-| The Jogger (Headphones In) | 19.0% (Common) | 14 | 4 | 0 | 10 | 2 | Cannot hear you. Will not hear you. The collision is simply a consequence of the headphones. |
-| The Event Coordinator | 14.3% (Uncommon) | 16 | 5 | 2 | 12 | 5 | The 5K finisher chute is closing. Her vest has seventeen pockets. You are in the wrong place. Always. |
-| The Youth Soccer Swarm | 19.0% (Common) | 12 | 5 | 0 | 11 | 4 | Seven-year-olds traveling at full speed in a formation known to physics as "all of them, at the ball, at once." The ball is incidental. Your shins are not. **Special:** pack spawner. |
-| The Birthday Party | 14.3% (Uncommon) | 20 | 4 | 2 | 13 | 5 | It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely. |
+| The Youth Soccer Coach | 10.0% (Uncommon) | 20 | 6 | 1 | 14 | 3 | Coaching the U8 team for nine seasons. Has never played soccer. Has absolute opinions about positioning. |
+| The Off-Leash Dog | 13.3% (Common) | 10 | 5 | 0 | 8 | 1 | Friendly. So friendly. Cannot be redirected. Targets the cleanest clothes. |
+| The Jogger (Headphones In) | 13.3% (Common) | 14 | 4 | 0 | 10 | 2 | Cannot hear you. Will not hear you. The collision is simply a consequence of the headphones. |
+| The Event Coordinator | 10.0% (Uncommon) | 16 | 5 | 2 | 12 | 5 | The 5K finisher chute is closing. Her vest has seventeen pockets. You are in the wrong place. Always. |
+| The Youth Soccer Swarm | 13.3% (Common) | 12 | 5 | 0 | 11 | 4 | Seven-year-olds traveling at full speed in a formation known to physics as "all of them, at the ball, at once." The ball is incidental. Your shins are not. **Special:** pack spawner. |
+| The Birthday Party | 10.0% (Uncommon) | 20 | 4 | 2 | 13 | 5 | It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely. |
+| The Goose | 10.0% (Rare) | 20 | 6 | 1 | 21 | 8 | Owns the pond. Owns the path. Has been told about property law and rejected it. |
+| The Disc Golfer | 10.0% (Rare) | 20 | 6 | 1 | 21 | 8 | Throws from forty yards. Yells 'Fore' after it lands. |
+| The Squirrel Syndicate | 5.0% (Very Rare) | 23 | 7 | 0 | 28 | 10 | Organized. Patient. Has studied the snack bag for three weeks. |
+| The Sprinkler System | 5.0% (Very Rare) | 23 | 7 | 2 | 28 | 10 | Activates the moment a dad sits on the grass. Has a 270-degree arc and a grudge. |
 
-*Pool size: 6 — added youth_soccer_swarm and birthday_party (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-130 run B (2026-12-18)*
 
 ---
 
@@ -68,14 +77,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| Extended Warranty Wraith | 19.0% (Common) | 20 | 6 | 2 | 14 | 6 | Materializes at checkout. There is no correct answer. There has never been a correct answer. |
-| Sale Sign Golem | 14.3% (Uncommon) | 26 | 7 | 4 | 18 | 8 | Constructed entirely of percentages. Each sign contradicts the one beside it. |
-| The Sample Station | 19.0% (Common) | 8 | 3 | 0 | 5 | 3 | You came in for paper towels. Statistics show the conversion rate is 100%. |
-| The Vastco Flatbed | 14.3% (Uncommon) | 22 | 4 | 5 | 14 | 5 | Not a cart. A vehicle. Twelve feet long. Turn radius: approximately the parking lot. |
-| The Membership Card Inspector | 19.0% (Common) | 18 | 5 | 2 | 12 | 4 | Your card is expired. Your card has always been expired. The Inspector considers this your problem. |
-| The Spirit of Bulk Savings | 14.3% (Uncommon) | 16 | 6 | 1 | 12 | 8 | The per-unit cost is always better in bulk. You will buy forty-eight of this. You will feel good until the move. |
+| Extended Warranty Wraith | 13.3% (Common) | 20 | 6 | 2 | 14 | 6 | Materializes at checkout. There is no correct answer. There has never been a correct answer. |
+| Sale Sign Golem | 10.0% (Uncommon) | 26 | 7 | 4 | 18 | 8 | Constructed entirely of percentages. Each sign contradicts the one beside it. |
+| The Sample Station | 13.3% (Common) | 8 | 3 | 0 | 5 | 3 | You came in for paper towels. Statistics show the conversion rate is 100%. |
+| The Vastco Flatbed | 10.0% (Uncommon) | 22 | 4 | 5 | 14 | 5 | Not a cart. A vehicle. Twelve feet long. Turn radius: approximately the parking lot. |
+| The Membership Card Inspector | 13.3% (Common) | 18 | 5 | 2 | 12 | 4 | Your card is expired. Your card has always been expired. The Inspector considers this your problem. |
+| The Spirit of Bulk Savings | 10.0% (Uncommon) | 16 | 6 | 1 | 12 | 8 | The per-unit cost is always better in bulk. You will buy forty-eight of this. You will feel good until the move. |
+| The Rotisserie Chicken | 10.0% (Rare) | 26 | 7 | 2 | 27 | 12 | The same low price since the dawn of time. Anyone who asks why is never seen again. Spits hot grease. |
+| The Receipt Checker | 10.0% (Rare) | 26 | 7 | 2 | 27 | 12 | Draws a smiley face on your receipt. The smiley face is a seal. You may now leave. Or may you. |
+| The Tire Center Wait | 5.0% (Very Rare) | 30 | 8 | 4 | 36 | 16 | Your car will be ready in forty-five minutes. It was ready in forty-five minutes three hours ago. |
+| The Cart Swapper | 5.0% (Very Rare) | 30 | 8 | 2 | 36 | 16 | Identical cart. Identical paper towels. Not your cart. Wants yours. |
 
-*Pool size: 6 (3 stubs added this session)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-130 run B (2026-12-18)*
 
 ---
 
@@ -83,14 +96,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Sideline Parent | 19.0% (Common) | 22 | 7 | 1 | 16 | 4 | Has been on the sideline since the U6 years. Has opinions about every substitution, every offside call, and every other parent's parenting. The clipboard is decorative. The volume is not. |
-| The Trophy | 14.3% (Uncommon) | 30 | 6 | 4 | 18 | 12 | Has not moved from the display case since 1987. This season it escaped. The engraving reads PARTICIPANT. It does not find this funny. |
-| The Waterboy | 14.3% (Uncommon) | 20 | 6 | 0 | 14 | 3 | Has a cooler, a ladle, and a sense of purpose that cannot be redirected. Does not care if you are not thirsty. The orange slices are non-negotiable. Inflicts SOAKED on contact. |
-| The Chair Fortress | 14.3% (Uncommon) | 24 | 4 | 3 | 16 | 5 | A perimeter of folding chairs, canopies, and parents who arrived at 6:40 AM. It does not attack so much as it declines to acknowledge your right to exist here. |
-| The Stats Dad | 19.0% (Common) | 16 | 6 | 1 | 14 | 6 | Has tracked every touch, pass, and hustle metric for three seasons. His son is nine. The spreadsheet has conditional formatting. |
-| The Snack Stand Line | 19.0% (Common) | 20 | 5 | 2 | 15 | 8 | It has not moved in eleven minutes. The menu board shows no prices until you are too deep to retreat. Somewhere ahead, a child is ordering for a family of nine, one item at a time. |
+| The Sideline Parent | 13.3% (Common) | 22 | 7 | 1 | 16 | 4 | Has been on the sideline since the U6 years. Has opinions about every substitution, every offside call, and every other parent's parenting. The clipboard is decorative. The volume is not. |
+| The Trophy | 10.0% (Uncommon) | 30 | 6 | 4 | 18 | 12 | Has not moved from the display case since 1987. This season it escaped. The engraving reads PARTICIPANT. It does not find this funny. |
+| The Waterboy | 10.0% (Uncommon) | 20 | 6 | 0 | 14 | 3 | Has a cooler, a ladle, and a sense of purpose that cannot be redirected. Does not care if you are not thirsty. The orange slices are non-negotiable. Inflicts SOAKED on contact. |
+| The Chair Fortress | 10.0% (Uncommon) | 24 | 4 | 3 | 16 | 5 | A perimeter of folding chairs, canopies, and parents who arrived at 6:40 AM. It does not attack so much as it declines to acknowledge your right to exist here. |
+| The Stats Dad | 13.3% (Common) | 16 | 6 | 1 | 14 | 6 | Has tracked every touch, pass, and hustle metric for three seasons. His son is nine. The spreadsheet has conditional formatting. |
+| The Snack Stand Line | 13.3% (Common) | 20 | 5 | 2 | 15 | 8 | It has not moved in eleven minutes. The menu board shows no prices until you are too deep to retreat. Somewhere ahead, a child is ordering for a family of nine, one item at a time. |
+| The Orange Slice Brigade | 10.0% (Rare) | 30 | 7 | 0 | 27 | 18 | Halftime has been declared. Every snack within fifty yards will be collected. |
+| The Warm-Up Line | 10.0% (Rare) | 30 | 7 | 1 | 27 | 18 | Twelve kids taking shots at an empty goal. The goal has moved. He is the goal. |
+| The Parking Lot After the Game | 5.0% (Very Rare) | 35 | 8 | 3 | 36 | 24 | Four hundred minivans, one exit, zero patience. |
+| The Rain Delay | 5.0% (Very Rare) | 35 | 8 | 1 | 36 | 24 | The weather app said 10 percent. The sky has chosen the 10 percent. |
 
-*Pool size: 6 — added chair_fortress, stats_dad, snack_stand_line (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-130 run B (2026-12-18)*
 
 ---
 
@@ -175,10 +192,10 @@ Every creature has a speed (`M117_SPEED` in `js/data.js`; missing = Normal). Eac
 
 | Speed | Value | Pace | Creatures |
 |---|---|---|---|
-| Fast | 20 | moves twice a turn | Rogue Robo-Vac, Shopping Cart Ambush, The Off-Leash Dog, The Jogger (Headphones In), The Youth Soccer Swarm |
-| Quick | 15 | 3 moves every 2 turns | Aisle 12 Forklift, Paint Swatch Swarm, The Waterboy, The Lawnmower (Peak Hours), The Invisible Server, The Neighbor-Net Post, The Motion-Sensor Light |
-| Slow | 5 | acts every other turn | The Laundry Pile, The Wait, The Car Pool Line, The Annual Meeting, The Comfortable Sectional, The Lingering Board Member, Sale Sign Golem, The Chair Fortress, The Snack Stand Line |
-| Normal | 10 | once a turn | everyone else (43 of 64) |
+| Fast | 20 | moves twice a turn | Rogue Robo-Vac, Shopping Cart Ambush, The Off-Leash Dog, The Jogger (Headphones In), The Youth Soccer Swarm, The Goose |
+| Quick | 15 | 3 moves every 2 turns | Aisle 12 Forklift, Paint Swatch Swarm, The Waterboy, The Lawnmower (Peak Hours), The Invisible Server, The Neighbor-Net Post, The Motion-Sensor Light, The Orange-Apron Expert, The Squirrel Syndicate, The Cart Swapper, The Orange Slice Brigade |
+| Slow | 5 | acts every other turn | The Laundry Pile, The Wait, The Car Pool Line, The Annual Meeting, The Comfortable Sectional, The Lingering Board Member, Sale Sign Golem, The Chair Fortress, The Snack Stand Line, The Junk Drawer, The Return Desk Line, The Mystery Screw Bin, The Sprinkler System, The Receipt Checker, The Tire Center Wait, The Parking Lot After the Game |
+| Normal | 10 | once a turn | everyone else (48 of 81) |
 
 ---
 
@@ -234,19 +251,21 @@ Vendors appear at floors 5, 15, 25, 35, 45, 55, 65, 75, 85, 95.
 
 ## Biome Spawn Summary
 
-| Biome | Floors | Creature Count | Spawn Chance per Creature |
-|---|---|---|---|
-| The House | 1–10 | 7 | 14.3% |
-| Lowe & Behold | 11–20 | 6 | 16.7% |
-| The Park | 21–30 | 4 | 25.0% — add here after new biomes filled |
-| Vastco | 31–40 | 6 | 16.7% |
-| Soccer Complex | 41–50 | 3 | 33.3% — PRIORITY for nightly builds |
-| The School | 51–60 | 3 | 33.3% — PRIORITY for nightly builds |
-| The Family Restaurant | 61–70 | 3 | 33.3% — PRIORITY for nightly builds |
-| IDKEA | 71–80 | 3 | 33.3% — PRIORITY for nightly builds |
-| The Neighborhood | 81–90 | 3 | 33.3% — PRIORITY for nightly builds |
-| The HOA Dominion | 91–100 | 3 | 33.3% — PRIORITY for nightly builds |
-| Water (special) | Any | 1 (aquatic only) | N/A |
+Weighted by rarity (see the top of this file). A full biome has 10 creatures: each Common 13.3%, Uncommon 10%, Rare 10%, Very Rare 5%. Biomes with 6 (3 Common, 3 Uncommon): Common 19.0%, Uncommon 14.3%; MOB-130 run C adds their Rare and Very Rare creatures.
+
+| Biome | Floors | Creature Count |
+|---|---|---|
+| The House | 1–10 | 10 |
+| Lowe & Behold | 11–20 | 10 |
+| The Park | 21–30 | 10 |
+| Vastco | 31–40 | 10 |
+| Soccer Complex | 41–50 | 10 |
+| The School | 51–60 | 6 |
+| The Family Restaurant | 61–70 | 6 |
+| IDKEA | 71–80 | 6 |
+| The Neighborhood | 81–90 | 6 |
+| The HOA Dominion | 91–100 | 6 |
+| Water (special) | Any | 1 (aquatic only) |
 
 ---
 

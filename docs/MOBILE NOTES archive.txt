@@ -4,6 +4,10 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-18 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 7 | [!] 20 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-18 nightly run 3; fired by hand]
+Previously: 2026-12-17 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 6 | [!] 21 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-18 nightly run 2; fired by hand]
+Previously: 2026-12-16 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 5 | [!] 21 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-17).   [displaced 2026-12-18 nightly run]
+Previously: 2026-12-16 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 4 | [!] 20 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-17).   [displaced 2026-12-17 nightly run]
 Previously: 2026-12-15 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 3 | [!] 20 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-16 nightly run 2; fired by hand]
 Previously: 2026-12-15 (nightly run). Census: [ ] 2 | [-] 0 | [k] 2 | [c] 8 | [!] 19 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-16 nightly run]
 Previously: 2026-12-14 (nightly run 3; KBP asked in chat for another [!] item). Census: [ ] 2 | [-] 0 | [k] 2 | [c] 7 | [!] 19 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-15).   [displaced 2026-12-15 nightly run 2; fired by hand]
@@ -3575,6 +3579,45 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-18 (nightly run 3; fired by hand)
+- Form import: Sheet read; 27 rows, none newer than FORM SYNC 12/15/2026 23:04:34 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; no [-]; no [x]; no [c] reported not fixed. Nothing archived, reopened or triaged.
+- Budget: the task prompt now sets the one-[!] limit per run, whatever earlier runs did that night; followed that, since it addresses this case directly. The notes-file RULES still say "one [!] item per night" (reported to KBP; not edited).
+- Worked (one [!]): MOB-130 run B -> [c]: creatures 1-17 with pictures, speeds, motion and mirrors. Run C split to new [!] MOB-152. Next unused MOB-153.
+- Verification: node --check (cloud and folder); harness 8/8 one class per process + atlas 461; sandbox (17/17 match the draft, spawn odds, 300 seeded floors, fights, drops, old saves); Playwright 295/296 on 5 profiles (the miss is a pre-existing pop-up covering a tile, same on the old build); protected screens and desktop identical except the Bestiary total 76 -> 93.
+- Files changed: js/data.js, js/sprites.js, tools/tools_make_atlas.js, assets/sprites/atlas.js, assets/sprites/creatures-house-lowe.png, creatures-park-vastco.png, creatures-soccer-school.png, data/creatures.txt, data/CREATURES_TABLE.md, sw.js (1.0.0-fd16ad41f9), docs/MOBILE NOTES.txt, docs/MOBILE NOTES archive.txt. Scratch: docs/_tmp_stage/*_1218r3.*.
+- Bugs logged: none.
+- Still open: [c] MOB-117, MOB-125, MOB-126, MOB-130, MOB-133, MOB-147, MOB-150, MOB-151 | [k] none | [ ] MOB-136, MOB-139, MOB-143 | [!] 19, 24, 26, 27, 88, 103, 123, 124, 128, 129, 137, 138, 140, 141, 142, 144, 146, 148, 149, 152.
+
+RUN 2026-12-18 (nightly run 2; fired by hand)
+- Form import: Sheet read; 27 rows, none newer than FORM SYNC 12/15/2026 23:04:34 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; no [-]; no [x]; no [c] reported not fixed. Nothing archived, reopened or triaged.
+- Worked: none. The RULES allow one [!] item per night and the earlier 2026-12-18 run used it (MOB-126); no [-] items waiting (same rule as 2026-12-14 nightly run 2). Next in order: MOB-130 run B (creatures 1-17, approved).
+- Verification: notes-file structure check (census, one trailing ASK/NEXT STEP per item, Files + PUSH on every [c], IDs unique across notes and archive); node --check on every js file and sw.js in the folder; sw.js stamp --check OK (1.0.0-246ad3b62d). No browser tests or harness run (no code changed).
+- Live site: sw.js serves BUILD 1.0.0-246ad3b62d, the folder's stamp; sampled js/spriteimg.js (MOB-151), data/illnesses.txt (MOB-126) and data/objects.txt (MOB-133) are live too, so the 7 [c] items look pushed and wait only on KBP's phone check. Not every file was compared.
+- Files changed: docs/MOBILE NOTES.txt, docs/MOBILE NOTES archive.txt. No game files. Scratch: docs/_tmp_stage/notes_before_1218r2.txt, archive_before_1218r2.txt.
+- Bugs logged: none.
+- Still open: [c] MOB-117, MOB-125, MOB-126, MOB-133, MOB-147, MOB-150, MOB-151 | [k] none | [ ] MOB-136, MOB-139, MOB-143 | [!] 19, 24, 26, 27, 88, 103, 123, 124, 128, 129, 130, 137, 138, 140, 141, 142, 144, 146, 148, 149.
+
+RUN 2026-12-18 (nightly run)
+- Form import: Sheet read; 27 rows, none newer than FORM SYNC 12/15/2026 23:04:34 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; no [-]; no [x]; no [c] reported not fixed. Nothing archived, reopened or triaged.
+- Worked (one [!]): MOB-126 -> [c]: the HOA President's 21-card deck (18 borrowed specials + her 3), Per My Previous Email, Lawn Measurement, Section 47 (new status, doubled Dadism cost), she/her text.
+- Verification: node --check (cloud and folder); harness 8/8 one class per process + atlas 444; sandbox 166/166; old-build save Continue; 7 seeded floors identical; Playwright 85/85 on 5 profiles; protected screens + desktop regression 74/74.
+- Files changed: js/game.js, js/data.js, js/ui.js, data/creatures.txt, data/illnesses.txt, data/CREATURES_TABLE.md, sw.js (1.0.0-246ad3b62d), docs/MOBILE NOTES.txt, docs/MOBILE NOTES archive.txt.
+- Bugs logged: none.
+- Still open: [c] MOB-117, MOB-125, MOB-126, MOB-133, MOB-147, MOB-150, MOB-151 | [k] none | [ ] MOB-136, MOB-139, MOB-143 | [!] 19, 24, 26, 27, 88, 103, 123, 124, 128, 129, 130, 137, 138, 140, 141, 142, 144, 146, 148, 149.
+
+RUN 2026-12-17 (nightly run)
+- Form import: Sheet read; 27 rows (A1:N28), none newer than FORM SYNC 12/15/2026 23:04:34 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Skip check: (b) 1 eligible FORM line (imported 2026-12-16); (d) [!] items waiting. No unanswered KBP notes; no [-]; no [x]; no [c] reported not fixed. Nothing archived or reopened.
+- Triaged: FORM 12/15/2026 17:45:16 (black map, no Dad on the cover after coming back) -> MOB-151 [BUG] [-], worked. INBOX now empty.
+- Worked: MOB-151 -> [c]: js/render.js MOB-151 block (sentinel + tile probe on return events and every 5 s; m151Recover rebuilds caches and the map canvas), js/spriteimg.js (_reg, spriteImageReload re-cuts loaded sheets + redrawCards), sw.js re-stamped 1.0.0-a550d43642.
+- Verification: node --check (cloud and folder); harness 8/8 one class per process + atlas 444; Playwright 60/60 on 5 profiles with simulated canvas loss (old build black map + blank cover Dad on all 5; new build redraws exactly; 3 recovery paths; no false recoveries); protected screens 62/62 incl. md5-identical screenshots; desktop frames identical old vs new.
+- Files changed: js/render.js, js/spriteimg.js, sw.js, bugs/BUG_LOG.md, docs/MOBILE NOTES.txt, docs/MOBILE NOTES archive.txt.
+- Bugs logged: BUG-045 (resolved, MOB-151).
+- Still open: [c] MOB-117, MOB-125, MOB-133, MOB-147, MOB-150, MOB-151 | [k] none | [ ] MOB-136, MOB-139, MOB-143 | [!] 19, 24, 26, 27, 88, 103, 123, 124, 126, 128, 129, 130, 137, 138, 140, 141, 142, 144, 146, 148, 149.
+
 RUN 2026-12-16 (nightly run 2; fired by hand)
 - Form import: Sheet read; 27 rows, none newer than FORM SYNC 12/15/2026 23:04:34 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
 - Skip check: (b) 2 KBP INBOX lines. The FORM line imported earlier today (black map after returning) stays on its 1-day hold (eligible 2026-12-17). No unanswered KBP notes; no [-]; no [x]; no [c] reported not fixed.

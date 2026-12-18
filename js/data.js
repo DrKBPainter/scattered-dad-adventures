@@ -447,6 +447,110 @@ const CREATURES = [
     hp:20, atk:4, def:2, xp:13, gold:5, speed:1,
     sprite:SPR_C_BIRTHDAY_PARTY,
     flavor:"It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely."
+  },
+  /* --- MOB-130 run B: creatures 1-17 (Rare: top of the biome's HP/ATK range; Very Rare: about 15% above it, +1 ATK).
+     xp/gold = the biome's highest current value x1.5 (Rare) or x2 (Very Rare). Speeds: M117_SPEED; motion: CREATURE_MOTION. --- */
+  {
+    id:"junk_drawer", rarity:"veryrare", defeatMsg:"He finds the good scissors at the bottom. He tells no one where.", name:"The Junk Drawer", biome:"The House",
+    hp:21, atk:5, def:2, xp:24, gold:6, speed:1,
+    sprite:SPR_C_JUNK_DRAWER,
+    flavor:"Contains every object ever declared 'might need this.' Opens only halfway. Throws rubber bands, dead batteries and a key to nothing."
+  },
+  {
+    id:"key_cutting_machine", rarity:"rare", defeatMsg:"It spits out one last key. He pockets it. It joins the others.", name:"The Key-Cutting Machine", biome:"Lowe & Behold",
+    hp:18, atk:5, def:3, xp:18, gold:8, speed:1,
+    sprite:SPR_C_KEY_MACHINE,
+    flavor:"Cuts a key in eleven seconds. The key has never once opened anything."
+  },
+  {
+    id:"return_desk_line", rarity:"rare", defeatMsg:"He reaches the front. The clerk says next. He has forgotten why he came.", name:"The Return Desk Line", biome:"Lowe & Behold",
+    hp:18, atk:5, def:1, xp:18, gold:8, speed:1,
+    sprite:SPR_C_RETURN_LINE,
+    flavor:"Everyone in it holds a toilet seat, no receipt, and a story."
+  },
+  {
+    id:"mystery_screw_bin", rarity:"veryrare", defeatMsg:"He takes one screw. It is the wrong diameter. He takes it anyway.", name:"The Mystery Screw Bin", biome:"Lowe & Behold",
+    hp:21, atk:6, def:3, xp:24, gold:10, speed:1,
+    sprite:SPR_C_SCREW_BIN,
+    flavor:"Four thousand screws, sorted by a philosophy no one living understands. Every screw is almost the right one."
+  },
+  {
+    id:"orange_apron_expert", rarity:"veryrare", defeatMsg:"He thanks the man for his help. The man is already two aisles over.", name:"The Orange-Apron Expert", biome:"Lowe & Behold",
+    hp:21, atk:6, def:1, xp:24, gold:10, speed:1,
+    sprite:SPR_C_APRON_EXPERT,
+    flavor:"Appears only after you have found it yourself. Takes the item from your hand to show you where it was."
+  },
+  {
+    id:"the_goose", rarity:"rare", defeatMsg:"The goose withdraws. It does not leave. It is merely elsewhere, planning.", name:"The Goose", biome:"The Park",
+    hp:20, atk:6, def:1, xp:21, gold:8, speed:1,
+    sprite:SPR_C_GOOSE,
+    flavor:"Owns the pond. Owns the path. Has been told about property law and rejected it."
+  },
+  {
+    id:"disc_golfer", rarity:"rare", defeatMsg:"He returns the disc. The man asks if he plays. He says a little. He does not.", name:"The Disc Golfer", biome:"The Park",
+    hp:20, atk:6, def:1, xp:21, gold:8, speed:1,
+    sprite:SPR_C_DISC_GOLFER,
+    flavor:"Throws from forty yards. Yells 'Fore' after it lands."
+  },
+  {
+    id:"squirrel_syndicate", rarity:"veryrare", defeatMsg:"The squirrels scatter. One looks back. This is not over.", name:"The Squirrel Syndicate", biome:"The Park",
+    hp:23, atk:7, def:0, xp:28, gold:10, speed:1,
+    sprite:SPR_C_SQUIRREL_SYNDICATE,
+    flavor:"Organized. Patient. Has studied the snack bag for three weeks."
+  },
+  {
+    id:"sprinkler_system", rarity:"veryrare", defeatMsg:"He finds the valve. He turns it off. He is soaked and triumphant.", name:"The Sprinkler System", biome:"The Park",
+    hp:23, atk:7, def:2, xp:28, gold:10, speed:1,
+    sprite:SPR_C_SPRINKLER,
+    flavor:"Activates the moment a dad sits on the grass. Has a 270-degree arc and a grudge."
+  },
+  {
+    id:"rotisserie_chicken", rarity:"rare", defeatMsg:"He carries it to the cart with both hands. Still the best deal in the building.", name:"The Rotisserie Chicken", biome:"Vastco",
+    hp:26, atk:7, def:2, xp:27, gold:12, speed:1,
+    sprite:SPR_C_ROTISSERIE,
+    flavor:"The same low price since the dawn of time. Anyone who asks why is never seen again. Spits hot grease."
+  },
+  {
+    id:"receipt_checker", rarity:"rare", defeatMsg:"He is waved through. He did nothing wrong. He feels guilty anyway.", name:"The Receipt Checker", biome:"Vastco",
+    hp:26, atk:7, def:2, xp:27, gold:12, speed:1,
+    sprite:SPR_C_RECEIPT_CHECKER,
+    flavor:"Draws a smiley face on your receipt. The smiley face is a seal. You may now leave. Or may you."
+  },
+  {
+    id:"tire_center_wait", rarity:"veryrare", defeatMsg:"The car is ready. They found a few other things.", name:"The Tire Center Wait", biome:"Vastco",
+    hp:30, atk:8, def:4, xp:36, gold:16, speed:1,
+    sprite:SPR_C_TIRE_WAIT,
+    flavor:"Your car will be ready in forty-five minutes. It was ready in forty-five minutes three hours ago."
+  },
+  {
+    id:"cart_swapper", rarity:"veryrare", defeatMsg:"He gets his cart back. It has a rotisserie chicken in it that is not his. He keeps it.", name:"The Cart Swapper", biome:"Vastco",
+    hp:30, atk:8, def:2, xp:36, gold:16, speed:1,
+    sprite:SPR_C_CART_SWAPPER,
+    flavor:"Identical cart. Identical paper towels. Not your cart. Wants yours."
+  },
+  {
+    id:"orange_slice_brigade", rarity:"rare", defeatMsg:"He keeps one orange slice. He has earned it.", name:"The Orange Slice Brigade", biome:"Soccer Complex",
+    hp:30, atk:7, def:0, xp:27, gold:18, speed:1,
+    sprite:SPR_C_ORANGE_BRIGADE,
+    flavor:"Halftime has been declared. Every snack within fifty yards will be collected."
+  },
+  {
+    id:"warm_up_line", rarity:"rare", defeatMsg:"The whistle blows. The kids line up. He stands a little taller.", name:"The Warm-Up Line", biome:"Soccer Complex",
+    hp:30, atk:7, def:1, xp:27, gold:18, speed:1,
+    sprite:SPR_C_WARMUP_LINE,
+    flavor:"Twelve kids taking shots at an empty goal. The goal has moved. He is the goal."
+  },
+  {
+    id:"parking_lot_after", rarity:"veryrare", defeatMsg:"He makes it onto the road. A whole family cheers. It is his family.", name:"The Parking Lot After the Game", biome:"Soccer Complex",
+    hp:35, atk:8, def:3, xp:36, gold:24, speed:1,
+    sprite:SPR_C_PARKING_LOT,
+    flavor:"Four hundred minivans, one exit, zero patience."
+  },
+  {
+    id:"rain_delay", rarity:"veryrare", defeatMsg:"The clouds part. He checks the radar anyway. He was right to bring the umbrella.", name:"The Rain Delay", biome:"Soccer Complex",
+    hp:35, atk:8, def:1, xp:36, gold:24, speed:1,
+    sprite:SPR_C_RAIN_DELAY,
+    flavor:"The weather app said 10 percent. The sky has chosen the 10 percent."
   }
 ];
 
@@ -477,7 +581,8 @@ var CREATURE_RARITY_W={common:40/3,uncommon:10,rare:10,veryrare:5};
    on CREATURES is not read by anything.) */
 var M117_SPEED={rogue_roomba:"fast",shopping_cart:"fast",park_offleash_dog:"fast",park_headphone_jogger:"fast",youth_soccer_swarm:"fast",
  aisle12_forklift:"quick",paint_swatch_swarm:"quick",the_waterboy:"quick",lawnmower_peak:"quick",invisible_server:"quick",nextdoor_post:"quick",motion_sensor_light:"quick",
- laundry_pile:"slow",the_wait:"slow",car_pool_line:"slow",annual_meeting:"slow",comfortable_sectional:"slow",lingering_board_member:"slow",sale_sign_golem:"slow",chair_fortress:"slow",snack_stand_line:"slow"};
+ laundry_pile:"slow",the_wait:"slow",car_pool_line:"slow",annual_meeting:"slow",comfortable_sectional:"slow",lingering_board_member:"slow",sale_sign_golem:"slow",chair_fortress:"slow",snack_stand_line:"slow",
+ /* MOB-130 run B */ junk_drawer:"slow",return_desk_line:"slow",mystery_screw_bin:"slow",orange_apron_expert:"quick",the_goose:"fast",squirrel_syndicate:"quick",sprinkler_system:"slow",receipt_checker:"slow",tire_center_wait:"slow",cart_swapper:"quick",orange_slice_brigade:"quick",parking_lot_after:"slow"};
 var M117_SPD_N={slow:5,normal:10,quick:15,fast:20};
 var M117_HP_MUL={slow:1.25,normal:1,quick:0.85,fast:0.85};
 var M117_NAME={slow:"Slow (acts every other turn)",quick:"Quick (3 moves every 2 turns)",fast:"Fast (moves twice a turn)"};
@@ -487,6 +592,7 @@ var M117_LINES={rogue_roomba:"The Rogue Robo-Vac covers more ground than should 
  park_offleash_dog:"The Off-Leash Dog is friendly, according to someone far away. It is also extremely fast.",
  park_headphone_jogger:"The Jogger (Headphones In) did not hear you. The Jogger is already past you. Twice.",
  youth_soccer_swarm:"The Youth Soccer Swarm moves as one. One very fast, very sticky organism.",
+ the_goose:"The Goose lowers its head and commits. There is no outrunning a thing that believes it owns the ground.",
  lawnmower_peak:"The Lawnmower (Peak Hours) is self-propelled. The neighbor upgraded. Of course he did."};
 var M117_GENERIC={fast:" covers more ground than should be legal. It moves twice a turn.",quick:" is quicker than it looks. Every other turn it gets a second step."};
 var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
@@ -1632,18 +1738,23 @@ var CREATURE_MOTION={
  morning_obligation:"breathe:slow|lunge:slow", unread_text:"bob+frame:500|lunge", rogue_roomba:"skitter|ram", laundry_pile:"wobble|slam",
  permission_slip:"flutter|lunge", thermostat_phantom:"hover+tint|lunge", mystery_leftovers:"jitter+puff:green:rare|slam",
  overflowing_diaper:"wobble+puff:stink|slam", unknown_substance:"breathe|slam", mrs_kowalski_fish:"bob+face|lunge",
+ junk_drawer:"wobble|slam",
  /* Lowe & Behold */
  shopping_cart:"wobble+face|ram:veer", weekend_warrior:"stride+face|lunge", selfcheckout_sentinel:"frame:750|lunge",
  unfindable_associate:"stride+fade|lunge", paint_swatch_swarm:"flutter|swarm", aisle12_forklift:"jitter|ram",
+ key_cutting_machine:"jitter|ram", return_desk_line:"breathe:vslow|lunge:tiny", mystery_screw_bin:"wobble:tiny+glint|slam", orange_apron_expert:"stride+face|lunge",
  /* The Park */
  park_soccer_coach:"stride+face|lunge", park_offleash_dog:"bob:fast+frame:250|hop", park_headphone_jogger:"stride:always|lunge",
  park_event_coordinator:"stride|lunge", youth_soccer_swarm:"jitter:fast|swarm", birthday_party:"bob|slam",
+ the_goose:"bob:fast+face|hop", disc_golfer:"stride+face|lunge", squirrel_syndicate:"jitter:fast|swarm", sprinkler_system:"jitter|lunge:short",
  /* Vastco */
  warranty_wraith:"hover+fade|lunge", sale_sign_golem:"wobble:slow|slam", vastco_sample_station:"bob+puff:steam|lunge",
  vastco_flatbed:"jitter|ram", vastco_membership:"breathe|lunge", vastco_bulk_spirit:"hover+breathe|slam",
+ rotisserie_chicken:"wobble+puff:steam|slam", receipt_checker:"breathe+face|lunge", tire_center_wait:"breathe:vslow|slam", cart_swapper:"stride+face|ram",
  /* Soccer Complex */
  sideline_parent:"bob|lunge", the_trophy:"wobble+glint|slam", the_waterboy:"stride|lunge", chair_fortress:"wobble:tiny|lunge:short",
  stats_dad:"breathe|lunge", snack_stand_line:"breathe:vslow|lunge:tiny",
+ orange_slice_brigade:"bob:fast|swarm", warm_up_line:"bob|swarm", parking_lot_after:"jitter+creep|ram:slow", rain_delay:"hover|lunge",
  /* The School */
  permission_form:"flutter|lunge", science_fair_project:"wobble+puff:volcano|slam", car_pool_line:"jitter+creep|ram:slow",
  fog_machine:"jitter+puff:fog:steady|lunge", trophy_case:"glint|slam", welcoming_committee:"bob|lunge",

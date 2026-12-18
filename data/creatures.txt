@@ -288,6 +288,74 @@ The Birthday Party  [The Park]  Uncommon
   Damage types: attacks can cause Burning (20% of hits)
   It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely.
 
+The Junk Drawer  [The House]  Very Rare  Speed: Slow (acts every other turn)
+  HP 21  ATK 5  DEF 2  XP 24  Gold 6
+  Contains every object ever declared 'might need this.' Opens only halfway. Throws rubber bands, dead batteries and a key to nothing.
+
+The Key-Cutting Machine  [Lowe & Behold]  Rare
+  HP 18  ATK 5  DEF 3  XP 18  Gold 8
+  Cuts a key in eleven seconds. The key has never once opened anything.
+
+The Return Desk Line  [Lowe & Behold]  Rare  Speed: Slow (acts every other turn)
+  HP 18  ATK 5  DEF 1  XP 18  Gold 8
+  Everyone in it holds a toilet seat, no receipt, and a story.
+
+The Mystery Screw Bin  [Lowe & Behold]  Very Rare  Speed: Slow (acts every other turn)
+  HP 21  ATK 6  DEF 3  XP 24  Gold 10
+  Four thousand screws, sorted by a philosophy no one living understands. Every screw is almost the right one.
+
+The Orange-Apron Expert  [Lowe & Behold]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 21  ATK 6  DEF 1  XP 24  Gold 10
+  Appears only after you have found it yourself. Takes the item from your hand to show you where it was.
+
+The Goose  [The Park]  Rare  Speed: Fast (moves twice a turn)
+  HP 20  ATK 6  DEF 1  XP 21  Gold 8
+  Owns the pond. Owns the path. Has been told about property law and rejected it.
+
+The Disc Golfer  [The Park]  Rare
+  HP 20  ATK 6  DEF 1  XP 21  Gold 8
+  Throws from forty yards. Yells 'Fore' after it lands.
+
+The Squirrel Syndicate  [The Park]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 23  ATK 7  DEF 0  XP 28  Gold 10
+  Organized. Patient. Has studied the snack bag for three weeks.
+
+The Sprinkler System  [The Park]  Very Rare  Speed: Slow (acts every other turn)
+  HP 23  ATK 7  DEF 2  XP 28  Gold 10
+  Activates the moment a dad sits on the grass. Has a 270-degree arc and a grudge.
+
+The Rotisserie Chicken  [Vastco]  Rare
+  HP 26  ATK 7  DEF 2  XP 27  Gold 12
+  The same low price since the dawn of time. Anyone who asks why is never seen again. Spits hot grease.
+
+The Receipt Checker  [Vastco]  Rare  Speed: Slow (acts every other turn)
+  HP 26  ATK 7  DEF 2  XP 27  Gold 12
+  Draws a smiley face on your receipt. The smiley face is a seal. You may now leave. Or may you.
+
+The Tire Center Wait  [Vastco]  Very Rare  Speed: Slow (acts every other turn)
+  HP 30  ATK 8  DEF 4  XP 36  Gold 16
+  Your car will be ready in forty-five minutes. It was ready in forty-five minutes three hours ago.
+
+The Cart Swapper  [Vastco]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 30  ATK 8  DEF 2  XP 36  Gold 16
+  Identical cart. Identical paper towels. Not your cart. Wants yours.
+
+The Orange Slice Brigade  [Soccer Complex]  Rare  Speed: Quick (3 moves every 2 turns)
+  HP 30  ATK 7  DEF 0  XP 27  Gold 18
+  Halftime has been declared. Every snack within fifty yards will be collected.
+
+The Warm-Up Line  [Soccer Complex]  Rare
+  HP 30  ATK 7  DEF 1  XP 27  Gold 18
+  Twelve kids taking shots at an empty goal. The goal has moved. He is the goal.
+
+The Parking Lot After the Game  [Soccer Complex]  Very Rare  Speed: Slow (acts every other turn)
+  HP 35  ATK 8  DEF 3  XP 36  Gold 24
+  Four hundred minivans, one exit, zero patience.
+
+The Rain Delay  [Soccer Complex]  Very Rare
+  HP 35  ATK 8  DEF 1  XP 36  Gold 24
+  The weather app said 10 percent. The sky has chosen the 10 percent.
+
 
 BOSSES
 ----------------------------------------
