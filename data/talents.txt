@@ -1,5 +1,5 @@
-SCATTERED DAD ADVENTURES — DAD TALENTS (pick 1 of 3 on level-up)
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+SCATTERED DAD ADVENTURES — DAD TALENTS (Milestone Perks since MOB-88: bought once each with Dad Points; unlock levels in skills.txt)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 Dad Strength

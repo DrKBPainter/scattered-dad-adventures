@@ -26,7 +26,7 @@ const M83_NOTES=[
  "Crayon on a paper towel: “My dad drinks his coffee cold because he was busy helping us. Every day.”",
  "Card tucked behind the coffee maker: “Thanks for being the first one up. We notice. — the household”"];
 /* every button in the MORE drawer, plus MORE itself (B24 Pressed Every Button) */
-const M110_BTNS=["inv","scan","wait","throw","dad","map","attrs","codex","instr","place","zoomin","zoomout","pad","audio","backup","share","feedback","mugs","honeydo","stance","barcfg","quit","more"];
+const M110_BTNS=["inv","scan","wait","throw","dad","map","attrs","codex","instr","place","zoomin","zoomout","pad","audio","backup","share","feedback","mugs","honeydo","skills","stance","barcfg","quit","more"];
 function _m83Esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function _m110List(){return (typeof MUGS!=="undefined"&&Array.isArray(MUGS))?MUGS:[];}
 function _m110Tier(k){return _m110List().filter(m=>m.t===k);}
@@ -250,7 +250,7 @@ function mugNote(n,a){
 function _m110Busy(){
  try{if(typeof pendingMenu!=="undefined"&&pendingMenu)return true;if(typeof pendingConfirm!=="undefined"&&pendingConfirm)return true;}catch(e){}
  if(typeof document==="undefined")return true;
- for(const id of["m59end","m12save","m12ios","m43man","m18share","m81snd","m83mug","m137hd","m42fb","dadsel","titlecov","m96diff","barcfg","splash"]){const el=document.getElementById(id);if(!el)continue;
+ for(const id of["m59end","m12save","m12ios","m43man","m18share","m81snd","m83mug","m137hd","m88sk","m42fb","dadsel","titlecov","m96diff","barcfg","splash"]){const el=document.getElementById(id);if(!el)continue;
   if(id==="splash"||id==="dadsel"||id==="titlecov"||id==="m96diff"){if(getComputedStyle(el).display!=="none")return true;}else if(el.classList.contains("show"))return true;}
  try{if(typeof _m45!=="undefined"&&_m45&&_m45.el&&_m45.el.classList.contains("show"))return true;}catch(e){}
  if(!_m110InPlay())return true;

@@ -150,7 +150,7 @@ function ciGuess(cause,id){const base=cause.split(":")[0];const pool=CI_GUESS[ba
 function _ciBusy(){if(_ciOverlayUp())return true;if((typeof pendingConfirm!=="undefined"&&pendingConfirm)||(typeof pendingMenu!=="undefined"&&pendingMenu))return true;
  if(typeof _m8More!=="undefined"&&_m8More)return true;if(typeof _barCfgOpen!=="undefined"&&_barCfgOpen)return true;
  if(typeof _m42Open!=="undefined"&&_m42Open)return true;if(typeof _m43Open!=="undefined"&&_m43Open)return true;
- try{if(document.querySelector("#m12save.show,#m18share.show,#m81snd.show,#m83mug.show,#m137hd.show,#m12ios.show,#swup.show"))return true;}catch(e){}
+ try{if(document.querySelector("#m12save.show,#m18share.show,#m81snd.show,#m83mug.show,#m137hd.show,#m88sk.show,#m12ios.show,#swup.show"))return true;}catch(e){}
  if(game&&game.clickPath&&game.clickPath.length)return true;
  try{if(game.enemies&&game.vis&&game.enemies.some(e=>game.vis[e.y]&&game.vis[e.y][e.x]))return true;}catch(e){}
  return false;}

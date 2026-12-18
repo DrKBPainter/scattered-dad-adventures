@@ -698,6 +698,35 @@ body.m-compact .m43-grid{grid-template-columns:1fr 1fr;gap:9px}
 #m81snd .m81-vol input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold);touch-action:pan-x}
 #m81snd .m81-vv{flex:none;width:30px;text-align:right;color:var(--gold)}
 #m81snd .m81-note{color:#f0c86a;font-style:italic;transform:rotate(-1deg);margin:12px 2px 0}
+/* MOB-88: the DAD SKILLS sheet */
+#m88sk{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#m88sk.show{display:flex}
+#m88sk .m88-panel{width:100%;max-width:560px;height:100%;max-height:760px;display:flex;flex-direction:column;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;font:13px/1.4 monospace;overflow:hidden}
+#m88sk .m88-head{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 6px}
+#m88sk .m88-head b{flex:1;color:var(--gold);font-size:15px;letter-spacing:1px}
+#m88sk .m88-pts{flex:none;color:#1a1a1a;background:var(--gold);border-radius:10px;padding:2px 9px;font-weight:bold}
+#m88sk .m88-pts.z{color:var(--dim);background:var(--panel2)}
+#m88sk button{font:bold 12px monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--border);border-radius:5px;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation}
+#m88sk .m88-tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 8px 8px;border-bottom:1px solid var(--gold)}
+#m88sk .m88-tabs button{min-width:0;padding:2px 0;font-size:11px}
+#m88sk .m88-tabs button[aria-selected=true]{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+#m88sk .m88-tabs small{display:block;font-weight:normal;font-size:10px;opacity:.85}
+#m88sk #m88body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 12px 14px}
+#m88sk .m88-h{color:var(--gold);font-weight:bold;font-size:14px} #m88sk .m88-sub{color:var(--dim);margin:0 0 8px}
+#m88sk .m88-card{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:6px;padding:8px 10px}
+#m88sk .m88-link{width:2px;height:10px;margin:0 auto;background:var(--border)} #m88sk .m88-link.on{background:var(--gold)}
+#m88sk .m88-card+.m88-card{margin-top:8px}
+#m88sk .m88-card.has{border-left-color:var(--gold)} #m88sk .m88-card.can{border-left-color:#7fd08a}
+#m88sk .m88-t{flex:1;min-width:0} #m88sk .m88-t p{margin:2px 0 0}
+#m88sk .m88-n{font-weight:bold} #m88sk .m88-r{color:var(--gold);white-space:nowrap}
+#m88sk .m88-d{color:#a9b1c4;font-style:italic} #m88sk .m88-l{color:#ffb0a8}
+#m88sk .m88-card.lock .m88-n{color:#a9b1c4}
+#m88sk .m88-buy{flex:none;width:74px;padding:4px 2px} #m88sk .m88-buy small{display:block;font-weight:normal;font-size:10px}
+#m88sk .m88-buy:not([disabled]){background:var(--gold);color:#1a1a1a;border-color:var(--gold)} #m88sk .m88-buy[disabled]{color:var(--dim);cursor:default}
+#m88sk .m88-note{color:#f0c86a;font-style:italic;margin:14px 2px 0} #m88sk .dim{color:var(--dim)}
+#log [data-m88open]{cursor:pointer;text-decoration:underline}
+body.m88-pts #actionbar [data-act="more"],#moresheet .ms-grid [data-act="skills"]{position:relative}
+body.m88-pts #actionbar [data-act="more"]::after,body.m88-pts #moresheet .ms-grid [data-act="skills"]::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:1px solid #1a1a1a}
 /* MOB-137: the Honey-Do List */
 #m137hd{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #m137hd.show{display:flex}
@@ -977,6 +1006,7 @@ body.m-compact .m18-howto button{min-height:44px}
         <button type="button" data-act="dad" title="Open Book of Dadvice (K)">DADVICE</button>
         <button type="button" data-act="map" title="Open floor map (M)">MAP</button>
         <button type="button" data-act="attrs" title="Your stats and what each one does">ATTRIBUTES</button>
+        <button type="button" data-act="skills" title="Dad Skills: spend Dad Points (E)">SKILLS</button>
         <button type="button" data-act="codex" title="Open the Codex (J)">CODEX</button>
         <button type="button" data-act="instr" title="The Dad Manual (H)">MANUAL</button>
         <button type="button" data-act="place" title="Place a trap, then tap an adjacent tile (P)">PLACE TRAP</button>
@@ -1005,7 +1035,7 @@ body.m-compact .m18-howto button{min-height:44px}
       <p class="bq-note">Written on the tool belt in marker: &quot;Dad always knows where everything is. We don't know how.&quot;</p>
     </div>
   </div>
-  <div id="hint">arrows/WASD or on-screen D-pad move &middot; Space/center WAIT &middot; click=inspect/move &middot; on-screen SCAN / ZOOM / THROW / PLACE / MENU buttons &middot; after THROW/PLACE click a tile to aim (CANCEL aborts) &middot; I inventory &middot; K Book of Dadvice &middot; X scan &middot; T throw &middot; P place trap &middot; M map &middot; H manual &middot; B bestiary &middot; J codex</div>
+  <div id="hint">arrows/WASD or on-screen D-pad move &middot; Space/center WAIT &middot; click=inspect/move &middot; on-screen SCAN / ZOOM / THROW / PLACE / MENU buttons &middot; after THROW/PLACE click a tile to aim (CANCEL aborts) &middot; I inventory &middot; K Book of Dadvice &middot; E Dad Skills &middot; X scan &middot; T throw &middot; P place trap &middot; M map &middot; H manual &middot; B bestiary &middot; J codex</div>
 </div>
 
 <!-- Load order matters: each file depends on those above it -->
@@ -1043,6 +1073,8 @@ body.m-compact .m18-howto button{min-height:44px}
 <script src="js/mugs.js"></script>     <!-- MOB-83 shelf; MOB-110: earned mugs (sda_mugs_v1) + the MUG EARNED card -->
 <div id="m137hd" role="dialog" aria-modal="true" aria-label="The Honey-Do List"><div class="m137-panel"><div class="m137-head"><b>THE HONEY-DO LIST</b><button type="button" class="m137-close" data-m137="close" title="Close (Esc)">&#10005; Close</button></div><div id="m137body"></div><span id="m137msg" class="m137-msg" role="status" aria-live="polite"></span></div></div>
 <script src="js/honeydo.js"></script>  <!-- MOB-137: the Daily Honey-Do List (3 chores a day, Dad Mode only; sda_honeydo_v1) -->
+<div id="m88sk" role="dialog" aria-modal="true" aria-label="Dad Skills"><div class="m88-panel"><div class="m88-head"><b>DAD SKILLS</b><span id="m88pts" class="m88-pts" role="status" aria-live="polite"></span><button type="button" class="m88-close" data-m88="close" title="Close (Esc)">&#10005; Close</button></div><div id="m88tabs" class="m88-tabs" role="tablist" aria-label="Branches"></div><div id="m88body"></div></div></div>
+<script src="js/skills.js"></script>   <!-- MOB-88: the DAD SKILLS sheet (4 branches + Milestone Perks; game.skillPts, game.skills) -->
 <div id="m147ci" role="dialog" aria-modal="true" aria-label="Check-in memo"><div class="m147-panel"><div class="m147-head"><b>MEMO: DEPT. OF DAD AFFAIRS</b><button type="button" class="m147-close" data-ci="close" title="Close (Esc)">&#10005; Close</button></div><div id="m147body"></div></div></div>
 <script src="js/checkin.js"></script>   <!-- MOB-147: check-ins (stuck detectors, wrong-on-purpose guess memo, "this is fixed" line; replies go to the Field Report form) -->
 <div id="swup" role="status" aria-live="polite"><b>A NEW EDITION HAS ARRIVED.</b> Fresh patch notes have been delivered to the garage. Reload when ready<span id="swupRun"> (your run is saved first)</span>.<div class="sw-row"><button class="sw-later" id="swLater">Later</button><button class="sw-go" id="swGo">Reload</button></div></div>

@@ -1,0 +1,141 @@
+SCATTERED DAD ADVENTURES — DAD SKILLS (MOB-88: 1 Dad Point per level, 3 at every 5th; 1 point per rank; no refunds)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+LOAD-BEARING DAD  [BODY tab]
+------------------------------
+The body. It was under warranty once.
+
+Dad Strength  [max 3]  open from the start
+  +1 STR per rank.
+  Every jar in the house has been loosened. By him. He will tell you so.
+
+Thick Skin  [max 3]  needs 1 rank in Dad Strength
+  +1 DEF per rank.
+  Forged over twenty years of being told about his shorts.
+
+Dad Bod Reserve  [max 3]  needs 1 rank in Dad Strength
+  +6 max HP per rank, and heals as much.
+  Critics call it a belly. Engineers call it redundancy.
+
+Lifts With the Legs  [max 2]  needs 1 rank in Thick Skin or Dad Bod Reserve
+  Knee and back pain a quarter less likely per rank.
+  The legs have been informed. They are reviewing the proposal.
+
+Structurally Sound  [max 1]  needs Dad level 15 and 6 points in this branch
+  Once per floor, a hit that would finish Dad leaves him at 1 HP.
+  An inspector looked at him, tapped twice, and signed the form.
+
+
+BACK IN MY DAY  [WISDOM tab]
+------------------------------
+Wisdom and Patience. One of them is renewable.
+
+Lived Through It  [max 3]  open from the start
+  +1 WIS per rank.
+  He was there. You were not. This will come up.
+
+Deep Reserves  [max 3]  needs 1 rank in Lived Through It
+  +2 max Patience per rank.
+  He has been to the license office four times this year. He knows what is in there.
+
+Story Time  [max 2]  needs 1 rank in Lived Through It
+  Patience refills every 3 turns (rank 1), then every 2 (rank 2), instead of every 4.
+  The G-paw: Patience refills on 2 turns of every 3 (rank 1), then every turn (rank 2), instead of every other turn.
+  Telling it again restores him. It does nothing for anyone else.
+
+Rehearsed Material  [max 1]  needs 1 rank in Deep Reserves or Story Time
+  Every Dadism costs 1 less Patience, never below 1.
+  The pause before the punch line is measured. It has been tested on family.
+
+Lecture Series  [max 1]  needs Dad level 15 and 6 points in this branch
+  Back In My Day does double damage and costs 1 Patience.
+  He has given this talk before. He has notes. The notes have notes.
+
+
+READING GLASSES  [GLASSES tab]
+------------------------------
+Perception and logistics. They were on his head.
+
+Fine Print  [max 3]  open from the start
+  +1 PER per rank.
+  He has read the whole label. He has concerns.
+
+Haggler  [max 2]  needs 1 rank in Fine Print
+  Vendor prices 10% lower per rank.
+  He asks if that is the best they can do. He waits. The waiting is the skill.
+
+Cargo Capacity  [max 2]  needs 1 rank in Fine Print
+  +1 bag slot per rank.
+  A pocket was found behind the other pocket. It contained a 2009 receipt.
+
+Snack Logistics  [max 2]  needs 1 rank in Haggler or Cargo Capacity
+  Hunger and thirst limits +25 per rank.
+  There is a granola bar in every jacket he owns. Some predate the jacket.
+
+Already Read the Manual  [max 1]  needs Dad level 15 and 6 points in this branch
+  Every area SCAN covers everything in view.
+  He read the manual. Front to back. Including the part in French.
+
+
+MORE WEIRD STUFF HAPPENS  [WEIRD tab]
+------------------------------
+Comedy. He did not ask for this branch. It asked for him.
+
+Magnet for Nonsense  [max 3]  open from the start
+  Strange objects turn up 5 points more often per rank (50% of floors at most).
+  If there is one wobbly table, he has already been seated at it.
+
+Fridge Archaeologist  [max 2]  needs 1 rank in Magnet for Nonsense
+  Fridge Drawings on 30% (rank 1), then 40% (rank 2) of eligible floors, instead of 20%.
+  Under the pizza menu, another drawing. They kept making them. They are all of him.
+
+Chatty Wildlife  [max 2]  needs 1 rank in Magnet for Nonsense
+  30% (rank 1), then 40% (rank 2) of talkative creatures stop to talk, instead of 20%.
+  He has the face of a man who will listen to you about your boat.
+
+It Keeps Happening  [max 1]  needs 1 rank in Fridge Archaeologist or Chatty Wildlife
+  Now and then, something happens. It has no effect on anything.
+  It is not him. It is simply always near him.
+
+Main Character Energy  [max 1]  needs Dad level 15 and 6 points in this branch
+  Each strange object, Fridge Drawing or answered question gives +1 Patience, and 1 time in 4 also 5-15 moolah.
+  The universe pays in exposure and loose change.
+
+
+MILESTONE PERKS (2 points each, once)
+------------------------------
+Level 5: Dad Strength
+Level 5: Thick Skin
+Level 5: Reads the Fine Print
+Level 5: Back-In-My-Day Wisdom
+Level 10: Second Wind
+Level 10: Deep Cleansing Breaths
+Level 10: Suspiciously Good Knees
+Level 10: Lifts With the Legs
+Level 15: Camel Mode
+Level 15: Snack Logistics
+Level 20: Note From Your Kid
+
+IT KEEPS HAPPENING (log lines, about one per 60 turns, no effect)
+------------------------------
+A shopping cart rolls past with nobody pushing it. Everyone pretends not to notice.
+He leans on a wall with great confidence. It is not that kind of wall. He recovers as if this were the plan.
+His phone calls someone from inside his pocket. They talk for eleven minutes. It goes well.
+A single marble crosses the floor, left to right, at a professional pace.
+He holds a door for someone very far away. They have to jog. Nobody enjoys it.
+He waves back at a person who was waving at somebody else. He commits. He keeps waving.
+A ceiling tile shifts, considers its options, and stays where it is.
+His shoelace comes undone. He ties it. The other one, having seen this, comes undone.
+He says 'you too' to a sign that says WATCH YOUR STEP.
+Something in his pocket beeps once. He owns nothing that beeps.
+He steps on a rake. There was no rake here. There is a rake here now.
+A leaf blower starts up in the distance. It will outlive us all.
+He sneezes. Three rooms away, a car alarm goes off.
+A folding chair folds. Nobody was sitting in it. It just felt ready.
+He pushes on a surface marked PULL, then nods, as if testing it.
+A balloon drifts by at eye level. It maintains eye contact.
+He pats his pockets for his keys. Keys. Good. He will do this again in four minutes.
+The lights flicker. He says 'that's the ballast.' No one has asked. It is the ballast.
+He finds a pencil behind his ear. He does not own a pencil. He has always owned this pencil.
+A garden hose, coiled neatly by the wall, is suddenly not coiled neatly.

@@ -1336,7 +1336,7 @@ const PROTIPS=[
  {id:"pace_yourself",name:"Pro Tip: Pace Yourself",perm:{maxmoxie:2,hydraslow:1},desc:"+2 max Patience and slower thirst, permanently. The marathon, not the sprint. He says this from a couch."},
 ];
 
-/* ===== TALENTS (N10) — pick 1 of 3 on level-up. eff keys applied in applyTalent(). ===== */
+/* ===== TALENTS (N10) — since MOB-88 these are the Milestone Perks: bought once each with Dad Points in the DAD SKILLS sheet, unlocked by level (M88_PERKS). eff keys applied in applyTalent(). ===== */
 const TALENTS=[
  {id:"dad_strength",name:"Dad Strength",eff:{str:2},desc:"+2 ATK. Decades of stuck jar lids have prepared him for open warfare."},
  {id:"thick_skin",name:"Thick Skin",eff:{def:2},desc:"+2 DEF. Unsolicited feedback now bounces off entirely. He didn't even flinch."},
@@ -1350,6 +1350,62 @@ const TALENTS=[
  {id:"snack_logistics",name:"Snack Logistics",eff:{hungerCap:50,foodLuck:0.10},desc:"Hunger fills more slowly; food finds you more often. The cargo shorts were load-bearing the whole time. There was a system. There has always been a system."},
  {id:"note_from_kid",name:"Note From Your Kid",eff:{maxhp:8,maxmoxie:4,lightStep:true},desc:"+8 max HP, +4 max Patience. You step lighter through the dungeon. The note was in his back pocket since Tuesday. He does not cry. He does not."}
 ];
+
+/* ===== MOB-88 (KBP 2026-11-23; draft approved 2026-12-02): DAD SKILLS =====
+   Every level-up gives 1 Dad Point, every 5th level 2 more. 4 branches of 5 nodes (41 ranks, 1 point each), no refunds.
+   Node 1 is open; nodes 2 and 3 need a rank in node 1; node 4 a rank in node 2 or 3; the capstone (node 5) Dad level 15 and 6 points
+   in its branch. eff = what one rank does (gp = the G-paw's wording where it differs). Rules and effects: the MOB-88 block in js/game.js;
+   the sheet: js/skills.js. Mirror: data/skills.txt. */
+const M88_CAP_LEVEL=15,M88_CAP_SPENT=6,M88_PERK_COST=2;
+const M88_TREE=[
+ {k:"a",tab:"BODY",name:"Load-Bearing Dad",sub:"The body. It was under warranty once.",nodes:[
+  {id:"a1",name:"Dad Strength",max:3,eff:"+1 STR per rank.",desc:"Every jar in the house has been loosened. By him. He will tell you so."},
+  {id:"a2",name:"Thick Skin",max:3,eff:"+1 DEF per rank.",desc:"Forged over twenty years of being told about his shorts."},
+  {id:"a3",name:"Dad Bod Reserve",max:3,eff:"+6 max HP per rank, and heals as much.",desc:"Critics call it a belly. Engineers call it redundancy."},
+  {id:"a4",name:"Lifts With the Legs",max:2,eff:"Knee and back pain a quarter less likely per rank.",desc:"The legs have been informed. They are reviewing the proposal."},
+  {id:"a5",name:"Structurally Sound",max:1,eff:"Once per floor, a hit that would finish Dad leaves him at 1 HP.",desc:"An inspector looked at him, tapped twice, and signed the form."}]},
+ {k:"b",tab:"WISDOM",name:"Back In My Day",sub:"Wisdom and Patience. One of them is renewable.",nodes:[
+  {id:"b1",name:"Lived Through It",max:3,eff:"+1 WIS per rank.",desc:"He was there. You were not. This will come up."},
+  {id:"b2",name:"Deep Reserves",max:3,eff:"+2 max Patience per rank.",desc:"He has been to the license office four times this year. He knows what is in there."},
+  {id:"b3",name:"Story Time",max:2,eff:"Patience refills every 3 turns (rank 1), then every 2 (rank 2), instead of every 4.",gp:"Patience refills on 2 turns of every 3 (rank 1), then every turn (rank 2), instead of every other turn.",desc:"Telling it again restores him. It does nothing for anyone else."},
+  {id:"b4",name:"Rehearsed Material",max:1,eff:"Every Dadism costs 1 less Patience, never below 1.",desc:"The pause before the punch line is measured. It has been tested on family."},
+  {id:"b5",name:"Lecture Series",max:1,eff:"Back In My Day does double damage and costs 1 Patience.",desc:"He has given this talk before. He has notes. The notes have notes."}]},
+ {k:"c",tab:"GLASSES",name:"Reading Glasses",sub:"Perception and logistics. They were on his head.",nodes:[
+  {id:"c1",name:"Fine Print",max:3,eff:"+1 PER per rank.",desc:"He has read the whole label. He has concerns."},
+  {id:"c2",name:"Haggler",max:2,eff:"Vendor prices 10% lower per rank.",desc:"He asks if that is the best they can do. He waits. The waiting is the skill."},
+  {id:"c3",name:"Cargo Capacity",max:2,eff:"+1 bag slot per rank.",desc:"A pocket was found behind the other pocket. It contained a 2009 receipt."},
+  {id:"c4",name:"Snack Logistics",max:2,eff:"Hunger and thirst limits +25 per rank.",desc:"There is a granola bar in every jacket he owns. Some predate the jacket."},
+  {id:"c5",name:"Already Read the Manual",max:1,eff:"Every area SCAN covers everything in view.",desc:"He read the manual. Front to back. Including the part in French."}]},
+ {k:"d",tab:"WEIRD",name:"More Weird Stuff Happens",sub:"Comedy. He did not ask for this branch. It asked for him.",nodes:[
+  {id:"d1",name:"Magnet for Nonsense",max:3,eff:"Strange objects turn up 5 points more often per rank (50% of floors at most).",desc:"If there is one wobbly table, he has already been seated at it."},
+  {id:"d2",name:"Fridge Archaeologist",max:2,eff:"Fridge Drawings on 30% (rank 1), then 40% (rank 2) of eligible floors, instead of 20%.",desc:"Under the pizza menu, another drawing. They kept making them. They are all of him."},
+  {id:"d3",name:"Chatty Wildlife",max:2,eff:"30% (rank 1), then 40% (rank 2) of talkative creatures stop to talk, instead of 20%.",desc:"He has the face of a man who will listen to you about your boat."},
+  {id:"d4",name:"It Keeps Happening",max:1,eff:"Now and then, something happens. It has no effect on anything.",desc:"It is not him. It is simply always near him."},
+  {id:"d5",name:"Main Character Energy",max:1,eff:"Each strange object, Fridge Drawing or answered question gives +1 Patience, and 1 time in 4 also 5-15 moolah.",desc:"The universe pays in exposure and loose change."}]}];
+/* Milestone Perks: the 11 TALENTS, once each for M88_PERK_COST points, from this Dad level */
+const M88_PERKS=[["dad_strength",5],["thick_skin",5],["fine_print",5],["grandpa_wisdom",5],["second_wind",10],["deep_breaths",10],["suspicious_knees",10],["lifts_legs",10],["camel_mode",15],["snack_logistics",15],["note_from_kid",20]];
+/* D4 "It Keeps Happening": one line at a quiet moment, about once per 60 turns. No game effect. */
+const M88_HAPPENS=[
+ "A shopping cart rolls past with nobody pushing it. Everyone pretends not to notice.",
+ "He leans on a wall with great confidence. It is not that kind of wall. He recovers as if this were the plan.",
+ "His phone calls someone from inside his pocket. They talk for eleven minutes. It goes well.",
+ "A single marble crosses the floor, left to right, at a professional pace.",
+ "He holds a door for someone very far away. They have to jog. Nobody enjoys it.",
+ "He waves back at a person who was waving at somebody else. He commits. He keeps waving.",
+ "A ceiling tile shifts, considers its options, and stays where it is.",
+ "His shoelace comes undone. He ties it. The other one, having seen this, comes undone.",
+ "He says 'you too' to a sign that says WATCH YOUR STEP.",
+ "Something in his pocket beeps once. He owns nothing that beeps.",
+ "He steps on a rake. There was no rake here. There is a rake here now.",
+ "A leaf blower starts up in the distance. It will outlive us all.",
+ "He sneezes. Three rooms away, a car alarm goes off.",
+ "A folding chair folds. Nobody was sitting in it. It just felt ready.",
+ "He pushes on a surface marked PULL, then nods, as if testing it.",
+ "A balloon drifts by at eye level. It maintains eye contact.",
+ "He pats his pockets for his keys. Keys. Good. He will do this again in four minutes.",
+ "The lights flicker. He says 'that's the ballast.' No one has asked. It is the ballast.",
+ "He finds a pencil behind his ear. He does not own a pencil. He has always owned this pencil.",
+ "A garden hose, coiled neatly by the wall, is suddenly not coiled neatly."];
 
 /* ===== DIFFICULTY MODES (N13) ===== */
 /* hpMul/atkMul applied to non-boss enemies; cntMul scales spawn count. Bosses are exempt — they are already a lot. */

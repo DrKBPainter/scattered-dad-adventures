@@ -165,6 +165,7 @@ function barAction(a){if(typeof mugNote==="function")try{mugNote("btn",a);}catch
  if(a==="share"){setMoreOpen(false);if(typeof openShare==="function")openShare();return;}
  if(a==="feedback"){setMoreOpen(false);if(typeof openFeedback==="function")openFeedback();return;}
  if(a==="mugs"){setMoreOpen(false);if(typeof openMugs==="function")openMugs();return;}/* MOB-83 */
+ if(a==="skills"){setMoreOpen(false);if(typeof openSkills==="function")openSkills();return;}/* MOB-88 */
  if(a==="honeydo"){setMoreOpen(false);if(typeof openHoneyDo==="function")openHoneyDo();return;}/* MOB-137 */
  if(a==="barcfg"){setMoreOpen(false);if(typeof openBarCfg==="function")openBarCfg(true);return;}
  if(a!=="pad")setMoreOpen(false);
