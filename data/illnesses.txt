@@ -80,6 +80,9 @@ Cautioned  [DEBUFF]
 In The Binder  [DEBUFF]
   You are documented. Every creature on the floor knows where you are and is on its way.
 
+Section 47: No Heroes  [DEBUFF]
+  Read into the record. Your next Dadism costs double Patience. Using one settles the matter. So does settling the HOA President.
+
 Proprietary Vigor  [BUFF]
   +2 STR (+2 ATK, throws a little farther). He feels twenty-five. His knees have not been informed. When it wears off: The Crash.
 

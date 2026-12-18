@@ -207,7 +207,7 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 | The Birthday Party (Full Deployment) | 70 | 240 | 21 | 9 | 400 | 80 | Twelve children. One table. No plan. The cake is the wrong cake. There is no correct cake. |
 | The Assembly Instructions, Final Form | 80 | 270 | 23 | 10 | 450 | 80 | Step 17. The previous owner of this BILVAK also reached Step 17. He is not spoken of. Step 17 is a reckoning. |
 | The Neighborhood Watch Captain | 90 | 300 | 25 | 11 | 500 | 90 | Has been watching. Has always been watching. The binder of documented incidents goes back to 2007. You are in the binder. |
-| The HOA President *(FINAL BOSS)* | 100 | 350 | 28 | 12 | 600 | 200 | He wrote the covenants. He has been waiting since 2006 to enforce Section 47: No Heroes. The Remote of Ultimate Authority is behind him. It has always been behind him. |
+| The HOA President *(FINAL BOSS)* | 100 | 350 | 28 | 12 | 600 | 200 | She wrote the covenants. She has been waiting since 2006 to enforce Section 47: No Heroes. The Remote of Ultimate Authority is behind her. It has always been behind her. |
 
 > **Multi-phase finale (v0.11.0):** Karen Blackwell fights in phases. Phase 1 — The Welcome (base stats). Phase 2 — The Citation (≤66% HP: ATK 28→32, -2 Patience). Phase 3 — "Per My Previous Email" (≤33% HP: ATK 32→36, Patience reduced to 0, unavoidable). On defeat, the Negotiation resolves per class (all 7 classes have unique resolutions; see `data/hoa_finale.txt`). Descending past her without a fight triggers the default resolution: agree to mow the lawn by Saturday.
 

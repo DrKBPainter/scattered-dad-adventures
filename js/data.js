@@ -562,7 +562,7 @@ const BOSSES = [
     id:"hoa_president", defeatMsg:"He retrieves the Remote. It is warm. It has always been warm. He does not ask why.", name:"The HOA President", floor:100,
     hp:350, atk:28, def:12, xp:600, gold:200, speed:1,
     sprite:SPR_B_HOA_PRESIDENT,
-    flavor:"He has been here since the development was built. He was here before the development was built. He approved the development. He wrote the covenants. He has been waiting for someone to reach Floor 100 since 2006 so he could enforce Section 47: No Heroes. You are the first. The Remote of Ultimate Authority is behind him. It has always been behind him."
+    flavor:"She has been here since the development was built. She was here before the development was built. She approved the development. She wrote the covenants. She has been waiting for someone to reach Floor 100 since 2006 so she could enforce Section 47: No Heroes. You are the first. The Remote of Ultimate Authority is behind her. It has always been behind her."
   }
 ];
 
@@ -1023,6 +1023,8 @@ const STATUSES={
  /* MOB-119 (2026-12-05): boss statuses (the Referee's Yellow Card, the Neighborhood Watch Captain's binder) */
  cautioned:{icon:"CAUTN",name:"Cautioned",bad:true,desc:"Yellow card. Your attacks deal half damage. A second card from the same Referee is red."},
  binder:{icon:"BINDER",name:"In The Binder",bad:true,desc:"You are documented. Every creature on the floor knows where you are and is on its way."},
+ /* MOB-126 (2026-12-18): the HOA President's Section 47 */
+ sec47:{icon:"SEC 47",name:"Section 47: No Heroes",bad:true,desc:"Read into the record. Your next Dadism costs double Patience. Using one settles the matter. So does settling the HOA President."},
  /* MOB-127 (2026-12-07): Gas Station Vitality Capsules and the over-40 Spam Folder */
  vigor:{icon:"VIGOR",name:"Proprietary Vigor",bad:false,desc:"+2 STR (+2 ATK, throws a little farther). He feels twenty-five. His knees have not been informed. When it wears off: The Crash."},
  crash:{icon:"CRASH",name:"The Crash",bad:true,desc:"-2 ATK and -1 DEF. The proprietary blend has left the building. It took his motivation with it."},
@@ -1371,6 +1373,42 @@ const HOA_PHASES=[
   lines:["PHASE 3 — 'PER MY PREVIOUS EMAIL.' She produces a printed email chain. It began in 2021. It has timestamps. It has read receipts. You received these emails. You did not read these emails.",
    "Unavoidable psychic damage. Your Patience drops to 0. She has been right, procedurally, about everything."]}
 ];
+/* ===== MOB-126 (2026-12-18): the HOA President borrows every earlier boss special =====
+   One entry per borrowed special in M91_SPECIALS (js/game.js), by id. tele: her announcement (names the special and says how to
+   avoid it). on: how the original log line starts; that line gets "(As previously ruled.)" at the end. say: [from,to] wording
+   swaps, so the line is about her. Her own three specials (email, lawn, sec47) are in M91_SPECIALS.hoa_president. */
+const M126_TAG=" (As previously ruled.)";
+const M126_BORROW={
+ help:{tele:"The HOA President cites precedent, Aisle 12: Can I Help You Find Something. She makes eye contact. Distance is your only defense.",
+  on:["She asks if you need help."],say:[["He asks if you need help.","She asks if you need help."]]},
+ clip:{tele:"The HOA President cites precedent, Aisle 17: the Laminated Clipboard. Hers is also laminated. Step back.",on:["The clipboard is laminated."]},
+ upsell:{tele:"The HOA President cites precedent, Floor 20: the Upsell Cascade. \"While we're back here...\" Get out of arm's reach.",
+  on:["While we're back here...","Financing approved."],say:[["He has sold you","She has sold you"],["He is holding it for you. He will be holding it until he falls over.","She is holding it for you. She will be holding it until she falls over."]]},
+ area:{tele:"The HOA President cites precedent, Floor 20: While You're In The Area. There is a table of pamphlets. She is about to mention it. Back away.",on:["While you're in the area..."]},
+ form:{tele:"The HOA President cites precedent, the Park: the Twelve-Page Form. She licks her thumb and starts counting pages. Break line of sight.",
+  on:["She hands you a twelve-page form."],say:[["He hands you a twelve-page form. He does not hand you a pen.","She hands you a twelve-page form. She does not hand you a pen."]]},
+ stop:{tele:"The HOA President cites precedent, the Park: the Stop-Work Order. She has her own stickers. They are also orange. Back away.",on:["STOP-WORK ORDER."]},
+ reseed:{tele:"The HOA President cites precedent, Field Six: the Bracket Reseed. She consults a bracket. Nobody gave her a bracket. Back away.",
+  on:["Your match has been moved","She tries to move your match."],say:[["He tries to move your match.","She tries to move your match."],["He is furious about it.","She is furious about it."]]},
+ squawk:{tele:"The HOA President cites precedent, Field Six: the Dual Walkie Squawk. She has produced two walkies. Put some distance between you and the static.",on:["DUAL WALKIE SQUAWK."]},
+ stampede:{tele:"The HOA President cites precedent, 5:00 AM: the Doorbuster Stampede. She lowers her shoulders. Get out of the line.",
+  on:["The doors open.","The HOA President thunders"],say:[["The Formation does not have a goal. It has momentum. It hits you.","The HOA President does not have a goal. She has momentum. She hits you."],["The Formation thunders down the aisle where you were standing a moment ago. It does not have a goal. It has momentum.","The HOA President thunders through the spot where you were standing a moment ago. She does not have a goal. She has momentum."]]},
+ card:{tele:"The HOA President cites precedent, the Final Whistle: the Yellow Card. She reaches for a breast pocket. The pocket was added for this. Back away.",
+  on:["Yellow card.","Red card."],say:[["The Referee recovers","The HOA President recovers"],["while he writes it down","while she writes it down"]]},
+ playon:{tele:"The HOA President cites precedent, the Final Whistle: Play On. She is about to see nothing.",
+  on:["PLAY ON."],say:[["Whatever you do to him next did not happen. He did not see it.","Whatever you do to her next did not happen. She did not see it."]]},
+ order:{tele:"The HOA President cites precedent, the PTA: the Point of Order. She raises one finger. There is an agenda. You are on it. Back away.",on:["Point of order."]},
+ frosting:{tele:"The HOA President cites precedent, the Birthday Party: Sugar Rush Frosting. She has picked up a cake. The whole cake. Get out of the marked area.",on:["She has thrown the cake.","The cake lands"],
+  say:[["Someone has thrown the cake.","She has thrown the cake."]]},
+ pinata:{tele:"The HOA President cites precedent, the Birthday Party: the Pinata Swing. There is no pinata. She has the stick. Step out of the marked tiles.",
+  on:["The pinata swing connects.","The stick whistles"]},
+ step17:{tele:"The HOA President cites precedent, the Instructions: Step 17. The page is sharp. Step back.",on:["Step 17 is not a step."]},
+ hardware:{tele:"The HOA President cites precedent, the Instructions: the Leftover Hardware. She counts three pieces. There should be none.",on:["Three screws remain."]},
+ flash:{tele:"The HOA President cites precedent, the Neighborhood Watch: the Flashlight in the Face. She clicks it twice, to be sure. Get out of her line.",
+  on:["The flashlight"],say:[["He writes down that","She writes down that"]]},
+ binder:{tele:"The HOA President cites precedent, the Neighborhood Watch: You Are In The Binder. Her binder is thicker. Break line of sight.",
+  on:["She opens the binder."],say:[["He opens the binder.","She opens the binder."]]}
+};
 /* Class-specific resolutions, logged when the HOA President falls (LEVEL_DESIGN.md, Floor 100).
    No victory is complete: each one comes with a new obligation. */
 const HOA_RESOLUTIONS={
