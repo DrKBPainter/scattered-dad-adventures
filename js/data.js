@@ -1360,6 +1360,44 @@ const DIFFICULTY_MODES=[
  {id:"dad_mode",      name:"Dad Mode",       blurb:"Everything is a test. The HOA voted unanimously. You are the problem.",              flavor:"The remote controls everything. Everything controls you. The thermostat laughs. Quietly. Smugly.",           hpMul:1.60,atkMul:1.40,cntMul:1.50}
 ];
 
+/* ===== MOB-137: HONEYDO_CHORES — the Daily Honey-Do List (rules in js/honeydo.js) =====
+   One "go", one "no" and one "do" chore per UTC day, drawn from the date. Two chores that share a tag never land on the same list.
+   k: reach (arrive on floor n; tm = in under this many turns) | without (arrive on floor n with none of ev; "hurt" = a turn ended below half HP)
+   | count (ev happens n times) | stat (game[stat] reaches n) | boss (defeat the boss of floor n). Adding or reordering rows changes the daily draw. */
+const HONEYDO_CHORES=[
+ {id:"go06",g:"go",k:"reach",n:6,t:"Reach Floor 6.",done:"The basement had a basement. He told everyone it would."},
+ {id:"go08",g:"go",k:"reach",n:8,t:"Reach Floor 8.",done:"Nobody asked him to go this far. That has never once slowed him down."},
+ {id:"go10",g:"go",k:"reach",n:10,t:"Reach Floor 10.",done:"The Garage is on this floor. So is everything he said he would deal with in the spring."},
+ {id:"go12",g:"go",k:"reach",n:12,t:"Reach Floor 12.",done:"He is in the hardware store now. He will not be needing help finding anything."},
+ {id:"go15",g:"go",k:"reach",n:15,t:"Reach Floor 15.",done:"He went in for one thing. This was not the thing."},
+ {id:"gofast5",g:"go",k:"reach",n:5,tm:500,t:"Reach Floor 5 in under 500 turns.",done:"They made good time. He will be announcing the time.",fail:"He stopped to look at something. He will not say what."},
+ {id:"gofast8",g:"go",k:"reach",n:8,tm:1000,t:"Reach Floor 8 in under 1000 turns.",done:"No stops. Everyone went before they left the house.",fail:"There was a scenic route. He took it. It was a wall."},
+ {id:"goboss",g:"go",k:"boss",n:10,t:"Clean out the Garage (defeat the Floor 10 boss).",done:"You can see the floor. There is a stain. It is historic."},
+ {id:"golvl4",g:"go",k:"stat",stat:"level",n:4,t:"Reach Level 4.",done:"Personal growth. He would like it noted that he did not read a book about it."},
+ {id:"gogold",g:"go",k:"stat",stat:"gold",n:150,tags:["shop"],t:"Have 150 moolah in your pocket at once.",done:"The envelope marked VACATION is briefly accurate."},
+ {id:"noshop",g:"no",k:"without",ev:["shop"],n:15,tags:["shop"],t:"Reach Floor 15 without visiting a vendor.",done:"He already has one of those at home. He has said so to every vendor, through the window.",fail:"He was only looking. There is no such thing as only looking."},
+ {id:"nobuy",g:"no",k:"without",ev:["buy"],n:8,tags:["shop"],t:"Reach Floor 8 without buying anything.",done:"The budget held. The budget is as surprised as anyone.",fail:"It was on sale. That is not the defense he thinks it is."},
+ {id:"nodad",g:"no",k:"without",ev:["dadism"],n:6,tags:["dadism"],t:"Reach Floor 6 without using a Dadism.",done:"Six floors of silence. The family has called a doctor.",fail:"He saw the opening. He took the opening. It was about the thermostat."},
+ {id:"nothrow",g:"no",k:"without",ev:["throw"],n:8,tags:["throw"],t:"Reach Floor 8 without throwing anything.",done:"Nothing was thrown in the house. A first, and possibly a last.",fail:"Not in the house. It was said clearly. It was said every time."},
+ {id:"noscan",g:"no",k:"without",ev:["scan"],n:6,tags:["scan"],t:"Reach Floor 6 without scanning.",done:"He did not stop to ask what anything was. He has not been asked to explain.",fail:"He had to know what it was. It was a wall."},
+ {id:"noeat",g:"no",k:"without",ev:["food"],n:5,tags:["food"],t:"Reach Floor 5 without eating.",done:"Dinner is at six. He has not spoiled it. He has thought of nothing else.",fail:"It was a small bite, over the sink. Over the sink still counts."},
+ {id:"nodrink",g:"no",k:"without",ev:["drink","fountain"],n:4,tags:["drink"],t:"Reach Floor 4 without drinking.",done:"We are not stopping again. We did not stop again.",fail:"He told the kids they could wait until the next exit. Then this."},
+ {id:"nocraft",g:"no",k:"without",ev:["craftOk","craftFail"],n:8,tags:["craft"],t:"Reach Floor 8 without crafting anything.",done:"He left two objects un-taped to each other. Nobody knows what it cost him.",fail:"It just needed one more part. It always just needs one more part."},
+ {id:"nofriend",g:"no",k:"without",ev:["recruit"],n:10,tags:["ally"],t:"Reach Floor 10 without a companion joining.",done:"He said he did not need help. For ten floors, this was technically true.",fail:"Someone offered to help. He said no twice, which is the custom, and then yes."},
+ {id:"nohurt",g:"no",k:"without",ev:["hurt"],n:4,t:"Reach Floor 4 without ending a turn below half HP.",done:"He walked it off before there was anything to walk off.",fail:"He says he is fine. He is saying it from a sitting position."},
+ {id:"do15",g:"do",k:"count",ev:["kill"],n:15,t:"Defeat 15 creatures.",done:"The house is quieter. Something in the crawl space disagrees."},
+ {id:"do30",g:"do",k:"count",ev:["kill"],n:30,t:"Defeat 30 creatures.",done:"Pest control quoted four hundred dollars for this."},
+ {id:"dosell",g:"do",k:"count",ev:["sell"],n:3,tags:["shop"],t:"Sell 3 things to a vendor.",done:"Three things are gone from the garage. Four have arrived to mourn them."},
+ {id:"dobuy",g:"do",k:"count",ev:["buy"],n:2,tags:["shop"],t:"Buy 2 things from a vendor.",done:"He kept the receipts. He has kept every receipt. There is a drawer."},
+ {id:"docraft",g:"do",k:"count",ev:["craftOk"],n:2,tags:["craft"],t:"Craft 2 things that work.",done:"Both of them hold. He has stepped back to admire them, and has told everyone to do the same."},
+ {id:"donote",g:"do",k:"count",ev:["note"],n:1,t:"Find a Fridge Drawing and read it.",done:"He read it twice. He has put it in his wallet. This was the important one."},
+ {id:"dodad",g:"do",k:"count",ev:["dadism"],n:8,tags:["dadism"],t:"Use 8 Dadisms.",done:"Eight. The eye-rolling could be heard from the driveway."},
+ {id:"dothrow",g:"do",k:"count",ev:["throw"],n:5,tags:["throw"],t:"Throw 5 things.",done:"He still has the arm. The shoulder has filed a separate report."},
+ {id:"doeat",g:"do",k:"count",ev:["food"],n:4,tags:["food"],t:"Finish 4 leftovers (eat 4 foods).",done:"The refrigerator has shelves. Nobody under twelve had ever seen them."},
+ {id:"doscan",g:"do",k:"count",ev:["scan"],n:10,tags:["scan"],t:"Scan 10 times.",done:"Ten inspections. Everything was, as suspected, about to need replacing."},
+ {id:"dopick",g:"do",k:"count",ev:["pick"],n:15,t:"Pick up 15 items.",done:"The floor is clear. The bag weighs as much as the floor did."}
+];
+
 /* ===== FLOORBLURBS — per-floor narrative blurb shown on descend (tone: LEVEL_DESIGN.md) ===== */
 const FLOORBLURBS={
  1:"The campaign begins with coffee and rising dread. The Remote is gone. The house is warming up.",
@@ -1900,7 +1938,7 @@ var MUGS=[
  {n:"P05",t:"platinum",name:"Back to Back",how:"win two runs in a row",line:"Lightning struck twice. He has it on video."},
  {n:"P06",t:"platinum",name:"Untouchable Dominion",how:"clear floors 91-100 without taking damage from a creature",line:"The HOA has filed a complaint about how well it went."},
  {n:"P07",t:"platinum",name:"Speedrun of a Lifetime",how:"win in under 10,000 turns",line:"He did not stop for directions once."},
- {n:"P08",t:"platinum",name:"The Daily Grind",how:"win a Daily Challenge (when it comes back from TBD)",line:"Same floors as everyone else. Better Dad."},
+ {n:"P08",t:"platinum",name:"The Daily Grind",how:"win a Daily Challenge, the run with the Honey-Do List",line:"Same floors as everyone else. Better Dad."},
  {n:"P09",t:"platinum",name:"Happy New Year",how:"play through midnight on January 1",line:"He said he would make it to midnight this year. He made it."},
  {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 100 mugs",line:"He drinks from the first one anyway. It is his favorite."}
 ];

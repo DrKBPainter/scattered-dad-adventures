@@ -1,0 +1,116 @@
+SCATTERED DAD ADVENTURES — HONEY-DO CHORES (MOB-137: the Daily Challenge list, Dad Mode only; each UTC day draws one from each group, never two that share a tag)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+GET SOMEWHERE
+------------------------------
+Reach Floor 6.
+  Done: The basement had a basement. He told everyone it would.
+
+Reach Floor 8.
+  Done: Nobody asked him to go this far. That has never once slowed him down.
+
+Reach Floor 10.
+  Done: The Garage is on this floor. So is everything he said he would deal with in the spring.
+
+Reach Floor 12.
+  Done: He is in the hardware store now. He will not be needing help finding anything.
+
+Reach Floor 15.
+  Done: He went in for one thing. This was not the thing.
+
+Reach Floor 5 in under 500 turns.
+  Done: They made good time. He will be announcing the time.
+  Failed: He stopped to look at something. He will not say what.
+
+Reach Floor 8 in under 1000 turns.
+  Done: No stops. Everyone went before they left the house.
+  Failed: There was a scenic route. He took it. It was a wall.
+
+Clean out the Garage (defeat the Floor 10 boss).
+  Done: You can see the floor. There is a stain. It is historic.
+
+Reach Level 4.
+  Done: Personal growth. He would like it noted that he did not read a book about it.
+
+Have 150 moolah in your pocket at once.  [tag: shop]
+  Done: The envelope marked VACATION is briefly accurate.
+
+
+WITHOUT DOING IT
+------------------------------
+Reach Floor 15 without visiting a vendor.  [tag: shop]
+  Done: He already has one of those at home. He has said so to every vendor, through the window.
+  Failed: He was only looking. There is no such thing as only looking.
+
+Reach Floor 8 without buying anything.  [tag: shop]
+  Done: The budget held. The budget is as surprised as anyone.
+  Failed: It was on sale. That is not the defense he thinks it is.
+
+Reach Floor 6 without using a Dadism.  [tag: dadism]
+  Done: Six floors of silence. The family has called a doctor.
+  Failed: He saw the opening. He took the opening. It was about the thermostat.
+
+Reach Floor 8 without throwing anything.  [tag: throw]
+  Done: Nothing was thrown in the house. A first, and possibly a last.
+  Failed: Not in the house. It was said clearly. It was said every time.
+
+Reach Floor 6 without scanning.  [tag: scan]
+  Done: He did not stop to ask what anything was. He has not been asked to explain.
+  Failed: He had to know what it was. It was a wall.
+
+Reach Floor 5 without eating.  [tag: food]
+  Done: Dinner is at six. He has not spoiled it. He has thought of nothing else.
+  Failed: It was a small bite, over the sink. Over the sink still counts.
+
+Reach Floor 4 without drinking.  [tag: drink]
+  Done: We are not stopping again. We did not stop again.
+  Failed: He told the kids they could wait until the next exit. Then this.
+
+Reach Floor 8 without crafting anything.  [tag: craft]
+  Done: He left two objects un-taped to each other. Nobody knows what it cost him.
+  Failed: It just needed one more part. It always just needs one more part.
+
+Reach Floor 10 without a companion joining.  [tag: ally]
+  Done: He said he did not need help. For ten floors, this was technically true.
+  Failed: Someone offered to help. He said no twice, which is the custom, and then yes.
+
+Reach Floor 4 without ending a turn below half HP.
+  Done: He walked it off before there was anything to walk off.
+  Failed: He says he is fine. He is saying it from a sitting position.
+
+
+ERRANDS
+------------------------------
+Defeat 15 creatures.
+  Done: The house is quieter. Something in the crawl space disagrees.
+
+Defeat 30 creatures.
+  Done: Pest control quoted four hundred dollars for this.
+
+Sell 3 things to a vendor.  [tag: shop]
+  Done: Three things are gone from the garage. Four have arrived to mourn them.
+
+Buy 2 things from a vendor.  [tag: shop]
+  Done: He kept the receipts. He has kept every receipt. There is a drawer.
+
+Craft 2 things that work.  [tag: craft]
+  Done: Both of them hold. He has stepped back to admire them, and has told everyone to do the same.
+
+Find a Fridge Drawing and read it.
+  Done: He read it twice. He has put it in his wallet. This was the important one.
+
+Use 8 Dadisms.  [tag: dadism]
+  Done: Eight. The eye-rolling could be heard from the driveway.
+
+Throw 5 things.  [tag: throw]
+  Done: He still has the arm. The shoulder has filed a separate report.
+
+Finish 4 leftovers (eat 4 foods).  [tag: food]
+  Done: The refrigerator has shelves. Nobody under twelve had ever seen them.
+
+Scan 10 times.  [tag: scan]
+  Done: Ten inspections. Everything was, as suspected, about to need replacing.
+
+Pick up 15 items.
+  Done: The floor is clear. The bag weighs as much as the floor did.

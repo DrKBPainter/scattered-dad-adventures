@@ -45,6 +45,10 @@ async function _m18Do(a){
   if(a==="share"){try{await navigator.share({title:"Scattered Dad Adventures",text:"A dad descends 100 floors of suburban chaos to recover the Remote. Bring snacks.",url:SDA_SHARE_URL});_m18Msg("Shared. Word of mouth: the oldest marketing department.","ok");}
    catch(e){if(!e||e.name!=="AbortError")_m18Msg("The Share menu did not open. Copy the link instead.","warn");}return;}
  }catch(e){_m18Msg((e&&e.message)||"Something went wrong.","warn");}}
+/* MOB-137: copy or send any short text (the Honey-Do result). shareSendText: "ok" | "no" (menu failed) | "" (closed by the player) */
+async function shareCopyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+ try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.select();const ok=!!(document.execCommand&&document.execCommand("copy"));a.remove();return ok;}catch(e){return false;}}
+async function shareSendText(t,url){try{await navigator.share({title:"Scattered Dad Adventures",text:t,url:url});return "ok";}catch(e){return e&&e.name==="AbortError"?"":"no";}}
 (function(){
  const s=document.getElementById("m18share");
  if(s){

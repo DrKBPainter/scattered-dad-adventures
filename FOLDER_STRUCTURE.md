@@ -52,6 +52,7 @@ All files are plain-text mirrors of the arrays in `js/data.js`. Edit `js/data.js
 | `input.js` | Keyboard and mouse input handlers. |
 | `share.js` | M18: Share the Game sheet (QR code + link + Copy/Share), `openShare()`. Loaded after durable.js. |
 | `feedback.js` | MOB-42: Send Feedback sheet, `openFeedback()`: opens the Google Form with game version, build, floor, Dad class and screen size prefilled (`FEEDBACK_FORM`). Loaded after share.js. |
+| `honeydo.js` | MOB-137: the Daily Honey-Do List (3 chores per UTC day, Dad Mode only). Chores: `HONEYDO_CHORES` in data.js, mirror `data/honeydo.txt`; results in `sda_honeydo_v1`. Loaded after mugs.js. |
 | `checkin.js` | MOB-147: check-ins (feedback loop). Stuck detectors, the wrong-on-purpose guess memo (#m147ci), "this is fixed" lines from `CI_FIXED`; replies post to the Field Report form. Loaded after mugs.js. See `feedback-loop/RULES.md`. |
 | `render.js` | Tile-based canvas renderer. Handles map drawing, fog of war, and visual effects. |
 | `sprites.js` | Sprite definitions and ASCII/tile character mappings. |

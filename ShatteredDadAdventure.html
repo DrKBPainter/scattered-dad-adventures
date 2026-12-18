@@ -698,6 +698,29 @@ body.m-compact .m43-grid{grid-template-columns:1fr 1fr;gap:9px}
 #m81snd .m81-vol input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold);touch-action:pan-x}
 #m81snd .m81-vv{flex:none;width:30px;text-align:right;color:var(--gold)}
 #m81snd .m81-note{color:#f0c86a;font-style:italic;transform:rotate(-1deg);margin:12px 2px 0}
+/* MOB-137: the Honey-Do List */
+#m137hd{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#m137hd.show{display:flex}
+#m137hd .m137-panel{width:100%;max-width:560px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:0 14px 14px;font:13px/1.45 monospace}
+#m137hd .m137-head{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:var(--panel);padding:12px 0 8px;border-bottom:1px solid var(--gold);margin-bottom:6px;z-index:1}
+#m137hd .m137-head b{flex:1;color:var(--gold);font-size:15px;letter-spacing:1px}
+#m137hd p{margin:6px 0} #m137hd .dim{color:var(--dim)} #m137hd .m137-date{color:var(--gold);font-weight:bold}
+.m137-list{list-style:none;margin:6px 0;padding:0}
+.m137-list li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;text-align:left}
+#m137hd .m137-list li{border-bottom:1px dashed var(--border);padding:8px 0}
+.m137-box{flex:none;width:16px;height:16px;border:2px solid currentColor;border-radius:3px;font:bold 14px/16px monospace;text-align:center}
+.m137-list small{display:block;font-size:11px;opacity:.8}
+#m137hd .ok .m137-box{color:#7fd08a} #m137hd .no .m137-box{color:#ff8a80}
+.m137-end{border-top:2px dashed currentColor;border-bottom:2px dashed currentColor;margin:8px 0;padding:6px 0}
+.m137-line{font-weight:bold}
+#m137hd .m137-lock{color:#ff8a80;font-weight:bold}
+#m137hd .m137-code{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin:8px 0;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
+#m137hd .m137-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#m137hd .m137-btn,#m137hd .m137-close{font:bold 12px monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--border);border-radius:5px;min-height:44px;min-width:44px;padding:4px 12px;cursor:pointer;touch-action:manipulation}
+#m137hd .m137-pri{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+#m137hd .m137-msg{display:block;min-height:1.4em;color:var(--dim)} #m137hd .m137-msg.ok{color:#7fd08a}
+#m137hd .m137-note{color:#f0c86a;font-style:italic;margin-top:12px}
+.m96-card.m137-lk{opacity:.45;filter:grayscale(1);cursor:default}
 #m83mug{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #m83mug.show{display:flex}
 #m83mug .m83-panel{width:100%;max-width:560px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:0 14px 14px;font:13px/1.45 monospace}
@@ -965,6 +988,7 @@ body.m-compact .m18-howto button{min-height:44px}
         <button type="button" data-act="share" title="Share the game: QR code and link">SHARE</button>
         <button type="button" data-act="feedback" title="Report a bug or idea (opens a short form)">FEEDBACK</button>
         <button type="button" data-act="mugs" title="Mugs of Pride: the achievement shelf">MUGS</button>
+        <button type="button" data-act="honeydo" title="The Daily Honey-Do List">HONEY-DO</button>
         <button type="button" class="ally-only" data-act="stance" title="Companion: stance, gear and bag">COMPANION</button>
         <button type="button" class="ms-cfg" data-act="barcfg" title="Choose and arrange the buttons on the bar">CUSTOMIZE BAR</button>
         <button type="button" class="ms-menu" data-act="quit" title="Save &amp; quit to main menu (Q)">SAVE &amp; MENU</button>
@@ -1017,6 +1041,8 @@ body.m-compact .m18-howto button{min-height:44px}
 <div id="m83mug" role="dialog" aria-modal="true" aria-label="Mugs of Pride"><div class="m83-panel"><div class="m83-head"><b>MUGS OF PRIDE</b><button type="button" class="m83-close" data-m83="close" title="Close (Esc)">&#10005; Close</button></div><div id="m83body"></div></div></div>
 <div id="m110card" role="status" aria-live="polite"></div>
 <script src="js/mugs.js"></script>     <!-- MOB-83 shelf; MOB-110: earned mugs (sda_mugs_v1) + the MUG EARNED card -->
+<div id="m137hd" role="dialog" aria-modal="true" aria-label="The Honey-Do List"><div class="m137-panel"><div class="m137-head"><b>THE HONEY-DO LIST</b><button type="button" class="m137-close" data-m137="close" title="Close (Esc)">&#10005; Close</button></div><div id="m137body"></div><span id="m137msg" class="m137-msg" role="status" aria-live="polite"></span></div></div>
+<script src="js/honeydo.js"></script>  <!-- MOB-137: the Daily Honey-Do List (3 chores a day, Dad Mode only; sda_honeydo_v1) -->
 <div id="m147ci" role="dialog" aria-modal="true" aria-label="Check-in memo"><div class="m147-panel"><div class="m147-head"><b>MEMO: DEPT. OF DAD AFFAIRS</b><button type="button" class="m147-close" data-ci="close" title="Close (Esc)">&#10005; Close</button></div><div id="m147body"></div></div></div>
 <script src="js/checkin.js"></script>   <!-- MOB-147: check-ins (stuck detectors, wrong-on-purpose guess memo, "this is fixed" line; replies go to the Field Report form) -->
 <div id="swup" role="status" aria-live="polite"><b>A NEW EDITION HAS ARRIVED.</b> Fresh patch notes have been delivered to the garage. Reload when ready<span id="swupRun"> (your run is saved first)</span>.<div class="sw-row"><button class="sw-later" id="swLater">Later</button><button class="sw-go" id="swGo">Reload</button></div></div>

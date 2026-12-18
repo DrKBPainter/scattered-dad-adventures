@@ -13,7 +13,7 @@
    Hooks: syncDurable() from syncUI (ui.js); openSaveBackup() from the desktop title row [S],
    How To, and the MORE drawer (BACKUP). ======================================================= */
 "use strict";
-const M12_KEYS=[SAVE_KEY,BESTIARY_KEY,GRAVEYARD_KEY,DAILY_KEY,"sda_mute","sda_dpad","sda_bar_v1","sda_codex_v1","sda_music","sda_motion","sda_sfx_vol","sda_music_vol","sda_sfx_vibe","sda_music_vibe","sda_tut_v1","sda_mugs_v1","sda_unlocks_v1"/* MOB-102: the G-paw unlock */];/* MOB-110: earned mugs + lifetime mug counters *//* MOB-45: tutorial progress *//* MOB-78: sda_music; MOB-81: motion, volumes, vibration */
+const M12_KEYS=[SAVE_KEY,BESTIARY_KEY,GRAVEYARD_KEY,DAILY_KEY,"sda_mute","sda_dpad","sda_bar_v1","sda_codex_v1","sda_music","sda_motion","sda_sfx_vol","sda_music_vol","sda_sfx_vibe","sda_music_vibe","sda_tut_v1","sda_mugs_v1","sda_unlocks_v1"/* MOB-102: the G-paw unlock */,"sda_honeydo_v1"/* MOB-137: Honey-Do results */];/* MOB-110: earned mugs + lifetime mug counters *//* MOB-45: tutorial progress *//* MOB-78: sda_music; MOB-81: motion, volumes, vibration */
 const M12_SNOOZE_KEY="sda_install_snooze",M12_IOS_KEY="sda_a2hs_seen";
 let _m12SaveOpen=false,_m12Pending=null;
 let _m12Prompt=null,_m12Installed=false,_m12Persist=null,_m12PersistAsked=false,_m12BarHidden=false,_m12IosShown=false;
@@ -96,7 +96,7 @@ async function m12DecodeCode(code){
  if(!o||o.app!=="scattered-dad-adventures"||!o.keys||typeof o.keys!=="object")throw new Error("The code opened, but it is not a save backup.");
  for(const k of Object.keys(o.keys)){if(M12_KEYS.indexOf(k)<0){delete o.keys[k];continue;}if(typeof o.keys[k]!=="string")throw new Error("The backup is damaged ("+k+").");}
  const chk=(k,t)=>{if(o.keys[k]==null)return;const v=JSON.parse(o.keys[k]);if(t==="arr"?!Array.isArray(v):(typeof v!=="object"||!v))throw new Error("The backup is damaged ("+k+").");};
- chk(SAVE_KEY,"obj");chk(BESTIARY_KEY,"obj");chk(GRAVEYARD_KEY,"arr");chk(DAILY_KEY,"obj");
+ chk(SAVE_KEY,"obj");chk(BESTIARY_KEY,"obj");chk(GRAVEYARD_KEY,"arr");chk(DAILY_KEY,"obj");chk("sda_honeydo_v1","obj");
  if(o.keys[SAVE_KEY]){const s=JSON.parse(o.keys[SAVE_KEY]);if(!s.clsId||typeof s.depth!=="number")throw new Error("The saved run in this backup is damaged.");}
  return o;}
 function m12Summary(o){

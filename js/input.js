@@ -95,12 +95,12 @@ oD.addEventListener("click",(ev)=>{const cast=ev.target.closest("[data-cast]");i
 // Confirm dialog + option menus: clickable Yes/No (data-cf) and numbered rows (data-menu; -1 = cancel).
 cf.addEventListener("click",(ev)=>{const cb=ev.target.closest("[data-cf]");if(cb){resolveConfirm(cb.dataset.cf==="y");return;}const mb=ev.target.closest("[data-menu]");if(mb){resolveMenu(parseInt(mb.dataset.menu,10));return;}});
 /* Title menu actions, shared by the HUD rows (desktop) and the compact comic cover (js/titlecover.js). */
-/* MOB-87: the Daily Challenge is parked ("Daily Challenge / TBD", grayed out, does nothing) until it is reworked. Set false to bring it back. */
-var DAILY_TBD=true;
+/* MOB-87 parked the Daily Challenge ("Daily Challenge / TBD", grayed out); MOB-137 brought it back as the Honey-Do List. Set true to park it again. */
+var DAILY_TBD=false;
 function doTitleAction(a){
   if(a==="new"){pendingDaily=false;mode=State.CLASS;syncUI();}
   else if(a==="continue"){if(hasSave()){if(!continueRun()){mode=State.CLASS;syncUI();}}}
-  else if(a==="daily"){if((typeof DAILY_TBD!=="undefined"&&DAILY_TBD))return;/* MOB-87 */pendingDaily=true;mode=State.CLASS;syncUI();}
+  else if(a==="daily"){if((typeof DAILY_TBD!=="undefined"&&DAILY_TBD))return;/* MOB-87 */if(typeof openHoneyDo==="function"){openHoneyDo();return;}/* MOB-137: today's list first; its button goes on to the Dads */pendingDaily=true;mode=State.CLASS;syncUI();}
   else if(a==="help"){closeOverlays();ovInstr=true;buildInstr();syncOverlays();}
   else if(a==="best"){closeOverlays();ovBest=true;buildBest();syncOverlays();}
   else if(a==="grave"){closeOverlays();ovGrave=true;buildGraveyard();syncOverlays();}
@@ -115,13 +115,14 @@ function doEndAction(a){if(mode!==State.DEAD&&mode!==State.WIN)return;
   else if(a==="again"){messages=[];doTitleAction("new");}
   else if(a==="best"){closeOverlays();ovBest=true;buildBest();syncOverlays();}
   else if(a==="share"){if(typeof openShare==="function")openShare();}
+  else if(a==="honeydo"){if(typeof openHoneyDo==="function")openHoneyDo();}/* MOB-137 */
   else if(a==="feedback"){if(typeof openFeedback==="function")openFeedback();}
   else if(a==="ascent"&&mode===State.WIN&&!game.ascentDone&&!game.ascent&&typeof startAscent==="function"){startAscent();}}
 // Title / class / difficulty / end-screen options: click the same rows the keys trigger.
 elLog.addEventListener("click",(ev)=>{
  if(mode===State.TITLE){const opt=ev.target.closest("[data-title]");if(!opt)return;doTitleAction(opt.dataset.title);return;}
  if(mode===State.CLASS){const cr=ev.target.closest("[data-class]");if(!cr)return;classCursor=+cr.dataset.class;syncUI();openClassConfirm(CLASSES[classCursor]);return;}
- if(mode===State.DIFF){const dr=ev.target.closest("[data-diff]");if(!dr)return;if(dr.dataset.diff==="back"){mode=State.CLASS;syncUI();return;}diffCursor=+dr.dataset.diff;const _diff=DIFFICULTY_MODES[diffCursor];log(pendingClass.name+" on "+_diff.name+": "+_diff.flavor,"gold");const _dseed=pendingDaily?dailySeedFor(dailyDateStr()):undefined;pendingDaily=false;newRun(pendingClass,_diff,_dseed);return;}
+ if(mode===State.DIFF){const dr=ev.target.closest("[data-diff]");if(!dr)return;if(dr.dataset.diff==="back"){mode=State.CLASS;syncUI();return;}diffStart(+dr.dataset.diff);return;}
  if(mode===State.DEAD||mode===State.WIN){const en=ev.target.closest("[data-end]");if(!en)return;doEndAction(en.dataset.end);return;}
 });
 // M6 compact shell: during play the log is collapsed to its last 2 lines; tap it to expand/collapse.
@@ -164,6 +165,7 @@ function barAction(a){if(typeof mugNote==="function")try{mugNote("btn",a);}catch
  if(a==="share"){setMoreOpen(false);if(typeof openShare==="function")openShare();return;}
  if(a==="feedback"){setMoreOpen(false);if(typeof openFeedback==="function")openFeedback();return;}
  if(a==="mugs"){setMoreOpen(false);if(typeof openMugs==="function")openMugs();return;}/* MOB-83 */
+ if(a==="honeydo"){setMoreOpen(false);if(typeof openHoneyDo==="function")openHoneyDo();return;}/* MOB-137 */
  if(a==="barcfg"){setMoreOpen(false);if(typeof openBarCfg==="function")openBarCfg(true);return;}
  if(a!=="pad")setMoreOpen(false);
  if(a!=="scan"&&scanPick)setScanPick(false);
