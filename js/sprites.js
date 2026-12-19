@@ -2733,6 +2733,41 @@ const SPR_ODD_FLYER=S([
   "............kkkkkkkk............",
   "................................"
 ]);
+/* MOB-138 (2026-12-19): a neighbor's headstone (Neighbor's Lawn) */
+const SPR_GRAVE=S([
+  "................................",
+  "................................",
+  "................................",
+  "............kkkkkkkk............",
+  "..........kkSSSSSSSskk..........",
+  ".........kSssssssssssMk.........",
+  "........kSssssssssssssMk........",
+  ".......kSssssMsMsssssssMk.......",
+  ".......kSssssssssssssssMk.......",
+  ".......kSssmmmmmmmsssssMk.......",
+  ".......kSssmMMMMMmmmmssMk.......",
+  ".......kSssmMMMMMmssmssMk.......",
+  ".......kSssmMMMMMmssmssMk.......",
+  ".......kSssmMMMMMmmmmssMk.......",
+  ".......kSMsmMMMMMmsssssMk.......",
+  ".......kSssmmmmmmmsssssMk.......",
+  ".......kSMsssssssssssssMk.......",
+  ".......kSssssssssssssssMk.......",
+  ".......kSssmmmmmmmmmmssMk.......",
+  ".......kSssssssssssssssMk.......",
+  ".......kSsssmmmmmmmmsssMk.......",
+  ".......kSssssssssssssMsMk.......",
+  ".....R.kSssssMMMMMMsssMMk.......",
+  "....RORkSssssssssssssssMk.......",
+  ".....R.kSssssssssssssssMk.......",
+  ".....g.kSssssssssssssssMk.g.....",
+  ".....GkkGkkGkkGkkGkkGkkGkkG.....",
+  "....dgDdgDdgDdgDdgDdgDdgDdDd....",
+  "....dddddddddddddddddddddddd....",
+  "....kkkkkkkkkkkkkkkkkkkkkkkk....",
+  "................................",
+  "................................"
+]);
 const SPR_ODD_MAILBOX=S([
   "................................",
   "................................",

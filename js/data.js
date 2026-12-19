@@ -1416,6 +1416,33 @@ const DIFFICULTY_MODES=[
  {id:"dad_mode",      name:"Dad Mode",       blurb:"Everything is a test. The HOA voted unanimously. You are the problem.",              flavor:"The remote controls everything. Everything controls you. The thermostat laughs. Quietly. Smugly.",           hpMul:1.60,atkMul:1.40,cntMul:1.50}
 ];
 
+/* ===== MOB-138: Neighbor's Lawn (rules in the MOB-138 block of js/game.js; codes and the sheet in js/neighbors.js) =====
+   LAWN_EPITAPHS: suggested epitaphs (the player can write his own). LAWN_TAKE / LAWN_PASS: log lines; {n} = the neighbor's name, {it} = the item. */
+const LAWN_EPITAPHS=[
+ "He said he knew a shortcut.",
+ "It was like that when he got here.",
+ "He was five minutes away. He was always five minutes away.",
+ "He read the instructions. Afterward.",
+ "Beloved father. Feared by thermostats.",
+ "He did not need a map. This is where that got him.",
+ "He told everyone it was load-bearing.",
+ "He is not resting. He is just checking his eyelids.",
+ "He would like it noted that he was winning.",
+ "Measured twice. Cut once. Wrong board.",
+ "He left the way he parked: confidently, and over the line.",
+ "The grill is off. He checked. He is still worried about it."];
+const LAWN_TAKE=[
+ "Dad borrows the {it} from {n}. Borrows. There is a system. The system is that nobody writes it down.",
+ "Dad takes the {it}. {n} would have wanted him to have it. {n} would not have wanted him to have it.",
+ "The {it} changes hands. Dad says he will bring it back. Dads have said this since the first ladder.",
+ "Dad holds up the {it} and nods at the headstone, the way one nods at a man whose hedge trimmer one is keeping."];
+const LAWN_PASS=[
+ "You have officially gone further than {n}. {n} will hear about this.",
+ "{n} stopped one floor up. Dad did not. He will mention it at the next cookout, casually, four times.",
+ "Further than {n}. Dad looks back once, at the stairs, the way a man looks at a lawn that is not quite as green as his.",
+ "The record set by {n} has fallen. No trophy is presented. Dad waits a moment in case one is.",
+ "Dad has now outlasted {n}. He feels no joy in this. He feels a great deal of joy in this."];
+
 /* ===== MOB-137: HONEYDO_CHORES — the Daily Honey-Do List (rules in js/honeydo.js) =====
    One "go", one "no" and one "do" chore per UTC day, drawn from the date. Two chores that share a tag never land on the same list.
    k: reach (arrive on floor n; tm = in under this many turns) | without (arrive on floor n with none of ev; "hurt" = a turn ended below half HP)
@@ -1876,7 +1903,7 @@ var CREATURE_MOTION={
 var CREATURE_FRAMES={unread_text:SPR_CF_UNREAD_TEXT, selfcheckout_sentinel:SPR_CF_SELFCHECKOUT, park_offleash_dog:SPR_CF_DOG_OFFLEASH,
  restaurant_buzzer:SPR_CF_RESTAURANT_BUZZER, nextdoor_post:SPR_CF_NEXTDOOR_POST, extended_wave:SPR_CF_EXTENDED_WAVE,
  motion_sensor_light:SPR_CF_MOTION_SENSOR_LIGHT};
-/* MOB-110 (KBP approved 2026-12-01, with his 24 changes and G21): the 101 Mugs of Pride (40 bronze, 30 silver, 21 gold, 10 platinum).
+/* MOB-110 (KBP approved 2026-12-01, with his 24 changes and G21): the 101 Mugs of Pride (40 bronze, 30 silver, 21 gold, 10 platinum); S31 added by MOB-138 (102).
    n = mug number, t = tier, name, how = how it is earned (shown on the shelf), line = the line on the mug.
    Earn checks live in js/mugs.js (mugNote); run 2a wires the bronze mugs, later runs the silver, gold and platinum. */
 /* MOB-127 (2026-12-07): supplement-ad parody. Side effects of the Vitality Capsules; the over-40 Spam Folder (from floor 41, a level-up may
@@ -1966,6 +1993,7 @@ var MUGS=[
  {n:"S28",t:"silver",name:"Key Master",how:"open 100 locked doors (lifetime)",line:"He has more keys than doors. He keeps them all."},
  {n:"S29",t:"silver",name:"Knock Knock",how:"find 100 hidden doors with SCAN (lifetime)",line:"He tapped every wall. He was right about the hollow one."},
  {n:"S30",t:"silver",name:"HOA Approved",how:"reach floor 30 on HOA Approved or Dad Mode",line:"Approved, pending a second review."},
+ {n:"S31",t:"silver",name:"Mowed His Lawn",how:"go deeper than 3 different neighbors' headstones (lifetime)",line:"The edges are straight. Nobody asked him to do the edges."},/* MOB-138 */
  {n:"G01",t:"gold",name:"Floor 100",how:"win a run",line:"The Remote is back. Somebody already changed the channel."},
  {n:"G02",t:"gold",name:"Home Again",how:"finish an Ascent",line:"He went all the way down and came all the way back. Dinner is cold."},
  {n:"G03",t:"gold",name:"Watch Disbanded",how:"defeat The Neighborhood Watch Captain with a dadism",line:"The clipboard has been retired."},
@@ -1996,5 +2024,5 @@ var MUGS=[
  {n:"P07",t:"platinum",name:"Speedrun of a Lifetime",how:"win in under 10,000 turns",line:"He did not stop for directions once."},
  {n:"P08",t:"platinum",name:"The Daily Grind",how:"win a Daily Challenge, the run with the Honey-Do List",line:"Same floors as everyone else. Better Dad."},
  {n:"P09",t:"platinum",name:"Happy New Year",how:"play through midnight on January 1",line:"He said he would make it to midnight this year. He made it."},
- {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 100 mugs",line:"He drinks from the first one anyway. It is his favorite."}
+ {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 101 mugs",line:"He drinks from the first one anyway. It is his favorite."}
 ];

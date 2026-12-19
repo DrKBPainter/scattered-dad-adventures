@@ -1,0 +1,33 @@
+SCATTERED DAD ADVENTURES — NEIGHBOR'S LAWN (MOB-138: a friend's grave code puts his headstone on the floor that got him; {n} = his name, {it} = the item)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+SUGGESTED EPITAPHS
+------------------------------
+  He said he knew a shortcut.
+  It was like that when he got here.
+  He was five minutes away. He was always five minutes away.
+  He read the instructions. Afterward.
+  Beloved father. Feared by thermostats.
+  He did not need a map. This is where that got him.
+  He told everyone it was load-bearing.
+  He is not resting. He is just checking his eyelids.
+  He would like it noted that he was winning.
+  Measured twice. Cut once. Wrong board.
+  He left the way he parked: confidently, and over the line.
+  The grill is off. He checked. He is still worried about it.
+
+TAKING THE ITEM
+------------------------------
+  Dad borrows the {it} from {n}. Borrows. There is a system. The system is that nobody writes it down.
+  Dad takes the {it}. {n} would have wanted him to have it. {n} would not have wanted him to have it.
+  The {it} changes hands. Dad says he will bring it back. Dads have said this since the first ladder.
+  Dad holds up the {it} and nods at the headstone, the way one nods at a man whose hedge trimmer one is keeping.
+
+GOING DEEPER THAN HIM
+------------------------------
+  You have officially gone further than {n}. {n} will hear about this.
+  {n} stopped one floor up. Dad did not. He will mention it at the next cookout, casually, four times.
+  Further than {n}. Dad looks back once, at the stairs, the way a man looks at a lawn that is not quite as green as his.
+  The record set by {n} has fallen. No trophy is presented. Dad waits a moment in case one is.
+  Dad has now outlasted {n}. He feels no joy in this. He feels a great deal of joy in this.

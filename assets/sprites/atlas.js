@@ -242,7 +242,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "SPR_ODD_CARHOOD":[330,429,32,32],
   "SPR_ODD_SPRINKLER":[363,429,32,32],
   "SPR_ODD_FLYER":[396,429,32,32],
-  "SPR_ODD_MAILBOX":[429,429,32,32]}},
+  "SPR_ODD_MAILBOX":[429,429,32,32],
+  "SPR_GRAVE":[462,429,32,32]}},
  {src:"assets/sprites/heroes.png",group:"heroes",sprites:{
   "SPR_DAD":[0,0,32,32],
   "SPR_DAD_GRILL":[33,0,32,32],

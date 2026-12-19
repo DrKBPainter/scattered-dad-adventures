@@ -93,7 +93,9 @@ oInv.addEventListener("click",(ev)=>{
 // Dadism list: clicking a row selects it; clicking its Cast button casts it (mouse-only casting).
 oD.addEventListener("click",(ev)=>{const cast=ev.target.closest("[data-cast]");if(cast){const kn=DADISMS.filter(d=>game.dadisms.includes(d.id));const ci=+cast.dataset.cast;if(kn[ci])castDadism(kn[ci].id);return;}const row=ev.target.closest("[data-dad]");if(!row)return;dadSel=+row.dataset.dad;buildDad();});
 // Confirm dialog + option menus: clickable Yes/No (data-cf) and numbered rows (data-menu; -1 = cancel).
-cf.addEventListener("click",(ev)=>{const cb=ev.target.closest("[data-cf]");if(cb){resolveConfirm(cb.dataset.cf==="y");return;}const mb=ev.target.closest("[data-menu]");if(mb){resolveMenu(parseInt(mb.dataset.menu,10));return;}});
+/* BUG-049 (MOB-138 run): in phone landscape the card opens over the map, and the click that ends the map tap landed on one of its buttons. A real click (detail>0) now counts only if the press also began on the card; keyboard and scripted clicks (detail 0) are unaffected. */
+var _cfDown=false;document.addEventListener("pointerdown",ev=>{_cfDown=!!(ev.target&&ev.target.nodeType&&cf.contains(ev.target));},true);
+cf.addEventListener("click",(ev)=>{if(ev.detail>0&&!_cfDown&&window.PointerEvent)return;const cb=ev.target.closest("[data-cf]");if(cb){resolveConfirm(cb.dataset.cf==="y");return;}const mb=ev.target.closest("[data-menu]");if(mb){resolveMenu(parseInt(mb.dataset.menu,10));return;}});
 /* Title menu actions, shared by the HUD rows (desktop) and the compact comic cover (js/titlecover.js). */
 /* MOB-87 parked the Daily Challenge ("Daily Challenge / TBD", grayed out); MOB-137 brought it back as the Honey-Do List. Set true to park it again. */
 var DAILY_TBD=false;
@@ -116,6 +118,7 @@ function doEndAction(a){if(mode!==State.DEAD&&mode!==State.WIN)return;
   else if(a==="best"){closeOverlays();ovBest=true;buildBest();syncOverlays();}
   else if(a==="share"){if(typeof openShare==="function")openShare();}
   else if(a==="honeydo"){if(typeof openHoneyDo==="function")openHoneyDo();}/* MOB-137 */
+  else if(a==="gravecode"){if(typeof openNeighbors==="function")openNeighbors(0);}/* MOB-138 */
   else if(a==="feedback"){if(typeof openFeedback==="function")openFeedback();}
   else if(a==="ascent"&&mode===State.WIN&&!game.ascentDone&&!game.ascent&&typeof startAscent==="function"){startAscent();}}
 // Title / class / difficulty / end-screen options: click the same rows the keys trigger.
@@ -167,6 +170,7 @@ function barAction(a){if(typeof mugNote==="function")try{mugNote("btn",a);}catch
  if(a==="mugs"){setMoreOpen(false);if(typeof openMugs==="function")openMugs();return;}/* MOB-83 */
  if(a==="skills"){setMoreOpen(false);if(typeof openSkills==="function")openSkills();return;}/* MOB-88 */
  if(a==="honeydo"){setMoreOpen(false);if(typeof openHoneyDo==="function")openHoneyDo();return;}/* MOB-137 */
+ if(a==="neighbors"){setMoreOpen(false);if(typeof openNeighbors==="function")openNeighbors("list");return;}/* MOB-138 */
  if(a==="barcfg"){setMoreOpen(false);if(typeof openBarCfg==="function")openBarCfg(true);return;}
  if(a!=="pad")setMoreOpen(false);
  if(a!=="scan"&&scanPick)setScanPick(false);

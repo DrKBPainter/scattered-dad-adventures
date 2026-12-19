@@ -84,6 +84,7 @@ function groupDefs(D){
   M115_LATE.forEach(n=>add(SPR[n]));/* MOB-115 new armor pictures: appended last */
   M127_LATE.forEach(n=>add(SPR[n]));/* MOB-127 Vitality Capsules: appended last */
   M125_LATE.forEach(n=>add(SPR[n]));/* MOB-125 strange objects: appended last */
+  add(SPR.SPR_GRAVE);/* MOB-138 headstone: appended last so earlier cells keep their place */
   out.items={chunk:"M13",list};}
  /* heroes: generic dad + one per class (dadSprite() naming), allies, family dog */
  {const list=[],seen=new Set();const add=n=>{if(SPR[n]&&!seen.has(n)){seen.add(n);list.push({key:n,spr:SPR[n]});}};
