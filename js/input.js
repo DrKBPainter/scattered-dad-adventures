@@ -22,14 +22,14 @@ function canvasTap(ev,touchy){if(mode!==State.PLAY)return;
  // Adjacency = Chebyshev distance 1, so all 8 neighbours (orthogonal AND diagonal) route to tryMove.
  // tryMove attacks an occupying enemy or steps into an empty tile — this gives click-to-attack on diagonals.
  if(touchy&&x===game.px&&y===game.py){clearMouseInspect();tryMove(0,0);return;}// M7: tap your own tile = wait (or take the stairs you stand on)
- const _dxa=Math.abs(x-game.px),_dya=Math.abs(y-game.py);const adj=Math.max(_dxa,_dya)===1;
+ const _dxa=Math.abs(x-game.px),_dya=Math.abs(y-game.py);const _th=thAt(x,y),adj=Math.max(_dxa,_dya)===1&&!(_th&&y!==game.py-1);/* MOB-142: a thermostat works from the room side only */
  if(adj){clearMouseInspect();tryMove(Math.sign(x-game.px),Math.sign(y-game.py));}
  else if(!touchy&&game.enemies.some(z=>z.x===x&&z.y===y&&inReach(z))){clearMouseInspect();reachStrike(game.enemies.find(z=>z.x===x&&z.y===y));}// MOB-08 rule A: click an enemy in weapon reach to strike it
  else if((game.vis&&game.vis[y]&&game.vis[y][x])||(game.seen&&game.seen[y]&&game.seen[y][x])){
   // Visible or discovered (MOB-12: shaded tiles too) non-adjacent tile: pathfind toward it
   // MOB-01: a closed door is never a path tile, so walk to the tile beside it, then ask what to do.
-  const _cd=(_dr&&!_dr.open)?_dr:null;const _wl=!_cd&&game.floor.grid[y][x]===1;/* MOB-05: a tapped wall walks to the nearest floor tile beside it */const path=_cd?pathToDoor(_cd):_wl?pathToWall(x,y):bfsPath(game.px,game.py,x,y,true);/* MOB-67: routes may pass closed, unlocked doors */
-  if(path&&path.length){game.clickPath=path;if(_cd)game.clickDoor={x:_cd.x,y:_cd.y};if(typeof m45Note==="function")m45Note("walk");/* MOB-104: the Walking card */continueClickPath();}
+  const _cd=(_dr&&!_dr.open)?_dr:null;const _wl=!_cd&&game.floor.grid[y][x]===1;/* MOB-05: a tapped wall walks to the nearest floor tile beside it */const path=_cd?pathToDoor(_cd):_th?bfsPath(game.px,game.py,x,y+1,true):_wl?pathToWall(x,y):bfsPath(game.px,game.py,x,y,true);/* MOB-67: routes may pass closed, unlocked doors */
+  if(path&&path.length){game.clickPath=path;if(_cd)game.clickDoor={x:_cd.x,y:_cd.y};else if(_th)game.clickDoor={x:x,y:y,th:1};/* MOB-142 */if(typeof m45Note==="function")m45Note("walk");/* MOB-104: the Walking card */continueClickPath();}
   else if(touchy)_m36NoWay();else{showInspect(x,y);}
  }else if(touchy)_m36NoWay();else{showInspect(x,y);}}
 /* ===== M7 touch input layer =====

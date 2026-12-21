@@ -78,7 +78,7 @@ function _ciSnap(){const g=game;return {px:g?g.px:0,py:g?g.py:0,turn:g?(g.turn||
 function _ciSame(a,b){return a.play&&b.play&&a.px===b.px&&a.py===b.py&&a.turn===b.turn&&a.depth===b.depth&&!(b.ask&&!a.ask);}
 var _ciBump={dx:9,dy:9,n:0,t:0};
 function _ciAfterMove(dx,dy,pre){if(_ciInTap)_ciTapMoved=true;if(!dx&&!dy)return;const post=_ciSnap();const now=_ciNow();
- if(!_ciSame(pre,post)){_ciBump.n=0;return;}
+ if(!_ciSame(pre,post)||(typeof _thOpen!=="undefined"&&_thOpen)/* MOB-142: he walked into a thermostat, on purpose */){_ciBump.n=0;return;}
  if(now-_ciBump.t<250)return;/* held key auto-repeat is not four separate attempts */
  if(_ciBump.dx!==dx||_ciBump.dy!==dy||now-_ciBump.t>8000)_ciBump={dx,dy,n:0,t:now};
  _ciBump.n++;_ciBump.t=now;
@@ -89,7 +89,7 @@ function _ciOverlayUp(){return (typeof ovInv!=="undefined"&&(ovInv||ovDad||ovBes
 function _ciScanPopUp(){try{const p=document.getElementById("scanpop");return !!p&&(p.classList.contains("show")||p.classList.contains("on")||getComputedStyle(p).display!=="none");}catch(e){return false;}}
 function _ciAfterTap(pre,wasScan){if(wasScan||_ciTapMoved)return;const post=_ciSnap();
  if(!_ciSame(pre,post)||post.ask)return;if(game&&((game.clickPath&&game.clickPath.length)||game.clickDoor))return;
- if(_ciOverlayUp()||_ciScanPopUp())return;
+ if(_ciOverlayUp()||_ciScanPopUp()||(typeof _thOpen!=="undefined"&&_thOpen)/* MOB-142 */)return;
  const now=_ciNow();if(_ciTaps.length&&now-_ciTaps[_ciTaps.length-1]<200)return;
  _ciTaps.push(now);_ciTaps=_ciTaps.filter(t=>now-t<=8000);
  if(_ciTaps.length>=3){_ciTaps=[];ciNote("deadtap","Saw 3 taps on the map within a few seconds on Floor "+post.depth+" that did not move Dad.","at "+post.px+","+post.py);}}
@@ -150,7 +150,7 @@ function ciGuess(cause,id){const base=cause.split(":")[0];const pool=CI_GUESS[ba
 function _ciBusy(){if(_ciOverlayUp())return true;if((typeof pendingConfirm!=="undefined"&&pendingConfirm)||(typeof pendingMenu!=="undefined"&&pendingMenu))return true;
  if(typeof _m8More!=="undefined"&&_m8More)return true;if(typeof _barCfgOpen!=="undefined"&&_barCfgOpen)return true;
  if(typeof _m42Open!=="undefined"&&_m42Open)return true;if(typeof _m43Open!=="undefined"&&_m43Open)return true;
- try{if(document.querySelector("#m12save.show,#m18share.show,#m81snd.show,#m83mug.show,#m137hd.show,#m88sk.show,#m138nb.show,#m140gar.show,#m12ios.show,#swup.show"))return true;}catch(e){}
+ try{if(document.querySelector("#m12save.show,#m18share.show,#m81snd.show,#m83mug.show,#m137hd.show,#m88sk.show,#m138nb.show,#m140gar.show,#m142th.show,#m12ios.show,#swup.show"))return true;}catch(e){}
  if(game&&game.clickPath&&game.clickPath.length)return true;
  try{if(game.enemies&&game.vis&&game.enemies.some(e=>game.vis[e.y]&&game.vis[e.y][e.x]))return true;}catch(e){}
  return false;}

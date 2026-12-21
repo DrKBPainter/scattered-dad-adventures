@@ -1,7 +1,7 @@
 /* =======================================================================
    Mugs of Pride (#m83mug): the achievement shelf.
    MOB-83 (run 1) built the shelf as 100 shadowed "???" mugs. MOB-110 (run 2a, KBP approved the list 2026-12-01):
-   the mugs (101, and S31 from MOB-138) live in MUGS (js/data.js); earned mugs are kept for life in localStorage "sda_mugs_v1"
+   the mugs (101, S31 from MOB-138 and P11 from MOB-142) live in MUGS (js/data.js); earned mugs are kept for life in localStorage "sda_mugs_v1"
    ({e:{"B01":"YYYY-MM-DD",...}, c:{lifetime counters}}; added to Save Backup in js/durable.js); per-run counters
    live in game.mugRun (saved with the run; a missing field reads as {}). The game files report events through
    mugEv(name,arg) -> mugNote(name,arg); run 2a wires the 40 bronze mugs, MOB-116 the 30 silver ones, MOB-121 the 21 gold and 10 platinum.
@@ -238,6 +238,7 @@ function mugNote(n,a){
   case "hiddenDoor":C.hd=(C.hd||0)+1;_m110Save();if(C.hd>=100)mugAward("S29");break;
   case "grave":{if(typeof C.gv!=="number"){let n=0;try{n=(typeof loadGraveyard==="function")?loadGraveyard().length:0;}catch(e){}C.gv=n;}C.gv++;_m110Save();if(C.gv>=25)mugAward("S26");if(C.gv>=100)mugAward("G18");/* MOB-121 */break;}
   case "lawnPass":if(a){const n=_m110Add(C,"nb",String(a),50);_m110Save();if(n>=3)mugAward("S31");}break;/* MOB-138 */
+  case "thermo":mugAward("P11");break;/* MOB-142: a won run, every thermostat floor left at 69 (thWon in js/game.js) */
   /* MOB-121 gold and platinum */
   case "win":_m121Win(R);break;
   case "ascentWin":mugAward("G02");if(game.diff&&game.diff.id==="dad_mode")mugAward("P02");break;
@@ -251,7 +252,7 @@ function mugNote(n,a){
 function _m110Busy(){
  try{if(typeof pendingMenu!=="undefined"&&pendingMenu)return true;if(typeof pendingConfirm!=="undefined"&&pendingConfirm)return true;}catch(e){}
  if(typeof document==="undefined")return true;
- for(const id of["m59end","m12save","m12ios","m43man","m18share","m81snd","m83mug","m137hd","m88sk","m138nb","m140gar","m42fb","dadsel","titlecov","m96diff","barcfg","splash"]){const el=document.getElementById(id);if(!el)continue;
+ for(const id of["m59end","m12save","m12ios","m43man","m18share","m81snd","m83mug","m137hd","m88sk","m138nb","m140gar","m142th","m42fb","dadsel","titlecov","m96diff","barcfg","splash"]){const el=document.getElementById(id);if(!el)continue;
   if(id==="splash"||id==="dadsel"||id==="titlecov"||id==="m96diff"){if(getComputedStyle(el).display!=="none")return true;}else if(el.classList.contains("show"))return true;}
  try{if(typeof _m45!=="undefined"&&_m45&&_m45.el&&_m45.el.classList.contains("show"))return true;}catch(e){}
  if(!_m110InPlay())return true;

@@ -3,7 +3,7 @@ const ORDER=["js/config.js","js/sprites.js","js/data.js","js/game.js","js/render
 for(const f of ORDER){if(!fs.existsSync(f)){console.log("MISSING FILE: "+f);process.exit(1);}}
 let js=ORDER.map(f=>fs.readFileSync(f,"utf8")).join("\n");
 try{new vm.Script(js);}catch(e){console.log("SYNTAX ERR:",e.message);process.exit(1);}
-js+=`;globalThis.__T={State,CLASSES,CREATURES,BOSSES,PAL,MAP_W,MAP_H,SPR:{a:SPR_FLOOR,b:SPR_WALL,c:SPR_STAIRS,d:SPR_DAD,e:SPR_GEAR_W,f:SPR_GEAR_A,g:SPR_POTION,h:SPR_OBJECT,i:SPR_TRAP,j:SPR_DOOR,k:SPR_DOOR_L,l:SPR_KEY,m:SPR_CHARM,n:SPR_VENDOR,o:SPR_FRIDGE_NOTE,p:SPR_GRAVE},newRun,tryMove,doDescend,getG:()=>game,getMode:()=>mode,setMode:m=>{mode=m;},setHP:h=>{game.maxhp=h;game.hp=h;},setPos:(x,y)=>{game.px=x;game.py=y;},getMenu:()=>pendingMenu,resolveMenu,clearMenu:()=>{pendingMenu=null;},m74S:()=>M74_STATS,getPend:()=>pendingConfirm,clearPend:()=>{pendingConfirm=null;},resolve:resolveConfirm,hasKey:()=>hasKey(),opaque,computeVis,m88Can,m88Buy,m88PerkCan,m88BuyPerk,M88_TREE,M88_PERKS,garBuy,garCan,garLeave,garCar,garLoad,M140_UP};`;
+js+=`;globalThis.__T={State,CLASSES,CREATURES,BOSSES,PAL,MAP_W,MAP_H,SPR:{a:SPR_FLOOR,b:SPR_WALL,c:SPR_STAIRS,d:SPR_DAD,e:SPR_GEAR_W,f:SPR_GEAR_A,g:SPR_POTION,h:SPR_OBJECT,i:SPR_TRAP,j:SPR_DOOR,k:SPR_DOOR_L,l:SPR_KEY,m:SPR_CHARM,n:SPR_VENDOR,o:SPR_FRIDGE_NOTE,p:SPR_GRAVE,q:SPR_THERMO_COLD,r:SPR_THERMO_OK,s:SPR_THERMO_69,t:SPR_THERMO_HOT},newRun,tryMove,doDescend,getG:()=>game,getMode:()=>mode,setMode:m=>{mode=m;},setHP:h=>{game.maxhp=h;game.hp=h;},setPos:(x,y)=>{game.px=x;game.py=y;},getMenu:()=>pendingMenu,resolveMenu,clearMenu:()=>{pendingMenu=null;},m74S:()=>M74_STATS,getPend:()=>pendingConfirm,clearPend:()=>{pendingConfirm=null;},resolve:resolveConfirm,hasKey:()=>hasKey(),opaque,computeVis,m88Can,m88Buy,m88PerkCan,m88BuyPerk,M88_TREE,M88_PERKS,garBuy,garCan,garLeave,garCar,garLoad,M140_UP,thHere,thSet,thWon,thCount};`;
 const store={sda_garage_v1:JSON.stringify({v:1,parts:160,own:[],n:0}),/* MOB-140: enough parts for all 10 upgrades */sda_neighbors_v1:JSON.stringify({v:1,me:"",list:[{k:"h1",nm:"Gary",c:"diy",f:3,w:"a test",e:"He said he knew a shortcut.",it:"weapon:brick"},{k:"h2",nm:"Dave",c:"grill",f:10,w:"",e:"",it:""},{k:"h3",nm:"",c:"tech",f:34,w:"the Sale Sign",e:"",it:"consumable:water"},{k:"h4",nm:"Al",c:"gym",f:34,w:"",e:"",it:"charm:nope"},{k:"h5",nm:"Ron",c:"yard",f:100,w:"",e:"",it:""}]})};/* MOB-138: five neighbors, so every class clears with headstones in play */const localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>{delete store[k];}};
 function fc(){return{getContext:()=>new Proxy({},{get:()=>()=>{}}),style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelectorAll:()=>[],width:320,height:240};}
 const el=()=>({classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelectorAll:()=>[],style:{},set innerHTML(v){},textContent:"",getContext:()=>new Proxy({},{get:()=>()=>{}}),width:320,height:240});
@@ -35,14 +35,16 @@ function forceDescend(){
  T.clearPend();g=T.getG();g.statuses={};T.setHP(99999);
  const sx=g.stairs.x,sy=g.stairs.y;T.setPos(sx,sy);g=T.getG();
  g.enemies=g.enemies.filter(e=>!(e.x===sx&&e.y===sy));
- T.tryMove(0,0);if(T.getPend())T.resolve(true);
+ T.tryMove(0,0);th69();if(T.getPend())T.resolve(true);
  g=T.getG();if(g.px===sx&&g.py===sy&&T.getMode()===T.State.PLAY){T.clearPend();T.doDescend();}g=T.getG();}
-let wins=0,buys=0,gates=0;
-for(let r=0;r<T.CLASSES.length;r++){T.newRun(T.CLASSES[r]);g=T.getG();let stuck=0,noMove=0,lp=-1;
+let wins=0,buys=0,gates=0,thOn=false;
+function th69(){if(thOn)for(const p of T.thHere())p.t=69;}/* MOB-142: odd-numbered Dads leave every thermostat at 69, even-numbered ones never do */
+for(let r=0;r<T.CLASSES.length;r++){thOn=r%2===1;T.newRun(T.CLASSES[r]);g=T.getG();let stuck=0,noMove=0,lp=-1;
  for(let i=0;i<50000&&T.getMode()===T.State.PLAY;i++){
   T.setHP(99999);g=T.getG();g.hunger=0;g.hydra=0;g.statuses={};
   if(g.skillPts>0){const L=[];for(const b of T.M88_TREE)for(const n of b.nodes)if(T.m88Can(n.id))L.push(()=>T.m88Buy(n.id));for(const p of T.M88_PERKS)if(T.m88PerkCan(p[0]))L.push(()=>T.m88BuyPerk(p[0]));if(L.length){const p0=g.skillPts;if(!L[Math.floor(Math.random()*L.length)]()||!(T.getG().skillPts<p0)){console.log("DAD SKILLS: a purchase failed");F++;}else buys++;}}/* MOB-88: points spent at random */
   {const pm=T.getMenu();if(pm){if(pm.m74)T.resolveMenu(Math.floor(Math.random()*(pm.options.length+1))-1);else if(pm.m140){/* MOB-140: pull in, buy at random, try the car */gates++;T.clearMenu();for(;;){const L=T.M140_UP.filter(u=>T.garCan(u.id));if(!L.length)break;if(!T.garBuy(L[Math.floor(Math.random()*L.length)].id)){console.log("GARAGE: a purchase failed");F++;break;}}T.garCar();T.garLeave();}else T.clearMenu();g=T.getG();}}/* MOB-74: question cards answered at random (incl. saying nothing); other menus dismissed */
+  {const L=T.thHere();if(L.length&&g._thK!==g.depth){g._thK=g.depth;L[0].t=L[0].s;if(!T.thSet(L[0],thOn?69:L[0].s===55?88:55)){console.log("THERMOSTAT: the dial did not turn");F++;}g=T.getG();if(T.getMode()!==T.State.PLAY)continue;}th69();}/* MOB-142 */
   if(T.getPend()){T.resolve(true);g=T.getG();continue;}
   if(T.getMode()===T.State.DEAD){T.setMode(T.State.PLAY);T.setHP(99999);}
   let tgt=[g.stairs.x,g.stairs.y];
@@ -50,11 +52,12 @@ for(let r=0;r<T.CLASSES.length;r++){T.newRun(T.CLASSES[r]);g=T.getG();let stuck=
   const s=bfsTo(tgt[0],tgt[1]);const px=g.px,py=g.py;
   if(noMove>80||!s){forceDescend();noMove=0;}
   else{T.tryMove(s[0],s[1]);}
-  if(T.getPend()){T.resolve(true);}
+  th69();if(T.getPend()){T.resolve(true);}
   g=T.getG();
   if(g.px===px&&g.py===py)noMove++;else noMove=0;
   if(g.px===px&&g.py===py&&g.depth===lp)stuck++;else stuck=0;lp=g.depth;
   if(stuck>300){console.log("STUCK",T.CLASSES[r].id,"depth",g.depth);F++;break;}}
+ if(T.getMode()===T.State.WIN){const n=T.thCount(),w=T.thWon();console.log("thermostats (MOB-142): "+n+" floor(s), all left at 69: "+w);if(w!==(thOn&&n>=3)){console.log("THERMOSTAT: wrong mug verdict");F++;}}/* MOB-142 */
  if(T.getMode()===T.State.WIN)wins++;else if(stuck<=300){console.log("class",T.CLASSES[r].id,"ended depth",g.depth,"mode",T.getMode());F++;}}
 {const S=T.m74S();console.log("talkers (MOB-74): asked "+S.ask+", calmed "+S.calm+", upset "+S.upset);}
 {const N=T.getG().lawn||[];console.log("neighbors (MOB-138): "+N.filter(n=>typeof n.x==="number").length+" of "+N.length+" headstones placed, "+N.filter(n=>n.pass).length+" passed");if(N.length!==5||N.some(n=>typeof n.x!=="number"||!n.pass)){console.log("NEIGHBORS: a headstone was not placed or not passed");F++;}}

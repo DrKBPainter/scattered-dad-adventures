@@ -612,6 +612,7 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  if(game.healFountains)for(const fn of game.healFountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'r':'m','R':'M','O':'s','o':'m'});}}
  _m125Draw();/* MOB-125 */
  for(const n of lawnHere())if(game.seen[n.y]&&game.seen[n.y][n.x])drawSprite(SPR_GRAVE,(n.x-camX)*TILE,(n.y-camY)*TILE,1);/* MOB-138 */
+ for(const p of thHere())if(game.seen[p.y]&&game.seen[p.y][p.x])drawSprite(p.t<=M142_COLD_MAX?SPR_THERMO_COLD:p.t>=M142_HOT_MIN?SPR_THERMO_HOT:p.t===M142_GOOD?SPR_THERMO_69:SPR_THERMO_OK,(p.x-camX)*TILE,(p.y-camY)*TILE,1);/* MOB-142 */
  _m91DrawMarks();/* MOB-91 */
  for(const e of game.enemies){if(!game.vis[e.y][e.x])continue;const [_qx,_qy]=_jzPos(_J,e,(e.x-camX)*TILE,(e.y-camY)*TILE);const [px,py]=drawCreatureAnim(e,_qx,_qy);/* MOB-73 */_jzFlash(_J,e,px,py);drawAura(e,"unit",px,py,e.def.sprite);/* MOB-75 */if(typeof _tgtMark!=="undefined"&&_tgtMark===e)_tgtDrawMark(px,py);/* MOB-08 */if(e.m91p)_m91Bang(px,py);/* MOB-91 */if(showEnemyHP(e)){const w=TILE-2;ctx.fillStyle="#3a0d0d";ctx.fillRect(px+1,py-3,w,2);ctx.fillStyle=e.isBoss?"#f0a040":"#5fbf4f";ctx.fillRect(px+1,py-3,Math.max(0,w*e.hp/e.maxhp),2);}}
  // Draw unrecruited ally on map (solid cyan bar = friendly)
@@ -650,7 +651,7 @@ function qualHP(e){const f=e.hp/e.maxhp;return f>0.75?"barely scratched":f>0.4?"
 function _m125Draw(){const o=game&&game.oddity;if(!o||!game.seen[o.y]||!game.seen[o.y][o.x]||typeof _m125Def!=="function")return;const d=_m125Def();if(!d||!d.sprite)return;const ox=(o.x-camX)*TILE,oy=(o.y-camY)*TILE;drawSprite(d.sprite,ox,oy,1);
  if(game.vis[o.y]&&game.vis[o.y][o.x]){const tw=(game.turn|0)%2,sx=tw?ox+TILE-4:ox+1,sy=tw?oy+1:oy+TILE-5;ctx.fillStyle="#f4c430";ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3);}}
 function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return null;
- const e=game.enemies.find(e=>e.x===x&&e.y===y);if(e){growPerception("e"+e.uid);if(effPer()>=3)e.shownHP=true;const hp=showEnemyHP(e)?("HP "+Math.max(0,e.hp)+"/"+e.maxhp):("looks "+qualHP(e)+" (raise Perception for exact HP)");const _sp=(typeof m117InspectTxt==="function")?m117InspectTxt(e):"";/* MOB-117 */return {t:e.def.name+(e.isBoss?" [BOSS]":"")+(e.isDog?" [CHAOTIC NEUTRAL]":""),b:"max ATK "+e.def.atk+" \xb7 DEF "+e.def.def+" \xb7 "+hp+(_sp?"<br>"+_sp:"")+"<br>"+e.def.flavor};}
+ const e=game.enemies.find(e=>e.x===x&&e.y===y);if(e){growPerception("e"+e.uid);if(effPer()>=3)e.shownHP=true;const hp=showEnemyHP(e)?("HP "+Math.max(0,e.hp)+"/"+e.maxhp):("looks "+qualHP(e)+" (raise Perception for exact HP)");const _sp=[(typeof m117InspectTxt==="function")?m117InspectTxt(e):"",thInspect(e)/* MOB-142 */].filter(Boolean).join("<br>");/* MOB-117 */return {t:e.def.name+(e.isBoss?" [BOSS]":"")+(e.isDog?" [CHAOTIC NEUTRAL]":""),b:"max ATK "+e.def.atk+" \xb7 DEF "+e.def.def+" \xb7 "+hp+(_sp?"<br>"+_sp:"")+"<br>"+e.def.flavor};}
  if(game.vendor&&game.vendor.x===x&&game.vendor.y===y)return {t:game.vendor.def.name,b:game.vendor.def.greet+" Walk into the stall to shop."};
  const fn=game.fountains&&game.fountains.find(f=>f.x===x&&f.y===y);if(fn)return {t:fn.charges>0?"Water Fountain":"Water Fountain (Empty)",b:fn.charges>0?"Working fountain. "+fn.charges+" charge(s). Walk into it to interact.":"It tried its best. It gave all "+5+" charges. It has no more to give."};
  const hfn=game.healFountains&&game.healFountains.find(f=>f.x===x&&f.y===y);if(hfn)return {t:hfn.charges>0?"The Cooler of Restoration":"The Cooler (Empty)",b:hfn.charges>0?"A roadside cooler of humming red liquid. "+hfn.charges+" sip(s) left. Walk into it to drink and heal.":"Empty. Whatever it was, it's gone. The cooler keeps its secrets."};
@@ -667,6 +668,7 @@ function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return
   "Technically this could be a water feature. Nobody permitted this water feature.",
    "This puddle has dreams of becoming a lake. You respect the ambition. You do not step in it.",
   "There is a rainbow sheen on this. Someone has been meaning to look into that. That someone is you. You have not looked into it."];return {t:"Standing Water",b:notes[(x*7+y*13)%4]+" You search for the source of the leak. You do not find the source. The search has become the point."};}
+ {const p=thAt(x,y);if(p)return {t:"A Thermostat",b:"It reads "+p.t+". "+(p.t===p.s?"Nobody will say who did this.":p.t===M142_GOOD?"As agreed.":"Dad has been here.")+" Stand under it and walk into it to change it."};}/* MOB-142 */
  if(game.floor.grid[y][x]===1)return {t:"A Wall",b:"Load-bearing. Probably. Do not test this."};
  return _m76FloorScan(x,y);}
 /* MOB-76 (KBP 2026-11-21): scanning a plain floor tile describes that biome's floor (two lines per biome, picked by tile). */

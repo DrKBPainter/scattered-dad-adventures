@@ -1448,6 +1448,35 @@ const M140_WALL=[
  "A photo of the day the treehouse was finished. It leans. Nobody in the photo is looking at the treehouse. They are looking at him.",
  "The flashlight from the last time the power went out. Next to it, in marker: \u201cbest night ever.\u201d",
  "A card tucked in the lid of the toolbox: \u201cYou do not have to know how. You just have to show up. You always show up.\u201d"];
+/* ===== MOB-142 (KBP 2026-12-13): Thermostat Panels (rules in the MOB-142 block of js/game.js; the dial is js/thermostat.js) =====
+   About 1 indoor floor in 6 has 1 or 2 panels on a wall. All panels on a floor start at the same extreme (never in between; KBP rule).
+   M142_IN: the indoor biomes (keyBiomeFor names). The Park, Soccer Complex and The Neighborhood are outdoors and never get one (KBP rule). */
+const M142_IN=["House","Lowe & Behold","Vastco","School","Family Restaurant","IDKEA","HOA"];
+const M142_RATE=1/6,M142_TWO=0.35,M142_LO=55,M142_HI=90,M142_COLD=55,M142_HOT=88,M142_COLD_MAX=62,M142_HOT_MIN=76,M142_GOOD=69,M142_FLOORS=3;
+const M142_SLOW=0.7,M142_DRY=1.5,M142_HUNGRY=1.5,M142_FRENZY=0.2;/* cold: creature speed x, Thirst x; hot: Hunger x, creature damage + */
+const M142_SHARE=0.25,M142_CREW=4,M142_REACH=25,M142_PUSH=5;/* 1 creature in 4 (at most 4 a floor) walks up to 25 steps to a changed panel and turns it back 5 degrees a turn */
+const M142_INTRO=[
+ "Somewhere on this floor, a thermostat has been set to a number no reasonable person would choose. You feel the ancient call of your people.",
+ "The air is wrong. Not dangerous. Just wrong. You sense that, with the right finger on the right button, you could fix everything.",
+ "Dad stops walking. He lifts one hand and holds it flat against the air. Somebody touched it. Somebody touched it, and then they left.",
+ "A low hum in the walls. Nobody else seems to hear it. You do. It is the sound of money leaving a building.",
+ "Your forearm hair is telling you something. It has been right about this before. It has never been right about anything else.",
+ "There is a small box on a wall near here. It has buttons. In your heart, you have already pressed them."];
+const M142_FEEL={cold:"It is 55 degrees on this floor. You can see your breath. You can see the bill.",hot:"It is 88 degrees on this floor. A candle nearby has given up."};
+const M142_FX={cold:"COLD: creatures move at 70% speed. Thirst builds half again as fast.",ok:"COMFORTABLE: no effect. Nobody will thank him.",hot:"HOT: creatures hit 20% harder, but forget to defend themselves (DEF 0). Hunger builds half again as fast."};
+const M142_TURN={cold:"The vents exhale. Everything on this floor slows down, including the conversation.",ok:"The hum in the walls settles. For one moment, the air has no opinion.",hot:"The vents roar. Somewhere, something takes off its jacket and becomes a problem."};
+const M142_BACK=["{n} has reached the thermostat. It is turning it back. It is not even looking at him.","{n} presses the button the way you press a button when you pay none of the bills.","{n} has been waiting for him to walk away from that wall."];
+const M142_FAR="A small beep, somewhere on this floor. That was not Dad.";
+const M142_LEFT=["Sixty-nine. He leaves it exactly there. The house does not thank him. The house has never thanked him.","He checks it once from the stairs. Sixty-nine. He nods at nobody.","Sixty-nine, and nobody has complained. He walks faster, before somebody does."];
+const M142_BAD="The thermostat has been noted. By whom, unclear. But noted.";
+/* taped next to the panel: one per floor. No joke at his expense, no effect. */
+const M142_NOTES=[
+ "Taped next to it, in crayon: \u201cits ok if its cold. we have blankets and you.\u201d",
+ "A sticky note, in small careful letters: \u201cDad fixed this. Dad fixes everything.\u201d",
+ "A sticky note: \u201cYou keep us warm. Not the furnace. You.\u201d",
+ "Next to the panel, a drawing of a house with smoke coming out of the chimney. Everyone inside is smiling. He is the tallest one.",
+ "A note folded behind the cover plate: \u201cI heard you get up to check on us. I always hear you. Thank you.\u201d",
+ "Penciled on the wall, very low down: \u201cthis is my dads favrit spot\u201d"];
 /* ===== MOB-138: Neighbor's Lawn (rules in the MOB-138 block of js/game.js; codes and the sheet in js/neighbors.js) =====
    LAWN_EPITAPHS: suggested epitaphs (the player can write his own). LAWN_TAKE / LAWN_PASS: log lines; {n} = the neighbor's name, {it} = the item. */
 const LAWN_EPITAPHS=[
@@ -1935,7 +1964,7 @@ var CREATURE_MOTION={
 var CREATURE_FRAMES={unread_text:SPR_CF_UNREAD_TEXT, selfcheckout_sentinel:SPR_CF_SELFCHECKOUT, park_offleash_dog:SPR_CF_DOG_OFFLEASH,
  restaurant_buzzer:SPR_CF_RESTAURANT_BUZZER, nextdoor_post:SPR_CF_NEXTDOOR_POST, extended_wave:SPR_CF_EXTENDED_WAVE,
  motion_sensor_light:SPR_CF_MOTION_SENSOR_LIGHT};
-/* MOB-110 (KBP approved 2026-12-01, with his 24 changes and G21): the 101 Mugs of Pride (40 bronze, 30 silver, 21 gold, 10 platinum); S31 added by MOB-138 (102).
+/* MOB-110 (KBP approved 2026-12-01, with his 24 changes and G21): the 101 Mugs of Pride (40 bronze, 30 silver, 21 gold, 10 platinum); S31 added by MOB-138, P11 by MOB-142 (103).
    n = mug number, t = tier, name, how = how it is earned (shown on the shelf), line = the line on the mug.
    Earn checks live in js/mugs.js (mugNote); run 2a wires the bronze mugs, later runs the silver, gold and platinum. */
 /* MOB-127 (2026-12-07): supplement-ad parody. Side effects of the Vitality Capsules; the over-40 Spam Folder (from floor 41, a level-up may
@@ -2056,5 +2085,6 @@ var MUGS=[
  {n:"P07",t:"platinum",name:"Speedrun of a Lifetime",how:"win in under 10,000 turns",line:"He did not stop for directions once."},
  {n:"P08",t:"platinum",name:"The Daily Grind",how:"win a Daily Challenge, the run with the Honey-Do List",line:"Same floors as everyone else. Better Dad."},
  {n:"P09",t:"platinum",name:"Happy New Year",how:"play through midnight on January 1",line:"He said he would make it to midnight this year. He made it."},
- {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 101 mugs",line:"He drinks from the first one anyway. It is his favorite."}
+ {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 102 mugs",line:"He drinks from the first one anyway. It is his favorite."},
+ {n:"P11",t:"platinum",name:"The Agreed-Upon Temperature",how:"win a run after leaving every thermostat floor in it, at least 3 of them, with every panel at 69",line:"Every thermostat. Every floor. Sixty-nine. Nobody complained, which has never happened before."}/* MOB-142 */
 ];
