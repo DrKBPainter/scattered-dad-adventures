@@ -1,0 +1,88 @@
+SCATTERED DAD ADVENTURES — THE GARAGE (MOB-140: opens only after the stairs at floors 10, 20 ... 90; Spare Parts and upgrades carry over between runs)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+SPARE PARTS
+------------------------------
+Tapping out: 1 per 2 floors, by the deepest floor (at least 1)
+Winning: 25
+Ascent: 1 per 4 floors climbed
+Daily: only the day's counted run pays; upgrades are off
+
+TIER 1 (8 parts each)
+------------------------------
+The Pegboard
+  +1 bag slot.
+  The catch: none (joke only)
+  Pegboard installed. Spouse now expects garage to stay organized.
+
+The Better Grill
+  Food that heals gives +2 HP more.
+  The catch: That food also adds 3 Thirst.
+  Everything now tastes like smoke. He says this is the point.
+
+Labeled Bins
+  The first unidentified item he picks up each run is identified.
+  The catch: none (joke only)
+  Every bin is labeled. One label says MISC. It is the biggest bin.
+
+The Garage Fridge
+  Each new run starts with 1 extra Warm Water Bottle.
+  The catch: none (joke only)
+  It hums. It has always hummed. He is now the only one who can hear it.
+
+TIER 2 (15 parts each; needs any 2 of tier 1)
+------------------------------
+The Folding Workbench
+  The first failed craft of each run gives both pieces back. A craft that blows up still blows up.
+  The catch: No Duct Tape from that failure.
+  A clean flat surface. By Thursday it will hold eleven things, none of them work.
+
+The Anti-Fatigue Mat
+  Knee and back pain are 15% less likely.
+  The catch: none (joke only)
+  He has told four people about the mat. None of them asked.
+
+The Radio With One Station
+  +1 max Patience.
+  The catch: none (joke only)
+  It plays the hits of one specific year. Nobody may touch the dial. The dial is also broken.
+
+The Coffee Can of Screws
+  Vendors pay 10% more for what Dad sells.
+  The catch: They also charge him 5% more.
+  They can hear the can. They know what kind of man carries the can.
+
+TIER 3 (30 parts each; needs any 3 of tier 2)
+------------------------------
+The Second Refrigerator
+  Hunger and thirst limits +20.
+  The catch: Each new run starts at 10 Hunger.
+  It was for parties. There have been no parties. It is full.
+
+The Project Car
+  Once per run, at a garage stop, he can try to start it. 3 times in 4 it turns over and he leaves with full HP.
+  The catch: Otherwise he pushes it back in: -10 HP, never below 1.
+  It ran in 2009. It is going to run again. He has said this at every Thanksgiving.
+
+LINES
+------------------------------
+Gate: There is a garage between here and there. There is always a garage.
+First visit: You defeated the Garage. Now it is yours. This was not the victory you thought it was. Contents: one (1) rake. It is not his rake.
+Car starts: It turns over. It actually turns over. He sits there with both hands on the wheel and goes nowhere, perfectly. HP full.
+Car does not: It makes the sound. Not the good sound. He pushes it back in with his shoulder and calls it progress.
+
+ON THE WALL (one per stop, in order; no effect)
+------------------------------
+  Pencil marks on the door frame, one for each birthday. The top one says DAD, in a kid's handwriting, with a star.
+  A small bike with the training wheels in the basket. He took them off in one afternoon and ran behind it all the way down the street.
+  A drawing of the car, taped up at kid height. Everyone is in it. He is driving, and he is smiling.
+  A baby-food jar labeled DADS FAVRIT SCROOS. He has never used one. He is never going to.
+  A birdhouse with three walls. They ran out of wood and kept going anyway. A bird lives in it.
+  A child's baseball glove, oiled every spring. It still fits somebody. It will for a little while longer.
+  A note on the workbench: “Thank you for always fixing it. Even when it takes two tries.”
+  A folding chair next to his folding chair. Smaller. It has been there since somebody asked if they could just watch.
+  A list titled THINGS DAD CAN FIX. It runs onto a second page. The last line says “bad days.”
+  A photo of the day the treehouse was finished. It leans. Nobody in the photo is looking at the treehouse. They are looking at him.
+  The flashlight from the last time the power went out. Next to it, in marker: “best night ever.”
+  A card tucked in the lid of the toolbox: “You do not have to know how. You just have to show up. You always show up.”

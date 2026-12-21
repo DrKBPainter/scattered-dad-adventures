@@ -1416,6 +1416,38 @@ const DIFFICULTY_MODES=[
  {id:"dad_mode",      name:"Dad Mode",       blurb:"Everything is a test. The HOA voted unanimously. You are the problem.",              flavor:"The remote controls everything. Everything controls you. The thermostat laughs. Quietly. Smugly.",           hpMul:1.60,atkMul:1.40,cntMul:1.50}
 ];
 
+/* ===== MOB-140: THE GARAGE (rules in the MOB-140 block of js/game.js; the sheet is js/garage.js; mirror data/garage.txt) =====
+   t = tier (price in M140_COST), eff = what it does, bad = its real cost ("" = the drawback is only the joke), desc = the joke. */
+const M140_COST={1:8,2:15,3:30};
+const M140_UP=[
+ {id:"peg",t:1,name:"The Pegboard",eff:"+1 bag slot.",bad:"",desc:"Pegboard installed. Spouse now expects garage to stay organized."},
+ {id:"grill",t:1,name:"The Better Grill",eff:"Food that heals gives +2 HP more.",bad:"That food also adds 3 Thirst.",desc:"Everything now tastes like smoke. He says this is the point."},
+ {id:"bins",t:1,name:"Labeled Bins",eff:"The first unidentified item he picks up each run is identified.",bad:"",desc:"Every bin is labeled. One label says MISC. It is the biggest bin."},
+ {id:"fridge",t:1,name:"The Garage Fridge",eff:"Each new run starts with 1 extra Warm Water Bottle.",bad:"",desc:"It hums. It has always hummed. He is now the only one who can hear it."},
+ {id:"bench",t:2,name:"The Folding Workbench",eff:"The first failed craft of each run gives both pieces back. A craft that blows up still blows up.",bad:"No Duct Tape from that failure.",desc:"A clean flat surface. By Thursday it will hold eleven things, none of them work."},
+ {id:"mat",t:2,name:"The Anti-Fatigue Mat",eff:"Knee and back pain are 15% less likely.",bad:"",desc:"He has told four people about the mat. None of them asked."},
+ {id:"radio",t:2,name:"The Radio With One Station",eff:"+1 max Patience.",bad:"",desc:"It plays the hits of one specific year. Nobody may touch the dial. The dial is also broken."},
+ {id:"can",t:2,name:"The Coffee Can of Screws",eff:"Vendors pay 10% more for what Dad sells.",bad:"They also charge him 5% more.",desc:"They can hear the can. They know what kind of man carries the can."},
+ {id:"fridge2",t:3,name:"The Second Refrigerator",eff:"Hunger and thirst limits +20.",bad:"Each new run starts at 10 Hunger.",desc:"It was for parties. There have been no parties. It is full."},
+ {id:"car",t:3,name:"The Project Car",eff:"Once per run, at a garage stop, he can try to start it. 3 times in 4 it turns over and he leaves with full HP.",bad:"Otherwise he pushes it back in: -10 HP, never below 1.",desc:"It ran in 2009. It is going to run again. He has said this at every Thanksgiving."}];
+const M140_GATE="There is a garage between here and there. There is always a garage.";
+const M140_FIRST="You defeated the Garage. Now it is yours. This was not the victory you thought it was. Contents: one (1) rake. It is not his rake.";
+const M140_CAR_OK="It turns over. It actually turns over. He sits there with both hands on the wheel and goes nowhere, perfectly. HP full.";
+const M140_CAR_NO="It makes the sound. Not the good sound. He pushes it back in with his shoulder and calls it progress.";
+/* the wall: no joke at his expense, no effect; one per garage stop, in order */
+const M140_WALL=[
+ "Pencil marks on the door frame, one for each birthday. The top one says DAD, in a kid's handwriting, with a star.",
+ "A small bike with the training wheels in the basket. He took them off in one afternoon and ran behind it all the way down the street.",
+ "A drawing of the car, taped up at kid height. Everyone is in it. He is driving, and he is smiling.",
+ "A baby-food jar labeled DADS FAVRIT SCROOS. He has never used one. He is never going to.",
+ "A birdhouse with three walls. They ran out of wood and kept going anyway. A bird lives in it.",
+ "A child's baseball glove, oiled every spring. It still fits somebody. It will for a little while longer.",
+ "A note on the workbench: \u201cThank you for always fixing it. Even when it takes two tries.\u201d",
+ "A folding chair next to his folding chair. Smaller. It has been there since somebody asked if they could just watch.",
+ "A list titled THINGS DAD CAN FIX. It runs onto a second page. The last line says \u201cbad days.\u201d",
+ "A photo of the day the treehouse was finished. It leans. Nobody in the photo is looking at the treehouse. They are looking at him.",
+ "The flashlight from the last time the power went out. Next to it, in marker: \u201cbest night ever.\u201d",
+ "A card tucked in the lid of the toolbox: \u201cYou do not have to know how. You just have to show up. You always show up.\u201d"];
 /* ===== MOB-138: Neighbor's Lawn (rules in the MOB-138 block of js/game.js; codes and the sheet in js/neighbors.js) =====
    LAWN_EPITAPHS: suggested epitaphs (the player can write his own). LAWN_TAKE / LAWN_PASS: log lines; {n} = the neighbor's name, {it} = the item. */
 const LAWN_EPITAPHS=[

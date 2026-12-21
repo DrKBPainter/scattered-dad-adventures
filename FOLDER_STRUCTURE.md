@@ -36,6 +36,7 @@ All files are plain-text mirrors of the arrays in `js/data.js`. Edit `js/data.js
 | `remedies.txt` | Consumable food, drink, and cure items. Hunger (nourish) and Thirst (hydrate) values included. |
 | `skills.txt` | MOB-88: the DAD SKILLS tree, Milestone Perk levels and the "It Keeps Happening" lines. |
 | `neighbors.txt` | MOB-138: suggested epitaphs and log lines for neighbors' headstones. |
+| `garage.txt` | MOB-140: Spare Parts rules, the 10 garage upgrades, the gate and wall lines. |
 | `traps.txt` | Floor hazards with Perception detection threshold, damage, and inflicted status. |
 | `vendors.txt` | Shop NPCs that appear every 15 floors. Stock lists included. |
 | `weapons.txt` | All melee weapons with base ATK values. |
@@ -57,6 +58,7 @@ All files are plain-text mirrors of the arrays in `js/data.js`. Edit `js/data.js
 | `honeydo.js` | MOB-137: the Daily Honey-Do List (3 chores per UTC day, Dad Mode only). Chores: `HONEYDO_CHORES` in data.js, mirror `data/honeydo.txt`; results in `sda_honeydo_v1`. Loaded after mugs.js. |
 | `skills.js` | MOB-88: the DAD SKILLS sheet (spend Dad Points: 4 branches, Milestone Perks). Tables `M88_*` in data.js, mirror `data/skills.txt`; effects in game.js; run fields `skillPts`, `skills`. Loaded after honeydo.js. |
 | `neighbors.js` | MOB-138: The Neighbors sheet and the grave codes (a friend's headstone on your floors). Rules in game.js, lines `LAWN_*` in data.js, mirror `data/neighbors.txt`; list in `sda_neighbors_v1`, run field `lawn`. Loaded after skills.js. |
+| `garage.js` | MOB-140: the Garage sheet (Spare Parts, 10 upgrades kept between runs). Opens only at biome gates. Rules in game.js, tables `M140_*` in data.js, mirror `data/garage.txt`; lifetime key `sda_garage_v1`, run field `gar`. Loaded after neighbors.js. |
 | `checkin.js` | MOB-147: check-ins (feedback loop). Stuck detectors, the wrong-on-purpose guess memo (#m147ci), "this is fixed" lines from `CI_FIXED`; replies post to the Field Report form. Loaded after mugs.js. See `feedback-loop/RULES.md`. |
 | `render.js` | Tile-based canvas renderer. Handles map drawing, fog of war, and visual effects. |
 | `sprites.js` | Sprite definitions and ASCII/tile character mappings. |

@@ -745,6 +745,27 @@ body.m88-pts #actionbar [data-act="more"]::after,body.m88-pts #moresheet .ms-gri
 #m138nb .m138-pri{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
 #m138nb .m138-msg{display:block;min-height:1.4em;color:var(--dim)} #m138nb .m138-msg.ok{color:#7fd08a} #m138nb .m138-msg.warn{color:#ffb0a8}
 #m138nb .m138-note{color:#f0c86a;font-style:italic;margin-top:12px}
+/* MOB-140: the Garage */
+#m140gar{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#m140gar.show{display:flex}
+#m140gar .m140-panel{width:100%;max-width:560px;height:100%;max-height:760px;display:flex;flex-direction:column;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;font:13px/1.4 monospace;overflow:hidden}
+#m140gar .m140-head{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 6px;border-bottom:1px solid var(--gold)}
+#m140gar .m140-head b{flex:1;color:var(--gold);font-size:15px;letter-spacing:1px}
+#m140gar .m140-pts{flex:none;color:#1a1a1a;background:var(--gold);border-radius:10px;padding:2px 9px;font-weight:bold}
+#m140gar .m140-pts.z{color:var(--dim);background:var(--panel2)}
+#m140gar button{font:bold 12px monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--border);border-radius:5px;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation}
+#m140gar #m140body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 12px 14px}
+#m140gar p{margin:6px 0} #m140gar .dim{color:var(--dim)} #m140gar h2{color:var(--gold);font-size:14px;margin:14px 0 6px} #m140gar h2 small{color:var(--dim);font-weight:normal}
+#m140gar .m140-wall{background:#efe6cf;color:#2d2618;border-radius:3px;padding:10px 12px;margin:8px 0;font-size:13px}
+#m140gar .m140-wall small{display:block;color:#6a5c3e;margin-bottom:3px}
+#m140gar .m140-card{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:6px;padding:8px 10px;margin-top:8px}
+#m140gar .m140-card.has{border-left-color:var(--gold)} #m140gar .m140-card.can{border-left-color:#7fd08a} #m140gar .m140-card.lock .m140-n{color:#a9b1c4}
+#m140gar .m140-t{flex:1;min-width:0} #m140gar .m140-t p{margin:2px 0 0} #m140gar .m140-n{font-weight:bold} #m140gar .m140-bad{color:#ffb0a8} #m140gar .m140-d{color:#a9b1c4;font-style:italic}
+#m140gar .m140-buy{flex:none;width:78px;padding:4px 2px} #m140gar .m140-buy small{display:block;font-weight:normal;font-size:10px}
+#m140gar .m140-buy:not([disabled]),#m140gar .m140-go{background:var(--gold);color:#1a1a1a;border-color:var(--gold)} #m140gar .m140-buy[disabled]{color:var(--dim);cursor:default}
+#m140gar .m140-foot{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 12px;border-top:1px solid var(--border)}
+#m140gar .m140-msg:empty{display:none} #m140gar .m140-msg.ok{color:#7fd08a} #m140gar .m140-msg.warn{color:#ffb0a8}
+.m140-end{margin:6px 0;padding:6px 8px;border-left:4px solid #c89b2c} .m140-end small{display:block;opacity:.85}
 /* MOB-137: the Honey-Do List */
 #m137hd{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.72);align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #m137hd.show{display:flex}
@@ -1096,6 +1117,8 @@ body.m-compact .m18-howto button{min-height:44px}
 <script src="js/skills.js"></script>   <!-- MOB-88: the DAD SKILLS sheet (4 branches + Milestone Perks; game.skillPts, game.skills) -->
 <div id="m138nb" role="dialog" aria-modal="true" aria-label="The Neighbors"><div class="m138-panel"><div class="m138-head"><b>THE NEIGHBORS</b><button type="button" class="m138-close" data-m138="close" title="Close (Esc)">&#10005; Close</button></div><div id="m138body"></div><span id="m138msg" class="m138-msg" role="status" aria-live="polite"></span></div></div>
 <script src="js/neighbors.js"></script>   <!-- MOB-138: The Neighbors (grave codes: a friend's headstone on your floors; sda_neighbors_v1, game.lawn) -->
+<div id="m140gar" role="dialog" aria-modal="true" aria-label="The Garage"><div class="m140-panel"><div class="m140-head"><b>THE GARAGE</b><span id="m140pts" class="m140-pts"></span></div><div id="m140body"></div><div class="m140-foot"><span id="m140msg" class="m140-msg" role="status" aria-live="polite"></span><button type="button" class="m140-go" data-m140="leave">Back on the road</button></div></div></div>
+<script src="js/garage.js"></script>   <!-- MOB-140: the Garage (biome gates only; Spare Parts and upgrades in sda_garage_v1, game.gar) -->
 <div id="m147ci" role="dialog" aria-modal="true" aria-label="Check-in memo"><div class="m147-panel"><div class="m147-head"><b>MEMO: DEPT. OF DAD AFFAIRS</b><button type="button" class="m147-close" data-ci="close" title="Close (Esc)">&#10005; Close</button></div><div id="m147body"></div></div></div>
 <script src="js/checkin.js"></script>   <!-- MOB-147: check-ins (stuck detectors, wrong-on-purpose guess memo, "this is fixed" line; replies go to the Field Report form) -->
 <div id="swup" role="status" aria-live="polite"><b>A NEW EDITION HAS ARRIVED.</b> Fresh patch notes have been delivered to the garage. Reload when ready<span id="swupRun"> (your run is saved first)</span>.<div class="sw-row"><button class="sw-later" id="swLater">Later</button><button class="sw-go" id="swGo">Reload</button></div></div>
