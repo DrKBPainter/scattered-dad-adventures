@@ -58,6 +58,7 @@
 | BUG-047 | Suspiciously Good Knees / Lifts With the Legs talents stop working at the next stairs | `js/game.js` | resolved | 2026-12-18 |
 | BUG-048 | Back In My Day kills give no XP, Moolah or kill credit | `js/game.js` | open | 2026-12-18 |
 | BUG-049 | Phone landscape: the tap that steps onto loot also answers the pickup card | `js/input.js` | resolved | 2026-12-19 |
+| BUG-050 | Dad and a following companion can stand on the same tile | `js/game.js` | resolved | 2026-12-22 |
 
 ---
 
@@ -189,7 +190,22 @@
 **Repro steps:** Put a 1 HP creature next to Dad, cast Back In My Day: it disappears, XP and Moolah do not change.
 
 ---
+
 ## Resolved Bugs
+
+### BUG-050 — Dad and a following companion can stand on the same tile
+
+- **File:** `js/game.js`
+- **Status:** resolved
+- **Logged:** 2026-12-22
+
+**Description:** tryMove lets Dad step onto the tile of a following companion; neither moves away, so both sprites are drawn on one tile until the companion's next catch-up step. Pre-existing; rare today because the companion stops 3 tiles back (ALLY_LEASH), but it would happen often once companions come right up beside Dad (MOB-149).
+
+**Repro steps:** Start a run, set game.ally following on the tile east of Dad, call tryMove(1,0): Dad and companion share the tile (6 of 6 tries, cloud copy of build 1.0.0-089c2cf33b, 2026-12-22).
+
+**Fix:** MOB-149 (2026-12-22 nightly run 3): tryMove calls m149Swap(nx,ny) after the fumble check: when Dad steps onto his following companion's tile, the companion takes Dad's old tile in the same turn. Sandbox 0 of 6 same-tile (old build 6 of 6); Playwright on 4 phone profiles and desktop: old build same tile, new build swapped.
+
+---
 
 ### BUG-042 — Continue loses the run's water, fountain and cooler floors
 

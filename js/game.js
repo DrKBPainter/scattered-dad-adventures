@@ -1150,6 +1150,7 @@ function tryMove(dx,dy){if(mode!==State.PLAY||pendingConfirm)return;if(napBlocke
  if(hasStatus("frozensolid")){/* MOB-69 */game.clickPath=[];game.clickDoor=null;const _ft=game.statuses.frozensolid.turns;log("Dad is Frozen Solid ("+_ft+" turn"+(_ft===1?"":"s")+" left). The feet are a sculpture now. Swinging is still allowed.","blu");endTurn();return;}
  if(hasStatus("rooted")){/* MOB-70: Frozen (Update Installing) holds Dad in place; attacks above still work */game.clickPath=[];game.clickDoor=null;const _rt=game.statuses.rooted.turns;log("Dad is Frozen. The update is still installing"+(_rt>0?" ("+_rt+" turn"+(_rt===1?"":"s")+" left)":"")+". The feet do not respond. There is no skip button. There is never a skip button.","dim");endTurn();return;}
  if(tryFumble("your footing"))return;
+ m149Swap(nx,ny);/* MOB-149: Dad and his companion trade places (BUG-050) */
  game.px=nx;game.py=ny;kneePainTick();if(game.hp<=0)return;
  if(game.floor.grid[ny][nx]===2){applyStatus("soaked",3);log("You wade into the water. Socks: ruined.","blu");}
  const lMatches=[];for(let _i=0;_i<game.loot.length;_i++)if(game.loot[_i].x===nx&&game.loot[_i].y===ny)lMatches.push(_i);
@@ -1670,9 +1671,48 @@ function setAllyStance(s){if(!game||!game.ally||!game.ally.following)return;game
    (not a straight line into a wall) and jogs up to 2 tiles a turn until it is back in range. In range but more than ALLY_LEASH walking steps away
    (the other side of a wall), it takes one step along the path so it does not get left behind the next time Dad moves. */
 function allyCatchUp(){const A=game.ally;const far=()=>Math.max(Math.abs(A.x-game.px),Math.abs(A.y-game.py));
+ const stepTo=(tx,ty)=>{const p=_allyPath(A.x,A.y,tx,ty);const s=p&&p[0];if(s&&p.length>=1){const nx=A.x+s[0],ny=A.y+s[1],d=doorAt(nx,ny);if(d&&!d.open&&!d.locked){_allyOpenDoor(d);return true;}/* MOB-28 */if(canStep(nx,ny)){A.x=nx;A.y=ny;return true;}}return false;};
  const step=()=>{const p=_allyPath(A.x,A.y,game.px,game.py);const s=p&&p[0];if(s&&p.length>1){const nx=A.x+s[0],ny=A.y+s[1],d=doorAt(nx,ny);if(d&&!d.open&&!d.locked){_allyOpenDoor(d);return true;}/* MOB-28 */if(canStep(nx,ny)){A.x=nx;A.y=ny;return true;}}return allyStepToward(game.px,game.py);};
- if(far()<=ALLY_LEASH){const p=bfsPath(A.x,A.y,game.px,game.py);if(p?p.length>ALLY_LEASH:(Math.abs(A.x-game.px)+Math.abs(A.y-game.py)>ALLY_LEASH||!!_allyPath(A.x,A.y,game.px,game.py)))step();return;}/* MOB-28: a closed door between them in range: keep coming */
+ const M=m149State(A);
+ /* MOB-149: a drift off on its own, by lore; it ends at once when a creature comes into view or Dad is hit */
+ if(M.drift){const D=M.drift;if(D.depth!==game.depth||m149FoeInView()||game.hp<D.hp||D.left<=0){M.drift=null;M.cu=far()>1;}
+  else{D.left--;D.hp=game.hp;if(!(A.x===D.x&&A.y===D.y))stepTo(D.x,D.y);return;}}
+ /* MOB-149: catching up, it keeps coming (up to 2 tiles a turn) until it stands right beside Dad; in a corridor it takes the tile behind him */
+ if(far()>ALLY_LEASH)M.cu=true;
+ if(M.cu){const G=m149Goal();for(let i=0;i<2;i++){if(G&&A.x===G.x&&A.y===G.y)break;if(!G&&far()<=1)break;if(!(G?stepTo(G.x,G.y):step()))break;}
+  if((G&&A.x===G.x&&A.y===G.y)||far()<=1)M.cu=false;else if(far()<=ALLY_LEASH&&!m149Reach(A))M.cu=false;return;}
+ if(far()<=ALLY_LEASH){const p=bfsPath(A.x,A.y,game.px,game.py);if(p?p.length>ALLY_LEASH:(Math.abs(A.x-game.px)+Math.abs(A.y-game.py)>ALLY_LEASH||!!_allyPath(A.x,A.y,game.px,game.py))){step();return;}/* MOB-28: a closed door between them in range: keep coming */
+  const G=m149Goal();if(G&&!(A.x===G.x&&A.y===G.y)&&Math.abs(A.x-G.x)+Math.abs(A.y-G.y)===1&&stepTo(G.x,G.y))return;/* MOB-149: corridor, slip in behind Dad */
+  m149MaybeDrift(A);return;}
  for(let i=0;i<2&&far()>ALLY_LEASH;i++){if(!step())break;}}
+/* ===== MOB-149: companion following (beside Dad, swap, corridors, wandering by lore) =====
+   In-memory only (game.ally._m149 and game._m149p are never written by saveRun), so sda_save_v4 is unchanged. The wander rolls use their own
+   seeded stream (m149Roll), never Math.random, so floor layouts, Seeded/Daily runs and the harness's random sequence are not shifted. */
+const M149_WANDER={
+ little_timmy:{every:12,dist:6,turns:[3,6],line:'Little Timmy: "Dad! DAD. Come look at this rock."'},
+ chad:{every:15,dist:5,turns:[3,5],line:'Chad drifts off, typing. He says "one sec" without looking up.'},
+ uncle_ron:{every:15,dist:5,turns:[4,8],line:"Uncle Ron wanders off to find somewhere to sit. There is nowhere to sit."},
+ karen_s:{every:20,dist:4,turns:[2,4],line:"Sharon goes to check on something. She comes back with information."},
+ officer_doug:{every:30,dist:3,turns:[2,3],line:"Officer Doug walks a short perimeter. Out of habit. He is off-duty."}};
+function m149State(A){if(!A._m149||typeof A._m149!=="object")A._m149={cu:false,drift:null};return A._m149;}
+function m149Roll(k){return mulberry32(((game.seed|0)+Math.imul(game.depth|0,104729)+Math.imul(game.turn|0,7919)+Math.imul(k|0,31337))>>>0)();}
+function m149FoeInView(){return game.enemies.some(en=>!en.isDog&&en.hp>0&&en.mood!=="calm"&&!!(game.vis&&game.vis[en.y]&&game.vis[en.y][en.x]));}
+function m149Open(x,y){return x>=0&&y>=0&&x<MAP_W&&y<MAP_H&&game.floor.grid[y][x]!==1;}
+function m149Corridor(x,y){let n=0;for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]])if(m149Open(x+dx,y+dy))n++;return n<=2;}
+/* where the companion should end up: in a corridor, the tile Dad just came from (if it is free); otherwise null = any tile beside him */
+function m149Goal(){const P=game._m149p;if(!P||P.d!==game.depth||!m149Corridor(game.px,game.py))return null;
+ if(Math.max(Math.abs(P.x-game.px),Math.abs(P.y-game.py))!==1)return null;const A=game.ally;if(A&&A.x===P.x&&A.y===P.y)return P;return canStep(P.x,P.y)?P:null;}
+function m149Reach(A){const p=_allyPath(A.x,A.y,game.px,game.py);return !!p;}
+/* Dad steps onto his companion's tile: they trade places in the same turn (BUG-050) */
+function m149Swap(nx,ny){game._m149p={x:game.px,y:game.py,d:game.depth};const A=game.ally;if(!A||!A.following||A.x!==nx||A.y!==ny)return false;
+ A.x=game.px;A.y=game.py;const M=m149State(A);M.cu=false;M.drift=null;return true;}
+function m149MaybeDrift(A){const W=M149_WANDER[A.defId];if(!W||game.allyOrder||m149FoeInView())return;
+ const every=W.every*(allyStance()==="passive"?2:1);if(m149Roll(1)*every>=1)return;
+ const cand=[];for(let y=game.py-W.dist;y<=game.py+W.dist;y++)for(let x=game.px-W.dist;x<=game.px+W.dist;x++){const c=Math.max(Math.abs(x-game.px),Math.abs(y-game.py));if(c<2||!canStep(x,y))continue;if(game.traps&&game.traps.some(t=>t.x===x&&t.y===y&&!t.sprung))continue;if(game.stairs&&game.stairs.x===x&&game.stairs.y===y)continue;cand.push([x,y]);}
+ if(!cand.length)return;const M=m149State(A);
+ for(let k=0;k<6;k++){const c=cand[Math.floor(m149Roll(10+k)*cand.length)];const p=_allyPath(A.x,A.y,c[0],c[1]);if(!p||p.length>W.dist+3)continue;
+  const n=W.turns[0]+Math.floor(m149Roll(20)*(W.turns[1]-W.turns[0]+1));M.drift={x:c[0],y:c[1],left:n,depth:game.depth,hp:game.hp};M.cu=false;
+  if(game.vis&&game.vis[A.y]&&game.vis[A.y][A.x])log(W.line,"dim");return;}}
 
 
 /* ===== FX ===== */
