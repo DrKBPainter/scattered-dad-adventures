@@ -1,12 +1,12 @@
 # SCATTERED DAD ADVENTURES — CREATURES REFERENCE TABLE
 
-Version: v1.0.0 | Updated: 2026-12-18 (MOB-130 run B: 17 new creatures) | 100-floor structure
+Version: v1.0.0 | Updated: 2026-12-22 (MOB-152 run C: 20 new creatures; every biome now has 10) | 100-floor structure
 
 ---
 
 ## How Spawn Chance Works
 
-Creatures are selected from the pool matching the current floor's biome (`pickCreature()` in `js/game.js`), **weighted by rarity** (MOB-99, 2026-12-08): each Common creature weighs 13.3, Uncommon 10, Rare 10, Very Rare 5 (`CREATURE_RARITY_W` in `js/data.js`). Spawn chance = the creature's weight ÷ the biome's total weight. Once a biome has 3 Common / 3 Uncommon / 2 Rare / 2 Very Rare creatures this is a 40 / 30 / 20 / 10 split; until the new Rare and Very Rare creatures land (MOB-99 runs B and C), the other biomes split about 57% Common / 43% Uncommon. Rare creatures give x1.5 XP and gold, Very Rare x2 (already in the XP and Gold columns), and a Very Rare creature always drops one item when Dad finishes it.
+Creatures are selected from the pool matching the current floor's biome (`pickCreature()` in `js/game.js`), **weighted by rarity** (MOB-99, 2026-12-08): each Common creature weighs 13.3, Uncommon 10, Rare 10, Very Rare 5 (`CREATURE_RARITY_W` in `js/data.js`). Spawn chance = the creature's weight ÷ the biome's total weight. Every biome has 3 Common / 3 Uncommon / 2 Rare / 2 Very Rare creatures (MOB-130 run B, 2026-12-18, and MOB-152 run C, 2026-12-22), so each is a 40 / 30 / 20 / 10 split. Rare creatures give x1.5 XP and gold, Very Rare x2 (already in the XP and Gold columns), and a Very Rare creature always drops one item when Dad finishes it.
 
 Enemy count per floor: `3 + floor(depth × 0.7) + random(0–2)`
 
@@ -115,14 +115,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Permission Form | 19.0% (Common) | 8 | 8 | 0 | 12 | 0 | Due last Tuesday. Technically still valid in a legal grey area nobody wants to test. The parent signature line has been filled in with a scribble and a prayer. It has found you. It will always find you. |
-| The Science Fair Project | 14.3% (Uncommon) | 28 | 8 | 2 | 20 | 5 | Built the night before. The hypothesis was generated at 11:47 PM. The data was collected at 11:52. The graph was drawn in marker. It has achieved consciousness. It is angry about the methodology. |
-| The Car Pool Line | 14.3% (Uncommon) | 40 | 7 | 5 | 22 | 2 | Begins forming at 2:45 PM. Has never moved faster than 0.3 miles per hour. The child who needs picking up is in the building. You are in the line. These facts have nothing to do with each other. |
-| The Fog Machine | 19.0% (Common) | 14 | 6 | 1 | 15 | 5 | Nobody knows who authorized it. Nobody knows who owns it. It is running at full capacity in a middle-school gymnasium, and it has strong opinions about visibility. |
-| The Trophy Case | 14.3% (Uncommon) | 26 | 5 | 4 | 18 | 7 | Regional. Division II. 1987. It pulls at a specific corner of a dad's memory and does not let go. Two full turns are lost to nostalgic review. Minimum. |
-| The Welcoming Committee | 19.0% (Common) | 18 | 8 | 1 | 17 | 6 | Two PTA moms who are DELIGHTED to see a dad at the meeting. Their delight is a weapon. There is a sign-up sheet, and it is already moving toward you. |
+| The Permission Form | 13.3% (Common) | 8 | 8 | 0 | 12 | 0 | Due last Tuesday. Technically still valid in a legal grey area nobody wants to test. The parent signature line has been filled in with a scribble and a prayer. It has found you. It will always find you. |
+| The Science Fair Project | 10.0% (Uncommon) | 28 | 8 | 2 | 20 | 5 | Built the night before. The hypothesis was generated at 11:47 PM. The data was collected at 11:52. The graph was drawn in marker. It has achieved consciousness. It is angry about the methodology. |
+| The Car Pool Line | 10.0% (Uncommon) | 40 | 7 | 5 | 22 | 2 | Begins forming at 2:45 PM. Has never moved faster than 0.3 miles per hour. The child who needs picking up is in the building. You are in the line. These facts have nothing to do with each other. |
+| The Fog Machine | 13.3% (Common) | 14 | 6 | 1 | 15 | 5 | Nobody knows who authorized it. Nobody knows who owns it. It is running at full capacity in a middle-school gymnasium, and it has strong opinions about visibility. |
+| The Trophy Case | 10.0% (Uncommon) | 26 | 5 | 4 | 18 | 7 | Regional. Division II. 1987. It pulls at a specific corner of a dad's memory and does not let go. Two full turns are lost to nostalgic review. Minimum. |
+| The Welcoming Committee | 13.3% (Common) | 18 | 8 | 1 | 17 | 6 | Two PTA moms who are DELIGHTED to see a dad at the meeting. Their delight is a weapon. There is a sign-up sheet, and it is already moving toward you. |
+| The Lost and Found | 10.0% (Rare) | 40 | 8 | 2 | 33 | 11 | Forty water bottles and one of your kid's jackets. It wants something in return. |
+| The Spelling Bee Pronouncer | 10.0% (Rare) | 40 | 8 | 3 | 33 | 11 | Can you use it in a sentence? It can. It will. |
+| The Book Fair | 5.0% (Very Rare) | 46 | 9 | 2 | 44 | 14 | Erasers shaped like tacos. Glitter pens. A list. A budget. The budget was a suggestion. |
+| The Group Project | 5.0% (Very Rare) | 46 | 9 | 5 | 44 | 14 | Four names on the cover. One dad doing the work at 10 PM on a Sunday. |
 
-*Pool size: 6 — added fog_machine, trophy_case, welcoming_committee (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-152 run C (2026-12-22)*
 
 ---
 
@@ -130,14 +134,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Wait | 19.0% (Common) | 35 | 9 | 3 | 20 | 0 | Not a delay. A being. The pager has not buzzed. The pager will never buzz. The name was called thirteen minutes ago while you were parking. The Wait has always been there. |
-| The Children's Menu | 19.0% (Common) | 18 | 8 | 0 | 16 | 0 | Twelve options. The child refuses all of them and orders plain pasta. Four noodles will be eaten. The crayons have been eaten. The puzzle on the back has been solved incorrectly and the child is proud of this. |
-| The Check | 14.3% (Uncommon) | 30 | 10 | 2 | 22 | 20 | Nobody remembers what they ordered. Nobody has exact change. The gratuity has already been added. Split four ways, it comes out to a number that ends in a moral judgment. |
-| The Buzzer | 19.0% (Common) | 16 | 7 | 2 | 17 | 6 | Heavy. Ugly. Flashing red in a pattern that means either "table ready" or "low battery." It has been "about ten minutes" for forty-five minutes. |
-| The Invisible Server | 14.3% (Uncommon) | 22 | 6 | 3 | 19 | 7 | Made eye contact once, said "I'll be right back," and entered a dimension unreachable by science. Water refills arrive only for other tables. |
-| The Tip Calculation | 14.3% (Uncommon) | 28 | 8 | 2 | 21 | 10 | A number that must be produced under social observation, involving percentages, guilt, the quality of the service, and a pen that does not work. Dad math at its most public. |
+| The Wait | 13.3% (Common) | 35 | 9 | 3 | 20 | 0 | Not a delay. A being. The pager has not buzzed. The pager will never buzz. The name was called thirteen minutes ago while you were parking. The Wait has always been there. |
+| The Children's Menu | 13.3% (Common) | 18 | 8 | 0 | 16 | 0 | Twelve options. The child refuses all of them and orders plain pasta. Four noodles will be eaten. The crayons have been eaten. The puzzle on the back has been solved incorrectly and the child is proud of this. |
+| The Check | 10.0% (Uncommon) | 30 | 10 | 2 | 22 | 20 | Nobody remembers what they ordered. Nobody has exact change. The gratuity has already been added. Split four ways, it comes out to a number that ends in a moral judgment. |
+| The Buzzer | 13.3% (Common) | 16 | 7 | 2 | 17 | 6 | Heavy. Ugly. Flashing red in a pattern that means either "table ready" or "low battery." It has been "about ten minutes" for forty-five minutes. |
+| The Invisible Server | 10.0% (Uncommon) | 22 | 6 | 3 | 19 | 7 | Made eye contact once, said "I'll be right back," and entered a dimension unreachable by science. Water refills arrive only for other tables. |
+| The Tip Calculation | 10.0% (Uncommon) | 28 | 8 | 2 | 21 | 10 | A number that must be produced under social observation, involving percentages, guilt, the quality of the service, and a pen that does not work. Dad math at its most public. |
+| The Birthday Song Squad | 10.0% (Rare) | 35 | 10 | 1 | 33 | 30 | Clapping. Not the real song, for legal reasons. Headed for the next table, then his. |
+| The Crayon Cup | 10.0% (Rare) | 35 | 10 | 0 | 33 | 30 | Three crayons. Two are broken. All three are about to be thrown. |
+| The Bottomless Basket | 5.0% (Very Rare) | 40 | 11 | 2 | 44 | 40 | The bread basket refills itself. It also refills itself from your bag. |
+| The Split Check | 5.0% (Very Rare) | 40 | 11 | 3 | 44 | 40 | Eleven people. Four cards. One person who only had a salad. |
 
-*Pool size: 6 — added restaurant_buzzer, invisible_server, tip_calculation (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-152 run C (2026-12-22)*
 
 ---
 
@@ -145,14 +153,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Assembly Instructions | 19.0% (Common) | 25 | 10 | 1 | 20 | 5 | Step 17 makes no sense. Step 17 has never made sense. The English translation omits it entirely and picks up at Step 18 as though nothing happened. The Swedish original describes The Decisive Moment. You are in it. |
-| The Missing Dowel | 19.0% (Common) | 15 | 9 | 0 | 18 | 3 | Part 7 of 16. Not in the bag. Not on the floor. Not under the instructions. Not in the bag a second time, even though you checked. The entire structural integrity of the BILVAK bookcase depends on it. The bookcase knows this. |
-| The IDKEA Employee | 14.3% (Uncommon) | 45 | 9 | 7 | 25 | 5 | Wearing the yellow vest. Is not sure what department this is. Will find someone who knows. Has been looking since 2019. The someone has not been found. The vest's DEF bonus is not a metaphor. |
-| Jugs of Bedazzlement | 19.0% (Common) | 30 | 8 | 3 | 19 | 5 | Display items from the seasonal home accents section. Large. Ornate. Absolutely covered in rhinestones. The label reads: "Tuscany Collection, Decorative Only." They have been placed at eye level. This was a deliberate choice by the merchandising team. |
-| The Comfortable Sectional | 14.3% (Uncommon) | 30 | 6 | 5 | 23 | 8 | It is so, so comfortable. Sitting is easier than standing. The price seems reasonable until Dad does the math on "per seat," and by then he is already horizontal. |
-| The Plush Animal Avalanche | 14.3% (Uncommon) | 20 | 8 | 1 | 21 | 7 | The display was never stable. One shark was load-bearing. It travels as a wave of soft, smiling casualties, and it knows your kid's birthday is coming up. **Special:** pack spawner. |
+| The Assembly Instructions | 13.3% (Common) | 25 | 10 | 1 | 20 | 5 | Step 17 makes no sense. Step 17 has never made sense. The English translation omits it entirely and picks up at Step 18 as though nothing happened. The Swedish original describes The Decisive Moment. You are in it. |
+| The Missing Dowel | 13.3% (Common) | 15 | 9 | 0 | 18 | 3 | Part 7 of 16. Not in the bag. Not on the floor. Not under the instructions. Not in the bag a second time, even though you checked. The entire structural integrity of the BILVAK bookcase depends on it. The bookcase knows this. |
+| The IDKEA Employee | 10.0% (Uncommon) | 45 | 9 | 7 | 25 | 5 | Wearing the yellow vest. Is not sure what department this is. Will find someone who knows. Has been looking since 2019. The someone has not been found. The vest's DEF bonus is not a metaphor. |
+| Jugs of Bedazzlement | 13.3% (Common) | 30 | 8 | 3 | 19 | 5 | Display items from the seasonal home accents section. Large. Ornate. Absolutely covered in rhinestones. The label reads: "Tuscany Collection, Decorative Only." They have been placed at eye level. This was a deliberate choice by the merchandising team. |
+| The Comfortable Sectional | 10.0% (Uncommon) | 30 | 6 | 5 | 23 | 8 | It is so, so comfortable. Sitting is easier than standing. The price seems reasonable until Dad does the math on "per seat," and by then he is already horizontal. |
+| The Plush Animal Avalanche | 10.0% (Uncommon) | 20 | 8 | 1 | 21 | 7 | The display was never stable. One shark was load-bearing. It travels as a wave of soft, smiling casualties, and it knows your kid's birthday is coming up. **Special:** pack spawner. |
+| The Allen Wrench Swarm | 10.0% (Rare) | 45 | 10 | 2 | 38 | 12 | Forty small L-shaped wrenches. None of them fit. All of them are airborne. |
+| The Meatball Line | 10.0% (Rare) | 45 | 10 | 4 | 38 | 12 | Fifteen meatballs and a sauce nobody can name. The line starts at the bottom of the escalator. |
+| The Flat-Pack Mimic | 5.0% (Very Rare) | 52 | 11 | 6 | 50 | 16 | Looks like a box marked BJORKSNOOP, 1 of 3. It is actually 2 of 3. There is no 1 of 3. |
+| The Tiny Pencil Collector | 5.0% (Very Rare) | 52 | 11 | 1 | 50 | 16 | Takes one small thing from every visitor. Has eight million. Wants one of yours. |
 
-*Pool size: 6 — added comfortable_sectional, plush_avalanche (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-152 run C (2026-12-22)*
 
 ---
 
@@ -160,14 +172,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Lawnmower (Peak Hours) | 14.3% (Uncommon) | 50 | 11 | 4 | 28 | 6 | Starts at 7:55 AM on Saturday. Quiet hours begin at 8:00 AM. The owner is aware of the ordinance. The owner has always been aware of the ordinance. The new mower is louder than the last one. This was intentional. |
-| The Neighborhood Newsletter | 19.0% (Common) | 22 | 10 | 0 | 20 | 2 | Published monthly. Seventeen passive-aggressive items, one recipe nobody asked for, and a lost cat that has been found for six months. The correction is pending editorial review. |
-| The Neighbor-Net Post | 14.3% (Uncommon) | 35 | 12 | 2 | 24 | 3 | Begins: "Does anyone else notice..." By the time you reach the comments, forty-seven neighbors have responded. Three are correct. None are agreeable. The original poster has not returned. |
-| The Dog Walker | 19.0% (Common) | 26 | 8 | 1 | 18 | 4 | Phone in one hand. Bag in the other. Technically she has the bag. She is not going to use the bag. She is very aware of where the dog has been. She will not make eye contact. This is the social contract of the neighborhood. **Special:** leaves poop bomb traps (25% per move). |
-| The Extended Wave | 19.0% (Common) | 26 | 8 | 3 | 25 | 9 | Friendly. Immovable. A neighbor mid-wave who has entered conversational range and is now delivering a comprehensive update on every household in the subdivision. There is no known exit protocol. |
-| The Persistent Entrepreneur | 14.3% (Uncommon) | 18 | 10 | 1 | 24 | 12 | Age eight. Lemonade, one dollar. Will not accept "no." Will not accept "later." Has change for a five and the negotiating posture of a closing attorney. |
+| The Lawnmower (Peak Hours) | 10.0% (Uncommon) | 50 | 11 | 4 | 28 | 6 | Starts at 7:55 AM on Saturday. Quiet hours begin at 8:00 AM. The owner is aware of the ordinance. The owner has always been aware of the ordinance. The new mower is louder than the last one. This was intentional. |
+| The Neighborhood Newsletter | 13.3% (Common) | 22 | 10 | 0 | 20 | 2 | Published monthly. Seventeen passive-aggressive items, one recipe nobody asked for, and a lost cat that has been found for six months. The correction is pending editorial review. |
+| The Neighbor-Net Post | 10.0% (Uncommon) | 35 | 12 | 2 | 24 | 3 | Begins: "Does anyone else notice..." By the time you reach the comments, forty-seven neighbors have responded. Three are correct. None are agreeable. The original poster has not returned. |
+| The Dog Walker | 13.3% (Common) | 26 | 8 | 1 | 18 | 4 | Phone in one hand. Bag in the other. Technically she has the bag. She is not going to use the bag. She is very aware of where the dog has been. She will not make eye contact. This is the social contract of the neighborhood. **Special:** leaves poop bomb traps (25% per move). |
+| The Extended Wave | 13.3% (Common) | 26 | 8 | 3 | 25 | 9 | Friendly. Immovable. A neighbor mid-wave who has entered conversational range and is now delivering a comprehensive update on every household in the subdivision. There is no known exit protocol. |
+| The Persistent Entrepreneur | 10.0% (Uncommon) | 18 | 10 | 1 | 24 | 12 | Age eight. Lemonade, one dollar. Will not accept "no." Will not accept "later." Has change for a five and the negotiating posture of a closing attorney. |
+| The Borrowed Ladder | 10.0% (Rare) | 50 | 12 | 3 | 42 | 18 | Lent out in 2017. Seen in three garages since. It has come home, and it is angry. |
+| The Leaf Blower Brigade | 10.0% (Rare) | 50 | 12 | 2 | 42 | 18 | Moves leaves from one yard to another yard. His yard is the other yard. |
+| The Trash Night Raccoon | 5.0% (Very Rare) | 58 | 13 | 1 | 56 | 24 | Has read the bin schedule. Knows it better than he does. |
+| The Grill Rival | 5.0% (Very Rare) | 58 | 13 | 4 | 56 | 24 | Bought the bigger grill the day after he bought his. Smokes brisket every Saturday, upwind. |
 
-*Pool size: 6 — added extended_wave, persistent_entrepreneur (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-152 run C (2026-12-22)*
 
 ---
 
@@ -175,14 +191,18 @@ Bosses spawn at every floor that is a multiple of 10. Regular creatures still po
 
 | Name | Spawn Chance | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|
-| The Covenant | 14.3% (Uncommon) | 55 | 12 | 9 | 30 | 8 | Forty-seven pages. Signed in 2006. Section 12.4 prohibits what you have done. Section 12.4 has always prohibited what you have done. That owner is gone. The Covenant remains. |
-| The Violation Notice | 19.0% (Common) | 20 | 13 | 0 | 26 | 0 | Found on the door at 6:47 AM. Offense: grass length 4.2 inches. Allowable: 4.0 inches. The fine is $175. A photograph has been filed. The photograph is better composed than your family photos. |
-| The Annual Meeting | 14.3% (Uncommon) | 60 | 11 | 6 | 32 | 10 | Scheduled since February. The agenda has twenty-three items. Item one has been tabled since 2018. There is no listed end time. There has never been a listed end time. The meeting does not end. The meeting transitions. |
-| The Hall Monitor Volunteer | 19.0% (Common) | 26 | 9 | 3 | 27 | 10 | Semi-official. Fully committed. Wears a lanyard that grants no authority and all of the confidence. Would like to know your business here, and whether you signed in. |
-| The Motion-Sensor Light | 19.0% (Common) | 20 | 11 | 2 | 28 | 8 | Activates aggressively for raccoons, wind, and moods. For you, it demands continuous, vigorous motion. Stand still to think and it plunges you into darkness, judgmentally. |
-| The Lingering Board Member | 14.3% (Uncommon) | 34 | 9 | 5 | 32 | 14 | The meeting ended forty minutes ago. He is still here, mid-conversation, and he has just spotted a fresh audience. Agenda item: you, now. |
+| The Covenant | 10.0% (Uncommon) | 55 | 12 | 9 | 30 | 8 | Forty-seven pages. Signed in 2006. Section 12.4 prohibits what you have done. Section 12.4 has always prohibited what you have done. That owner is gone. The Covenant remains. |
+| The Violation Notice | 13.3% (Common) | 20 | 13 | 0 | 26 | 0 | Found on the door at 6:47 AM. Offense: grass length 4.2 inches. Allowable: 4.0 inches. The fine is $175. A photograph has been filed. The photograph is better composed than your family photos. |
+| The Annual Meeting | 10.0% (Uncommon) | 60 | 11 | 6 | 32 | 10 | Scheduled since February. The agenda has twenty-three items. Item one has been tabled since 2018. There is no listed end time. There has never been a listed end time. The meeting does not end. The meeting transitions. |
+| The Hall Monitor Volunteer | 13.3% (Common) | 26 | 9 | 3 | 27 | 10 | Semi-official. Fully committed. Wears a lanyard that grants no authority and all of the confidence. Would like to know your business here, and whether you signed in. |
+| The Motion-Sensor Light | 13.3% (Common) | 20 | 11 | 2 | 28 | 8 | Activates aggressively for raccoons, wind, and moods. For you, it demands continuous, vigorous motion. Stand still to think and it plunges you into darkness, judgmentally. |
+| The Lingering Board Member | 10.0% (Uncommon) | 34 | 9 | 5 | 32 | 14 | The meeting ended forty minutes ago. He is still here, mid-conversation, and he has just spotted a fresh audience. Agenda item: you, now. |
+| The Measuring Wheel | 10.0% (Rare) | 60 | 13 | 5 | 48 | 21 | Clicks every foot. Has measured his grass, his mailbox and his shadow. The shadow is two inches over. |
+| The Approved Paint Palette | 10.0% (Rare) | 60 | 13 | 3 | 48 | 21 | Twelve permitted shades of beige. His front door is the thirteenth. |
+| The Architectural Review Committee | 5.0% (Very Rare) | 69 | 14 | 9 | 64 | 28 | Three people, one folding table, and the power to reject a birdhouse. |
+| The Holiday Light Inspector | 5.0% (Very Rare) | 69 | 14 | 2 | 64 | 28 | Arrives December 1 with a clipboard. Leaves with one of his extension cords. |
 
-*Pool size: 6 — added hall_monitor, motion_sensor_light, lingering_board_member (N19, 2026-07-03)*
+*Pool size: 10 (full: 3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) — added 4 with MOB-152 run C (2026-12-22)*
 
 ---
 
@@ -193,9 +213,9 @@ Every creature has a speed (`M117_SPEED` in `js/data.js`; missing = Normal). Eac
 | Speed | Value | Pace | Creatures |
 |---|---|---|---|
 | Fast | 20 | moves twice a turn | Rogue Robo-Vac, Shopping Cart Ambush, The Off-Leash Dog, The Jogger (Headphones In), The Youth Soccer Swarm, The Goose |
-| Quick | 15 | 3 moves every 2 turns | Aisle 12 Forklift, Paint Swatch Swarm, The Waterboy, The Lawnmower (Peak Hours), The Invisible Server, The Neighbor-Net Post, The Motion-Sensor Light, The Orange-Apron Expert, The Squirrel Syndicate, The Cart Swapper, The Orange Slice Brigade |
-| Slow | 5 | acts every other turn | The Laundry Pile, The Wait, The Car Pool Line, The Annual Meeting, The Comfortable Sectional, The Lingering Board Member, Sale Sign Golem, The Chair Fortress, The Snack Stand Line, The Junk Drawer, The Return Desk Line, The Mystery Screw Bin, The Sprinkler System, The Receipt Checker, The Tire Center Wait, The Parking Lot After the Game |
-| Normal | 10 | once a turn | everyone else (48 of 81) |
+| Quick | 15 | 3 moves every 2 turns | Aisle 12 Forklift, Paint Swatch Swarm, The Waterboy, The Lawnmower (Peak Hours), The Invisible Server, The Neighbor-Net Post, The Motion-Sensor Light, The Orange-Apron Expert, The Squirrel Syndicate, The Cart Swapper, The Orange Slice Brigade, The Book Fair, The Crayon Cup, The Allen Wrench Swarm, The Tiny Pencil Collector, The Trash Night Raccoon, The Holiday Light Inspector |
+| Slow | 5 | acts every other turn | The Laundry Pile, The Wait, The Car Pool Line, The Annual Meeting, The Comfortable Sectional, The Lingering Board Member, Sale Sign Golem, The Chair Fortress, The Snack Stand Line, The Junk Drawer, The Return Desk Line, The Mystery Screw Bin, The Sprinkler System, The Receipt Checker, The Tire Center Wait, The Parking Lot After the Game, The Group Project, The Split Check, The Meatball Line, The Architectural Review Committee |
+| Normal | 10 | once a turn | everyone else (58 of 101) |
 
 ---
 
@@ -251,7 +271,7 @@ Vendors appear at floors 5, 15, 25, 35, 45, 55, 65, 75, 85, 95.
 
 ## Biome Spawn Summary
 
-Weighted by rarity (see the top of this file). A full biome has 10 creatures: each Common 13.3%, Uncommon 10%, Rare 10%, Very Rare 5%. Biomes with 6 (3 Common, 3 Uncommon): Common 19.0%, Uncommon 14.3%; MOB-130 run C adds their Rare and Very Rare creatures.
+Weighted by rarity (see the top of this file). A full biome has 10 creatures: each Common 13.3%, Uncommon 10%, Rare 10%, Very Rare 5%. Every biome is full (3 Common, 3 Uncommon, 2 Rare, 2 Very Rare) since MOB-152 run C (2026-12-22).
 
 | Biome | Floors | Creature Count |
 |---|---|---|
@@ -260,11 +280,11 @@ Weighted by rarity (see the top of this file). A full biome has 10 creatures: ea
 | The Park | 21–30 | 10 |
 | Vastco | 31–40 | 10 |
 | Soccer Complex | 41–50 | 10 |
-| The School | 51–60 | 6 |
-| The Family Restaurant | 61–70 | 6 |
-| IDKEA | 71–80 | 6 |
-| The Neighborhood | 81–90 | 6 |
-| The HOA Dominion | 91–100 | 6 |
+| The School | 51–60 | 10 |
+| The Family Restaurant | 61–70 | 10 |
+| IDKEA | 71–80 | 10 |
+| The Neighborhood | 81–90 | 10 |
+| The HOA Dominion | 91–100 | 10 |
 | Water (special) | Any | 1 (aquatic only) |
 
 ---

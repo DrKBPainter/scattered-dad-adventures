@@ -356,6 +356,86 @@ The Rain Delay  [Soccer Complex]  Very Rare
   HP 35  ATK 8  DEF 1  XP 36  Gold 24
   The weather app said 10 percent. The sky has chosen the 10 percent.
 
+The Lost and Found  [The School]  Rare
+  HP 40  ATK 8  DEF 2  XP 33  Gold 11
+  Forty water bottles and one of your kid's jackets. It wants something in return.
+
+The Spelling Bee Pronouncer  [The School]  Rare
+  HP 40  ATK 8  DEF 3  XP 33  Gold 11
+  Can you use it in a sentence? It can. It will.
+
+The Book Fair  [The School]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 46  ATK 9  DEF 2  XP 44  Gold 14
+  Erasers shaped like tacos. Glitter pens. A list. A budget. The budget was a suggestion.
+
+The Group Project  [The School]  Very Rare  Speed: Slow (acts every other turn)
+  HP 46  ATK 9  DEF 5  XP 44  Gold 14
+  Four names on the cover. One dad doing the work at 10 PM on a Sunday.
+
+The Birthday Song Squad  [The Family Restaurant]  Rare
+  HP 35  ATK 10  DEF 1  XP 33  Gold 30
+  Clapping. Not the real song, for legal reasons. Headed for the next table, then his.
+
+The Crayon Cup  [The Family Restaurant]  Rare  Speed: Quick (3 moves every 2 turns)
+  HP 35  ATK 10  DEF 0  XP 33  Gold 30
+  Three crayons. Two are broken. All three are about to be thrown.
+
+The Bottomless Basket  [The Family Restaurant]  Very Rare
+  HP 40  ATK 11  DEF 2  XP 44  Gold 40
+  The bread basket refills itself. It also refills itself from your bag.
+
+The Split Check  [The Family Restaurant]  Very Rare  Speed: Slow (acts every other turn)
+  HP 40  ATK 11  DEF 3  XP 44  Gold 40
+  Eleven people. Four cards. One person who only had a salad.
+
+The Allen Wrench Swarm  [IDKEA]  Rare  Speed: Quick (3 moves every 2 turns)
+  HP 45  ATK 10  DEF 2  XP 38  Gold 12
+  Forty small L-shaped wrenches. None of them fit. All of them are airborne.
+
+The Meatball Line  [IDKEA]  Rare  Speed: Slow (acts every other turn)
+  HP 45  ATK 10  DEF 4  XP 38  Gold 12
+  Fifteen meatballs and a sauce nobody can name. The line starts at the bottom of the escalator.
+
+The Flat-Pack Mimic  [IDKEA]  Very Rare
+  HP 52  ATK 11  DEF 6  XP 50  Gold 16
+  Looks like a box marked BJORKSNOOP, 1 of 3. It is actually 2 of 3. There is no 1 of 3.
+
+The Tiny Pencil Collector  [IDKEA]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 52  ATK 11  DEF 1  XP 50  Gold 16
+  Takes one small thing from every visitor. Has eight million. Wants one of yours.
+
+The Borrowed Ladder  [The Neighborhood]  Rare
+  HP 50  ATK 12  DEF 3  XP 42  Gold 18
+  Lent out in 2017. Seen in three garages since. It has come home, and it is angry.
+
+The Leaf Blower Brigade  [The Neighborhood]  Rare
+  HP 50  ATK 12  DEF 2  XP 42  Gold 18
+  Moves leaves from one yard to another yard. His yard is the other yard.
+
+The Trash Night Raccoon  [The Neighborhood]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 58  ATK 13  DEF 1  XP 56  Gold 24
+  Has read the bin schedule. Knows it better than he does.
+
+The Grill Rival  [The Neighborhood]  Very Rare
+  HP 58  ATK 13  DEF 4  XP 56  Gold 24
+  Bought the bigger grill the day after he bought his. Smokes brisket every Saturday, upwind.
+
+The Measuring Wheel  [The HOA Dominion]  Rare
+  HP 60  ATK 13  DEF 5  XP 48  Gold 21
+  Clicks every foot. Has measured his grass, his mailbox and his shadow. The shadow is two inches over.
+
+The Approved Paint Palette  [The HOA Dominion]  Rare
+  HP 60  ATK 13  DEF 3  XP 48  Gold 21
+  Twelve permitted shades of beige. His front door is the thirteenth.
+
+The Architectural Review Committee  [The HOA Dominion]  Very Rare  Speed: Slow (acts every other turn)
+  HP 69  ATK 14  DEF 9  XP 64  Gold 28
+  Three people, one folding table, and the power to reject a birdhouse.
+
+The Holiday Light Inspector  [The HOA Dominion]  Very Rare  Speed: Quick (3 moves every 2 turns)
+  HP 69  ATK 14  DEF 2  XP 64  Gold 28
+  Arrives December 1 with a clipboard. Leaves with one of his extension cords.
+
 
 BOSSES
 ----------------------------------------

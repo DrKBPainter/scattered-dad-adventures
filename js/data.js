@@ -551,6 +551,128 @@ const CREATURES = [
     hp:35, atk:8, def:1, xp:36, gold:24, speed:1,
     sprite:SPR_C_RAIN_DELAY,
     flavor:"The weather app said 10 percent. The sky has chosen the 10 percent."
+  },
+  /* --- MOB-152 run C: creatures 18-37 (same rules as run B: Rare at the top of the biome's HP/ATK range, Very Rare about 15% above it
+     and +1 ATK; xp/gold = the biome's highest current value x1.5 or x2; DEF inside the biome's range). Speeds: M117_SPEED; motion: CREATURE_MOTION. --- */
+  {
+    id:"lost_and_found", rarity:"rare", defeatMsg:"He finds the jacket. He also finds two of his own. Nobody can explain this.", name:"The Lost and Found", biome:"The School",
+    hp:40, atk:8, def:2, xp:33, gold:11, speed:1,
+    sprite:SPR_C_LOST_FOUND,
+    flavor:"Forty water bottles and one of your kid's jackets. It wants something in return."
+  },
+  {
+    id:"spelling_bee_pronouncer", rarity:"rare", defeatMsg:"He spells necessary correctly on the first try. One collar, two sleeves.", name:"The Spelling Bee Pronouncer", biome:"The School",
+    hp:40, atk:8, def:3, xp:33, gold:11, speed:1,
+    sprite:SPR_C_SPELLING_BEE,
+    flavor:"Can you use it in a sentence? It can. It will."
+  },
+  {
+    id:"book_fair", rarity:"veryrare", defeatMsg:"He leaves with one poster of a cat. It was not on the list. It is perfect.", name:"The Book Fair", biome:"The School",
+    hp:46, atk:9, def:2, xp:44, gold:14, speed:1,
+    sprite:SPR_C_BOOK_FAIR,
+    flavor:"Erasers shaped like tacos. Glitter pens. A list. A budget. The budget was a suggestion."
+  },
+  {
+    id:"group_project", rarity:"veryrare", defeatMsg:"Submitted at 11:58 PM. A-minus. He is prouder than he will admit, and he should be.", name:"The Group Project", biome:"The School",
+    hp:46, atk:9, def:5, xp:44, gold:14, speed:1,
+    sprite:SPR_C_GROUP_PROJECT,
+    flavor:"Four names on the cover. One dad doing the work at 10 PM on a Sunday."
+  },
+  {
+    id:"birthday_song_squad", rarity:"rare", defeatMsg:"They move on. Somebody else's kid is mortified now. He tips extra.", name:"The Birthday Song Squad", biome:"The Family Restaurant",
+    hp:35, atk:10, def:1, xp:33, gold:30, speed:1,
+    sprite:SPR_C_BIRTHDAY_SQUAD,
+    flavor:"Clapping. Not the real song, for legal reasons. Headed for the next table, then his."
+  },
+  {
+    id:"crayon_cup", rarity:"rare", defeatMsg:"He draws a dragon on the kids' menu. The kids are impressed. He is more impressed.", name:"The Crayon Cup", biome:"The Family Restaurant",
+    hp:35, atk:10, def:0, xp:33, gold:30, speed:1,
+    sprite:SPR_C_CRAYON_CUP,
+    flavor:"Three crayons. Two are broken. All three are about to be thrown."
+  },
+  {
+    id:"bottomless_basket", rarity:"veryrare", defeatMsg:"He eats one more roll. He has no regrets. He has some regrets.", name:"The Bottomless Basket", biome:"The Family Restaurant",
+    hp:40, atk:11, def:2, xp:44, gold:40, speed:1,
+    sprite:SPR_C_BOTTOMLESS_BASKET,
+    flavor:"The bread basket refills itself. It also refills itself from your bag."
+  },
+  {
+    id:"split_check", rarity:"veryrare", defeatMsg:"The math is done. Somebody owes somebody nine dollars forever.", name:"The Split Check", biome:"The Family Restaurant",
+    hp:40, atk:11, def:3, xp:44, gold:40, speed:1,
+    sprite:SPR_C_SPLIT_CHECK,
+    flavor:"Eleven people. Four cards. One person who only had a salad."
+  },
+  {
+    id:"allen_wrench_swarm", rarity:"rare", defeatMsg:"None of them fit. He keeps all forty. One will fit something, someday.", name:"The Allen Wrench Swarm", biome:"IDKEA",
+    hp:45, atk:10, def:2, xp:38, gold:12, speed:1,
+    sprite:SPR_C_ALLEN_SWARM,
+    flavor:"Forty small L-shaped wrenches. None of them fit. All of them are airborne."
+  },
+  {
+    id:"meatball_line", rarity:"rare", defeatMsg:"He eats the meatballs standing up. Best meal of the trip.", name:"The Meatball Line", biome:"IDKEA",
+    hp:45, atk:10, def:4, xp:38, gold:12, speed:1,
+    sprite:SPR_C_MEATBALL_LINE,
+    flavor:"Fifteen meatballs and a sauce nobody can name. The line starts at the bottom of the escalator."
+  },
+  {
+    id:"flat_pack_mimic", rarity:"veryrare", defeatMsg:"He opens it. Inside: 46 identical screws and a picture of a smiling man. He feels worse.", name:"The Flat-Pack Mimic", biome:"IDKEA",
+    hp:52, atk:11, def:6, xp:50, gold:16, speed:1,
+    sprite:SPR_C_FLATPACK_MIMIC,
+    flavor:"Looks like a box marked BJORKSNOOP, 1 of 3. It is actually 2 of 3. There is no 1 of 3."
+  },
+  {
+    id:"tiny_pencil_collector", rarity:"veryrare", defeatMsg:"He gets his item back, plus a tiny pencil. He will keep the tiny pencil for nine years.", name:"The Tiny Pencil Collector", biome:"IDKEA",
+    hp:52, atk:11, def:1, xp:50, gold:16, speed:1,
+    sprite:SPR_C_PENCIL_COLLECTOR,
+    flavor:"Takes one small thing from every visitor. Has eight million. Wants one of yours."
+  },
+  {
+    id:"borrowed_ladder", rarity:"rare", defeatMsg:"He carries it home. He labels it. He will lend it out again by spring.", name:"The Borrowed Ladder", biome:"The Neighborhood",
+    hp:50, atk:12, def:3, xp:42, gold:18, speed:1,
+    sprite:SPR_C_BORROWED_LADDER,
+    flavor:"Lent out in 2017. Seen in three garages since. It has come home, and it is angry."
+  },
+  {
+    id:"leaf_blower_brigade", rarity:"rare", defeatMsg:"Silence returns to the street. He rakes the leaves back. Calmly.", name:"The Leaf Blower Brigade", biome:"The Neighborhood",
+    hp:50, atk:12, def:2, xp:42, gold:18, speed:1,
+    sprite:SPR_C_LEAF_BLOWER,
+    flavor:"Moves leaves from one yard to another yard. His yard is the other yard."
+  },
+  {
+    id:"trash_night_raccoon", rarity:"veryrare", defeatMsg:"The raccoon backs away slowly, holding eye contact. Respect has been exchanged.", name:"The Trash Night Raccoon", biome:"The Neighborhood",
+    hp:58, atk:13, def:1, xp:56, gold:24, speed:1,
+    sprite:SPR_C_TRASH_RACCOON,
+    flavor:"Has read the bin schedule. Knows it better than he does."
+  },
+  {
+    id:"grill_rival", rarity:"veryrare", defeatMsg:"He walks over and says the brisket looks great. It does. They talk for an hour.", name:"The Grill Rival", biome:"The Neighborhood",
+    hp:58, atk:13, def:4, xp:56, gold:24, speed:1,
+    sprite:SPR_C_GRILL_RIVAL,
+    flavor:"Bought the bigger grill the day after he bought his. Smokes brisket every Saturday, upwind."
+  },
+  {
+    id:"measuring_wheel", rarity:"rare", defeatMsg:"The clicking stops. He measures it back. It was two inches over.", name:"The Measuring Wheel", biome:"The HOA Dominion",
+    hp:60, atk:13, def:5, xp:48, gold:21, speed:1,
+    sprite:SPR_C_MEASURING_WHEEL,
+    flavor:"Clicks every foot. Has measured his grass, his mailbox and his shadow. The shadow is two inches over."
+  },
+  {
+    id:"approved_paint_palette", rarity:"rare", defeatMsg:"He repaints the door Agreeable Oatmeal. He hates it. He is at peace.", name:"The Approved Paint Palette", biome:"The HOA Dominion",
+    hp:60, atk:13, def:3, xp:48, gold:21, speed:1,
+    sprite:SPR_C_PAINT_PALETTE,
+    flavor:"Twelve permitted shades of beige. His front door is the thirteenth."
+  },
+  {
+    id:"review_committee", rarity:"veryrare", defeatMsg:"Request approved, pending a second review. He frames the letter.", name:"The Architectural Review Committee", biome:"The HOA Dominion",
+    hp:69, atk:14, def:9, xp:64, gold:28, speed:1,
+    sprite:SPR_C_REVIEW_COMMITTEE,
+    flavor:"Three people, one folding table, and the power to reject a birdhouse."
+  },
+  {
+    id:"holiday_light_inspector", rarity:"veryrare", defeatMsg:"He plugs the lights back in. The whole street glows. Inspection passed, technically.", name:"The Holiday Light Inspector", biome:"The HOA Dominion",
+    hp:69, atk:14, def:2, xp:64, gold:28, speed:1,
+    sprite:SPR_C_LIGHT_INSPECTOR,
+    flavor:"Arrives December 1 with a clipboard. Leaves with one of his extension cords."
   }
 ];
 
@@ -582,7 +704,8 @@ var CREATURE_RARITY_W={common:40/3,uncommon:10,rare:10,veryrare:5};
 var M117_SPEED={rogue_roomba:"fast",shopping_cart:"fast",park_offleash_dog:"fast",park_headphone_jogger:"fast",youth_soccer_swarm:"fast",
  aisle12_forklift:"quick",paint_swatch_swarm:"quick",the_waterboy:"quick",lawnmower_peak:"quick",invisible_server:"quick",nextdoor_post:"quick",motion_sensor_light:"quick",
  laundry_pile:"slow",the_wait:"slow",car_pool_line:"slow",annual_meeting:"slow",comfortable_sectional:"slow",lingering_board_member:"slow",sale_sign_golem:"slow",chair_fortress:"slow",snack_stand_line:"slow",
- /* MOB-130 run B */ junk_drawer:"slow",return_desk_line:"slow",mystery_screw_bin:"slow",orange_apron_expert:"quick",the_goose:"fast",squirrel_syndicate:"quick",sprinkler_system:"slow",receipt_checker:"slow",tire_center_wait:"slow",cart_swapper:"quick",orange_slice_brigade:"quick",parking_lot_after:"slow"};
+ /* MOB-130 run B */ junk_drawer:"slow",return_desk_line:"slow",mystery_screw_bin:"slow",orange_apron_expert:"quick",the_goose:"fast",squirrel_syndicate:"quick",sprinkler_system:"slow",receipt_checker:"slow",tire_center_wait:"slow",cart_swapper:"quick",orange_slice_brigade:"quick",parking_lot_after:"slow",
+ /* MOB-152 run C */ book_fair:"quick",group_project:"slow",crayon_cup:"quick",split_check:"slow",allen_wrench_swarm:"quick",meatball_line:"slow",tiny_pencil_collector:"quick",trash_night_raccoon:"quick",review_committee:"slow",holiday_light_inspector:"quick"};
 var M117_SPD_N={slow:5,normal:10,quick:15,fast:20};
 var M117_HP_MUL={slow:1.25,normal:1,quick:0.85,fast:0.85};
 var M117_NAME={slow:"Slow (acts every other turn)",quick:"Quick (3 moves every 2 turns)",fast:"Fast (moves twice a turn)"};
@@ -904,6 +1027,10 @@ const WEAPONS=[
   {reqLevel:11,reqStat:{str:11},id:"rototiller",dropTier:"veryrare",powered:true,name:"The Rototiller of Spring Ambition",atk:13,baseRarity:"Legendary",sprite:SPR_WPN_ROTOTILLER,desc:"Turned the whole backyard for a garden that grew one zucchini. It was a magnificent zucchini."},
   {reqLevel:10,reqStat:{wis:8},id:"thermowand",dropTier:"veryrare",name:"The Wand of Sixty-Eight Degrees",atk:11,reach:3,baseRarity:"Legendary",sprite:SPR_WPN_THERMOWAND,desc:"The thermostat is not to be touched. This is not touching the thermostat. This is the thermostat touching you."}
 ];
+/* MOB-146 (KBP 2026-12-15): weapon wear by lore. A landed hit takes 1 condition point x this rate (missing = 1, Normal).
+   0.5 = Sturdy (cast iron, steel, bricks); 2 = Flimsy (foam, plastic, paper). Crafted weapons go by their own id. */
+const M146_WEAR={brick:0.5,crowbar:0.5,hexhammer:0.5,sledgehammer:0.5,postholedigger:0.5,mowerblade:0.5,clawhammer:0.5,firepoker:0.5,ratchet:0.5,allenwrench:0.5,turkeyfryer:0.5,golfclub:0.5,justincase:0.5,luckymace:0.5,luck_mace:0.5,
+ poolnoodle:2,newspaper:2,flyswatter:2,decoyremote:2,icescraper:2};
 
 /* ===== ARMOR (slots: head/torso/arms/legs/feet) ===== */
 const ARMORS=[
@@ -1048,7 +1175,7 @@ const KEYS=[{id:"key",name:"Mysterious Key",desc:"A key. For a door. Somewhere o
 
 /* ===== OBJECTS / crafting materials & throwables ===== */
 const OBJECTS=[
- {id:"ducttape",name:"Half Roll of Duct Tape",tapeIt:true,desc:"For when it moves and shouldn't. Repairs anything, temporarily permanent. TAPE IT onto any identified weapon, armor piece or charm: Reinforced w/ Duct Tape (+2 DEF), once a piece. Still combines in recipes."},/* MOB-133: tapeIt */
+ {id:"ducttape",name:"Half Roll of Duct Tape",tapeIt:true,desc:"For when it moves and shouldn't. Repairs anything, temporarily permanent. TAPE IT onto any identified weapon, armor piece or charm: Reinforced w/ Duct Tape (+2 DEF), once a piece. On a worn weapon it also sets its condition back to 100, taped before or not. Still combines in recipes."},/* MOB-133: tapeIt */
  {id:"screws",name:"Mystery Screws x14",desc:"For a project that no longer exists."},
  {id:"plywood",name:"Scrap Plywood",desc:"Structurally optimistic."},
  {id:"ziptie",name:"Bag of Zip Ties",desc:"The dad adhesive of last resort."},
@@ -1194,6 +1321,9 @@ const DADISMS=[
  /* MOB-102: the G-paw's own two (every Dadism costs him 1 less Patience and his Back In My Day hits +3: m102Dz in js/game.js) */
  {id:"allfields",name:"This Was All Fields",classes:["gpaw"],cost:4,kind:"rootview",turns:2,desc:"All foes in view stop for 2 turns. He gestures at the dungeon and describes the pasture that used to be here. Everything nearby stops to picture it."},
  {id:"butterscotch",name:"Butterscotch From the Coat Pocket",classes:["gpaw"],cost:2,kind:"heal",power:10,desc:"+10 HP, and +10 HP to a companion traveling with him (no extra Patience). Slightly linty. Deeply restorative. He has one for you too, if you ask nicely."},
+ /* MOB-146 (KBP 2026-12-15): Dadisms that patch the equipped weapon (kind "repair"); m146:true = a run saved before MOB-146 learns them on Continue */
+ {id:"percussive",name:"Percussive Maintenance",m146:true,classes:["grill","diy","tech","gym","tactical","sports","yard","gpaw"],cost:2,kind:"repair",power:15,desc:"+15 condition on the equipped weapon. He hits it against the wall. It is better. Nobody can explain why."},
+ {id:"wiggle",name:"It Just Needs a Wiggle",m146:true,classes:["diy"],cost:1,kind:"repair",power:10,desc:"+10 condition on the equipped weapon. Righty-tighty. Lefty-loosey. Wiggly-fixy."},
  // Learnable dadisms — acquired via dadism scrolls; not assigned at class start
  {id:"the_nod",name:"The Nod",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF. A single downward head movement communicating respect, acknowledgment, and quiet authority. No words. They were not needed."},
  {id:"walk_it_off",name:"Walk It Off",learnable:true,classes:[],cost:3,kind:"heal",power:12,desc:"+12 HP. He has been walking it off since 1987. It has never once not eventually worked."},
@@ -1940,18 +2070,23 @@ var CREATURE_MOTION={
  /* The School */
  permission_form:"flutter|lunge", science_fair_project:"wobble+puff:volcano|slam", car_pool_line:"jitter+creep|ram:slow",
  fog_machine:"jitter+puff:fog:steady|lunge", trophy_case:"glint|slam", welcoming_committee:"bob|lunge",
+ lost_and_found:"wobble|slam", spelling_bee_pronouncer:"breathe+face|lunge", book_fair:"wobble+glint|ram", group_project:"breathe:slow|slam",
  /* The Family Restaurant */
  the_wait:"breathe:vslow|lunge", childrens_menu:"flutter|lunge", the_check:"flutter|lunge", restaurant_buzzer:"jitter+frame:375|lunge",
  invisible_server:"fade:30|lunge", tip_calculation:"hover+jitter|lunge",
+ birthday_song_squad:"bob:fast|swarm", crayon_cup:"jitter|lunge:short", bottomless_basket:"breathe|lunge", split_check:"flutter|lunge:slow",
  /* IDKEA */
  assembly_instructions:"flutter|lunge", missing_dowel:"wobble|lunge", idkea_employee:"stride+face:scan|lunge",
  jugs_of_bedazzlement:"wobble+glint|slam", comfortable_sectional:"breathe|slam", plush_avalanche:"wobble|slam",
+ allen_wrench_swarm:"jitter:fast|swarm", meatball_line:"breathe:vslow+puff:steam|lunge:tiny", flat_pack_mimic:"wobble:tiny|slam", tiny_pencil_collector:"stride+fade|lunge",
  /* The Neighborhood */
  lawnmower_peak:"jitter+puff:exhaust|ram", neighborhood_newsletter:"flutter|lunge", nextdoor_post:"bob+frame:1000|lunge",
  dog_walker:"stride+face|lunge", extended_wave:"frame:375|lunge", persistent_entrepreneur:"bob|lunge",
+ borrowed_ladder:"wobble|slam", leaf_blower_brigade:"jitter+puff:exhaust|ram", trash_night_raccoon:"skitter+face|hop", grill_rival:"breathe+puff:steam:steady|lunge",
  /* The HOA Dominion */
  the_covenant:"breathe:heavy|slam", violation_notice:"flutter|lunge", annual_meeting:"breathe:slow|slam",
  hall_monitor:"stride+face|lunge", motion_sensor_light:"frame:moved|lunge", lingering_board_member:"stride+bob|lunge",
+ measuring_wheel:"stride:always|ram", approved_paint_palette:"wobble:slow|lunge", review_committee:"breathe:heavy|slam:slow", holiday_light_inspector:"stride+glint|lunge",
  /* Bosses */
  "boss:garage_entity":"breathe:heavy+jitter|slam", "boss:asst_manager":"stride|lunge", "boss:floor_manager":"stride|lunge",
  "boss:permit_inspector":"breathe|lunge", "boss:tournament_director":"bob|lunge", "boss:black_friday_formation":"jitter|swarm",
