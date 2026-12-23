@@ -1031,6 +1031,16 @@ const WEAPONS=[
    0.5 = Sturdy (cast iron, steel, bricks); 2 = Flimsy (foam, plastic, paper). Crafted weapons go by their own id. */
 const M146_WEAR={brick:0.5,crowbar:0.5,hexhammer:0.5,sledgehammer:0.5,postholedigger:0.5,mowerblade:0.5,clawhammer:0.5,firepoker:0.5,ratchet:0.5,allenwrench:0.5,turkeyfryer:0.5,golfclub:0.5,justincase:0.5,luckymace:0.5,luck_mace:0.5,
  poolnoodle:2,newspaper:2,flyswatter:2,decoyremote:2,icescraper:2};
+/* MOB-153 (run B of MOB-146): armor wear by lore. A creature hit that lands takes 1 condition point x this rate from every equipped
+   armor piece that gives DEF (missing = 1, Normal). 0.5 = Sturdy (hard shells, steel, leather); 2 = Flimsy (plastic, nylon, foam). */
+const M153_ARMOR_WEAR={hardhat:0.5,chestpad:0.5,steelboot:0.5,steeltoe:0.5,worklaces:0.5,bikehelmet:0.5,weldgloves:0.5,elbowpads:0.5,pitsleeves:0.5,
+ poncho:2,flipflops:2,windbreaker:2,rubbergloves:2,swimtrunks:2,crocs:2};
+/* MOB-153: metal weapons. They wear double while Dad stands in water or is Soaked, unless Squeak-B-Gone Spray was used on this floor. */
+const M153_METAL=["crowbar","hexhammer","sledgehammer","postholedigger","mowerblade","clawhammer","firepoker","ratchet","allenwrench","turkeyfryer","golfclub",
+ "justincase","luckymace","luck_mace","spatula","flamespat","blowtorch","grilltongs","grillbrush","pizzacutter","tapemeasure","nailgun","hedgetrimmer","polesaw",
+ "ptoreaper","rototiller","orbitaledger","thermowand"];
+/* MOB-153: every vendor with a stock list also sells Squeak-B-Gone Spray (vendor-only, so the loot pool and seeded floors are unchanged). */
+for(const _k153 in VENDORS){const _v153=VENDORS[_k153];if(_v153&&Array.isArray(_v153.stock)&&_v153.stock.indexOf("squeakspray")<0)_v153.stock.push("squeakspray");}
 
 /* ===== ARMOR (slots: head/torso/arms/legs/feet) ===== */
 const ARMORS=[
@@ -1167,7 +1177,9 @@ const CONSUMABLES=[
  {id:"zero_sports",name:"Zero-Sugar Sports Drink",harm:3,hydrate:40,twin:"sportsdrink",harmLine:"Zero sugar. Zero color. Zero reasons to have done that.",desc:"-3 HP. Clear where it should be neon. Hydrating, resentfully.",sprite:SPR_H_ZEROSPORTS},
  {id:"na_beer",name:"Non-Alcoholic Light Beer",harm:3,hydrate:10,twin:"lightbeer",harmLine:"All of the regret. None of the reasons.",desc:"-3 HP. Feeds no Thirst. Satisfies no one.",sprite:SPR_H_NABEER},
  // -- MOB-127 (2026-12-07): supplement-ad parody. Vendor only (vendorOnly keeps it out of the loot pool, so seeded floors are unchanged); priced at a suspicious discount (shopPrice).
- {id:"vitality_caps",name:"Gas Station Vitality Capsules (Proprietary Blend)",vitality:true,vendorOnly:true,suspiciousPrice:true,shopLine:"The price was suspiciously low. That should have been the first clue. It was not the first clue he noticed.",desc:"Proprietary Blend. Clinically tested on at least one guy named Steve. Results may vary. Results may not occur. Side effects may include.",sprite:SPR_Q_VITALITY}
+ {id:"vitality_caps",name:"Gas Station Vitality Capsules (Proprietary Blend)",vitality:true,vendorOnly:true,suspiciousPrice:true,shopLine:"The price was suspiciously low. That should have been the first clue. It was not the first clue he noticed.",desc:"Proprietary Blend. Clinically tested on at least one guy named Steve. Results may vary. Results may not occur. Side effects may include.",sprite:SPR_Q_VITALITY},
+ // -- MOB-153 (2026-12-23): weapon care. Vendor only (vendorOnly keeps it out of the loot pool, so seeded floors are unchanged).
+ {id:"squeakspray",name:"Squeak-B-Gone Spray",spray:50,vendorOnly:true,desc:"+50 condition on the equipped weapon, and no rust for the rest of the floor. The red straw will be lost within the hour. This is part of the product.",sprite:SPR_Q_SQUEAKSPRAY}
 ];
 
 /* ===== KEYS ===== */
@@ -1175,7 +1187,7 @@ const KEYS=[{id:"key",name:"Mysterious Key",desc:"A key. For a door. Somewhere o
 
 /* ===== OBJECTS / crafting materials & throwables ===== */
 const OBJECTS=[
- {id:"ducttape",name:"Half Roll of Duct Tape",tapeIt:true,desc:"For when it moves and shouldn't. Repairs anything, temporarily permanent. TAPE IT onto any identified weapon, armor piece or charm: Reinforced w/ Duct Tape (+2 DEF), once a piece. On a worn weapon it also sets its condition back to 100, taped before or not. Still combines in recipes."},/* MOB-133: tapeIt */
+ {id:"ducttape",name:"Half Roll of Duct Tape",tapeIt:true,desc:"For when it moves and shouldn't. Repairs anything, temporarily permanent. TAPE IT onto any identified weapon, armor piece or charm: Reinforced w/ Duct Tape (+2 DEF), once a piece. On a worn weapon or armor piece it also sets its condition back to 100, taped before or not. Still combines in recipes."},/* MOB-133: tapeIt */
  {id:"screws",name:"Mystery Screws x14",desc:"For a project that no longer exists."},
  {id:"plywood",name:"Scrap Plywood",desc:"Structurally optimistic."},
  {id:"ziptie",name:"Bag of Zip Ties",desc:"The dad adhesive of last resort."},

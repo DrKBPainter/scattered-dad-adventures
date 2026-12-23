@@ -247,7 +247,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "SPR_THERMO_COLD":[495,429,32,32],
   "SPR_THERMO_OK":[0,462,32,32],
   "SPR_THERMO_69":[33,462,32,32],
-  "SPR_THERMO_HOT":[66,462,32,32]}},
+  "SPR_THERMO_HOT":[66,462,32,32],
+  "SPR_Q_SQUEAKSPRAY":[99,462,32,32]}},
  {src:"assets/sprites/heroes.png",group:"heroes",sprites:{
   "SPR_DAD":[0,0,32,32],
   "SPR_DAD_GRILL":[33,0,32,32],

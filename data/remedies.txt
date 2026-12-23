@@ -171,5 +171,9 @@ Non-Alcoholic Light Beer
   -3 HP. Feeds no Thirst. Satisfies no one.
 
 Gas Station Vitality Capsules (Proprietary Blend)
-  no effect
+  vendor only
   Proprietary Blend. Clinically tested on at least one guy named Steve. Results may vary. Results may not occur. Side effects may include.
+
+Squeak-B-Gone Spray
+  +50 weapon condition, no rust this floor, vendor only
+  +50 condition on the equipped weapon, and no rust for the rest of the floor. The red straw will be lost within the hour. This is part of the product.
