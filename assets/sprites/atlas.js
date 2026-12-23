@@ -390,7 +390,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "creature:measuring_wheel":[99,33,32,32],
   "creature:approved_paint_palette":[132,33,32,32],
   "creature:review_committee":[165,33,32,32],
-  "creature:holiday_light_inspector":[198,33,32,32]}},
+  "creature:holiday_light_inspector":[198,33,32,32],
+  "creature:lawn_kid":[231,33,32,32]}},
  {src:"assets/sprites/tiles.png",group:"tiles",sprites:{
   "tile:house:floor:0":[0,0,32,32],
   "tile:house:floor:1":[33,0,32,32],

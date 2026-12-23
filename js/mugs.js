@@ -1,7 +1,7 @@
 /* =======================================================================
    Mugs of Pride (#m83mug): the achievement shelf.
    MOB-83 (run 1) built the shelf as 100 shadowed "???" mugs. MOB-110 (run 2a, KBP approved the list 2026-12-01):
-   the mugs (101, S31 from MOB-138 and P11 from MOB-142) live in MUGS (js/data.js); earned mugs are kept for life in localStorage "sda_mugs_v1"
+   the mugs (104: S31 from MOB-138, P11 from MOB-142, G22 from MOB-103) live in MUGS (js/data.js); earned mugs are kept for life in localStorage "sda_mugs_v1"
    ({e:{"B01":"YYYY-MM-DD",...}, c:{lifetime counters}}; added to Save Backup in js/durable.js); per-run counters
    live in game.mugRun (saved with the run; a missing field reads as {}). The game files report events through
    mugEv(name,arg) -> mugNote(name,arg); run 2a wires the 40 bronze mugs, MOB-116 the 30 silver ones, MOB-121 the 21 gold and 10 platinum.
@@ -82,7 +82,7 @@ function _m116MaxCap(){if(_m116Mc!==null)return _m116Mc;const sl={};let ch=0;
  let n=ch*2;for(const k in sl)n+=sl[k];_m116Mc=n;return n;}
 /* S04: every creature of one biome (the goldfish's "water" does not count) is in the Bestiary */
 function _m116Bio(){if(typeof CREATURES==="undefined"||typeof discovered==="undefined"||!discovered)return;const n=Object.keys(discovered).length;if(n===_m116Bn)return;_m116Bn=n;
- const B={};for(const c of CREATURES){if(!c||!c.biome||c.biome==="water")continue;(B[c.biome]=B[c.biome]||[]).push(c.id);}
+ const B={};for(const c of CREATURES){if(!c||!c.biome||c.biome==="water"||c.visitor)continue;/* MOB-103: the lawn kid belongs to no biome */(B[c.biome]=B[c.biome]||[]).push(c.id);}
  for(const b in B)if(B[b].every(id=>discovered[id])){mugAward("S04");return;}}
 /* a boss alive at the last check and gone now was defeated (S01; gold mugs will reuse "bossDown") */
 function _m116Boss(){const g=game,alive=(g.enemies||[]).filter(e=>e&&e.isBoss&&e.hp>0);
@@ -222,7 +222,7 @@ function mugNote(n,a){
   case "placeTrap":mugAward("B36");break;
   case "trapSeen":mugAward("B37");break;
   case "dadism":if(_m121Dz&&_m121Dz.g===game){for(const e of _m121Dz.list)if(!(e.hp>0)&&e.def&&e.def.id==="neighborhood_watch_captain")mugAward("G03");}_m121Dz=null;/* MOB-121 G03: the Dadism took his last HP */
-   if(R&&typeof DADISMS!=="undefined"){const z=DADISMS.find(x=>x.id===a);if(z&&z.kind!=="buff"&&z.kind!=="heal"&&z.kind!=="scan")R.fa=game.depth;}if(R&&a&&_m110Add(R,"dz",a,40)>=10)mugAward("B38");break;
+   if(R&&typeof DADISMS!=="undefined"){const z=DADISMS.find(x=>x.id===a);if(z&&z.kind!=="buff"&&z.kind!=="heal"&&z.kind!=="scan"&&z.kind!=="repair"/* MOB-146: patching a weapon is not an attack */)R.fa=game.depth;}if(R&&a&&_m110Add(R,"dz",a,40)>=10)mugAward("B38");break;
   case "fountain":mugAward("B39");break;
   /* MOB-116 silver */
   case "attack":if(R)R.fa=game.depth;break;
@@ -238,7 +238,8 @@ function mugNote(n,a){
   case "hiddenDoor":C.hd=(C.hd||0)+1;_m110Save();if(C.hd>=100)mugAward("S29");break;
   case "grave":{if(typeof C.gv!=="number"){let n=0;try{n=(typeof loadGraveyard==="function")?loadGraveyard().length:0;}catch(e){}C.gv=n;}C.gv++;_m110Save();if(C.gv>=25)mugAward("S26");if(C.gv>=100)mugAward("G18");/* MOB-121 */break;}
   case "lawnPass":if(a){const n=_m110Add(C,"nb",String(a),50);_m110Save();if(n>=3)mugAward("S31");}break;/* MOB-138 */
-  case "thermo":mugAward("P11");break;/* MOB-142: a won run, every thermostat floor left at 69 (thWon in js/game.js) */
+  case "thermo":mugAward("P11");break;
+  case "lawnKid":mugAward("G22");break;/* MOB-103: That Kid From Three Doors Down defeated (lkDefeat in js/game.js) *//* MOB-142: a won run, every thermostat floor left at 69 (thWon in js/game.js) */
   /* MOB-121 gold and platinum */
   case "win":_m121Win(R);break;
   case "ascentWin":mugAward("G02");if(game.diff&&game.diff.id==="dad_mode")mugAward("P02");break;

@@ -673,6 +673,12 @@ const CREATURES = [
     hp:69, atk:14, def:2, xp:64, gold:28, speed:1,
     sprite:SPR_C_LIGHT_INSPECTOR,
     flavor:"Arrives December 1 with a clipboard. Leaves with one of his extension cords."
+  },
+  {
+    id:"lawn_kid", rarity:"rare", visitor:true, defeatMsg:"He picks up his skateboard with great dignity and walks it home. He will be back tomorrow. So will the lawn.", name:"That Kid From Three Doors Down", biome:"Every Lawn",
+    hp:12, atk:2, def:0, xp:15, gold:5, speed:1,
+    sprite:SPR_C_LAWN_KID,
+    flavor:"Belongs to no floor and to every lawn. Cuts across the grass, rings the bell, takes a swing and is gone before the screen door closes. His parents are lovely people. Nobody has ever seen them."
   }
 ];
 
@@ -701,7 +707,7 @@ var CREATURE_RARITY_W={common:40/3,uncommon:10,rare:10,veryrare:5};
    Fast 20 acts twice a turn. An extra action is only ever a step: no creature attacks more than once per Dad turn. Bosses stay normal.
    Fast/Quick creatures get x0.85 HP and Slow ones x1.25 when they spawn (mkEnemy), so neither is free XP. (The old unused 'speed' field
    on CREATURES is not read by anything.) */
-var M117_SPEED={rogue_roomba:"fast",shopping_cart:"fast",park_offleash_dog:"fast",park_headphone_jogger:"fast",youth_soccer_swarm:"fast",
+var M117_SPEED={lawn_kid:"fast",/* MOB-103 */rogue_roomba:"fast",shopping_cart:"fast",park_offleash_dog:"fast",park_headphone_jogger:"fast",youth_soccer_swarm:"fast",
  aisle12_forklift:"quick",paint_swatch_swarm:"quick",the_waterboy:"quick",lawnmower_peak:"quick",invisible_server:"quick",nextdoor_post:"quick",motion_sensor_light:"quick",
  laundry_pile:"slow",the_wait:"slow",car_pool_line:"slow",annual_meeting:"slow",comfortable_sectional:"slow",lingering_board_member:"slow",sale_sign_golem:"slow",chair_fortress:"slow",snack_stand_line:"slow",
  /* MOB-130 run B */ junk_drawer:"slow",return_desk_line:"slow",mystery_screw_bin:"slow",orange_apron_expert:"quick",the_goose:"fast",squirrel_syndicate:"quick",sprinkler_system:"slow",receipt_checker:"slow",tire_center_wait:"slow",cart_swapper:"quick",orange_slice_brigade:"quick",parking_lot_after:"slow",
@@ -732,6 +738,31 @@ var M19_LINES={steal:"{n} takes your {i} and leaves at speed. It will drop it if
 var M117_SPD_N={slow:5,normal:10,quick:15,fast:20};
 var M117_HP_MUL={slow:1.25,normal:1,quick:0.85,fast:0.85};
 var M117_NAME={slow:"Slow (acts every other turn)",quick:"Quick (3 moves every 2 turns)",fast:"Fast (moves twice a turn)"};
+/* ===== MOB-103: That Kid From Three Doors Down, the lawn kid (rules in the MOB-103 block of js/game.js) =====
+   Belongs to no biome (biome "Every Lawn", so no floor's creature pool picks him). From floor LK_MIN_FLOOR, on about
+   LK_RATE of the non-boss floors (own seeded stream: floors and Seeded/Daily runs stay the same), he turns up out of sight
+   LK_FIRST turns after Dad arrives, runs straight at him, takes one swing and runs; LK_OUT turns out of Dad's sight and he
+   has gone home. He comes back once (LK_VISITS visits a floor, LK_AGAIN turns apart). Dad's swings miss him LK_DODGE of the
+   time. Beating him: a snack, anything he took, and the gold mug G22 "Get Off My Lawn". */
+var LK_RATE=1/8,LK_MIN_FLOOR=3,LK_VISITS=2,LK_FIRST=[10,30],LK_AGAIN=[20,40],LK_OUT=3,LK_DODGE=0.5,LK_STEAL=1/3;
+var LK_FIGHTS="Hit and run (never stays off the lawn)";
+var LK_PRIZE=["granola","jerky","coldpizza","applejuice","proteinbar"];
+var LK_LINES={
+ arrive:["Somewhere behind you, a bicycle hits the grass and is left there. You know that sound. Everybody's dad knows that sound.",
+  "A doorbell rings somewhere on this floor. Nobody is at the door. Nobody is ever at the door.",
+  "Far off, a skateboard rolls across a sidewalk and then, unmistakably, across a lawn. Your lawn. Somehow it is always your lawn."],
+ hit:["He yells \"Sorry, Mister!\" He is not sorry. He is already running.",
+  "\"You're it!\" Nobody agreed to a game. The game has started anyway.",
+  "He tags you and is gone, cackling, through the hedge you paid to have trimmed."],
+ steal:"He grabs your {i} on the way past. \"Thanks, Mister!\" It was not offered.",
+ gone:"A screen door slams in the distance. That Kid From Three Doors Down has gone home. He will be back. He is always back.",
+ goneWith:"A screen door slams in the distance. That Kid From Three Doors Down has gone home, and so has your {i}.",
+ dodge:["You swing. He is not there. He was there a second ago. He is now on the other side of you, eating a popsicle.",
+  "You swing at the kid. The kid ducks without looking up from his popsicle.",
+  "Miss. He does a little dance about it. The dance is somehow worse than the hit."],
+ down:"The lawn is yours again. He leaves behind {i} and a bicycle in the exact middle of it. Nobody can win everything.",
+ drop:"He also drops your {i}. It is a little sticky now.",
+ tip:"Fridge note under a magnet: \"Dad, you are the only one who still says hi to that kid. He told us. Love, the kids\""};
 /* the first time on a floor that a creature Dad can see takes an extra step: one line (its own, or the generic one for its speed) */
 var M117_LINES={rogue_roomba:"The Rogue Robo-Vac covers more ground than should be legal for something that cannot do stairs.",
  shopping_cart:"The Shopping Cart Ambush has found a downhill. There is no downhill. It found one anyway.",
@@ -2246,6 +2277,7 @@ var MUGS=[
  {n:"G19",t:"gold",name:"Master Crafter",how:"learn every recipe",line:"He can make anything. He cannot find the scissors."},
  {n:"G20",t:"gold",name:"3 AM Boss Fight",how:"defeat a biome boss between 2 and 4 AM",line:"Everyone is asleep. Nobody will believe this."},
  {n:"G21",t:"gold",name:"By the Book",how:"finish the floor-1 manual on a fresh run without a single Reminder or Do Over card and without skipping",line:"He followed the instructions. All of them. In order. The manual needs a moment."},
+ {n:"G22",t:"gold",name:"Get Off My Lawn",how:"defeat That Kid From Three Doors Down",line:"He waved his fist at nothing for a while afterward. Old habits."},/* MOB-103 */
  {n:"P01",t:"platinum",name:"Dad Mode Champion",how:"win on Dad Mode (the same win that unlocks the G-paw)",line:"He did it the hard way, because it was there."},
  {n:"P02",t:"platinum",name:"Round Trip, Dad Mode",how:"finish an Ascent on Dad Mode",line:"All the way down and back, uphill both ways."},
  {n:"P03",t:"platinum",name:"Did It Himself",how:"win without a companion and without crafting anything",line:"No help, no shortcuts, no instructions. As planned. Mostly."},
@@ -2255,6 +2287,6 @@ var MUGS=[
  {n:"P07",t:"platinum",name:"Speedrun of a Lifetime",how:"win in under 10,000 turns",line:"He did not stop for directions once."},
  {n:"P08",t:"platinum",name:"The Daily Grind",how:"win a Daily Challenge, the run with the Honey-Do List",line:"Same floors as everyone else. Better Dad."},
  {n:"P09",t:"platinum",name:"Happy New Year",how:"play through midnight on January 1",line:"He said he would make it to midnight this year. He made it."},
- {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 102 mugs",line:"He drinks from the first one anyway. It is his favorite."},
+ {n:"P10",t:"platinum",name:"The Whole Shelf",how:"earn the other 103 mugs",line:"He drinks from the first one anyway. It is his favorite."},
  {n:"P11",t:"platinum",name:"The Agreed-Upon Temperature",how:"win a run after leaving every thermostat floor in it, at least 3 of them, with every panel at 69",line:"Every thermostat. Every floor. Sixty-nine. Nobody complained, which has never happened before."}/* MOB-142 */
 ];

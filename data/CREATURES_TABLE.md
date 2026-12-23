@@ -239,6 +239,14 @@ Every creature has an attack style by its lore (`M19_STYLE` in `js/data.js`; mis
 
 *Water floors are randomly assigned during run generation. The goldfish does not appear in the regular `pickCreature()` pool.*
 
+### Visitor (MOB-103, 2026-12-23)
+
+| Name | Biome | Floors | HP | ATK | DEF | XP | Gold | Lore |
+|---|---|---|---|---|---|---|---|---|
+| That Kid From Three Doors Down | Every Lawn (no biome) | 3-99, not boss floors; about 1 floor in 8 | 12 + 0.55 x floor | 2 + floor/8 | 0 | 15 | 5 | Belongs to no floor and to every lawn. Cuts across the grass, rings the bell, takes a swing and is gone before the screen door closes. His parents are lovely people. Nobody has ever seen them. |
+
+*Not in any `pickCreature()` pool. `lkPlan()` (js/game.js) rolls each new non-boss floor from floor 3 on its own seeded stream (`LK_RATE` 1/8, js/data.js); a chosen floor gets 2 visits. He arrives out of sight 10-30 floor turns after Dad, is Fast, always knows where Dad is, takes one swing (1 in 3 also takes a snack), runs, and goes home after 3 of his turns out of sight; the second visit comes 20-40 turns later. Dad's swings miss him half the time. HP and ATK in the Bestiary are the base values; difficulty and Ascent multipliers apply. Defeated: a snack, anything he took, and the gold mug G22 "Get Off My Lawn".*
+
 ---
 
 ## Bosses

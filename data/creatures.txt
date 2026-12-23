@@ -436,6 +436,10 @@ The Holiday Light Inspector  [The HOA Dominion]  Very Rare  Speed: Quick (3 move
   HP 69  ATK 14  DEF 2  XP 64  Gold 28
   Arrives December 1 with a clipboard. Leaves with one of his extension cords.
 
+That Kid From Three Doors Down  [Every Lawn]  Rare  Speed: Fast (moves twice a turn)
+  HP 12  ATK 2  DEF 0  XP 15  Gold 5
+  Belongs to no floor and to every lawn. Cuts across the grass, rings the bell, takes a swing and is gone before the screen door closes. His parents are lovely people. Nobody has ever seen them.
+
 
 BOSSES
 ----------------------------------------
