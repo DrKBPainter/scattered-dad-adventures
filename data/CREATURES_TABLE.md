@@ -219,6 +219,18 @@ Every creature has a speed (`M117_SPEED` in `js/data.js`; missing = Normal). Eac
 
 ---
 
+## Attack Styles (MOB-19, 2026-12-23)
+
+Every creature has an attack style by its lore (`M19_STYLE` in `js/data.js`; missing = Charge). Bosses, the Dog Walker and the goldfish keep their own rules. Thieves and ranged creatures act only while they have noticed Dad (the usual 7-tile rule); their choices use the same dice as every other creature turn, so Seeded and Daily floor layouts are unchanged.
+
+| Style | How it fights | Creatures |
+|---|---|---|
+| Thief | walks up and hits once; when the hit lands, takes one unequipped thing from the bag (never a companion's quest item), or 2 + floor/2 Moolah if the bag holds nothing; then runs while Dad is within 8 tiles and fights only when cornered; drops what it took where it is defeated | The Orange-Apron Expert, The Squirrel Syndicate, The Cart Swapper, The Orange Slice Brigade, Rogue Robo-Vac, The Lost and Found, The Bottomless Basket, The Tiny Pencil Collector, The Trash Night Raccoon, The Holiday Light Inspector |
+| Ranged | from 2-4 tiles with a clear line, throws every other turn (same damage as a hit); beside Dad, steps back at most every other turn; cornered, it fights | The Junk Drawer (a dead battery), The Mystery Screw Bin (a screw that is almost the right one), The Disc Golfer (a disc), The Sprinkler System (a 270-degree jet of water), The Rotisserie Chicken (hot grease), The Warm-Up Line (a practice shot), The Rain Delay (a sideways drizzle), The Sideline Parent (a strongly worded opinion), The Fog Machine (a cloud of unauthorized fog), The Spelling Bee Pronouncer (a word with no vowels), The Crayon Cup (a broken crayon), The Allen Wrench Swarm (an Allen wrench that does not fit), The Neighborhood Newsletter (this month's newsletter, rolled tight), The Leaf Blower Brigade (a wall of leaves from the other yard), The Motion-Sensor Light (four hundred lumens) |
+| Charge | walks up and hits (unchanged) | everyone else (76 of 101) |
+
+---
+
 ## Special Creature
 
 | Name | Biome | Floors | HP | ATK | DEF | XP | Gold | Lore |

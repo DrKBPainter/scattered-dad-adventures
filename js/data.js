@@ -706,6 +706,29 @@ var M117_SPEED={rogue_roomba:"fast",shopping_cart:"fast",park_offleash_dog:"fast
  laundry_pile:"slow",the_wait:"slow",car_pool_line:"slow",annual_meeting:"slow",comfortable_sectional:"slow",lingering_board_member:"slow",sale_sign_golem:"slow",chair_fortress:"slow",snack_stand_line:"slow",
  /* MOB-130 run B */ junk_drawer:"slow",return_desk_line:"slow",mystery_screw_bin:"slow",orange_apron_expert:"quick",the_goose:"fast",squirrel_syndicate:"quick",sprinkler_system:"slow",receipt_checker:"slow",tire_center_wait:"slow",cart_swapper:"quick",orange_slice_brigade:"quick",parking_lot_after:"slow",
  /* MOB-152 run C */ book_fair:"quick",group_project:"slow",crayon_cup:"quick",split_check:"slow",allen_wrench_swarm:"quick",meatball_line:"slow",tiny_pencil_collector:"quick",trash_night_raccoon:"quick",review_committee:"slow",holiday_light_inspector:"quick"};
+/* MOB-19: attack styles by lore. Every creature not listed charges (walks up and hits, as before). Bosses keep their own rules.
+   thief = hits once, takes one unequipped thing from the bag (or a little Moolah), runs, and drops it when defeated;
+   ranged = throws from 2-4 tiles with a clear line every other turn, backs away when Dad is beside it. */
+var M19_STYLE={orange_apron_expert:"thief",squirrel_syndicate:"thief",cart_swapper:"thief",orange_slice_brigade:"thief",
+ rogue_roomba:"thief",lost_and_found:"thief",bottomless_basket:"thief",tiny_pencil_collector:"thief",trash_night_raccoon:"thief",holiday_light_inspector:"thief",
+ junk_drawer:"ranged",mystery_screw_bin:"ranged",disc_golfer:"ranged",sprinkler_system:"ranged",rotisserie_chicken:"ranged",warm_up_line:"ranged",rain_delay:"ranged",
+ sideline_parent:"ranged",fog_machine:"ranged",spelling_bee_pronouncer:"ranged",crayon_cup:"ranged",allen_wrench_swarm:"ranged",neighborhood_newsletter:"ranged",
+ leaf_blower_brigade:"ranged",motion_sensor_light:"ranged"};
+var M19_NAME={thief:"Thief (hits once, takes something, runs)",ranged:"Ranged (throws from up to 4 tiles, backs away)"};
+var M19_THROW={junk_drawer:"a dead battery",mystery_screw_bin:"a screw that is almost the right one",disc_golfer:"a disc",sprinkler_system:"a 270-degree jet of water",
+ rotisserie_chicken:"hot grease",warm_up_line:"a practice shot",rain_delay:"a sideways drizzle",sideline_parent:"a strongly worded opinion",fog_machine:"a cloud of unauthorized fog",
+ spelling_bee_pronouncer:"a word with no vowels",crayon_cup:"a broken crayon",allen_wrench_swarm:"an Allen wrench that does not fit",neighborhood_newsletter:"this month's newsletter, rolled tight",
+ leaf_blower_brigade:"a wall of leaves from the other yard",motion_sensor_light:"four hundred lumens"};
+var M19_LINES={steal:"{n} takes your {i} and leaves at speed. It will drop it if defeated.",
+ stealGold:"{n} lifts {g} Moolah from your pocket and leaves at speed. It will drop it if defeated.",
+ nothing:"{n} rummages through your bag, finds nothing worth taking and leaves, disappointed in you.",
+ drop:"{n} drops your {i}. Nobody apologizes.",
+ throw:"{n} throws {w} at you for {d}.",
+ throwMiss:"{n} throws {w} and misses by a distance it will describe as close.",
+ throwNo:"{n} throws {w}. It bounces off. Maximum Dad Relief is in effect.",
+ back:"{n} backs away to get a better angle. It has done this before.",
+ back2:"Your {i} turned up in your bag while you were away. Nobody saw anything. Nobody is saying anything.",
+ back3:"Your {i} turned up at your feet while you were away. Nobody saw anything."};
 var M117_SPD_N={slow:5,normal:10,quick:15,fast:20};
 var M117_HP_MUL={slow:1.25,normal:1,quick:0.85,fast:0.85};
 var M117_NAME={slow:"Slow (acts every other turn)",quick:"Quick (3 moves every 2 turns)",fast:"Fast (moves twice a turn)"};

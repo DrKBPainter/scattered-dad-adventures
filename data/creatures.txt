@@ -11,7 +11,7 @@ The Unread Text  [The House]  Common
   HP 4  ATK 3  DEF 0  XP 3  Gold 0
   Spawns in groups. Multiplies if ignored. Each one insists it is 'just a quick question.' None of them are.
 
-Rogue Robo-Vac  [The House]  Uncommon  Speed: Fast (moves twice a turn)
+Rogue Robo-Vac  [The House]  Uncommon  Speed: Fast (moves twice a turn)  Fights: Thief (hits once, takes something, runs)
   HP 10  ATK 3  DEF 1  XP 6  Gold 2
   Damage types: attacks can cause Shocked (20% of hits); immune to Bleeding
   Charts a path known only to itself. Has eaten a sock, a phone charger, and the family's sense of security. Bumps your ankles at 3 AM.
@@ -118,7 +118,7 @@ The Event Coordinator  [The Park]  Uncommon
   HP 16  ATK 5  DEF 2  XP 12  Gold 5
   The 5K finisher chute is closing in three minutes and she needs everyone to move back. She has a radio. She has a floor plan. She has opinions about your parking. Her vest has seventeen pockets and a lanyard and a look that suggests she has been awake since 4:30 AM and will remain awake until the bounce house deflates. You are standing in the wrong place. You are always standing in the wrong place.
 
-The Sideline Parent  [Soccer Complex]  Common
+The Sideline Parent  [Soccer Complex]  Common  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 22  ATK 7  DEF 1  XP 16  Gold 4
   Has been on the sideline since the U6 years. Has opinions about every substitution, every offside call, and every other parent's parenting. The clipboard is decorative. The volume is not.
 
@@ -181,7 +181,7 @@ The Lawnmower (Peak Hours)  [The Neighborhood]  Uncommon  Speed: Quick (3 moves 
   Damage types: attacks can cause Burning (20% of hits)
   Starts at 7:55 AM on Saturday. Quiet hours begin at 8:00 AM. The owner is aware of the ordinance. The owner has always been aware of the ordinance. The new mower is louder than the last one. This was intentional.
 
-The Neighborhood Newsletter  [The Neighborhood]  Common
+The Neighborhood Newsletter  [The Neighborhood]  Common  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 22  ATK 10  DEF 0  XP 20  Gold 2
   Damage types: weak to Burning (double duration)
   Published monthly. Seventeen passive-aggressive items, one recipe nobody asked for, and a lost cat that has been found for six months. The correction is pending editorial review.
@@ -222,7 +222,7 @@ The Snack Stand Line  [Soccer Complex]  Common  Speed: Slow (acts every other tu
   HP 20  ATK 5  DEF 2  XP 15  Gold 8
   It has not moved in eleven minutes. The menu board shows no prices until you are too deep to retreat. Somewhere ahead, a child is ordering for a family of nine, one item at a time.
 
-The Fog Machine  [The School]  Common
+The Fog Machine  [The School]  Common  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 14  ATK 6  DEF 1  XP 15  Gold 5
   Damage types: immune to Bleeding
   Nobody knows who authorized it. Nobody knows who owns it. It is running at full capacity in a middle-school gymnasium, and it has strong opinions about visibility.
@@ -269,7 +269,7 @@ The Hall Monitor Volunteer  [The HOA Dominion]  Common
   Damage types: attacks can cause Psychic (20% of hits)
   Semi-official. Fully committed. Wears a lanyard that grants no authority and all of the confidence. Would like to know your business here, and whether you signed in.
 
-The Motion-Sensor Light  [The HOA Dominion]  Common  Speed: Quick (3 moves every 2 turns)
+The Motion-Sensor Light  [The HOA Dominion]  Common  Speed: Quick (3 moves every 2 turns)  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 20  ATK 11  DEF 2  XP 28  Gold 8
   Damage types: attacks can cause Shocked (20% of hits)
   Activates aggressively for raccoons, wind, and moods. For you, it demands continuous, vigorous motion. Stand still to think and it plunges you into darkness, judgmentally.
@@ -288,7 +288,7 @@ The Birthday Party  [The Park]  Uncommon
   Damage types: attacks can cause Burning (20% of hits)
   It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely.
 
-The Junk Drawer  [The House]  Very Rare  Speed: Slow (acts every other turn)
+The Junk Drawer  [The House]  Very Rare  Speed: Slow (acts every other turn)  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 21  ATK 5  DEF 2  XP 24  Gold 6
   Contains every object ever declared 'might need this.' Opens only halfway. Throws rubber bands, dead batteries and a key to nothing.
 
@@ -300,11 +300,11 @@ The Return Desk Line  [Lowe & Behold]  Rare  Speed: Slow (acts every other turn)
   HP 18  ATK 5  DEF 1  XP 18  Gold 8
   Everyone in it holds a toilet seat, no receipt, and a story.
 
-The Mystery Screw Bin  [Lowe & Behold]  Very Rare  Speed: Slow (acts every other turn)
+The Mystery Screw Bin  [Lowe & Behold]  Very Rare  Speed: Slow (acts every other turn)  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 21  ATK 6  DEF 3  XP 24  Gold 10
   Four thousand screws, sorted by a philosophy no one living understands. Every screw is almost the right one.
 
-The Orange-Apron Expert  [Lowe & Behold]  Very Rare  Speed: Quick (3 moves every 2 turns)
+The Orange-Apron Expert  [Lowe & Behold]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 21  ATK 6  DEF 1  XP 24  Gold 10
   Appears only after you have found it yourself. Takes the item from your hand to show you where it was.
 
@@ -312,19 +312,19 @@ The Goose  [The Park]  Rare  Speed: Fast (moves twice a turn)
   HP 20  ATK 6  DEF 1  XP 21  Gold 8
   Owns the pond. Owns the path. Has been told about property law and rejected it.
 
-The Disc Golfer  [The Park]  Rare
+The Disc Golfer  [The Park]  Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 20  ATK 6  DEF 1  XP 21  Gold 8
   Throws from forty yards. Yells 'Fore' after it lands.
 
-The Squirrel Syndicate  [The Park]  Very Rare  Speed: Quick (3 moves every 2 turns)
+The Squirrel Syndicate  [The Park]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 23  ATK 7  DEF 0  XP 28  Gold 10
   Organized. Patient. Has studied the snack bag for three weeks.
 
-The Sprinkler System  [The Park]  Very Rare  Speed: Slow (acts every other turn)
+The Sprinkler System  [The Park]  Very Rare  Speed: Slow (acts every other turn)  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 23  ATK 7  DEF 2  XP 28  Gold 10
   Activates the moment a dad sits on the grass. Has a 270-degree arc and a grudge.
 
-The Rotisserie Chicken  [Vastco]  Rare
+The Rotisserie Chicken  [Vastco]  Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 26  ATK 7  DEF 2  XP 27  Gold 12
   The same low price since the dawn of time. Anyone who asks why is never seen again. Spits hot grease.
 
@@ -336,15 +336,15 @@ The Tire Center Wait  [Vastco]  Very Rare  Speed: Slow (acts every other turn)
   HP 30  ATK 8  DEF 4  XP 36  Gold 16
   Your car will be ready in forty-five minutes. It was ready in forty-five minutes three hours ago.
 
-The Cart Swapper  [Vastco]  Very Rare  Speed: Quick (3 moves every 2 turns)
+The Cart Swapper  [Vastco]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 30  ATK 8  DEF 2  XP 36  Gold 16
   Identical cart. Identical paper towels. Not your cart. Wants yours.
 
-The Orange Slice Brigade  [Soccer Complex]  Rare  Speed: Quick (3 moves every 2 turns)
+The Orange Slice Brigade  [Soccer Complex]  Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 30  ATK 7  DEF 0  XP 27  Gold 18
   Halftime has been declared. Every snack within fifty yards will be collected.
 
-The Warm-Up Line  [Soccer Complex]  Rare
+The Warm-Up Line  [Soccer Complex]  Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 30  ATK 7  DEF 1  XP 27  Gold 18
   Twelve kids taking shots at an empty goal. The goal has moved. He is the goal.
 
@@ -352,15 +352,15 @@ The Parking Lot After the Game  [Soccer Complex]  Very Rare  Speed: Slow (acts e
   HP 35  ATK 8  DEF 3  XP 36  Gold 24
   Four hundred minivans, one exit, zero patience.
 
-The Rain Delay  [Soccer Complex]  Very Rare
+The Rain Delay  [Soccer Complex]  Very Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 35  ATK 8  DEF 1  XP 36  Gold 24
   The weather app said 10 percent. The sky has chosen the 10 percent.
 
-The Lost and Found  [The School]  Rare
+The Lost and Found  [The School]  Rare  Fights: Thief (hits once, takes something, runs)
   HP 40  ATK 8  DEF 2  XP 33  Gold 11
   Forty water bottles and one of your kid's jackets. It wants something in return.
 
-The Spelling Bee Pronouncer  [The School]  Rare
+The Spelling Bee Pronouncer  [The School]  Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 40  ATK 8  DEF 3  XP 33  Gold 11
   Can you use it in a sentence? It can. It will.
 
@@ -376,11 +376,11 @@ The Birthday Song Squad  [The Family Restaurant]  Rare
   HP 35  ATK 10  DEF 1  XP 33  Gold 30
   Clapping. Not the real song, for legal reasons. Headed for the next table, then his.
 
-The Crayon Cup  [The Family Restaurant]  Rare  Speed: Quick (3 moves every 2 turns)
+The Crayon Cup  [The Family Restaurant]  Rare  Speed: Quick (3 moves every 2 turns)  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 35  ATK 10  DEF 0  XP 33  Gold 30
   Three crayons. Two are broken. All three are about to be thrown.
 
-The Bottomless Basket  [The Family Restaurant]  Very Rare
+The Bottomless Basket  [The Family Restaurant]  Very Rare  Fights: Thief (hits once, takes something, runs)
   HP 40  ATK 11  DEF 2  XP 44  Gold 40
   The bread basket refills itself. It also refills itself from your bag.
 
@@ -388,7 +388,7 @@ The Split Check  [The Family Restaurant]  Very Rare  Speed: Slow (acts every oth
   HP 40  ATK 11  DEF 3  XP 44  Gold 40
   Eleven people. Four cards. One person who only had a salad.
 
-The Allen Wrench Swarm  [IDKEA]  Rare  Speed: Quick (3 moves every 2 turns)
+The Allen Wrench Swarm  [IDKEA]  Rare  Speed: Quick (3 moves every 2 turns)  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 45  ATK 10  DEF 2  XP 38  Gold 12
   Forty small L-shaped wrenches. None of them fit. All of them are airborne.
 
@@ -400,7 +400,7 @@ The Flat-Pack Mimic  [IDKEA]  Very Rare
   HP 52  ATK 11  DEF 6  XP 50  Gold 16
   Looks like a box marked BJORKSNOOP, 1 of 3. It is actually 2 of 3. There is no 1 of 3.
 
-The Tiny Pencil Collector  [IDKEA]  Very Rare  Speed: Quick (3 moves every 2 turns)
+The Tiny Pencil Collector  [IDKEA]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 52  ATK 11  DEF 1  XP 50  Gold 16
   Takes one small thing from every visitor. Has eight million. Wants one of yours.
 
@@ -408,11 +408,11 @@ The Borrowed Ladder  [The Neighborhood]  Rare
   HP 50  ATK 12  DEF 3  XP 42  Gold 18
   Lent out in 2017. Seen in three garages since. It has come home, and it is angry.
 
-The Leaf Blower Brigade  [The Neighborhood]  Rare
+The Leaf Blower Brigade  [The Neighborhood]  Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
   HP 50  ATK 12  DEF 2  XP 42  Gold 18
   Moves leaves from one yard to another yard. His yard is the other yard.
 
-The Trash Night Raccoon  [The Neighborhood]  Very Rare  Speed: Quick (3 moves every 2 turns)
+The Trash Night Raccoon  [The Neighborhood]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 58  ATK 13  DEF 1  XP 56  Gold 24
   Has read the bin schedule. Knows it better than he does.
 
@@ -432,7 +432,7 @@ The Architectural Review Committee  [The HOA Dominion]  Very Rare  Speed: Slow (
   HP 69  ATK 14  DEF 9  XP 64  Gold 28
   Three people, one folding table, and the power to reject a birdhouse.
 
-The Holiday Light Inspector  [The HOA Dominion]  Very Rare  Speed: Quick (3 moves every 2 turns)
+The Holiday Light Inspector  [The HOA Dominion]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)
   HP 69  ATK 14  DEF 2  XP 64  Gold 28
   Arrives December 1 with a clipboard. Leaves with one of his extension cords.
 
