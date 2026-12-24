@@ -685,7 +685,13 @@ const CREATURES = [
     hp:14, atk:1, def:0, xp:12, gold:0, speed:1,
     sprite:SPR_C_FRIENDLY_SERVER,
     flavor:"Belongs to no floor. Turns up only when Dad is carrying serious moolah. Laughs at every joke, asks about the deck, says he looks like he works out, and is already holding his wallet. It is not personal. It was never personal."
-  }/* MOB-128 */
+  }/* MOB-128 */,
+  {
+    id:"dr_max_vigor", rarity:"rare", visitor:true, defeatMsg:"He is gone. The subscription is not. It never needed him. It never needed anyone.", name:"Dr. Max Vigor (Not That Kind of Doctor)", biome:"Every Wallet",
+    hp:20, atk:2, def:1, xp:30, gold:25, speed:1,
+    sprite:SPR_C_DR_MAX_VIGOR,
+    flavor:"Belongs to no floor. Turns up only once Dad is over 40. Hosts a program that airs at 2 a.m. on a channel nobody remembers subscribing to, and holds a degree from an institution with a P.O. box. Throws FREE TRIAL coupons with the accuracy of a man who has done this four million times. The trial is free. Everything after the trial is not."
+  }/* MOB-129 */
 ];
 
 /* ===== THE FAMILY DOG (special encounter, not in regular spawn pool) ===== */
@@ -725,12 +731,12 @@ var M19_STYLE={orange_apron_expert:"thief",squirrel_syndicate:"thief",cart_swapp
  rogue_roomba:"thief",lost_and_found:"thief",bottomless_basket:"thief",tiny_pencil_collector:"thief",trash_night_raccoon:"thief",holiday_light_inspector:"thief",
  junk_drawer:"ranged",mystery_screw_bin:"ranged",disc_golfer:"ranged",sprinkler_system:"ranged",rotisserie_chicken:"ranged",warm_up_line:"ranged",rain_delay:"ranged",
  sideline_parent:"ranged",fog_machine:"ranged",spelling_bee_pronouncer:"ranged",crayon_cup:"ranged",allen_wrench_swarm:"ranged",neighborhood_newsletter:"ranged",
- leaf_blower_brigade:"ranged",motion_sensor_light:"ranged"};
+ leaf_blower_brigade:"ranged",motion_sensor_light:"ranged",dr_max_vigor:"ranged"/* MOB-129 */};
 var M19_NAME={thief:"Thief (hits once, takes something, runs)",ranged:"Ranged (throws from up to 4 tiles, backs away)"};
 var M19_THROW={junk_drawer:"a dead battery",mystery_screw_bin:"a screw that is almost the right one",disc_golfer:"a disc",sprinkler_system:"a 270-degree jet of water",
  rotisserie_chicken:"hot grease",warm_up_line:"a practice shot",rain_delay:"a sideways drizzle",sideline_parent:"a strongly worded opinion",fog_machine:"a cloud of unauthorized fog",
  spelling_bee_pronouncer:"a word with no vowels",crayon_cup:"a broken crayon",allen_wrench_swarm:"an Allen wrench that does not fit",neighborhood_newsletter:"this month's newsletter, rolled tight",
- leaf_blower_brigade:"a wall of leaves from the other yard",motion_sensor_light:"four hundred lumens"};
+ leaf_blower_brigade:"a wall of leaves from the other yard",motion_sensor_light:"four hundred lumens",dr_max_vigor:"a FREE TRIAL coupon"/* MOB-129 */};
 var M19_LINES={steal:"{n} takes your {i} and leaves at speed. It will drop it if defeated.",
  stealGold:"{n} lifts {g} Moolah from your pocket and leaves at speed. It will drop it if defeated.",
  nothing:"{n} rummages through your bag, finds nothing worth taking and leaves, disappointed in you.",
@@ -2060,6 +2066,51 @@ var M125_OBJECTS=[
 var M125_FIRST="Something on this floor does not belong. It could be looked at properly, or walked into. Dads have done both.";
 var M125_BUMP_SCAN="It does nothing when poked. It might respond to being looked at properly.";/* bumping a SCAN object */
 var M125_SCAN_BUMP="It is clearly waiting to be touched. Against all advice.";/* scanning a BUMP object */
+/* MOB-129 (KBP 2026-12-05/06 "Implement them all"; part 2 of MOB-127): the supplement-ad parody, part 2.
+   Dr. Max Vigor (CREATURES dr_max_vigor, a visitor like the Very Friendly Server; ranged style from MOB-19): from Floor M129_MIN_FLOOR
+   ("over 40"), about M129_RATE of new floors (not boss floors, not Floor 100) get him in a room away from Dad, on its own seeded stream.
+   A coupon throw or a hit that lands enrolls Dad in Auto-Ship: every new floor after that bills him (M129_FEE_FIRST the first time,
+   then M129_FEE; never more than he has) until he cancels at a vendor through the 4 screens in M129_CANCEL.
+   The Vitality Billboard (MOB-125 strange object 21, a SCAN object): from Floor M129_BB_MIN, on a floor that rolls a comedy object,
+   M129_BB_RATE of the time the billboard stands there instead, while its lines last (the biome's own line is kept for later). */
+var M129_MIN_FLOOR=41,M129_RATE=0.125,M129_HP_PER=0.5,M129_ATK_PER=40;
+var M129_FEE_FIRST=19,M129_FEE=39;
+var M129_FIGHTS="Ranged (throws FREE TRIAL coupons from up to 4 tiles); a coupon or a hit that lands enrolls you in Auto-Ship";
+var M129_LINES={
+ arrive:["Somewhere on this floor, a studio audience applauds. Nobody brought a studio audience.",
+  "Somewhere on this floor, a voice says \"But wait. There's more.\" There is always more."],
+ enroll:"The coupon sticks to your shirt. It says FREE TRIAL. Beneath that, in very small print, it says everything else. You have been enrolled in Auto-Ship.",
+ enrollHit:"He shakes your hand, firmly, and leaves something in it: a FREE TRIAL coupon. You have been enrolled in Auto-Ship.",
+ enrollHow:"Auto-Ship: a box of VIGOR-MAX 9000 now arrives on every new floor, billed to you, until you cancel at a vendor.",
+ again:["\"Great news! Your account has been upgraded to Auto-Ship.\" It was already Auto-Ship. It is now enthusiastically Auto-Ship.",
+  "Another coupon. You are already enrolled. He enrolls you again, out of habit. He does it to his own mother."],
+ billFirst:"Auto-Ship shipment #1 has arrived. The introductory price was {f} moolah. The introductory period has ended.",
+ bill:["Auto-Ship shipment #{n} has arrived: a 30-day supply of VIGOR-MAX 9000 in a box the size of a microwave. {f} moolah has been charged.",
+  "Auto-Ship shipment #{n} has arrived. It contains one pamphlet about the next shipment. {f} moolah has been charged.",
+  "Auto-Ship shipment #{n} has arrived. The packing slip says \"Thank you for being a VIGOR-MAX Man.\" {f} moolah has been charged."],
+ billBroke:"Auto-Ship shipment #{n} has arrived. The payment did not go through. They will try again. They will always try again.",
+ shopTitle:"AUTO-SHIP",
+ shopTxt:"VIGOR-MAX 9000 Auto-Ship: {n} shipment(s), {p} moolah so far. The vendor has a phone. The phone has a number. The number has hold music.",
+ shopBtn:"CANCEL AUTO-SHIP",
+ kept:"Auto-Ship continues. The vendor hangs up the phone for you. He has seen this before.",
+ pause:"Pausing turns out to be a kind of not cancelling. Auto-Ship continues.",
+ done:"Auto-Ship cancelled after {n} shipment(s) and {p} moolah. A confirmation email is on its way. So is a survey.",
+ doneTip:"Somewhere, a kid would like you to know you were already strong before any of this."
+};
+var M129_CANCEL=[
+ {t:"CANCEL AUTO-SHIP (1 of 4)",b:"You are about to cancel Auto-Ship. You will lose your Founder's Rate, your VIGOR-MAX Man status and a free tote bag you have never seen.",y:"Keep cancelling",n:"Keep my vitality"},
+ {t:"CANCEL AUTO-SHIP (2 of 4)",b:"Before you go: how about pausing your shipments for 30 floors instead? Pausing is just like cancelling, except that it is not.",y:"No. Cancel.",n:"Pause instead",k:"pause"},
+ {t:"CANCEL AUTO-SHIP (3 of 4)",b:"Please tell us why you are leaving. (A) I feel fine. (B) I am already strong. (C) My kid says I am already strong. There is no option D.",y:"All of the above",n:"I'll stay"},
+ {t:"CANCEL AUTO-SHIP (4 of 4)",b:"Final step. To keep your subscription, press Cancel. To cancel your subscription, press the other button.",y:"Confirm cancellation",n:"Cancel"}];
+var M129_BB_MIN=11,M129_BB_RATE=0.25,M129_BB_TITLE="A MESSAGE FROM OUR SPONSORS";
+var M129_BB={id:"billboard",biome:"any",name:"The Vitality Billboard",look:"A small sandwich-board sign in colors that should need a permit. A cartoon bicep flexes at nobody. Someone has written along the bottom in crayon.",how:"scan",lines:[],sprite:SPR_ODD_BILLBOARD};
+var M129_BB_LINES=["Feeling tired? Grumpy? Over 40? It's probably your T.",
+ "Ask your doctor if your sword stays drawn.",
+ "VIGOR-MAX 9000. Proprietary Blend. Clinically tested on at least one guy named Steve.",
+ "Remember when you could sleep on a floor? Your back does. Ask about our capsules.",
+ "Real Dads. Real Results.* (*Results not typical. Dads not real.)",
+ "Side effects may include confidence, overconfidence, and buying a boat."];
+var M129_BB_CRAYON="Underneath, in crayon: \"my dad dosent need pills hes already the strongest\"";
 /* MOB-92: on-map comedy scenes. One per floor at most, rolled per run on its own seeded stream (js/game.js m92Plan: about 1 floor in 5;
    never boss floors, vendor floors or floors 1-2). biomes: keyBiomeFor() names; empty = any biome. Scenes only change creatures:
    they never hurt Dad, take his items or cost him a turn. Creatures taken out by a scene give half XP and leave their Moolah on the tile. */

@@ -4,6 +4,7 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-23 (nightly run 3; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 13 | [!] 10 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run 2; fired by hand]
 Previously: 2026-12-23 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 12 | [!] 11 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run]
 Previously: 2026-12-23 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 11 | [!] 12 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-23 nightly run 3; fired by hand]
 Previously: 2026-12-22 (nightly run 4; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 10 | [!] 13 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-23 nightly run 2; fired by hand]
@@ -3833,6 +3834,16 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-24 (nightly run 2; fired by hand)
+- Form import: Sheet read; 29 rows, none newer than FORM SYNC 12/21/2026 22:26:44 (unchanged). 0 imported; 0 check-in replies filed.
+- Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; KBP-directed "Implement them all"; MOB-19 and MOB-125 built, so the CONTENT item could ship): MOB-129 -> [c]: Dr. Max Vigor (visitor creature, ranged FREE TRIAL coupons, from floor 41), Auto-Ship (19 then 39 moolah per new floor) with a 4-screen cancel at vendors, and the Vitality Billboard strange object (6 lines + crayon line, from floor 11).
+- Verified: node --check all; harness 8/8; atlas 494 keys + --check; sw stamp --check; sandbox 264/264 (floors identical to the old build apart from Dr. Max over 594 floors); Playwright 154/155 (4 phone profiles + desktop, old vs new; the 1 failure is pre-existing BUG-051); protected screens 49/50 (the 1 difference is the Bestiary total on the ?desktop title).
+- Files changed: js/data.js, js/game.js, js/ui.js, js/sprites.js, tools/tools_make_atlas.js, tools/tools_export_data.js, assets/sprites/atlas.js, assets/sprites/items.png, assets/sprites/creatures-hood-hoa.png, data/creatures.txt, data/autoship.txt (NEW), data/CREATURES_TABLE.md, _harness.js, bugs/BUG_LOG.md, sw.js; docs/MOBILE NOTES.txt and this archive.
+- Bugs: BUG-051 logged (open, pre-existing): SCAN pop-up runs off the top of the screen in phone landscape for long-lore creatures.
+- Live site checked: serves 1.0.0-e18494f549 (MOB-128's build), so MOB-128 looks pushed.
+- Still open: [c] MOB-19, 88, 103, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-24, 26, 27, 123, 124, 141, 144, 148.
+
 RUN 2026-12-24 (nightly run)
 - Form import: Sheet read; 29 rows, none newer than FORM SYNC 12/21/2026 22:26:44 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
 - Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; nothing archived, reopened or triaged.

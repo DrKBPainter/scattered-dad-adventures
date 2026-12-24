@@ -255,6 +255,14 @@ Every creature has an attack style by its lore (`M19_STYLE` in `js/data.js`; mis
 
 *Not in any `pickCreature()` pool. `m128Plan()` (js/game.js) rolls each new floor (not Floor 1 or a boss floor) on its own seeded stream while Dad carries more than `M128_MIN` (5000) moolah: 1% per 1000 over, at most 15%, for one of three money-only flirts (js/data.js `M128_*`; mirror data/wallet_flirts.txt). The server arrives out of sight 8-25 floor turns after Dad; close and in view, a card offers Show Her the Kid Photos (she leaves); next to Dad she applies Flattered (1 turn: Dad cannot attack her) and takes 5-15% of his moolah, then runs and clocks out after 3 turns out of sight. Defeated, she drops what she took. The Wedding Ring sends her away. Normal speed.*
 
+### Visitor (MOB-129, 2026-12-24)
+
+| Name | Biome | Floors | HP | ATK | DEF | XP | Gold | Lore |
+|---|---|---|---|---|---|---|---|---|
+| Dr. Max Vigor (Not That Kind of Doctor) | Every Wallet (no biome) | 41-99, not boss floors; about 1 new floor in 8 | (20 + 0.5 x floor) x difficulty | 2 x difficulty x (1 + floor/40) | 1 | 30 | 25 | Belongs to no floor. Turns up only once Dad is over 40. Hosts a program that airs at 2 a.m. on a channel nobody remembers subscribing to, and holds a degree from an institution with a P.O. box. Throws FREE TRIAL coupons with the accuracy of a man who has done this four million times. The trial is free. Everything after the trial is not. |
+
+*Not in any `pickCreature()` pool. `m129Plan()` (js/game.js) rolls each new floor from floor 41 (not boss floors, not Floor 100) on its own seeded stream (`M129_RATE` 1/8, js/data.js) and places him in a room other than the arrival room, at least 8 tiles from Dad. Ranged style (MOB-19): his FREE TRIAL coupon throw, or a hit, that lands enrolls Dad in Auto-Ship (19 moolah on the next new floor, then 39 a floor) until Dad cancels at a vendor through 4 screens. He is kept in the floor cache like any other creature. Mirror: data/autoship.txt.*
+
 ---
 
 ## Bosses

@@ -1,0 +1,61 @@
+SCATTERED DAD ADVENTURES — DR. MAX VIGOR AND AUTO-SHIP (MOB-129: from Floor 41, about 1 new floor in 8, never boss floors or Floor 100)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+DR. MAX VIGOR (NOT THAT KIND OF DOCTOR) (visitor creature; see creatures.txt)
+------------------------------
+Stands in a room away from the stairs. Ranged: throws FREE TRIAL coupons from up to 4 tiles. A coupon or a hit that lands enrolls Dad in Auto-Ship.
+Arrives:
+  Somewhere on this floor, a studio audience applauds. Nobody brought a studio audience.
+  Somewhere on this floor, a voice says "But wait. There's more." There is always more.
+Enrolled (coupon):
+  The coupon sticks to your shirt. It says FREE TRIAL. Beneath that, in very small print, it says everything else. You have been enrolled in Auto-Ship.
+Enrolled (hit):
+  He shakes your hand, firmly, and leaves something in it: a FREE TRIAL coupon. You have been enrolled in Auto-Ship.
+  Auto-Ship: a box of VIGOR-MAX 9000 now arrives on every new floor, billed to you, until you cancel at a vendor.
+Already enrolled:
+  "Great news! Your account has been upgraded to Auto-Ship." It was already Auto-Ship. It is now enthusiastically Auto-Ship.
+  Another coupon. You are already enrolled. He enrolls you again, out of habit. He does it to his own mother.
+
+AUTO-SHIP
+------------------------------
+Every new floor after the one he enrolled on: 19 moolah the first time, then 39 (never more than Dad has).
+  Auto-Ship shipment #1 has arrived. The introductory price was {f} moolah. The introductory period has ended.
+  Auto-Ship shipment #{n} has arrived: a 30-day supply of VIGOR-MAX 9000 in a box the size of a microwave. {f} moolah has been charged.
+  Auto-Ship shipment #{n} has arrived. It contains one pamphlet about the next shipment. {f} moolah has been charged.
+  Auto-Ship shipment #{n} has arrived. The packing slip says "Thank you for being a VIGOR-MAX Man." {f} moolah has been charged.
+  Auto-Ship shipment #{n} has arrived. The payment did not go through. They will try again. They will always try again.
+
+CANCELLING (any vendor; any No keeps it)
+------------------------------
+CANCEL AUTO-SHIP (1 of 4)
+  You are about to cancel Auto-Ship. You will lose your Founder's Rate, your VIGOR-MAX Man status and a free tote bag you have never seen.
+  [Keep cancelling] / [Keep my vitality]
+CANCEL AUTO-SHIP (2 of 4)
+  Before you go: how about pausing your shipments for 30 floors instead? Pausing is just like cancelling, except that it is not.
+  [No. Cancel.] / [Pause instead]
+CANCEL AUTO-SHIP (3 of 4)
+  Please tell us why you are leaving. (A) I feel fine. (B) I am already strong. (C) My kid says I am already strong. There is no option D.
+  [All of the above] / [I'll stay]
+CANCEL AUTO-SHIP (4 of 4)
+  Final step. To keep your subscription, press Cancel. To cancel your subscription, press the other button.
+  [Confirm cancellation] / [Cancel]
+Kept:
+  Auto-Ship continues. The vendor hangs up the phone for you. He has seen this before.
+  Pausing turns out to be a kind of not cancelling. Auto-Ship continues.
+Cancelled:
+  Auto-Ship cancelled after {n} shipment(s) and {p} moolah. A confirmation email is on its way. So is a survey.
+  Somewhere, a kid would like you to know you were already strong before any of this.
+
+THE VITALITY BILLBOARD (strange object; SCAN)
+------------------------------
+From Floor 11: on a floor that rolls a comedy object, 25% of the time the billboard stands there instead, while its lines last.
+  A small sandwich-board sign in colors that should need a permit. A cartoon bicep flexes at nobody. Someone has written along the bottom in crayon.
+Card: A MESSAGE FROM OUR SPONSORS
+  line 1: Feeling tired? Grumpy? Over 40? It's probably your T.
+  line 2: Ask your doctor if your sword stays drawn.
+  line 3: VIGOR-MAX 9000. Proprietary Blend. Clinically tested on at least one guy named Steve.
+  line 4: Remember when you could sleep on a floor? Your back does. Ask about our capsules.
+  line 5: Real Dads. Real Results.* (*Results not typical. Dads not real.)
+  line 6: Side effects may include confidence, overconfidence, and buying a boat.
+  Underneath, in crayon: "my dad dosent need pills hes already the strongest"

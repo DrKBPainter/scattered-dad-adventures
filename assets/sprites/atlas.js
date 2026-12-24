@@ -251,7 +251,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "SPR_Q_SQUEAKSPRAY":[99,462,32,32],
   "SPR_M128_BOOTH":[132,462,32,32],
   "SPR_M128_SIGN":[165,462,32,32],
-  "SPR_M128_CANCEL":[198,462,32,32]}},
+  "SPR_M128_CANCEL":[198,462,32,32],
+  "SPR_ODD_BILLBOARD":[231,462,32,32]}},
  {src:"assets/sprites/heroes.png",group:"heroes",sprites:{
   "SPR_DAD":[0,0,32,32],
   "SPR_DAD_GRILL":[33,0,32,32],
@@ -395,7 +396,8 @@ var SPRITE_ATLAS={version:1,sheets:[
   "creature:review_committee":[165,33,32,32],
   "creature:holiday_light_inspector":[198,33,32,32],
   "creature:lawn_kid":[231,33,32,32],
-  "creature:friendly_server":[264,33,32,32]}},
+  "creature:friendly_server":[264,33,32,32],
+  "creature:dr_max_vigor":[297,33,32,32]}},
  {src:"assets/sprites/tiles.png",group:"tiles",sprites:{
   "tile:house:floor:0":[0,0,32,32],
   "tile:house:floor:1":[33,0,32,32],

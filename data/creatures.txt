@@ -444,6 +444,10 @@ The Very Friendly Server  [Every Wallet]  Rare
   HP 14  ATK 1  DEF 0  XP 12  Gold 0
   Belongs to no floor. Turns up only when Dad is carrying serious moolah. Laughs at every joke, asks about the deck, says he looks like he works out, and is already holding his wallet. It is not personal. It was never personal.
 
+Dr. Max Vigor (Not That Kind of Doctor)  [Every Wallet]  Rare  Fights: Ranged (throws from up to 4 tiles, backs away)
+  HP 20  ATK 2  DEF 1  XP 30  Gold 25
+  Belongs to no floor. Turns up only once Dad is over 40. Hosts a program that airs at 2 a.m. on a channel nobody remembers subscribing to, and holds a degree from an institution with a P.O. box. Throws FREE TRIAL coupons with the accuracy of a man who has done this four million times. The trial is free. Everything after the trial is not.
+
 
 BOSSES
 ----------------------------------------

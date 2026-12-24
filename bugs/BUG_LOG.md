@@ -59,6 +59,7 @@
 | BUG-048 | Back In My Day kills give no XP, Moolah or kill credit | `js/game.js` | open | 2026-12-18 |
 | BUG-049 | Phone landscape: the tap that steps onto loot also answers the pickup card | `js/input.js` | resolved | 2026-12-19 |
 | BUG-050 | Dad and a following companion can stand on the same tile | `js/game.js` | resolved | 2026-12-22 |
+| BUG-051 | SCAN pop-up runs off the top of the screen in phone landscape for creatures with long lore | `ShatteredDadAdventure.html, js/input.js` | open | 2026-12-24 |
 
 ---
 
@@ -191,6 +192,18 @@
 
 ---
 
+
+### BUG-051 — SCAN pop-up runs off the top of the screen in phone landscape for creatures with long lore
+
+- **File:** `ShatteredDadAdventure.html, js/input.js`
+- **Status:** open
+- **Logged:** 2026-12-24
+
+**Description:** iPhone 13 landscape (844x390, 342 px tall page): #scanpop has no max-height or scroll, so a long card grows past the top edge. Old build: Mrs. Kowalski's Fish top -62 px, The Park Event Coordinator -40, The Headphone Jogger -19; new Dr. Max Vigor (MOB-129) -82. Portrait phones are fine. Found by the MOB-129 Playwright check; not changed.
+
+**Repro steps:** iPhone 13 landscape: SCAN, then tap Mrs. Kowalski's Fish (or any creature with long lore); the name and stats lines are above the screen.
+
+---
 ## Resolved Bugs
 
 ### BUG-050 — Dad and a following companion can stand on the same tile
