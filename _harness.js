@@ -3,7 +3,7 @@ const ORDER=["js/config.js","js/sprites.js","js/data.js","js/game.js","js/render
 for(const f of ORDER){if(!fs.existsSync(f)){console.log("MISSING FILE: "+f);process.exit(1);}}
 let js=ORDER.map(f=>fs.readFileSync(f,"utf8")).join("\n");
 try{new vm.Script(js);}catch(e){console.log("SYNTAX ERR:",e.message);process.exit(1);}
-js+=`;globalThis.__T={State,CLASSES,CREATURES,BOSSES,PAL,MAP_W,MAP_H,SPR:{a:SPR_FLOOR,b:SPR_WALL,c:SPR_STAIRS,d:SPR_DAD,e:SPR_GEAR_W,f:SPR_GEAR_A,g:SPR_POTION,h:SPR_OBJECT,i:SPR_TRAP,j:SPR_DOOR,k:SPR_DOOR_L,l:SPR_KEY,m:SPR_CHARM,n:SPR_VENDOR,o:SPR_FRIDGE_NOTE,p:SPR_GRAVE,q:SPR_THERMO_COLD,r:SPR_THERMO_OK,s:SPR_THERMO_69,t:SPR_THERMO_HOT},newRun,tryMove,doDescend,getG:()=>game,getMode:()=>mode,setMode:m=>{mode=m;},setHP:h=>{game.maxhp=h;game.hp=h;},setPos:(x,y)=>{game.px=x;game.py=y;},getMenu:()=>pendingMenu,resolveMenu,clearMenu:()=>{pendingMenu=null;},m74S:()=>M74_STATS,lkS:()=>LK_STATS,getPend:()=>pendingConfirm,clearPend:()=>{pendingConfirm=null;},resolve:resolveConfirm,hasKey:()=>hasKey(),opaque,computeVis,m88Can,m88Buy,m88PerkCan,m88BuyPerk,M88_TREE,M88_PERKS,garBuy,garCan,garLeave,garCar,garLoad,M140_UP,thHere,thSet,thWon,thCount,m19S:()=>M19_STATS,m129S:()=>M129_STATS};`;
+js+=`;globalThis.__T={State,CLASSES,CREATURES,BOSSES,PAL,MAP_W,MAP_H,SPR:{a:SPR_FLOOR,b:SPR_WALL,c:SPR_STAIRS,d:SPR_DAD,e:SPR_GEAR_W,f:SPR_GEAR_A,g:SPR_POTION,h:SPR_OBJECT,i:SPR_TRAP,j:SPR_DOOR,k:SPR_DOOR_L,l:SPR_KEY,m:SPR_CHARM,n:SPR_VENDOR,o:SPR_FRIDGE_NOTE,p:SPR_GRAVE,q:SPR_THERMO_COLD,r:SPR_THERMO_OK,s:SPR_THERMO_69,t:SPR_THERMO_HOT},newRun,tryMove,doDescend,getG:()=>game,getMode:()=>mode,setMode:m=>{mode=m;},setHP:h=>{game.maxhp=h;game.hp=h;},setPos:(x,y)=>{game.px=x;game.py=y;},getMenu:()=>pendingMenu,resolveMenu,clearMenu:()=>{pendingMenu=null;},m74S:()=>M74_STATS,lkS:()=>LK_STATS,getPend:()=>pendingConfirm,clearPend:()=>{pendingConfirm=null;},resolve:resolveConfirm,hasKey:()=>hasKey(),opaque,computeVis,m88Can,m88Buy,m88PerkCan,m88BuyPerk,M88_TREE,M88_PERKS,garBuy,garCan,garLeave,garCar,garLoad,M140_UP,thHere,thSet,thWon,thCount,m19S:()=>M19_STATS,m129S:()=>M129_STATS,m26S:()=>M26_STATS,m27S:()=>M27_STATS,m27P:()=>game.m27p,m27Solve,m27Key,m27At};`;
 const store={sda_garage_v1:JSON.stringify({v:1,parts:160,own:[],n:0}),/* MOB-140: enough parts for all 10 upgrades */sda_neighbors_v1:JSON.stringify({v:1,me:"",list:[{k:"h1",nm:"Gary",c:"diy",f:3,w:"a test",e:"He said he knew a shortcut.",it:"weapon:brick"},{k:"h2",nm:"Dave",c:"grill",f:10,w:"",e:"",it:""},{k:"h3",nm:"",c:"tech",f:34,w:"the Sale Sign",e:"",it:"consumable:water"},{k:"h4",nm:"Al",c:"gym",f:34,w:"",e:"",it:"charm:nope"},{k:"h5",nm:"Ron",c:"yard",f:100,w:"",e:"",it:""}]})};/* MOB-138: five neighbors, so every class clears with headstones in play */const localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>{delete store[k];}};
 function fc(){return{getContext:()=>new Proxy({},{get:()=>()=>{}}),style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelectorAll:()=>[],width:320,height:240};}
 const el=()=>({classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelectorAll:()=>[],style:{},set innerHTML(v){},textContent:"",getContext:()=>new Proxy({},{get:()=>()=>{}}),width:320,height:240});
@@ -30,14 +30,22 @@ function bfsTo(tx,ty){
  while(q.length){const[cx,cy]=q.shift();if(cx===tx&&cy===ty){let c=key(cx,cy),p=[];while(pv[c]){p.push(c);c=pv[c];}if(!p.length)return null;const f=p[p.length-1].split(",").map(Number);return[f[0]-g.px,f[1]-g.py];}
  for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=T.MAP_W||ny>=T.MAP_H)continue;if(gr[ny][nx]===1)continue;
   if(!T.hasKey()&&lockedSet.has(key(nx,ny)))continue;
-  if(vd&&vd.x===nx&&vd.y===ny)continue;const kk=key(nx,ny);if(sn[kk])continue;sn[kk]=1;pv[kk]=key(cx,cy);q.push([nx,ny]);}}return null;}
+  if(vd&&vd.x===nx&&vd.y===ny)continue;if(T.m27At(nx,ny))continue;/* MOB-27 */const kk=key(nx,ny);if(sn[kk])continue;sn[kk]=1;pv[kk]=key(cx,cy);q.push([nx,ny]);}}return null;}
 function forceDescend(){
  T.clearPend();g=T.getG();g.statuses={};T.setHP(99999);
  const sx=g.stairs.x,sy=g.stairs.y;T.setPos(sx,sy);g=T.getG();
  g.enemies=g.enemies.filter(e=>!(e.x===sx&&e.y===sy));
  T.tryMove(0,0);th69();if(T.getPend())T.resolve(true);
  g=T.getG();if(g.px===sx&&g.py===sy&&T.getMode()===T.State.PLAY){T.clearPend();T.doDescend();}g=T.getG();}
-let wins=0,buys=0,gates=0,thOn=false;
+let wins=0,buys=0,gates=0,thOn=false,m27ok=0,m27bad=0;
+/* MOB-27: on every box-puzzle floor, stand on the room's edge and play the solver's moves through tryMove (other creatures and the companion
+   are set aside meanwhile, so nothing steps into the way); the puzzle must end solved */
+function m27Run(P){g=T.getG();const keep=g.enemies.filter(e=>!e.lk),al=g.ally,extra=[],away=()=>{const L=g.enemies.filter(e=>!e.lk);g.enemies=g.enemies.filter(e=>e.lk);return L;};g.ally=null;away();/* the lawn kid stays (his visit is counted) */
+ for(let a=0;a<3&&!P.solved;a++){g=T.getG();const rm=P.room;let st=null;for(let y=rm.y;y<rm.y+rm.h&&!st;y++)for(let x=rm.x;x<rm.x+rm.w;x++){if(x>rm.x&&x<rm.x+rm.w-1&&y>rm.y&&y<rm.y+rm.h-1)continue;if(g.floor.grid[y][x]!==0||P.B.some(b=>b.x===x&&b.y===y))continue;st={x,y};break;}
+  if(!st)break;T.setPos(st.x,st.y);const M=T.m27Solve(P,st,400000);if(!M)break;
+  for(const [dx,dy] of M){g=T.getG();g.statuses={};g.kneeChance=1e-9;T.setHP(99999);extra.push(...away());const x0=g.px,y0=g.py;T.tryMove(dx,dy);
+   if(T.getPend())T.resolve(true);{const pm=T.getMenu();if(pm){if(pm.m74)T.resolveMenu(-1);else T.clearMenu();}}g=T.getG();if(g.px!==x0+dx||g.py!==y0+dy||T.getMode()!==T.State.PLAY)break;}}
+ g=T.getG();extra.push(...away());g.enemies=g.enemies.concat(keep,extra);g.ally=al;if(P.solved)m27ok++;else{m27bad++;console.log("MOB-27: box puzzle not solved, floor "+g.depth);F++;}}
 function th69(){if(thOn)for(const p of T.thHere())p.t=69;}/* MOB-142: odd-numbered Dads leave every thermostat at 69, even-numbered ones never do */
 for(let r=0;r<T.CLASSES.length;r++){thOn=r%2===1;T.newRun(T.CLASSES[r]);g=T.getG();let stuck=0,noMove=0,lp=-1;
  for(let i=0;i<50000&&T.getMode()===T.State.PLAY;i++){
@@ -47,6 +55,7 @@ for(let r=0;r<T.CLASSES.length;r++){thOn=r%2===1;T.newRun(T.CLASSES[r]);g=T.getG
   {const L=T.thHere();if(L.length&&g._thK!==g.depth){g._thK=g.depth;L[0].t=L[0].s;if(!T.thSet(L[0],thOn?69:L[0].s===55?88:55)){console.log("THERMOSTAT: the dial did not turn");F++;}g=T.getG();if(T.getMode()!==T.State.PLAY)continue;}th69();}/* MOB-142 */
   if(T.getPend()){T.resolve(true);g=T.getG();continue;}
   if(T.getMode()===T.State.DEAD){T.setMode(T.State.PLAY);T.setHP(99999);}
+  {const P=T.m27P();if(P&&!P.solved&&g._m27K!==T.m27Key()){g._m27K=T.m27Key();if(P.t==="boxes")m27Run(P);else for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const x=P.x-dx,y=P.y-dy;if(g.floor.grid[y][x]!==0||g.enemies.some(e=>e.x===x&&e.y===y))continue;T.setPos(x,y);T.tryMove(dx,dy);for(let i=0;i<3;i++){const pm=T.getMenu();if(pm&&pm.m74)T.resolveMenu(0);}break;}g=T.getG();continue;}}/* MOB-27: solve every box puzzle; walk into every keeper and answer all three (blank answers, so the color is wrong) */
   let tgt=[g.stairs.x,g.stairs.y];
   if(g.doors.some(d=>d.locked)&&!T.hasKey()){const kl=g.loot.find(l=>l.item&&l.item.kind==="key");if(kl)tgt=[kl.x,kl.y];}
   const s=bfsTo(tgt[0],tgt[1]);const px=g.px,py=g.py;
@@ -67,6 +76,8 @@ for(let r=0;r<T.CLASSES.length;r++){thOn=r%2===1;T.newRun(T.CLASSES[r]);g=T.getG
 {const S=T.m19S();console.log("attack styles (MOB-19): "+S.steal+" item(s) and "+S.gold+" Moolah theft(s), "+S.drop+" dropped back, "+S.throw+" throw(s), "+S.back+" step(s) back");if(!(S.throw>0)||!(S.steal+S.gold>0)){console.log("MOB-19: no throw or no theft in a whole run");F++;}}/* MOB-19 */
 {const S=T.lkS();console.log("lawn kid (MOB-103): "+S.plan+" floor(s) planned, "+S.come+" visit(s), "+S.hit+" hit(s), "+S.steal+" snack(s) taken, "+S.dodge+" dodge(s), "+S.gone+" went home, "+S.down+" defeated");if(!(S.plan>0)||!(S.come>0)||S.come<S.gone+S.down||S.come-S.gone-S.down>T.CLASSES.length){console.log("MOB-103: no lawn kid planned or visiting, or a visit never ended");F++;}}/* MOB-103 */
 {const S=T.m129S();console.log("Dr. Max Vigor and billboards (MOB-129): "+S.plan+" visit(s), "+S.enroll+" enrollment(s), "+S.again+" re-enrollment(s), "+S.bill+" shipment(s) billed for "+S.paid+" moolah ("+S.broke+" declined), "+S.bb+" billboard(s) placed");if(!(S.plan>0)||!(S.bb>0)||(S.enroll>0&&!(S.bill>0))){console.log("MOB-129: no Dr. Max Vigor visit, no billboard, or Auto-Ship never billed");F++;}}/* MOB-129 */
+{const S=T.m26S();console.log("garage boxes (MOB-26): "+S.throw+" throw(s), "+S.land+" landed, "+S.burst+" burst, "+S.hit+" swing(s) at boxes, "+S.broke+" broken");if(S.land+S.burst!==S.throw){console.log("MOB-26: a throw neither landed nor burst");F++;}}/* MOB-26 */
+{const S=T.m27S();console.log("puzzle floors (MOB-27): "+S.plan+" planned ("+S.keeper+" keeper, "+S.boxes+" box builds), "+S.ask+" keeper chat(s): "+S.right+" right, "+S.wrong+" wrong ("+S.shade+" shade), "+S.swallow+" swallow; "+S.push+" push(es), "+S.solved+" solved ("+m27ok+" by the harness, "+m27bad+" not), "+S.nolay+" with no room");if(!(S.plan>0)||!(S.keeper>0)||!(S.boxes>0)||!(m27ok>0)||m27bad||!(S.wrong>0)){console.log("MOB-27: no puzzle floor, no keeper, no box puzzle, or a box puzzle left unsolved");F++;}}/* MOB-27 */
 console.log("dad skills (MOB-88): "+buys+" bought; last Dad ended at Lv"+T.getG().level+" with "+T.getG().skillPts+" point(s) left");
 console.log(F?(F+" FAILURE(S)"):"ALL DIAGNOSTICS PASS (clears "+wins+"/"+T.CLASSES.length+", sprites+FOV OK)");
 process.exit(F?1:0);

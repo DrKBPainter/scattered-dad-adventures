@@ -606,11 +606,14 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  if(_jzMd)_jzMask(_J,_ext);
  const sx=(game.stairs.x-camX)*TILE,sy=(game.stairs.y-camY)*TILE;const _gDn=game.depth%10===0&&typeof SPR_BIOME_GATE!=="undefined",_gUp=game.depth%10===1&&game.depth>1&&typeof SPR_BIOME_GATE_UP!=="undefined";/* MOB-15: biome gates on the floors where the stairs cross into another biome */if(game.seen[game.stairs.y][game.stairs.x])drawSprite(_gDn?SPR_BIOME_GATE:SPR_STAIRS,sx,sy,1);if(game.stairsUp&&game.seen[game.stairsUp.y]&&game.seen[game.stairsUp.y][game.stairsUp.x]){drawSprite(_gUp?SPR_BIOME_GATE_UP:SPR_STAIRS_UP,(game.stairsUp.x-camX)*TILE,(game.stairsUp.y-camY)*TILE,1);}
  for(const t of game.traps){if(t.sprung||!game.vis[t.y][t.x])continue;if(t.known)drawSprite(t.def.sprite||SPR_TRAP,(t.x-camX)*TILE,(t.y-camY)*TILE,1);}
+ _m27DrawFloor();/* MOB-27 */
  for(const l of game.loot){if(!game.vis[l.y][l.x])continue;const px=(l.x-camX)*TILE,py=(l.y-camY)*TILE;if(l.item.kind==="gold"){ctx.fillStyle="#f4c430";ctx.fillRect(px+5,py+6,6,5);ctx.fillStyle="#c9a227";ctx.fillRect(px+5,py+10,6,2);}else drawSprite(itemIconSprite(l.item),px,py,1);}
  if(game.vendor&&game.seen[game.vendor.y][game.vendor.x])drawSprite(SPR_VENDOR,(game.vendor.x-camX)*TILE,(game.vendor.y-camY)*TILE,1);
  if(game.fountains)for(const fn of game.fountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'B':'S','b':'s','C':'m'});}}
  if(game.healFountains)for(const fn of game.healFountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'r':'m','R':'M','O':'s','o':'m'});}}
  _m125Draw();/* MOB-125 */
+ _m26Draw();/* MOB-26 */
+ _m27Draw();/* MOB-27 */
  _m128Draw();/* MOB-128 */
  for(const n of lawnHere())if(game.seen[n.y]&&game.seen[n.y][n.x])drawSprite(SPR_GRAVE,(n.x-camX)*TILE,(n.y-camY)*TILE,1);/* MOB-138 */
  for(const p of thHere())if(game.seen[p.y]&&game.seen[p.y][p.x])drawSprite(p.t<=M142_COLD_MAX?SPR_THERMO_COLD:p.t>=M142_HOT_MIN?SPR_THERMO_HOT:p.t===M142_GOOD?SPR_THERMO_69:SPR_THERMO_OK,(p.x-camX)*TILE,(p.y-camY)*TILE,1);/* MOB-142 */
@@ -652,6 +655,17 @@ function qualHP(e){const f=e.hp/e.maxhp;return f>0.75?"barely scratched":f>0.4?"
 /* MOB-128: the Influencer's booth, the Hot Singles sign (with the same twinkle until it has been scanned) and the Cancel Subscription kiosk */
 function _m128Draw(){const M=typeof game!=="undefined"&&game&&game.m128;if(!M||M.d!==game.depth||typeof m128Spr!=="function")return;for(const t of [M.o,M.c]){if(!t||!game.seen[t.y]||!game.seen[t.y][t.x])continue;const ox=(t.x-camX)*TILE,oy=(t.y-camY)*TILE;drawSprite(m128Spr(t),ox,oy,1);
  if(t.k==="sign"&&!t.rev&&game.vis[t.y]&&game.vis[t.y][t.x]){const tw=(game.turn|0)%2,sx=tw?ox+TILE-4:ox+1,sy=tw?oy+1:oy+TILE-5;ctx.fillStyle="#f4c430";ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3);}}}
+/* MOB-27: puzzle floors, where Dad has seen them: the mats (floor level; green once a box is on one), then the tied bundle, the boxes and the keeper (the G-paw's picture in a purple bathrobe) */
+function _m27DrawFloor(){const P=typeof game!=="undefined"&&game&&game.m27p;if(!P||P.t!=="boxes")return;
+ for(const p of P.P){if(!game.seen[p.y]||!game.seen[p.y][p.x])continue;const ox=(p.x-camX)*TILE,oy=(p.y-camY)*TILE,on=!!m27BoxAt(p.x,p.y);ctx.fillStyle=on?"#2f5a24":"#5e3a1e";ctx.fillRect(ox+1,oy+2,TILE-2,TILE-4);ctx.fillStyle=on?"#8fd16a":"#c98a4a";ctx.fillRect(ox+2,oy+3,TILE-4,1);ctx.fillRect(ox+2,oy+TILE-4,TILE-4,1);ctx.fillRect(ox+2,oy+3,1,TILE-6);ctx.fillRect(ox+TILE-3,oy+3,1,TILE-6);}}
+function _m27Draw(){const P=typeof game!=="undefined"&&game&&game.m27p;if(!P)return;const sn=(x,y)=>game.seen[y]&&game.seen[y][x];
+ if(P.t==="keeper"){if(sn(P.x,P.y)&&typeof SPR_DAD_GPAW!=="undefined")drawSpriteRemap(SPR_DAD_GPAW,(P.x-camX)*TILE,(P.y-camY)*TILE,1,{'D':'P','d':'p','s':'p','m':'p'});return;}
+ if(!P.solved&&sn(P.z.x,P.z.y)){const ox=(P.z.x-camX)*TILE,oy=(P.z.y-camY)*TILE;ctx.fillStyle="#4a5a7a";ctx.fillRect(ox+3,oy+5,10,8);ctx.fillStyle="#2e3a59";ctx.fillRect(ox+3,oy+11,10,2);ctx.fillStyle="#f4c430";ctx.fillRect(ox+7,oy+5,2,8);ctx.fillRect(ox+3,oy+8,10,1);ctx.fillRect(ox+6,oy+3,4,2);}
+ if(typeof SPR_M26_BOX!=="undefined")for(const b of P.B)if(sn(b.x,b.y))drawSprite(SPR_M26_BOX,(b.x-camX)*TILE,(b.y-camY)*TILE,1);}
+/* MOB-26: the Garage's boxes, drawn where Dad has seen them, with a small HP bar once a box has been hit */
+function _m26Draw(){const B=typeof game!=="undefined"&&game&&game.m26;if(!B||!B.length||typeof SPR_M26_BOX==="undefined")return;const mx=(typeof M26_BOX!=="undefined"&&M26_BOX.hp)||10;
+ for(const b of B){if(!(b.hp>0)||!game.seen[b.y]||!game.seen[b.y][b.x])continue;const ox=(b.x-camX)*TILE,oy=(b.y-camY)*TILE;drawSprite(SPR_M26_BOX,ox,oy,1);
+  if(b.hp<mx&&game.vis[b.y]&&game.vis[b.y][b.x]){const w=TILE-4;ctx.fillStyle="#1a1206";ctx.fillRect(ox+2,oy+TILE-3,w,2);ctx.fillStyle="#f4c430";ctx.fillRect(ox+2,oy+TILE-3,Math.max(1,Math.round(w*b.hp/mx)),2);}}}
 function _m125Draw(){const o=game&&game.oddity;if(!o||!game.seen[o.y]||!game.seen[o.y][o.x]||typeof _m125Def!=="function")return;const d=_m125Def();if(!d||!d.sprite)return;const ox=(o.x-camX)*TILE,oy=(o.y-camY)*TILE;drawSprite(d.sprite,ox,oy,1);
  if(game.vis[o.y]&&game.vis[o.y][o.x]){const tw=(game.turn|0)%2,sx=tw?ox+TILE-4:ox+1,sy=tw?oy+1:oy+TILE-5;ctx.fillStyle="#f4c430";ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3);}}
 function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return null;
@@ -660,7 +674,9 @@ function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return
  const fn=game.fountains&&game.fountains.find(f=>f.x===x&&f.y===y);if(fn)return {t:fn.charges>0?"Water Fountain":"Water Fountain (Empty)",b:fn.charges>0?"Working fountain. "+fn.charges+" charge(s). Walk into it to interact.":"It tried its best. It gave all "+5+" charges. It has no more to give."};
  const hfn=game.healFountains&&game.healFountains.find(f=>f.x===x&&f.y===y);if(hfn)return {t:hfn.charges>0?"The Cooler of Restoration":"The Cooler (Empty)",b:hfn.charges>0?"A roadside cooler of humming red liquid. "+hfn.charges+" sip(s) left. Walk into it to drink and heal.":"Empty. Whatever it was, it's gone. The cooler keeps its secrets."};
  if(typeof _m125At==='function'&&_m125At(x,y)){const _od=_m125Def();if(_od)return {t:"STRANGE OBJECT: "+_od.name,b:_od.look+(_od.how==="scan"?" It might respond to being looked at properly. ("+((typeof COMPACT!=="undefined"&&COMPACT)?"Tap SCAN, then tap it.":"SCAN it.")+")":" It is waiting to be walked into. (BUMP it.)")};}/* MOB-125 */
+ {const _b=(typeof m26At==="function")?m26At(x,y):null;if(_b&&typeof M26_BOX!=="undefined")return {t:M26_BOX.name,b:_m26Ln(M26_BOX.look,{l:M26_BOX.labels[_b.l]||M26_BOX.labels[0],h:_b.hp,m:M26_BOX.hp})};}/* MOB-26 */
  {const _m128=(typeof m128Inspect==="function")?m128Inspect(x,y):null;if(_m128)return _m128;}/* MOB-128 */
+ {const _m27=(typeof m27Inspect==="function")?m27Inspect(x,y):null;if(_m27)return _m27;}/* MOB-27 */
  const lStack=game.loot.filter(l=>l.x===x&&l.y===y);if(lStack.length){growPerception("l"+x+","+y);if(lStack.length>1)return {t:lStack.length+" items piled here",b:"Walk onto the tile to choose which to grab: "+lStack.map(l=>(l.item.name||"Gold")+(typeof itemSlotSuffix==="function"?itemSlotSuffix(l.item):"")).join(", ")+"."};const it=lStack[0].item;if(it.kind==="note")return {t:"Fridge Drawing",b:"Crayon on construction paper, signed by the kids. Walk over it to read it. It weighs nothing and carries a great deal."};/* M16 */return {t:(it.name||"Gold")+(typeof itemSlotSuffix==="function"?itemSlotSuffix(it):""),b:(it.desc||"")+(it.rarity?" \xb7 "+it.rarity:"")};}
  {const n=lawnAt(x,y);if(n)return {t:"A Headstone: "+esc(lawnName(n)),b:(n.nm?esc(lawnCls(n))+". ":"")+(n.e?"\u201c"+esc(n.e)+"\u201d ":"")+(n.got?"The ground is freshly disturbed. Dad does not know anything about that.":"Step onto it to pay respects.")};}/* MOB-138 */
  const t=game.traps.find(t=>t.x===x&&t.y===y&&!t.sprung);if(t){growPerception("t"+x+","+y);if(trapDetected(t)){t.known=true;return {t:"TRAP: "+t.def.name,b:t.def.desc+" (Throw an object at it to disarm.)"};}return {t:"The floor here",b:"Looks... fine? Your Perception isn't sharp enough to be sure."};}

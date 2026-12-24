@@ -844,6 +844,84 @@ var M117_LINES={rogue_roomba:"The Rogue Robo-Vac covers more ground than should 
 var M117_GENERIC={fast:" covers more ground than should be legal. It moves twice a turn.",quick:" is quicker than it looks. Every other turn it gets a second step."};
 var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
 var M99_SIGHT_LINE="Something on this floor is rarely seen. He lowers his voice, which does not help.";
+/* MOB-26: the Garage (As Entity) throws boxes (rules in the MOB-26 block of js/game.js). hp/dmg/ch/cd/min/max/cap are the numbers
+   proposed in MOB-26: box 10 HP and no DEF, 2 damage, 1 boss turn in 4 when Dad is 2-5 tiles away and in sight, then 2 boss turns off,
+   at most 6 boxes on the floor. {l} = label, {d} = damage, {c} = contents, {h}/{m} = box HP. */
+var M26_BOX={hp:10,dmg:2,ch:0.25,cd:2,min:2,max:5,cap:6,name:"A Cardboard Box",
+ labels:["MISC","XMAS LIGHTS (TANGLED)","CABLES - DO NOT THROW OUT","TAXES 2014-2019","GARAGE SALE (NEVER HELD)","PARTS - IMPORTANT","STUFF","MORE STUFF"],
+ throwLn:"The Garage (As Entity) hurls a box labeled {l}. It is lighter than it looks and heavier than it should be.",
+ landLn:"The box lands in front of you and stays there. This is how the Garage started.",
+ burstLn:"The box bursts on the floor. Whatever was in it is now everywhere, which is where it was always going to end up.",
+ hitLn:"You hit the box for {d}. It holds. Cardboard has never been this committed. ({h} HP left)",
+ breakLn:"The box gives up. Inside: {c}. You leave it where it fell, which is how it got into the Garage in the first place.",
+ contents:["one roller skate","forty feet of extension cord, knotted","a fondue set, never used","the instructions for a crib you no longer own","twelve lids and no containers","a single, perfect tennis ball"],
+ kidLn:"The box gives up. Inside: a crayon drawing from when your kid was six. It says MY DAD CAN FIX ANYTHING. He cannot. He is still the dad in the drawing.",
+ haltLn:"Auto-travel halted. There is a box in the way. There is always a box in the way.",
+ look:"Thrown by the Garage. Labeled {l}. HP {h}/{m}, no DEF. Walk into it to hit it until it gives up. Until then nobody gets past it, the Garage included."};
+/* MOB-27 (KBP 2026-11-09): puzzle floors (rules in the MOB-27 block of js/game.js). Each biome gets M27_PER_BIOME puzzle floors per run
+   (KBP: at least 1, no more than 3), picked from the run seed among its ordinary floors (never Floor 1, vendor or boss floors); one is a
+   bridge keeper and one a box puzzle. First pass: the keeper and the boxes; door and route puzzles are a later run.
+   M27_WEAR: the basic colors each Dad is wearing in his sprite (KBP: the favorite-color answer is "something related to what the chosen dad
+   character is wearing"). M27_BASIC: the only colors that count; anything else that names a color is a shade (KBP: steel blue, sky blue,
+   teal, cyan are all just blue) and gets M27_TXT.shade, and is wrong. A wrong answer costs M27_HP_COST of max HP and never drops Dad below 1.
+   {p} = the keeper's post, {l} = a box label, {c} = a color, {n} = a number. */
+var M27_PER_BIOME=2,M27_HP_COST=0.10;
+var M27_BASIC=["red","orange","yellow","green","blue","purple","pink","brown","black","white","gray"];
+var M27_ALIAS={grey:"gray"};
+var M27_SHADES={navy:"blue",teal:"blue",cyan:"blue",turquoise:"blue",aqua:"blue",azure:"blue",cobalt:"blue",indigo:"blue",cerulean:"blue",sapphire:"blue",periwinkle:"blue",denim:"blue",
+ scarlet:"red",crimson:"red",maroon:"red",burgundy:"red",ruby:"red",cherry:"red",vermilion:"red",cardinal:"red",brick:"red",
+ olive:"green",lime:"green",emerald:"green",jade:"green",mint:"green",sage:"green",chartreuse:"green",forest:"green",kelly:"green",hunter:"green",avocado:"green",
+ gold:"yellow",golden:"yellow",lemon:"yellow",mustard:"yellow",canary:"yellow",amber:"yellow",butter:"yellow",
+ tangerine:"orange",peach:"orange",apricot:"orange",coral:"orange",rust:"orange",pumpkin:"orange",salmon:"pink",
+ violet:"purple",lavender:"purple",lilac:"purple",plum:"purple",mauve:"purple",magenta:"purple",amethyst:"purple",eggplant:"purple",grape:"purple",
+ fuchsia:"pink",rose:"pink",blush:"pink",
+ tan:"brown",beige:"brown",khaki:"brown",chocolate:"brown",coffee:"brown",mocha:"brown",taupe:"brown",bronze:"brown",chestnut:"brown",caramel:"brown",sepia:"brown",
+ charcoal:"gray",silver:"gray",slate:"gray",ash:"gray",pewter:"gray",gunmetal:"gray",smoke:"gray",
+ ivory:"white",cream:"white",eggshell:"white",offwhite:"white",pearl:"white",snow:"white",bone:"white",alabaster:"white",
+ ebony:"black",jet:"black",onyx:"black",midnight:"black",obsidian:"black"};
+var M27_WEAR={grill:["red","white"],diy:["orange","yellow","brown"],tech:["blue"],gym:["red","white"],tactical:["green","gray","black"],
+ sports:["green","yellow","white"],yard:["green","yellow","brown","blue","orange"],gpaw:["brown","white","gray"]};
+/* per biome (keyBiomeFor names): the keeper's post and the labels on that biome's boxes */
+var M27_BIOME={"House":{p:"the Basement Stairs",l:["HOLIDAY DECOR","BABY CLOTHES (KEEP)","CORDS"]},
+ "Lowe & Behold":{p:"Aisle Nine",l:["LUMBER (ALLEGEDLY)","RETURNS","ONE (1) DOORKNOB"]},
+ "Park":{p:"the Footbridge",l:["LOST AND FOUND","CONES","PICNIC (EMERGENCY)"]},
+ "Vastco":{p:"the Sample Table",l:["BULK PAPER TOWELS","36 JARS OF SALSA","PALLET (EMPTY)"]},
+ "Soccer Complex":{p:"the Snack Shack",l:["PINNIES (DAMP)","ORANGE SLICES","TROPHIES (PARTICIPATION)"]},
+ "School":{p:"the Hall Pass Desk",l:["GLITTER - DO NOT OPEN","SCIENCE FAIR","LOST MITTENS"]},
+ "Family Restaurant":{p:"the Kids' Menu",l:["HIGH CHAIRS","CRAYONS (BROKEN)","BIRTHDAY HATS"]},
+ "IDKEA":{p:"the Shortcut",l:["FLAT-PACK: BOX 1 OF 9","FLAT-PACK: BOX 6 OF 9","EXTRA SCREWS (NONE)"]},
+ "Neighborhood":{p:"the Cul-de-sac",l:["YARD SALE: FREE","BORROWED TOOLS","SPRINKLER PARTS"]},
+ "HOA":{p:"the Clubhouse Gate",l:["CONFISCATED FLAMINGOS","PERMITS (DENIED)","APPROVED BEIGE"]}};
+var M27_Q2=[{q:"What is your quest?"},{q:"What is the air-speed velocity of an unladen swallow?",sw:1},{q:"What is the capital of the junk drawer?"},{q:"How long is the warranty on a riding mower?"},{q:"Where did you put the good scissors?"}];
+var M27_TXT={
+ introKeeper:"A sign is taped to the wall at eye level, which nobody's eye has ever been: <b>THE KEEPER OF {p} WILL ASK YOU QUESTIONS THREE. ANSWER THEM RIGHT AND A PRIZE IS YOURS. ANSWER WRONG AND HE WILL BE DISAPPOINTED IN YOU, WHICH YOU WILL FEEL IN YOUR KNEES.</b> It is signed \u201cManagement.\u201d Underneath, in pencil: \u201cHe is very particular about colors.\u201d",
+ introBoxes:"A laminated notice hangs at the bottom of the stairs: <b>ALL BOXES ARE TO BE RETURNED TO THEIR MATS. A REWARD IS OFFERED. DO NOT LIFT WITH YOUR BACK.</b> \u2014 The Committee for Orderly Storage. In smaller print: \u201cBoxes are pushed, not pulled. If you wedge one in a corner, go upstairs and come back down. Someone will have put them back. It will not be you.\u201d",
+ introOk:"He reads it twice.",
+ logKeeper:"Somewhere on this floor, a man in a bathrobe is waiting to ask you questions. You can feel it in your knees already.",
+ logBoxes:"Somewhere on this floor, boxes are not on their mats. You can feel it. Everyone can feel it.",
+ who:"The Keeper of {p}",q1:"What is your name?",q3:"What is your favorite color?",
+ again:"You again. He skips to the third question. He has a lot of people to get through.",
+ a1:"He writes it down. He spells it wrong. He does not ask you to check.",
+ a2:"\u201cClose enough,\u201d he says, about whatever you said.",
+ swallow:"He opens his mouth. He closes it. \u201cI don't know that,\u201d he says, and is flung, with great dignity and no visible cause, into a gorge that is not there. A small package lands where he stood.",
+ right:"\u201c{c}. Right.\u201d He nods once, steps aside, keeps stepping, and is gone. Where he stood: a small package, wrapped in the comics section.",
+ wrong:"\u201c{c}?\u201d He looks at you. He looks, very pointedly, at your shirt. He looks back at you.",
+ shade:"What the...That's a made up color.",
+ none:"He waits for a color. That was not one. He has heard that one before, too.",
+ empty:"You say nothing. He writes that down too. It was the wrong answer.",
+ cost:"Something in your knees gives way slightly, as if cast into a small gorge. -{n} HP.",
+ retry:"He is still there. He will still be there. Walk into him again when you know what you are wearing.",
+ hush:"You decide not to answer. He lets you go. He is not going anywhere.",
+ diag:"Boxes only go in straight lines. So did the Dad who packed them.",
+ stuck:"The box will not budge. Something is on the other side of it, or the rug ends there. The rug always ends somewhere.",
+ push:"You push the {l} box. It scrapes along the floor like it has somewhere to be.",
+ mat:"The box settles onto a mat with a soft, satisfied thump.",
+ solved:"The last box settles onto its mat. Somewhere a latch clicks. The bundle in the corner falls open. Somewhere, a kid who watched you shove boxes for ten minutes just learned that Dads do not quit.",
+ halt:"Auto-travel halted. There is a box in the way. It belongs on a mat.",
+ lookKeeper:"An old man in a bathrobe, standing very still, guarding {p}. He has three questions. The third one is about colors. Walk into him to answer. Wrong answers cost a little HP; walking away costs nothing.",
+ lookBox:"A box labeled {l}. It belongs on a mat. Walk into it to push it one tile (straight lines only; it will not leave the rug in the middle of the room).",
+ lookMat:"A worn welcome mat with the outline of a box drawn on it in marker.",
+ lookPrize:"Something wrapped in a moving blanket and tied shut with twine. It opens when every box is on a mat."};
 const BOSSES = [
   {
     id:"garage_entity", defeatMsg:"He enters the Garage. It does not feel like victory so much as the beginning of a much larger project.", name:"The Garage (As Entity)", floor:10,
