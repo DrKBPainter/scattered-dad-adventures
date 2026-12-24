@@ -2,8 +2,8 @@ SCATTERED DAD ADVENTURES -- MOBILE NOTES
 File: docs/MOBILE NOTES.txt (created 2026-11-06). Replaces docs/SHATTERED DAD Adventure notes.txt for all new observations.
 Archive: docs/MOBILE NOTES archive.txt | Skip log: docs/mobile_notes_skip_log.txt | Screenshots: docs/mobile_screens/
 
-Last updated: 2026-12-24 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 15 | [!] 8 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).
-Previously: 2026-12-24 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 14 | [!] 9 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).
+Last updated: 2026-12-24 (nightly run 3; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 16 | [!] 7 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).
+Previously: 2026-12-24 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 15 | [!] 8 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).
 
 =====================================================================
 HOW TO USE (KBP)
@@ -106,7 +106,8 @@ CHECK-IN REPLIES (added 2026-12-15, MOB-147)
 =====================================================================
 INBOX  (KBP: add lines below. Runs: move each line into an item, then delete it here. FORM lines wait 1 day first.)
 =====================================================================
-FORM SYNC: last imported response timestamp = 12/21/2026 22:26:44
+FORM SYNC: last imported response timestamp = 12/24/2026 10:34:14
+- FORM (imported 2026-12-24; sent 12/24/2026 10:34:14) | Balance - too hard, too easy, or unfair | Bosses should stay in the room they are found. This can enable more battle variety. Right now they chase the player and the fighting is dull. | v1.0.0 build 1.0.0-1e984142ac | floor 20 | The DIY Dad | 411x807 @2.63x portrait, phone layout, installed
 
 =====================================================================
 OPEN ITEMS
@@ -136,16 +137,29 @@ OPEN ITEMS
 	    git push origin main
 	- ASK (2026-12-23): Push with the block above, check on your Galaxy S25+ (on floors 21-30 SCAN The Disc Golfer or The Sprinkler System and let it throw; on floors 11-20 let The Orange-Apron Expert hit you, then catch it and pick your item back up), then mark [x] + KBP.
 
-[!] MOB-24 [BALANCE] Higher Wisdom: better odds of identifying an item by examining it
+[c] MOB-24 [BALANCE] Higher Wisdom: better odds of identifying an item by examining it
 	- KBP (2026-11-09): The higher a players wisdom, the more likely it is for them to identify an item when examining it. There should be abase level to be able to identify even a small portion of the item (e.g. an enchantment).
 	- KBP (2026-11-09, from docs/MOBILE NOTES-Workstation.txt, an OneDrive conflict copy): The higher the player wisdom, the more likely it is for them to identify an item entirely when examining it. Need to have a moderate base level to identify anything at all about the item.
 	- Device: not stated
-	- Summary: Large item. Wanted: examining an unidentified item gives a Wisdom-based chance to identify it; below WIS 5 nothing is learned; from WIS 5, partial knowledge (one enchantment) and, with more Wisdom, full identification.
+	- Summary: Built and verified in the folder, awaiting your push and phone check. In the bag, Examine (button, or [X] on a computer) on an unidentified weapon, armor piece or charm now studies it: below Wisdom 5 nothing is learned and no turn passes; from Wisdom 5 it costs a turn, once per item per level, with 5% per WIS point above 4 (max 75%) to identify it outright and otherwise 20% + 5% per point above 5 (max 95%) to learn one hidden property, which then shows beside the ??? tag. The item card shows the odds.
 	- Note (2026-11-09, nightly run): Today unidentified gear is revealed by a Sticky Note (one item) or the manual (everything); tapping an unidentified item only shows its description, and WIS plays no part. Starting Dads have WIS 1-5. The two wordings differ on the threshold ("a base level to identify even a small portion" vs "a moderate base level to identify anything at all"). Proposal: a new EXAMINE action on unidentified items, one try per item per character level, costs a turn; WIS below 3: "You squint at it. It squints back."; WIS 3+: chance to reveal one hidden enchantment = 20% + 5% per WIS point above 3; chance of full identification = 5% per WIS point above 2, capped at 75%. Revealing single enchantments needs a new per-item field (stored in the run save; sda_save_v4 must still load), so the build will be a [!] dedicated run.
 	- Asked (2026-11-09): Use this proposal (base WIS 3; then +5% per point for both partial and full identification; one try per item per level), or give the base WIS level and the odds you want?
 	- Note (2026-11-09): Only at WIS +5 does the player have a chance at identifying anything about an item.
 	  -> Actioned 2026-11-09: base set to WIS 5 (below 5: nothing learned). Odds carried over from the proposal and shifted to the new base: partial (one hidden enchantment) 20% + 5% per WIS point above 5; full identification 5% per WIS point above 4, capped at 75%; one try per item per character level, costs a turn. Set to [!]: revealing single enchantments needs a new per-item field in the run save (LARGE ITEM rule), so it needs a dedicated run. Add a KBP note to change the odds.
-	- NEXT STEP (2026-11-09): Dedicated run: EXAMINE action on unidentified items with the WIS 5 base and the odds above, a per-item "revealed" list saved in the run (old sda_save_v4 saves must still load), new log lines to the tone rules, verify 7/7 clears and the 4 phone profiles.
+	- Note (2026-12-24, nightly run 3; fired by hand): Built with your approved numbers (this run's one [!]; no [-] items waiting; no KBP note waiting; the CONTENT [!] items wait on others (MOB-27 on MOB-26's box), so the lowest-numbered BALANCE item went next). js/game.js: MOB-24 block before the Owner's Manual code (M24_BASE, M24_MISS lines, m24Can, m24Full, m24Part, m24Known, m24Tried, m24Odds, m24Examine). js/ui.js: affixHTML shows learned properties beside the ??? tag (new helper _afxTags; the tag text now reads "equip it, Examine it, or read the Owner's Manual"), an odds line under the bag item's buttons, [X] in the bag key list and invAction, and one sentence on the ATTRIBUTES card's WIS row. js/input.js: the Examine button goes through invAction("x"). Learned properties and the last try are kept on the item itself (it.m24r, it.m24lv), so they ride in the run save with the bag; no new save field or localStorage key; old sda_save_v4 saves read as never examined. sw.js 1.0.0-1e984142ac -> 1.0.0-36fb646b2f (49 files).
+	- Note (2026-12-24, nightly run 3): Readings (add a KBP note to change any). Effective Wisdom counts (gear WIS included). Only gear: unidentified consumables still need drinking, a Sticky Note or the manual (they have no properties to learn one at a time). Below Wisdom 5 a look costs nothing and does not use the level's try. The full roll comes first; if it fails, the partial roll. An item with no hidden properties can only be learned in full, so a partial roll never tells you "nothing hidden". Learning a Learning Experience (curse) property tells you it is cursed before you put it on. Rolls use Math.random, not the floor seed, so Seeded and Daily floors are unchanged. Examine on anything else still shows its flavor text with no turn.
+	- Note (2026-12-24, nightly run 3): Verification performed: node --check on game.js, ui.js, input.js and sw.js (cloud copy and folder); harness one class per process, 8/8 classes 'ALL DIAGNOSTICS PASS'; harness atlas 494 keys; sw stamp --check OK in the folder. Sandbox 31/31 (new) vs the old build, where Examine at WIS 20 leaves the item unidentified with no turn (problem reproduced): odds table (WIS 4/5/10/19/30 -> 0/5/30/75/75% full; 0/20/45/95% partial), WIS 4 no turn and no try, partial learns one property and shows it, the second try in a level refused, a new level allows one, full identification, a miss, no partial leak on an item with no properties, consumables keep the old flavor line, the bag odds line on phones and desktop with [X], the X key, save + Continue keeps the learned property and the try, an old save without the fields continues, and 20,000 tries at WIS 10 gave 29.7% identified / 31.8% one property (expected 30% / 31.5%). Playwright (cloud Chromium) 139/139 on iPhone SE, iPhone 13, Pixel 5, iPhone 13 landscape and desktop 1280x800, old vs new: bag opened with the BAG button (I on desktop), item tapped, odds line visible, Examine on screen and tapped, one property learned and shown, a turn passed, log line, "already studied" afterward; desktop X key identifies; old build learns nothing; title screenshots and floor-1 play frames md5-identical old vs new on all 5 profiles; no page errors; no sideways overflow. Screenshots checked by eye (iPhone SE and iPhone 13 landscape bag sheets). Protected screens (iPhone SE + iPhone 13, both builds): cover, Bestiary, deck and flipped-card screenshots md5-identical; discovered Bestiary card flips, undiscovered shows '?' and does not flip; deck swipes both ways, a card flips, Choose goes on. Folder md5s match the working copy (game.js 28ecb3fa0719af4289710e3c3ca3ab06, ui.js 0afe66cd65f7acd382b340a275711441, input.js f8dd403c88716bda0f12172eba25e4e7). Not run: a real phone, service-worker install/offline, odds judged by hand play.
+	- Note (2026-12-24, nightly run 3): Tonight's Field Report came from build 1.0.0-1e984142ac (MOB-129's), so the earlier [c] items look pushed and this block can be pushed by itself. It shares js/game.js, js/ui.js and sw.js with [c] MOB-129.
+	- Files: js/game.js, js/ui.js, js/input.js, sw.js
+	- PUSH (2026-12-24):
+	    cd "C:\Users\keith\OneDrive\Documents\Claude\Projects\Shattered Dad Adventure"
+	    git fetch origin
+	    git reset --mixed origin/main
+	    git status --short
+	    git add "js/game.js" "js/ui.js" "js/input.js" "sw.js"
+	    git commit -m "MOB-24: Examine unidentified gear: from Wisdom 5, a chance to identify it or learn one hidden property, once per level"
+	    git push origin main
+	- ASK (2026-12-24): Push with the block above, check on your Galaxy S25+ (with Wisdom 5 or more, open the BAG, tap an unidentified piece of gear, read the odds line, tap Examine, and see the log line and any learned property beside the ??? tag; tap Examine again and see "already studied"), then mark [x] + KBP.
 
 [!] MOB-26 [BALANCE] The Garage boss throws boxes that block your path
 	- KBP (2026-11-09): the garage boss should through boxes at the player sporadically. These attacks do not hurt the player much, but do hit the player and land in front of the player to block the players path. The player can hit the boxes to destroy them. They should have a health of 10.
@@ -290,6 +304,7 @@ OPEN ITEMS
 	    git add "js/data.js" "js/game.js" "js/ui.js" "js/sprites.js" "tools/tools_make_atlas.js" "tools/tools_export_data.js" "assets/sprites/atlas.js" "assets/sprites/items.png" "assets/sprites/creatures-hood-hoa.png" "data/creatures.txt" "data/autoship.txt" "data/CREATURES_TABLE.md" "_harness.js" "bugs/BUG_LOG.md" "sw.js"
 	    git commit -m "MOB-129: Dr. Max Vigor throws FREE TRIAL coupons from floor 41, Auto-Ship bills every floor until a 4-screen cancel at a vendor, and the Vitality Billboard"
 	    git push origin main
+	- Note (2026-12-24, nightly run 3; fired by hand): Tonight's Field Report came from build 1.0.0-1e984142ac (this item's build), so it looks pushed and waits only on your phone check. MOB-24 (built this run, [c]) has since changed js/game.js, js/ui.js and sw.js; do not run the block below again.
 	- ASK (2026-12-24): Push with the block above, check on your Galaxy S25+ (from floor 41 look for Dr. Max Vigor, let a coupon land, watch the next floor's shipment line, then at a vendor tap CANCEL AUTO-SHIP and go through the 4 screens; from floor 11 SCAN a sandwich-board sign with a bicep on it), then mark [x] + KBP.
 
 [c] MOB-128 [CONTENT] Money-only flirts who target Dad's wallet when he carries more than 5000 moolah: pick from 3 proposed methods

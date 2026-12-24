@@ -82,12 +82,12 @@ document.addEventListener("pointerdown",(ev)=>{const t=ev.target;if(!(t&&t.close
 canvas.addEventListener("contextmenu",(ev)=>{ev.preventDefault();if(mode===State.PLAY){const {x,y}=tileFromEvent(ev);if(x<0||y<0||x>=MAP_W||y>=MAP_H)return;/* MOB-04: a zoomed-out view can extend past the map */showInspect(x,y);}});
 // click inventory / dadism rows
 oInv.addEventListener("click",(ev)=>{
- // Bag-item action buttons (mouse-only): route to the SAME invAction() branch the keys use. Examine ("x") logs the item's flavor.
+ // Bag-item action buttons (mouse-only): route to the SAME invAction() branch the keys use. Examine ("x") studies unidentified gear (MOB-24) or logs the item's flavor.
  const m9b=ev.target.closest("[data-m9]");if(m9b){_m9Act(m9b.dataset.m9);return;}// M9: worn-item sheet buttons + sheet Close
  const act=ev.target.closest("[data-invact]");
  const _cp=(typeof COMPACT!=="undefined"&&COMPACT);
  if(act){const a=act.dataset.invact;const e=game.inv[invSel];
-  if(a==="x"){if(e)log(itemDisplayName(e.it)+" — "+(e.it.desc||e.it.kind),"dim");if(_cp&&ovInv)buildInv();return;}
+  if(a==="x"){invAction("x");/* MOB-24: Examine studies unidentified gear (WIS); anything else still logs its flavor */return;}
   invAction(a);if(_cp&&ovInv){if(game.inv[invSel]!==e)_m9Det=false;buildInv();}return;}
  const row=ev.target.closest("[data-inv]");if(!row)return;invSel=+row.dataset.inv;if(_cp){_m9Slot=null;_m9Det=!!game.inv[invSel];}buildInv();});
 // Dadism list: clicking a row selects it; clicking its Cast button casts it (mouse-only casting).

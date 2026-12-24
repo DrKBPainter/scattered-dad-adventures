@@ -4,6 +4,7 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-24 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 14 | [!] 9 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run 3; fired by hand]
 Previously: 2026-12-23 (nightly run 3; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 13 | [!] 10 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run 2; fired by hand]
 Previously: 2026-12-23 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 12 | [!] 11 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run]
 Previously: 2026-12-23 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 11 | [!] 12 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-23 nightly run 3; fired by hand]
@@ -3834,6 +3835,15 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-24 (nightly run 3; fired by hand)
+- Form import: Sheet read; 30 rows, 1 newer than FORM SYNC 12/21/2026 22:26:44. 1 imported to INBOX (12/24/2026 10:34:14, Balance: bosses should stay in their room instead of chasing; eligible 2026-12-25); 0 check-in replies filed (deadtap still 1 device of 3). FORM SYNC -> 12/24/2026 10:34:14.
+- Skip check: (a) a response imported; (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; CONTENT [!] items wait on others, so the lowest-numbered BALANCE item): MOB-24 -> [c]: Examine on unidentified gear in the bag; below WIS 5 nothing; from WIS 5 once per item per level, costs a turn, 5%/point above 4 (max 75%) full ID, else 20% + 5%/point above 5 (max 95%) one hidden property; odds line in the bag.
+- Verified: node --check; harness 8/8; atlas 494 keys; sw stamp --check; sandbox 31/31 (old build reproduces the problem); Playwright 139/139 (4 phone profiles + desktop, old vs new; title and play frames identical); protected screens all identical and working (iPhone SE + iPhone 13).
+- Files changed: js/game.js, js/ui.js, js/input.js, sw.js; docs/MOBILE NOTES.txt and this archive.
+- Bugs: none logged.
+- Still open: [c] MOB-19, 24, 88, 103, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-26, 27, 123, 124, 141, 144, 148.
+
 RUN 2026-12-24 (nightly run 2; fired by hand)
 - Form import: Sheet read; 29 rows, none newer than FORM SYNC 12/21/2026 22:26:44 (unchanged). 0 imported; 0 check-in replies filed.
 - Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; nothing archived, reopened or triaged.

@@ -2447,6 +2447,42 @@ function shopNoteSold(i){const k=_shopKey(i);_shopSold[k]=(_shopSold[k]||0)+1;}
 function useFountain(fn){if(fn.charges<=0){log("The fountain is empty. It gave all it had.","dim");return;}fn.charges--;mugEv("fountain");/* MOB-110 */game.hydra=Math.max(0,game.hydra-40);game.hunger=Math.max(0,game.hunger-10);log("You drink from the fountain. Hydration: restored. Dignity: intact.","blu");if(fn.charges===0)log("The fountain sputters and goes dry.","dim");endTurn();}
 /* ===== healing fountain (The Cooler of Restoration) ===== */
 function useHealFountain(fn){if(fn.charges<=0){log("The cooler holds only warm backwash now. You decline.","dim");return;}fn.charges--;mugEv("fountain");/* MOB-110 */const amt=Math.floor(game.maxhp*0.4)+8;game.hp=Math.min(game.maxhp,game.hp+amt);addFX({kind:"blast",cells:[{x:fn.x,y:fn.y},{x:game.px,y:game.py}],t:0,life:12,color:"#5fbf4f"});log("You drink the humming red liquid. +"+amt+" HP. Probably fine. Tastes like 2012.","grn");if(fn.charges===0)log("The Cooler of Restoration is spent. It did what it could.","dim");endTurn();}
+/* ===== MOB-24 (KBP 2026-11-09): EXAMINE an unidentified weapon, armor piece or charm in the bag.
+   Below WIS 5 (effective) nothing can be learned and no turn is spent. From WIS 5: one try per item per character level, costs a
+   turn. Full identification 5% per WIS point above 4 (max 75%); failing that, 20% + 5% per WIS point above 5 (max 95%) to learn
+   one hidden property (affix). Learned properties ride on the item itself (it.m24r = affix keys, it.m24lv = level of the last
+   try), so they are kept in the run save with the bag; old sda_save_v4 saves have neither field and read as "never examined".
+   Rolls use Math.random, never the floor seed, so Seeded and Daily floors are unchanged. */
+const M24_BASE=5;
+const M24_MISS=["You study the {it} for a long moment. It gives up nothing. Neither do you.",
+ "You read the {it} like a contract. The fine print is in a language called Later.",
+ "You hold the {it} at arm's length, then closer, then at arm's length again. Your reading glasses are on your head.",
+ "You knock on the {it}. Nobody answers. You nod as if that told you something.",
+ "You turn the {it} over twice and say \"Huh.\" That is the whole report."];
+function m24Can(it){return !!(it&&["weapon","armor","charm"].includes(it.kind)&&it.idd===false);}
+function m24Key(a){return String((a&&(a.id||a.name))||"");}
+function m24Full(w){return w<M24_BASE?0:Math.min(0.75,0.05*(w-4));}
+function m24Part(w){return w<M24_BASE?0:Math.min(0.95,0.20+0.05*(w-M24_BASE));}
+function m24Known(it){const R=(it&&Array.isArray(it.m24r))?it.m24r:[];return ((it&&it.affixes)||[]).filter(a=>R.includes(m24Key(a)));}
+function m24Tried(it){return !!(it&&typeof game!=="undefined"&&game&&it.m24lv===game.level);}
+function m24Pct(x){return Math.round(x*100);}
+/* the odds line under the bag item's buttons (ui.js); "" when the item is not one Examine can study */
+function m24Odds(it){if(!m24Can(it))return "";const w=effWis();
+ if(w<M24_BASE)return "Examine: Wisdom "+w+". It takes Wisdom "+M24_BASE+" to learn anything by looking.";
+ if(m24Tried(it))return "Examine: already studied at level "+game.level+". Try again at level "+(game.level+1)+".";
+ return "Examine (Wisdom "+w+", costs a turn, once per level): "+m24Pct(m24Full(w))+"% to identify it, else "+m24Pct(m24Part(w))+"% to learn one hidden property.";}
+function m24Examine(e){const it=e&&e.it;if(!it)return false;
+ if(!m24Can(it)){log(itemDisplayName(it)+" — "+(it.desc||it.kind),"dim");return false;}/* the old Examine: flavor text, no turn */
+ const w=effWis();
+ if(w<M24_BASE){log("You squint at the "+it.name+". It squints back. (Wisdom "+w+": it takes Wisdom "+M24_BASE+" to learn anything by looking.)","dim");return false;}
+ if(m24Tried(it)){log("You have already stared at the "+it.name+" this level. It has nothing new to say until you are older and wiser. (Level "+(game.level+1)+".)","dim");return false;}
+ it.m24lv=game.level;const R=Array.isArray(it.m24r)?it.m24r:[];const left=(it.affixes||[]).filter(a=>!R.includes(m24Key(a)));
+ if(Math.random()<m24Full(w)){it.idd=true;const af=(it.affixes||[]).map(a=>a.name).join(", ");
+  log("You turn the "+it.name+" over, find a stamped part number, and remember a manual you skimmed in 1998. Identified: "+(af||"nothing special about it, which is its own kind of special")+"."+(isCursed(it)?" It is cursed. Somehow you knew. You always know.":""),"grn");}
+ else if(left.length&&Math.random()<m24Part(w)){const a=left[Math.floor(Math.random()*left.length)];it.m24r=R.concat([m24Key(a)]);
+  log("You hold the "+it.name+" up to the light. One thing is certain: "+(a.type==="help"?"Upgrade: ":a.type==="hinder"?"Learning Experience: ":"")+a.name+"."+(left.length>1?" The rest is still a mystery.":" That may be all of it. May."),"grn");}
+ else log(M24_MISS[Math.floor(Math.random()*M24_MISS.length)].replace("{it}",it.name),"dim");
+ endTurn();return true;}
 /* ===== identify (Owner's Manual) ===== */
 function identifyAll(){let n=0;for(const e of game.inv){const it=e.it;if(["weapon","armor","charm"].includes(it.kind)&&!it.idd){it.idd=true;n++;}if(it.kind==="consumable"&&!consKnown(it)){revealConsumable(it.id);n++;}}for(const k of SLOTS){const g=game.equip[k];if(g)g.idd=true;}if(n)log("You read the manual. "+n+" item(s) revealed for what they truly are. Some you wish you hadn't asked.","gold");else log("You read the manual cover to cover. Nothing here was a mystery. You feel learned anyway.","dim");}
 function useObject(e){const it=e.it;
