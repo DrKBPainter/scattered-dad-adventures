@@ -611,6 +611,7 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  if(game.fountains)for(const fn of game.fountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_FOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'B':'S','b':'s','C':'m'});}}
  if(game.healFountains)for(const fn of game.healFountains){if(game.seen[fn.y][fn.x]){if(fn.charges>0)drawSprite(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1);else drawSpriteRemap(SPR_HEALFOUNTAIN,(fn.x-camX)*TILE,(fn.y-camY)*TILE,1,{'r':'m','R':'M','O':'s','o':'m'});}}
  _m125Draw();/* MOB-125 */
+ _m128Draw();/* MOB-128 */
  for(const n of lawnHere())if(game.seen[n.y]&&game.seen[n.y][n.x])drawSprite(SPR_GRAVE,(n.x-camX)*TILE,(n.y-camY)*TILE,1);/* MOB-138 */
  for(const p of thHere())if(game.seen[p.y]&&game.seen[p.y][p.x])drawSprite(p.t<=M142_COLD_MAX?SPR_THERMO_COLD:p.t>=M142_HOT_MIN?SPR_THERMO_HOT:p.t===M142_GOOD?SPR_THERMO_69:SPR_THERMO_OK,(p.x-camX)*TILE,(p.y-camY)*TILE,1);/* MOB-142 */
  _m91DrawMarks();/* MOB-91 */
@@ -648,6 +649,9 @@ function drawFX(){for(let i=game.fx.length-1;i>=0;i--){const f=game.fx[i];if(f.k
 /* ===== inspect ===== */
 function qualHP(e){const f=e.hp/e.maxhp;return f>0.75?"barely scratched":f>0.4?"roughed up":f>0.15?"badly hurt":"about to drop";}
 /* MOB-125: the floor's strange object (game.oddity), drawn where Dad has seen it, with a small gold twinkle that alternates corners each turn while it is in view. */
+/* MOB-128: the Influencer's booth, the Hot Singles sign (with the same twinkle until it has been scanned) and the Cancel Subscription kiosk */
+function _m128Draw(){const M=typeof game!=="undefined"&&game&&game.m128;if(!M||M.d!==game.depth||typeof m128Spr!=="function")return;for(const t of [M.o,M.c]){if(!t||!game.seen[t.y]||!game.seen[t.y][t.x])continue;const ox=(t.x-camX)*TILE,oy=(t.y-camY)*TILE;drawSprite(m128Spr(t),ox,oy,1);
+ if(t.k==="sign"&&!t.rev&&game.vis[t.y]&&game.vis[t.y][t.x]){const tw=(game.turn|0)%2,sx=tw?ox+TILE-4:ox+1,sy=tw?oy+1:oy+TILE-5;ctx.fillStyle="#f4c430";ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3);}}}
 function _m125Draw(){const o=game&&game.oddity;if(!o||!game.seen[o.y]||!game.seen[o.y][o.x]||typeof _m125Def!=="function")return;const d=_m125Def();if(!d||!d.sprite)return;const ox=(o.x-camX)*TILE,oy=(o.y-camY)*TILE;drawSprite(d.sprite,ox,oy,1);
  if(game.vis[o.y]&&game.vis[o.y][o.x]){const tw=(game.turn|0)%2,sx=tw?ox+TILE-4:ox+1,sy=tw?oy+1:oy+TILE-5;ctx.fillStyle="#f4c430";ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3);}}
 function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return null;
@@ -656,6 +660,7 @@ function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return
  const fn=game.fountains&&game.fountains.find(f=>f.x===x&&f.y===y);if(fn)return {t:fn.charges>0?"Water Fountain":"Water Fountain (Empty)",b:fn.charges>0?"Working fountain. "+fn.charges+" charge(s). Walk into it to interact.":"It tried its best. It gave all "+5+" charges. It has no more to give."};
  const hfn=game.healFountains&&game.healFountains.find(f=>f.x===x&&f.y===y);if(hfn)return {t:hfn.charges>0?"The Cooler of Restoration":"The Cooler (Empty)",b:hfn.charges>0?"A roadside cooler of humming red liquid. "+hfn.charges+" sip(s) left. Walk into it to drink and heal.":"Empty. Whatever it was, it's gone. The cooler keeps its secrets."};
  if(typeof _m125At==='function'&&_m125At(x,y)){const _od=_m125Def();if(_od)return {t:"STRANGE OBJECT: "+_od.name,b:_od.look+(_od.how==="scan"?" It might respond to being looked at properly. ("+((typeof COMPACT!=="undefined"&&COMPACT)?"Tap SCAN, then tap it.":"SCAN it.")+")":" It is waiting to be walked into. (BUMP it.)")};}/* MOB-125 */
+ {const _m128=(typeof m128Inspect==="function")?m128Inspect(x,y):null;if(_m128)return _m128;}/* MOB-128 */
  const lStack=game.loot.filter(l=>l.x===x&&l.y===y);if(lStack.length){growPerception("l"+x+","+y);if(lStack.length>1)return {t:lStack.length+" items piled here",b:"Walk onto the tile to choose which to grab: "+lStack.map(l=>(l.item.name||"Gold")+(typeof itemSlotSuffix==="function"?itemSlotSuffix(l.item):"")).join(", ")+"."};const it=lStack[0].item;if(it.kind==="note")return {t:"Fridge Drawing",b:"Crayon on construction paper, signed by the kids. Walk over it to read it. It weighs nothing and carries a great deal."};/* M16 */return {t:(it.name||"Gold")+(typeof itemSlotSuffix==="function"?itemSlotSuffix(it):""),b:(it.desc||"")+(it.rarity?" \xb7 "+it.rarity:"")};}
  {const n=lawnAt(x,y);if(n)return {t:"A Headstone: "+esc(lawnName(n)),b:(n.nm?esc(lawnCls(n))+". ":"")+(n.e?"\u201c"+esc(n.e)+"\u201d ":"")+(n.got?"The ground is freshly disturbed. Dad does not know anything about that.":"Step onto it to pay respects.")};}/* MOB-138 */
  const t=game.traps.find(t=>t.x===x&&t.y===y&&!t.sprung);if(t){growPerception("t"+x+","+y);if(trapDetected(t)){t.known=true;return {t:"TRAP: "+t.def.name,b:t.def.desc+" (Throw an object at it to disarm.)"};}return {t:"The floor here",b:"Looks... fine? Your Perception isn't sharp enough to be sure."};}

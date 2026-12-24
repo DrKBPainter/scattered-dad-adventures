@@ -55,11 +55,11 @@ const CREATURE_GROUPS={
  "creatures-park-vastco":{chunk:"N25",biomes:["The Park","Vastco"]},
  "creatures-soccer-school":{chunk:"N26",biomes:["Soccer Complex","The School"]},
  "creatures-resto-idkea":{chunk:"N27",biomes:["The Family Restaurant","IDKEA"]},
- "creatures-hood-hoa":{chunk:"N28",biomes:["The Neighborhood","The HOA Dominion","Every Lawn"]}};/* MOB-103: the lawn kid (no biome) rides on the last creature sheet */
+ "creatures-hood-hoa":{chunk:"N28",biomes:["The Neighborhood","The HOA Dominion","Every Lawn","Every Wallet"]}};/* MOB-103: the lawn kid (no biome) rides on the last creature sheet; MOB-128: so does the Very Friendly Server */
 function groupDefs(D){
  const {SPR,G}=D;const byRef=new Map();for(const [n,s] of Object.entries(SPR))if(!byRef.has(s))byRef.set(s,n);
  const out={};
- const M130_LATE=new Set(["lawn_kid",/* MOB-103: last in CREATURES, so appended after every other cell */"junk_drawer","key_cutting_machine","return_desk_line","mystery_screw_bin","orange_apron_expert","the_goose","disc_golfer","squirrel_syndicate","sprinkler_system","rotisserie_chicken","receipt_checker","tire_center_wait","cart_swapper","orange_slice_brigade","warm_up_line","parking_lot_after","rain_delay","lost_and_found","spelling_bee_pronouncer","book_fair","group_project","birthday_song_squad","crayon_cup","bottomless_basket","split_check","allen_wrench_swarm","meatball_line","flat_pack_mimic","tiny_pencil_collector","borrowed_ladder","leaf_blower_brigade","trash_night_raccoon","grill_rival","measuring_wheel","approved_paint_palette","review_committee","holiday_light_inspector"]);/* MOB-130 new creatures: appended after the second frames so earlier cells keep their place */
+ const M130_LATE=new Set(["lawn_kid",/* MOB-103: last in CREATURES, so appended after every other cell */"friendly_server",/* MOB-128: after the lawn kid in CREATURES, so appended after him */"junk_drawer","key_cutting_machine","return_desk_line","mystery_screw_bin","orange_apron_expert","the_goose","disc_golfer","squirrel_syndicate","sprinkler_system","rotisserie_chicken","receipt_checker","tire_center_wait","cart_swapper","orange_slice_brigade","warm_up_line","parking_lot_after","rain_delay","lost_and_found","spelling_bee_pronouncer","book_fair","group_project","birthday_song_squad","crayon_cup","bottomless_basket","split_check","allen_wrench_swarm","meatball_line","flat_pack_mimic","tiny_pencil_collector","borrowed_ladder","leaf_blower_brigade","trash_night_raccoon","grill_rival","measuring_wheel","approved_paint_palette","review_committee","holiday_light_inspector"]);/* MOB-130 new creatures: appended after the second frames so earlier cells keep their place */
  /* items: every inventory/loot sprite that is a named SPR_* constant */
  {const seen=new Set(),list=[];const add=s=>{const n=s&&byRef.get(s);if(n&&!seen.has(n)){seen.add(n);list.push({key:n,spr:s});}};
   ["SPR_GEAR_W","SPR_GEAR_A","SPR_POTION","SPR_OBJECT","SPR_KEY","SPR_CHARM"].forEach(n=>add(SPR[n]));
@@ -88,6 +88,7 @@ function groupDefs(D){
   add(SPR.SPR_GRAVE);/* MOB-138 headstone: appended last so earlier cells keep their place */
   ["SPR_THERMO_COLD","SPR_THERMO_OK","SPR_THERMO_69","SPR_THERMO_HOT"].forEach(n=>add(SPR[n]));/* MOB-142 thermostat panels: appended last */
   M153_LATE.forEach(n=>add(SPR[n]));/* MOB-153 Squeak-B-Gone Spray: appended last */
+  ["SPR_M128_BOOTH","SPR_M128_SIGN","SPR_M128_CANCEL"].forEach(n=>add(SPR[n]));/* MOB-128 booth, sign and kiosk: appended last so earlier cells keep their place */
   out.items={chunk:"M13",list};}
  /* heroes: generic dad + one per class (dadSprite() naming), allies, family dog */
  {const list=[],seen=new Set();const add=n=>{if(SPR[n]&&!seen.has(n)){seen.add(n);list.push({key:n,spr:SPR[n]});}};

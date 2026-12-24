@@ -440,6 +440,10 @@ That Kid From Three Doors Down  [Every Lawn]  Rare  Speed: Fast (moves twice a t
   HP 12  ATK 2  DEF 0  XP 15  Gold 5
   Belongs to no floor and to every lawn. Cuts across the grass, rings the bell, takes a swing and is gone before the screen door closes. His parents are lovely people. Nobody has ever seen them.
 
+The Very Friendly Server  [Every Wallet]  Rare
+  HP 14  ATK 1  DEF 0  XP 12  Gold 0
+  Belongs to no floor. Turns up only when Dad is carrying serious moolah. Laughs at every joke, asks about the deck, says he looks like he works out, and is already holding his wallet. It is not personal. It was never personal.
+
 
 BOSSES
 ----------------------------------------

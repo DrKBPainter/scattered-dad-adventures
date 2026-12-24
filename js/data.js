@@ -679,7 +679,13 @@ const CREATURES = [
     hp:12, atk:2, def:0, xp:15, gold:5, speed:1,
     sprite:SPR_C_LAWN_KID,
     flavor:"Belongs to no floor and to every lawn. Cuts across the grass, rings the bell, takes a swing and is gone before the screen door closes. His parents are lovely people. Nobody has ever seen them."
-  }
+  },
+  {
+    id:"friendly_server", rarity:"rare", visitor:true, defeatMsg:"She leaves the check face down on the nearest flat surface. It is for exactly what she took. She has drawn a smiley face on it.", name:"The Very Friendly Server", biome:"Every Wallet",
+    hp:14, atk:1, def:0, xp:12, gold:0, speed:1,
+    sprite:SPR_C_FRIENDLY_SERVER,
+    flavor:"Belongs to no floor. Turns up only when Dad is carrying serious moolah. Laughs at every joke, asks about the deck, says he looks like he works out, and is already holding his wallet. It is not personal. It was never personal."
+  }/* MOB-128 */
 ];
 
 /* ===== THE FAMILY DOG (special encounter, not in regular spawn pool) ===== */
@@ -763,6 +769,64 @@ var LK_LINES={
  down:"The lawn is yours again. He leaves behind {i} and a bicycle in the exact middle of it. Nobody can win everything.",
  drop:"He also drops your {i}. It is a little sticky now.",
  tip:"Fridge note under a magnet: \"Dad, you are the only one who still says hi to that kid. He told us. Love, the kids\""};
+/* ===== MOB-128 (KBP 2026-12-05; "Implement them all" 2026-12-06): money-only flirts (rules in the MOB-128 block of js/game.js) =====
+   Only when Dad carries more than M128_MIN moolah. On a new floor (not Floor 1, not a boss floor), a seeded roll with a chance of
+   M128_PER per M128_STEP moolah over M128_MIN (capped at M128_CAP) brings one of three: the Very Friendly Server (a visitor creature:
+   compliments, Flattered, takes M128_SV_TAKE of the wallet, runs; the Wedding Ring or the kid photos send her away), the Influencer at
+   the Booth (Accept / Decline politely / Call your wife), or the Hot Singles sign (looks like loot; walking into it starts Premium
+   Membership, billed every new floor until Dad finds the Cancel Subscription kiosk; SCAN shows what it is first). Flirt and flattery
+   only, never sexual: the joke is on the ads and on Dad's vanity. */
+var M128_MIN=5000,M128_PER=0.01,M128_STEP=1000,M128_CAP=0.15;
+var M128_SV_FIRST=[8,25],M128_SV_OUT=3,M128_SV_TAKE=[0.05,0.15],M128_SV_ASK=4;
+var M128_BOOTH_TAKE=0.25,M128_GROUNDED=30;
+var M128_FEE_PCT=0.02,M128_FEE_MIN=20,M128_FEE_MAX=300,M128_CANCEL_RATE=1/3,M128_CANCEL_SURE=4;
+var M128_FIGHTS="Compliments, then your wallet, then the exit";
+var M128_LINES={
+ svArrive:["Somewhere on this floor, a cheerful voice says \"Hi there, handsome!\" It is not talking to the creatures. The creatures have no money.",
+  "A bell over a door that is not there jingles. Somebody has noticed your wallet. Your wallet has noticed being noticed.",
+  "Quick, cheerful footsteps are coming your way, with a pen behind one ear. Nobody has ever walked toward you this fast on purpose."],
+ svTitle:"THE VERY FRIENDLY SERVER",
+ svAsk:"She appears at your elbow with an order pad and a smile that has been professionally rehearsed. \"Can I get you anything else, handsome? You look like you work out.\" You do not work out. You have a gym membership. These are different things.",
+ svPhotos:"Show Her the Kid Photos",svHear:"Hear Her Out",
+ svPhotosGo:"You get the phone out. \"This is Emma at her recital. This is Emma at the second recital. This one is blurry, but it's Emma.\" Forty photos in, she remembers a table that needs her. She was very nice about it.",
+ svFlatter:["\"Has anyone ever told you that you have kind eyes?\" Nobody has. You lower your guard. You are Flattered.",
+  "\"I bet you fix everything around the house.\" You do. You start explaining the deck. You are Flattered.",
+  "\"You must be the fun dad.\" You are. Everybody says so. Mostly you say so. You are Flattered."],
+ svTake:"While you are being Flattered, {g} moolah leaves your pocket. It does not say goodbye. She does: \"You have a great night!\"",
+ svNothing:"She checks your pockets with her eyes. Nothing worth the walk. She is suddenly needed at table nine.",
+ svRing:"She sees the Wedding Ring. She has a policy, and the policy is about tips. She leaves for a table with better prospects.",
+ svNoHit:"You raise your weapon. She says you have a great laugh. You lower your weapon. You do have a great laugh.",
+ svGone:"Somewhere a kitchen door swings. The Very Friendly Server has clocked out. She was only friendly until the end of her shift.",
+ svGoneWith:"Somewhere a kitchen door swings. The Very Friendly Server has clocked out, and so have your {g} moolah. Gratuity was included.",
+ svDown:"She drops your {g} moolah and a receipt with a smiley face on it. The smiley face was not personal. It was never personal.",
+ svTip:"Fridge note under a magnet: \"Dad, you don't need anybody to tell you that you look good. You look like Dad. That is the best one. Love, the kids\"",
+ boothSee:"A ring light glows at the far end of the room. Somebody is filming somebody. The somebody she would like to be filming is your bank account.",
+ boothTitle:"THE INFLUENCER AT THE BOOTH",
+ boothPitch:"\"Oh my gosh, hi! You have such founder energy.\" She has a VIP table, a case of essential oils and a coin named after a dog. \"This is an exclusive opportunity. I only tell people I really vibe with.\" She tells everyone. You vibe with her anyway.",
+ boothAccept:"Accept the exclusive opportunity",boothDecline:"Decline politely",boothWife:"Call your wife",
+ boothYes:"You are in. She is thrilled. {g} moolah leaves you for a Starter Kit (Non-Refundable). She is already filming the next guy.",
+ boothBroke:"You are in. She checks your wallet, sighs, and gives you the Starter Kit (Non-Refundable) anyway. It was free. It is still non-refundable.",
+ boothNo:"\"Totally, no pressure!\" There was a great deal of pressure. She is already filming the next guy.",
+ boothCall:"You call your wife. She picks up on the first ring. She always does. The booth, the ring light and the coin named after a dog are gone before she says hello. You feel Grounded.",
+ boothLook:"A ring light, a VIP table, a case of essential oils and a smile pointed at his wallet. Walk into the booth to hear the opportunity.",
+ signLook:"It sparkles like loot. It sparkles like it very much wants to be noticed.",
+ signKnown:"A sign: HOT SINGLES IN YOUR CUL-DE-SAC. Nobody in your cul-de-sac is this excited to see you. Walk into it to knock it over.",
+ signScan:"Scan reveals the glittering thing: a sign that says HOT SINGLES IN YOUR CUL-DE-SAC. Nobody in your cul-de-sac is this excited to see you.",
+ signTitle:"CONGRATULATIONS!!",
+ signAd:"HOT SINGLES IN YOUR CUL-DE-SAC want to meet a man exactly like you! Tap to continue. You did not tap. It continued anyway. Welcome to PREMIUM MEMBERSHIP: about {f} moolah a floor, billed automatically every floor, forever, or until you find the Cancel Subscription kiosk. It is somewhere further down.",
+ signOk:"...Great.",
+ signDown:"You knock the sign over. It keeps glittering on its side. It will glitter in the landfill. Some things never learn.",
+ fee:"Premium Membership: -{f} moolah. New matches this floor: 0. New matches all time: 0.",
+ feeBroke:"Premium Membership tried to bill you and found nothing. It will try again on the next floor. It is very patient.",
+ kioskSee:"A grey kiosk stands alone on this floor. One red button: CANCEL SUBSCRIPTION. It has been waiting for you the way the dentist waits for you.",
+ kioskName:"The Cancel Subscription Kiosk",
+ kioskLook:"One red button. Walk into it to cancel Premium Membership. It will ask if you are sure. It will ask more than once.",
+ kioskIdle:"One red button. You have nothing to cancel. The kiosk looks disappointed. It is very good at looking disappointed.",
+ kioskTitle:"CANCEL PREMIUM MEMBERSHIP",
+ kiosk1:"Are you sure? You will lose access to 0 matches, 0 messages and all of the glitter.",kiosk1Yes:"Cancel it",kiosk1No:"Keep it",
+ kiosk2:"Before you go: three more floors at half price! That is a savings of almost nothing!",kiosk2Yes:"Cancel it anyway",kiosk2No:"Fine, keep it",
+ kioskDone:"Cancelled. A receipt prints. It is four feet long. It thanks you for {n} floor(s) of membership and {p} moolah. You keep the receipt. Dads keep receipts.",
+ kioskTip:"Taped to the kiosk, in crayon: \"Dad you are the only one who reads the fine print. That is why we have a house. Love, the kids\""};
 /* the first time on a floor that a creature Dad can see takes an extra step: one line (its own, or the generic one for its speed) */
 var M117_LINES={rogue_roomba:"The Rogue Robo-Vac covers more ground than should be legal for something that cannot do stairs.",
  shopping_cart:"The Shopping Cart Ambush has found a downhill. There is no downhill. It found one anyway.",
@@ -1288,7 +1352,8 @@ const OBJECTS=[
  //    and "+N" on its name, at most 3 upgrades a piece (M97_MAX in js/game.js). Found from floor 5 (the adapter from floor 21) and sold by vendors. --
  {id:"kit_ducttape",name:"Duct Tape of Destiny",sprite:SPR_K_DUCTTAPE,found:{min:5},upgradeKit:{to:"weapon",stat:"atk",amt:1},desc:"Upgrade kit: any weapon, +1 ATK (up to +3 a piece). Use it, then pick the weapon. If it moves and shouldn't, tape it. If it hits and should hit harder, also tape it."},
  {id:"kit_fabricspray",name:"Spray-On Fabric Armor",sprite:SPR_K_FABRICSPRAY,found:{min:5},upgradeKit:{to:"armor",stat:"def",amt:1},desc:"Upgrade kit: any armor piece, +1 DEF (up to +3 a piece). Use it, then pick the piece. As seen on late-night TV. Works on denim, flannel and, the label admits, the dog."},
- {id:"kit_adapter",name:"Universal Adapter Kit",sprite:SPR_K_ADAPTER,found:{min:21},rarity:"Rare",upgradeKit:{to:"any",amt:1},desc:"Rare upgrade kit: any weapon or armor piece, +1 to its main stat (up to +3 a piece). Forty-one tips, one of which fits. He will find it on the fortieth try."}
+ {id:"kit_adapter",name:"Universal Adapter Kit",sprite:SPR_K_ADAPTER,found:{min:21},rarity:"Rare",upgradeKit:{to:"any",amt:1},desc:"Rare upgrade kit: any weapon or armor piece, +1 to its main stat (up to +3 a piece). Forty-one tips, one of which fits. He will find it on the fortieth try."},
+ {id:"m128_starter_kit",name:"Starter Kit (Non-Refundable)",societyItem:true,sellValue:1,found:{min:9999},desc:"Three essential oils, a lanyard and a coin named after a dog. No mechanical effect. Any vendor will give you 1 moolah for it, out of pity."}/* MOB-128: only from the Influencer at the Booth (found min 9999: never in loot, so seeded floors stay the same) */
 ];
 
 /* ===== STATUS EFFECTS ===== */
@@ -1328,7 +1393,10 @@ const STATUSES={
  vigor:{icon:"VIGOR",name:"Proprietary Vigor",bad:false,desc:"+2 STR (+2 ATK, throws a little farther). He feels twenty-five. His knees have not been informed. When it wears off: The Crash."},
  crash:{icon:"CRASH",name:"The Crash",bad:true,desc:"-2 ATK and -1 DEF. The proprietary blend has left the building. It took his motivation with it."},
  spam:{icon:"SPAM",name:"Spam Folder",bad:true,desc:"Something has landed in his Spam Folder. It opens the next quiet moment. Dismissing it costs a turn."},
- ashy:{icon:"ASHY",name:"Covered in Ash",bad:false,desc:"Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking."}
+ ashy:{icon:"ASHY",name:"Covered in Ash",bad:false,desc:"Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking."},
+ /* MOB-128 (2026-12-24): money-only flirts */
+ flattered:{icon:"FLATTR",name:"Flattered",bad:true,desc:"Somebody said something nice. He cannot bring himself to hit the person who said it. 1 turn."},
+ grounded:{icon:"GROUND",name:"Grounded",bad:false,desc:"+2 DEF. He called home and remembered who he is. Nothing out here is getting another dime."}
 };
 
 /* ===== MOB-69 Run A: damage types =====

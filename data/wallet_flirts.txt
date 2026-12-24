@@ -1,0 +1,42 @@
+SCATTERED DAD ADVENTURES — MONEY-ONLY FLIRTS (MOB-128: only while Dad carries more than 5000 moolah; on a new floor, not Floor 1 or a boss floor, a chance of 1% per 1000 moolah over 5000, at most 15%, brings one of three)
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
+================================================================
+
+1. THE VERY FRIENDLY SERVER (visitor creature; see creatures.txt)
+------------------------------
+Arrives out of sight and walks straight to Dad. Close and in view: a card with Show Her the Kid Photos (she leaves) or Hear Her Out. Next to Dad: Flattered (1 turn, he cannot attack her) and 5-15% of his moolah, then she runs; 3 turns out of sight and she has clocked out with it. Defeated, she drops it. The Wedding Ring sends her away.
+Arrives:
+  Somewhere on this floor, a cheerful voice says "Hi there, handsome!" It is not talking to the creatures. The creatures have no money.
+  A bell over a door that is not there jingles. Somebody has noticed your wallet. Your wallet has noticed being noticed.
+  Quick, cheerful footsteps are coming your way, with a pen behind one ear. Nobody has ever walked toward you this fast on purpose.
+Card: She appears at your elbow with an order pad and a smile that has been professionally rehearsed. "Can I get you anything else, handsome? You look like you work out." You do not work out. You have a gym membership. These are different things.
+Kid photos: You get the phone out. "This is Emma at her recital. This is Emma at the second recital. This one is blurry, but it's Emma." Forty photos in, she remembers a table that needs her. She was very nice about it.
+Flattered:
+  "Has anyone ever told you that you have kind eyes?" Nobody has. You lower your guard. You are Flattered.
+  "I bet you fix everything around the house." You do. You start explaining the deck. You are Flattered.
+  "You must be the fun dad." You are. Everybody says so. Mostly you say so. You are Flattered.
+Takes: While you are being Flattered, {g} moolah leaves your pocket. It does not say goodbye. She does: "You have a great night!"
+Wedding Ring: She sees the Wedding Ring. She has a policy, and the policy is about tips. She leaves for a table with better prospects.
+Swing while Flattered: You raise your weapon. She says you have a great laugh. You lower your weapon. You do have a great laugh.
+Clocked out: Somewhere a kitchen door swings. The Very Friendly Server has clocked out, and so have your {g} moolah. Gratuity was included.
+Defeated: She drops your {g} moolah and a receipt with a smiley face on it. The smiley face was not personal. It was never personal.
+Fridge note under a magnet: "Dad, you don't need anybody to tell you that you look good. You look like Dad. That is the best one. Love, the kids"
+
+2. THE INFLUENCER AT THE BOOTH (walk into the booth)
+------------------------------
+"Oh my gosh, hi! You have such founder energy." She has a VIP table, a case of essential oils and a coin named after a dog. "This is an exclusive opportunity. I only tell people I really vibe with." She tells everyone. You vibe with her anyway.
+  Accept the exclusive opportunity: -25% of his moolah and a Starter Kit (Non-Refundable). You are in. She is thrilled. {g} moolah leaves you for a Starter Kit (Non-Refundable). She is already filming the next guy.
+  Decline politely: "Totally, no pressure!" There was a great deal of pressure. She is already filming the next guy.
+  Call your wife: Grounded (+2 DEF, 30 turns). You call your wife. She picks up on the first ring. She always does. The booth, the ring light and the coin named after a dog are gone before she says hello. You feel Grounded.
+
+3. HOT SINGLES IN YOUR CUL-DE-SAC (a glittering sign that looks like loot)
+------------------------------
+SCAN first: Scan reveals the glittering thing: a sign that says HOT SINGLES IN YOUR CUL-DE-SAC. Nobody in your cul-de-sac is this excited to see you.
+Walk into it unscanned: HOT SINGLES IN YOUR CUL-DE-SAC want to meet a man exactly like you! Tap to continue. You did not tap. It continued anyway. Welcome to PREMIUM MEMBERSHIP: about {f} moolah a floor, billed automatically every floor, forever, or until you find the Cancel Subscription kiosk. It is somewhere further down.
+Walk into it scanned: You knock the sign over. It keeps glittering on its side. It will glitter in the landfill. Some things never learn.
+Premium Membership: 2% of his moolah (20 to 300) on every new floor. Premium Membership: -{f} moolah. New matches this floor: 0. New matches all time: 0.
+The Cancel Subscription kiosk: about 1 floor in 3 while the membership runs, every floor after 4 billed floors. A grey kiosk stands alone on this floor. One red button: CANCEL SUBSCRIPTION. It has been waiting for you the way the dentist waits for you.
+  Are you sure? You will lose access to 0 matches, 0 messages and all of the glitter.
+  Before you go: three more floors at half price! That is a savings of almost nothing!
+  Cancelled. A receipt prints. It is four feet long. It thanks you for {n} floor(s) of membership and {p} moolah. You keep the receipt. Dads keep receipts.
+  Taped to the kiosk, in crayon: "Dad you are the only one who reads the fine print. That is why we have a house. Love, the kids"

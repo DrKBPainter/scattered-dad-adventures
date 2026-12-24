@@ -247,6 +247,14 @@ Every creature has an attack style by its lore (`M19_STYLE` in `js/data.js`; mis
 
 *Not in any `pickCreature()` pool. `lkPlan()` (js/game.js) rolls each new non-boss floor from floor 3 on its own seeded stream (`LK_RATE` 1/8, js/data.js); a chosen floor gets 2 visits. He arrives out of sight 10-30 floor turns after Dad, is Fast, always knows where Dad is, takes one swing (1 in 3 also takes a snack), runs, and goes home after 3 of his turns out of sight; the second visit comes 20-40 turns later. Dad's swings miss him half the time. HP and ATK in the Bestiary are the base values; difficulty and Ascent multipliers apply. Defeated: a snack, anything he took, and the gold mug G22 "Get Off My Lawn".*
 
+### Visitor (MOB-128, 2026-12-24)
+
+| Name | Biome | Floors | HP | ATK | DEF | XP | Gold | Lore |
+|---|---|---|---|---|---|---|---|---|
+| The Very Friendly Server | Every Wallet (no biome) | 2-99, not boss floors; only above 5000 moolah | 10 + 0.5 x floor | never swings | 0 | 12 | 0 | Belongs to no floor. Turns up only when Dad is carrying serious moolah. Laughs at every joke, asks about the deck, says he looks like he works out, and is already holding his wallet. It is not personal. It was never personal. |
+
+*Not in any `pickCreature()` pool. `m128Plan()` (js/game.js) rolls each new floor (not Floor 1 or a boss floor) on its own seeded stream while Dad carries more than `M128_MIN` (5000) moolah: 1% per 1000 over, at most 15%, for one of three money-only flirts (js/data.js `M128_*`; mirror data/wallet_flirts.txt). The server arrives out of sight 8-25 floor turns after Dad; close and in view, a card offers Show Her the Kid Photos (she leaves); next to Dad she applies Flattered (1 turn: Dad cannot attack her) and takes 5-15% of his moolah, then runs and clocks out after 3 turns out of sight. Defeated, she drops what she took. The Wedding Ring sends her away. Normal speed.*
+
 ---
 
 ## Bosses

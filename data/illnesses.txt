@@ -94,3 +94,9 @@ Spam Folder  [DEBUFF]
 
 Covered in Ash  [BUFF]
   Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking.
+
+Flattered  [DEBUFF]
+  Somebody said something nice. He cannot bring himself to hit the person who said it. 1 turn.
+
+Grounded  [BUFF]
+  +2 DEF. He called home and remembered who he is. Nothing out here is getting another dime.

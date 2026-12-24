@@ -19,7 +19,8 @@ const BEST_BIOME_CFG={
  "The Neighborhood":     {top:'#10200e',bot:'#24401c',acc:'#b0d060',tag:'THE NEIGHBORHOOD'},
  "The HOA Dominion":     {top:'#1a0a2a',bot:'#341650',acc:'#b06fd0',tag:'HOA DOMINION'},
  "water":                {top:'#04182a',bot:'#0a3050',acc:'#37b0b0',tag:'AQUATIC'},
- "Every Lawn":           {top:'#1a2410',bot:'#2e4a1a',acc:'#e0453a',tag:'EVERY LAWN'}/* MOB-103: the lawn kid, who belongs to no biome (wiring only; card design unchanged) */
+ "Every Lawn":           {top:'#1a2410',bot:'#2e4a1a',acc:'#e0453a',tag:'EVERY LAWN'},/* MOB-103: the lawn kid, who belongs to no biome (wiring only; card design unchanged) */
+ "Every Wallet":         {top:'#2a0e16',bot:'#4a1a28',acc:'#ff6f9c',tag:'EVERY WALLET'}/* MOB-128: the Very Friendly Server, who belongs to no biome (wiring only; card design unchanged) */
 };
 const BEST_BIOME_ORDER=["The House","Lowe & Behold","The Park","Vastco","Soccer Complex","The School","The Family Restaurant","IDKEA","The Neighborhood","The HOA Dominion"];
 

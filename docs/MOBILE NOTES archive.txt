@@ -4,6 +4,8 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-23 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 12 | [!] 11 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run]
+Previously: 2026-12-23 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 11 | [!] 12 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-23 nightly run 3; fired by hand]
 Previously: 2026-12-22 (nightly run 4; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 10 | [!] 13 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-23 nightly run 2; fired by hand]
 Previously: 2026-12-22 (nightly run 3; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 9 | [!] 14 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-23 nightly run]
 Previously: 2026-12-22 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 8 | [!] 15 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-22 nightly run 4; fired by hand]
@@ -3831,6 +3833,27 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-24 (nightly run)
+- Form import: Sheet read; 29 rows, none newer than FORM SYNC 12/21/2026 22:26:44 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; KBP-directed "Implement them all"; MOB-19 and MOB-125 now built): MOB-128 -> [c]: money-only flirts above 5000 moolah (Very Friendly Server visitor creature, Influencer at the Booth, Hot Singles sign + Premium Membership + Cancel Subscription kiosk).
+- Verified: node --check all; harness 8/8; atlas 492 keys + --check; sw stamp --check; sandbox 55/55 (floors identical to the old build over 75 floors); Playwright 97/97 (4 phone profiles + desktop, old vs new, protected screens).
+- Files changed: js/data.js, js/game.js, js/sprites.js, js/render.js, js/input.js, js/bestcards.js, tools/tools_make_atlas.js, tools/tools_export_data.js, assets/sprites/atlas.js, assets/sprites/items.png, assets/sprites/creatures-hood-hoa.png, data/creatures.txt, data/illnesses.txt, data/objects.txt, data/wallet_flirts.txt (NEW), data/CREATURES_TABLE.md, sw.js (1.0.0-c28dbcb293 -> 1.0.0-e18494f549), docs/MOBILE NOTES.txt, docs/MOBILE NOTES archive.txt. Scratch: docs/_tmp_stage/src_1224.tgz, m128_1224.*, md5_1224.txt.
+- Bugs: none logged.
+- Live site checked: serves 1.0.0-c28dbcb293 (MOB-103's build), so MOB-103 looks pushed.
+- Note added to MOB-129 (the MOB-128 code it can reuse).
+- Still open: [c] MOB-19, 88, 103, 128, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-24, 26, 27, 123, 124, 129, 141, 144, 148.
+
+RUN 2026-12-23 (nightly run 3; fired by hand)
+- Form import: Sheet read; 29 rows, none newer than FORM SYNC 12/21/2026 22:26:44 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; the lowest CONTENT item not waiting on another, now that MOB-19 is built): MOB-103 -> [c]: That Kid From Three Doors Down (no biome; about 1 floor in 8 from floor 3; hit, maybe a snack, run, home; back once; half of Dad's swings miss) and gold mug G22 Get Off My Lawn.
+- Verified: node --check all; harness 8/8; atlas 488 keys + --check; sw stamp --check; sandbox 32/32; floor generation identical over 60 floors; Playwright 50/50 (4 phone profiles + desktop, old vs new); protected screens 72/72; floor-1/4 frames 6/6.
+- Files changed: js/data.js, js/game.js, js/sprites.js, js/mugs.js, js/bestcards.js, tools/tools_make_atlas.js, assets/sprites/atlas.js, assets/sprites/creatures-hood-hoa.png, _harness.js, data/creatures.txt, data/CREATURES_TABLE.md, sw.js (1.0.0-2bcfe275a0 -> 1.0.0-c28dbcb293), docs/MOBILE NOTES.txt, docs/MOBILE NOTES archive.txt.
+- Bugs: none logged.
+- Live site checked: serves 1.0.0-2bcfe275a0 (MOB-19's build), so MOB-19 looks pushed.
+- Still open: [c] MOB-19, 88, 103, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-24, 26, 27, 123, 124, 128, 129, 141, 144, 148.
+
 RUN 2026-12-23 (nightly run 2; fired by hand)
 - Form import: Sheet read; 29 rows, none newer than FORM SYNC 12/21/2026 22:26:44 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
 - Skip check: (d) [!] items waiting. INBOX empty; no unanswered KBP notes; nothing archived, reopened or triaged.
