@@ -766,13 +766,16 @@ var M124_LINES={
    (the shakes, the lawn kid's dodge), and hidden traps within 2 tiles show up. Fumble rolls use their own stream (seed, floor, counter),
    never Math.random or the floor RNG, so floors and Seeded/Daily runs are unchanged. */
 var M141_TUNE={start:50,max:100,high:75,low:25,kill:5,boss:15,pick:3,bigHit:10,bigPct:0.20,knee:5,
+ /* KBP 2026-12-25: the meter also drains: 1 point every driftT turns, hit per creature or boss hit, trapHit per trap set off.
+    A hit or trap worth more than bigPct of max HP costs bigHit instead (never both). */
+ driftT:25,drift:1,hit:1,trapHit:5,
  overDmg:1.20,lowDmg:0.85,fumble:0.10,healSkip:0.10,steady:0.15,trapR:2};
 var M141_LINES={
  name:{over:"Overconfident",mid:"Steady",low:"Second-Guessing"},
  tip:{over:"He has got this. Hits 20% harder. About 1 swing in 10 goes wrong, and he may wave off a heal.",
   mid:"Neither cocky nor rattled. A rare and fleeting state, like a clean garage.",
   low:"Double-checking everything. Hits 15% softer, misses less, and spots traps within 2 tiles."},
- how:"Kills, bosses and picking things up raise it. Big hits (more than a fifth of max HP) and knee buckles lower it.",
+ how:"Kills, bosses and pickups raise it. Time, hits, traps and knee buckles wear it down; big hits cost the most.",
  toOver:"Confidence is through the roof. He has got this. (Overconfident: harder hits, and things may go wrong.)",
  toMid:"Confidence settles back to something an adult could defend.",
  toLow:"Confidence wobbles. He starts double-checking everything, including the floor. (Second-Guessing: softer hits, fewer misses, spots traps.)",

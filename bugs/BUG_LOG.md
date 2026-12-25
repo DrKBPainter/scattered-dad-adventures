@@ -60,6 +60,8 @@
 | BUG-049 | Phone landscape: the tap that steps onto loot also answers the pickup card | `js/input.js` | resolved | 2026-12-19 |
 | BUG-050 | Dad and a following companion can stand on the same tile | `js/game.js` | resolved | 2026-12-22 |
 | BUG-051 | SCAN pop-up runs off the top of the screen in phone landscape for creatures with long lore | `ShatteredDadAdventure.html, js/input.js` | open | 2026-12-24 |
+| BUG-052 | Harness: a MOB-27 box puzzle left unsolved on floor 59 (intermittent) | `js/game.js, _harness.js` | open | 2026-12-25 |
+| BUG-053 | Rare unsolvable state on a MOB-27 box-puzzle floor (harness) | `js/game.js` | open | 2026-12-25 |
 
 ---
 
@@ -202,6 +204,30 @@
 **Description:** iPhone 13 landscape (844x390, 342 px tall page): #scanpop has no max-height or scroll, so a long card grows past the top edge. Old build: Mrs. Kowalski's Fish top -62 px, The Park Event Coordinator -40, The Headphone Jogger -19; new Dr. Max Vigor (MOB-129) -82. Portrait phones are fine. Found by the MOB-129 Playwright check; not changed.
 
 **Repro steps:** iPhone 13 landscape: SCAN, then tap Mrs. Kowalski's Fish (or any creature with long lore); the name and stats lines are above the screen.
+
+---
+
+### BUG-052 — Harness: a MOB-27 box puzzle left unsolved on floor 59 (intermittent)
+
+- **File:** `js/game.js, _harness.js`
+- **Status:** open
+- **Logged:** 2026-12-25
+
+**Description:** One of 16 one-class harness runs (old build 1.0.0-4daa2cc6a1, class index 6, unseeded) failed with 'MOB-27: box puzzle not solved, floor 59'; the other 15 runs (8 old, 8 new) solved every box puzzle. Not caused by MOB-124 (seen on the old build). Either the harness solver hit its 400000-state limit or the layout was unsolvable from the start tile it picked. Not changed. Found by the 2026-12-24 nightly run 9 while measuring MOB-124.
+
+**Repro steps:** Run node _harness.js (one class per process) repeatedly; rare.
+
+---
+
+### BUG-053 — Rare unsolvable state on a MOB-27 box-puzzle floor (harness)
+
+- **File:** `js/game.js`
+- **Status:** open
+- **Logged:** 2026-12-25
+
+**Description:** About 1 box puzzle in 1,000 is left unsolved by the harness: m27Solve finds no moves from where Dad ends up. Seen once on floor 63 (seed not captured) and once on floor 96. Pre-existing: reproduced on build 1.0.0-c260017b06, before the 2026-12-25 confidence drain.
+
+**Repro steps:** Old build, seed 52951668, floor 96, harness m27Run: Dad ends at 14,3 with boxes at 17,7 and 15,5; m27Solve returns none.
 
 ---
 ## Resolved Bugs
