@@ -409,7 +409,7 @@ function _allyRoom(f){const R=f.rooms,ld=game.doors.find(d=>d.locked)||(game.sec
 function _settlePlacements(){if(!game||!game.floor)return;const gr=game.floor.grid;const bad=(x,y)=>!(gr[y]&&gr[y][x]!==undefined)||gr[y][x]===1;
  if(bad(game.px,game.py)){const p=_openFloorNear(game.px,game.py);if(p){game.px=p.x;game.py=p.y;}}
  const occ=(x,y)=>(x===game.px&&y===game.py)||game.enemies.some(e=>e.x===x&&e.y===y);
- for(const e of game.enemies){if(bad(e.x,e.y)){const p=_openFloorNear(e.x,e.y,occ);if(p){e.x=p.x;e.y=p.y;}}}
+ for(const e of game.enemies){if(bad(e.x,e.y)){const p=_openFloorNear(e.x,e.y,occ);if(p){e.x=p.x;e.y=p.y;}}if(typeof e.hx!=="number"){e.hx=e.x;e.hy=e.y;}/* MOB-123: home tile (no RNG) */}
  for(const l of game.loot){if(bad(l.x,l.y)){const p=_openFloorNear(l.x,l.y);if(p){l.x=p.x;l.y=p.y;}}}
  if(game.ally){if(game.ally.following){game.ally.x=game.px;game.ally.y=game.py;}else if(bad(game.ally.x,game.ally.y)){const p=_openFloorNear(game.ally.x,game.ally.y,occ);if(p){game.ally.x=p.x;game.ally.y=p.y;}}}}
 function pickCreature(depth,rng){const bio=depth<=10?"The House":depth<=20?"Lowe & Behold":depth<=30?"The Park":depth<=40?"Vastco":depth<=50?"Soccer Complex":depth<=60?"The School":depth<=70?"The Family Restaurant":depth<=80?"IDKEA":depth<=90?"The Neighborhood":"The HOA Dominion";const pool=CREATURES.filter(c=>c.biome===bio);const src=pool.length?pool:CREATURES;/* MOB-99: weighted by rarity (CREATURE_RARITY_W in js/data.js); still one draw, so seeded floors use the same random calls */const W=(typeof CREATURE_RARITY_W!=="undefined")?CREATURE_RARITY_W:null;const u=rng();if(!W)return src[Math.floor(u*src.length)];let tot=0;for(const c of src)tot+=(W[c.rarity]||W.common);let a=u*tot;for(const c of src){a-=(W[c.rarity]||W.common);if(a<0)return c;}return src[src.length-1];}
@@ -1206,6 +1206,44 @@ function _m117Extra(e,R){if(e.hp<=0||!game.enemies.includes(e))return;if(e.thB==
 var M19_STATS={steal:0,gold:0,drop:0,throw:0,back:0};/* counts for the harness (not saved) */
 function m19Style(e){if(!e||!e.def||e.isBoss||e.isDog||e.def.isDogWalker||e.mood==="calm"||typeof M19_STYLE==="undefined")return "charge";return M19_STYLE[e.def.id]||"charge";}
 function m19InspectTxt(e){if(e&&e.lk&&typeof LK_FIGHTS!=="undefined")return "Fights: "+LK_FIGHTS;/* MOB-103 */if(e&&e.m128&&typeof M128_FIGHTS!=="undefined")return "Fights: "+M128_FIGHTS;/* MOB-128 */if(e&&e.def&&e.def.id==="dr_max_vigor"&&typeof M129_FIGHTS!=="undefined")return "Fights: "+M129_FIGHTS;/* MOB-129 */const s=m19Style(e);return (s!=="charge"&&typeof M19_NAME!=="undefined"&&M19_NAME[s])?"Fights: "+M19_NAME[s]:"";}
+/* ===== MOB-123: creatures roam by their lore while idle (Dad more than 7 steps away, not upset, no binder; calm creatures keep the
+   MOB-74 wander, thermostat workers the MOB-142 walk). Levels in M123_ROAM (js/data.js; missing = rooted, the old standing still).
+   Home tile e.hx/e.hy (set in _settlePlacements, or on the first idle turn) and the m123* fields ride on the creature, so the floor
+   cache keeps them; nothing is added to the run save (sda_save_v4 unchanged). Idle steps take the creature's normal turn, never open
+   doors, never cross water (canMoveEnemy) and use Math.random like _m74Wander, so floor layouts and seeded floors are unchanged. ===== */
+var M123_STATS={step:0,home:0,drift:0,patrol:0,back:0,arrive:0};
+function m123Lv(e){if(!e||!e.def||e.isBoss||e.isDog||e.lk||e.m128||e.def.id==="dr_max_vigor"||typeof M123_ROAM==="undefined")return "";return M123_ROAM[e.def.id]||"rooted";}
+function m123InspectTxt(e){const l=m123Lv(e);return (l&&typeof M123_NAME!=="undefined"&&M123_NAME[l])?"Roams: "+M123_NAME[l]:"";}
+function m123Home(e){if(typeof e.hx!=="number"||typeof e.hy!=="number"){e.hx=e.x;e.hy=e.y;}}
+function m123RoomAt(x,y){const R=game.floor&&game.floor.rooms;if(!R)return -1;for(let i=0;i<R.length;i++){const r=R[i];if(x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h)return i;}return -1;}
+function m123Go(e,x,y){e.x=x;e.y=y;const d=doorAt(x,y);e.justCameThruDoor=!!(d&&d.open);M123_STATS.step++;return true;}
+/* one step along the shortest walkable route to (tx,ty): null = no route (closed door, water, walls), false = the next tile is taken */
+function m123Step(e,tx,ty){if(e.x===tx&&e.y===ty)return false;const W=MAP_W,H=MAP_H,gr=game.floor.grid,aq=!!(e.def&&e.def.aquatic);if(tx<0||ty<0||tx>=W||ty>=H)return null;
+ const prev=new Int32Array(W*H).fill(-1),s=e.y*W+e.x,t=ty*W+tx;prev[s]=s;const q=[s];let h=0,ok=false;
+ while(h<q.length){const c=q[h++];if(c===t){ok=true;break;}const cx=c%W,cy=(c-cx)/W;
+  for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(prev[n]>=0)continue;const tl=gr[ny][nx];if(tl===1||(aq?tl!==2:tl===2))continue;const d=doorAt(nx,ny);if(d&&!d.open)continue;prev[n]=c;q.push(n);}}
+ if(!ok)return null;let c=t;while(prev[c]!==s)c=prev[c];const nx=c%W,ny=(c-nx)/W;return canMoveEnemy(e,nx,ny)?m123Go(e,nx,ny):false;}
+function m123Rand(e,okFn){const D=[[0,-1],[1,0],[0,1],[-1,0]];for(let i=0;i<4;i++){const j=i+Math.floor(Math.random()*(4-i));const t=D[i];D[i]=D[j];D[j]=t;}
+ for(const[dx,dy]of D){const x=e.x+dx,y=e.y+dy;if(okFn(x,y)&&canMoveEnemy(e,x,y))return m123Go(e,x,y);}return false;}
+function m123Pick(e){const R=game.floor&&game.floor.rooms;if(!R||R.length<2)return -1;const here=m123RoomAt(e.x,e.y);let r=Math.floor(Math.random()*R.length);if(r===here||r===e.m123r)r=(r+1+Math.floor(Math.random()*(R.length-1)))%R.length;return r;}
+function m123Idle(e){const L=m123Lv(e);if(!L)return false;m123Home(e);const T=(typeof M123_TUNE!=="undefined")?M123_TUNE:{homeR:2,homeEvery:3,drift:2,corridorR:4,waitMin:1,waitMax:3,giveUp:8};
+ e.m123t=(+e.m123t||0)+1;
+ if(e.m123c){delete e.m123c;/* Dad got away: after the chase */if(L==="drifter"){e.hx=e.x;e.hy=e.y;}else if(L==="rooted"||L==="homebody")e.m123b=1;}
+ if(e.m123b){const near=L==="homebody"?Math.max(Math.abs(e.x-e.hx),Math.abs(e.y-e.hy))<=T.homeR:(e.x===e.hx&&e.y===e.hy);
+  if(near){delete e.m123b;}else{const r=m123Step(e,e.hx,e.hy);if(r){M123_STATS.back++;return true;}if(r===null||++e.m123b>T.giveUp){e.hx=e.x;e.hy=e.y;delete e.m123b;}return false;}}
+ if(L==="rooted")return false;
+ if(L==="homebody"){if(e.m123t%T.homeEvery)return false;const ok=m123Rand(e,(x,y)=>Math.max(Math.abs(x-e.hx),Math.abs(y-e.hy))<=T.homeR);if(ok)M123_STATS.home++;return ok;}
+ if(L==="drifter"){if(e.m123t%T.drift)return false;const hr=m123RoomAt(e.hx,e.hy);const ok=m123Rand(e,(x,y)=>hr>=0?m123RoomAt(x,y)===hr:Math.max(Math.abs(x-e.hx),Math.abs(y-e.hy))<=T.corridorR);if(ok)M123_STATS.drift++;return ok;}
+ /* patroller */
+ const k=m117Kind(e.def);if(k!=="quick"&&k!=="fast"&&e.m123t%2)return false;
+ if(e.m123w>0){e.m123w--;return false;}
+ const R=game.floor&&game.floor.rooms;if(!R||R.length<2)return false;
+ for(let a=0;a<3;a++){if(!(e.m123r>=0&&e.m123r<R.length))e.m123r=m123Pick(e);if(e.m123r<0)return false;const rm=R[e.m123r];
+  if(Math.max(Math.abs(e.x-rm.cx),Math.abs(e.y-rm.cy))<=1){M123_STATS.arrive++;e.m123w=T.waitMin+Math.floor(Math.random()*(T.waitMax-T.waitMin+1));e.m123r=m123Pick(e);e.m123s=0;return false;}
+  const r=m123Step(e,rm.cx,rm.cy);if(r){M123_STATS.patrol++;e.m123s=0;return true;}
+  if(r===null){e.m123r=m123Pick(e);continue;}/* a closed door or water in the way: pick another room */
+  if(++e.m123s>4){e.m123r=m123Pick(e);e.m123s=0;}return false;}
+ return false;}
 function _m19Ln(k,e,o){let s=(M19_LINES&&M19_LINES[k])||"";s=s.split("{n}").join(e&&e.def?e.def.name:"It");if(o)for(const q in o)s=s.split("{"+q+"}").join(o[q]);return s;}
 function _m19Cheb(e){return Math.max(Math.abs(e.x-game.px),Math.abs(e.y-game.py));}
 function _m19Aware(e){const dist=Math.abs(e.x-game.px)+Math.abs(e.y-game.py);return dist<=7||e.mood==="upset"||hasStatus("binder");}
@@ -1493,13 +1531,14 @@ function _m117Pass(){const _m86=_m86Ring();for(const e of game.enemies){if(e.isD
         const pd=TRAPS_DEF.find(t=>t.id==="poop_bomb");
         if(pd){game.traps.push({x:ox,y:oy,def:pd,sprung:false,known:false});log("The Dog Walker has left something behind. Watch your step.","dim");}
       }
-    }else if(e.root>0)e.root--;
+      e.m123c=1;/* MOB-123 */
+    }else if(e.root>0)e.root--;else m123Idle(e);/* MOB-123: the Dog Walker patrols while idle */
     const _pt=game.traps.find(t=>!t.sprung&&t.fromPlayer&&t.x===e.x&&t.y===e.y);if(_pt)springTrapOn(e,_pt);
     continue;
   }
-  if(e.stun>0){e.stun--;continue;}if(e.isBoss&&m26Turn(e)){if(mode!==State.PLAY)return;continue;}/* MOB-26 */if(e.isBoss&&m91BossTurn(e)){if(mode!==State.PLAY)return;continue;}/* MOB-91 */if(m19Turn(e)){if(mode!==State.PLAY)return;if(e.root>0)e.root--;continue;}/* MOB-19 */const dist=Math.abs(e.x-game.px)+Math.abs(e.y-game.py);
+  if(e.stun>0){e.stun--;continue;}if(e.isBoss&&m26Turn(e)){if(mode!==State.PLAY)return;continue;}/* MOB-26 */if(e.isBoss&&m91BossTurn(e)){if(mode!==State.PLAY)return;continue;}/* MOB-91 */if(m19Turn(e)){if(mode!==State.PLAY)return;if(e.root>0)e.root--;e.m123c=1;/* MOB-123 */continue;}/* MOB-19 */const dist=Math.abs(e.x-game.px)+Math.abs(e.y-game.py);
   if(Math.max(Math.abs(e.x-game.px),Math.abs(e.y-game.py))===1){/* MOB-65: any of the 8 tiles around Dad */e.hitDad=true;/* MOB-28 */if(hasStatus("invincible")){log(e.def.name+" cannot touch you. Maximum Dad Relief is in effect.","gold");continue;}if(e.blind>0){e.blind--;if(Math.random()<0.6){log(e.def.name+" swings wildly and misses.","dim");continue;}}const _ct=dtCreatureType(e);/* MOB-69: psychic hits ignore armor DEF */const dmg=m102Brittle(Math.max(1,roll(e.scaledAtk||e.def.atk)-Math.floor((_ct==="psychic"?Math.max(0,effDef()-gearSum("def")):effDef())/2)));/* MOB-102 */game.hp-=dmg;if(typeof sfxOof==="function")sfxOof();log(e.def.name+" hits you for "+dmg+"."+(_ct==="psychic"?" It went straight past the armor and into the feelings.":""),"red");if(_ct!=="psychic")m153Hurt();/* MOB-153 */if(game.hp<=0&&!m88Brace()/* MOB-88 */){die(e.def.name+", who he insists he was about to defeat",e.isBoss?"boss":"creature");return;}if(_ct&&Math.random()<DT_PROC_CREATURE){dtApplyDad(_ct,e.def.name);if(mode!==State.PLAY)return;}blindOnHitCheck(e);m19After(e);/* MOB-19 */}
-  else if((dist<=7||e.mood==="upset"/* MOB-74 */||hasStatus("binder")/* MOB-119 */)&&e.root<=0){const _ox=e.x,_oy=e.y;if(!_m86Step(e,_m86)/* MOB-86 */){const sx=e.x+Math.sign(game.px-e.x),sy=e.y+Math.sign(game.py-e.y);if(canMoveEnemy(e,sx,e.y))e.x=sx;else if(canMoveEnemy(e,e.x,sy))e.y=sy;else _m122OpenDoor(e,sx,sy);/* MOB-122 */}if(e.x!==_ox||e.y!==_oy){const _dd=doorAt(e.x,e.y);e.justCameThruDoor=!!(_dd&&_dd.open);}}else if(e.root>0)e.root--;
+  else if((dist<=7||e.mood==="upset"/* MOB-74 */||hasStatus("binder")/* MOB-119 */)&&e.root<=0){const _ox=e.x,_oy=e.y;if(!_m86Step(e,_m86)/* MOB-86 */){const sx=e.x+Math.sign(game.px-e.x),sy=e.y+Math.sign(game.py-e.y);if(canMoveEnemy(e,sx,e.y))e.x=sx;else if(canMoveEnemy(e,e.x,sy))e.y=sy;else _m122OpenDoor(e,sx,sy);/* MOB-122 */}if(e.x!==_ox||e.y!==_oy){const _dd=doorAt(e.x,e.y);e.justCameThruDoor=!!(_dd&&_dd.open);}e.m123c=1;/* MOB-123: chasing */}else if(e.root>0)e.root--;else m123Idle(e);/* MOB-123: idle roaming */
   const _pt=game.traps.find(t=>!t.sprung&&t.fromPlayer&&t.x===e.x&&t.y===e.y);if(_pt)springTrapOn(e,_pt);}}
 /* ===== BFS click-to-move pathfinding ===== */
 /* MOB-02: a door does not swing shut on a creature, a companion, a vendor or an item lying in the doorway. */

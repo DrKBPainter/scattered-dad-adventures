@@ -231,6 +231,19 @@ Every creature has an attack style by its lore (`M19_STYLE` in `js/data.js`; mis
 
 ---
 
+## Roam Levels (MOB-123, 2026-12-24)
+
+Every biome creature has a roam level by its lore (`M123_ROAM` in `js/data.js`; missing = Rooted). It applies only while the creature is idle: more than 7 steps from Dad, not upset, no binder, not calm (MOB-74 keeps its own wander) and not working a thermostat (MOB-142). Bosses and the three visitors (the lawn kid, the Very Friendly Server, Dr. Max Vigor) keep their own rules. Idle steps take the creature's normal turn (MOB-117 speed), never open doors and never cross water; the home tile rides with the creature in the floor cache (no save field). Idle choices use `Math.random`, so Seeded and Daily floor layouts are unchanged.
+
+| Level | How it moves while idle | Creatures |
+|---|---|---|
+| Rooted (29) | never moves while idle (the old behavior); after a chase it walks back to its home tile, then stays | The Laundry Pile, The Mystery Leftovers, The Unknown Brown Substance, Self-Checkout Sentinel, The Sample Station, The Membership Card Inspector, The Car Pool Line, The Wait, Jugs of Bedazzlement, The Covenant, The Annual Meeting, The Chair Fortress, The Snack Stand Line, The Trophy Case, The Comfortable Sectional, The Motion-Sensor Light, The Junk Drawer, The Key-Cutting Machine, The Return Desk Line, The Mystery Screw Bin, The Sprinkler System, The Rotisserie Chicken, The Receipt Checker, The Tire Center Wait, The Lost and Found, The Crayon Cup, The Meatball Line, The Flat-Pack Mimic, The Architectural Review Committee |
+| Homebody (22) | 1 step on 1 idle turn in 3, to a free tile within 2 tiles of home; after a chase it walks back to within 2 tiles of home | Extended Warranty Wraith, Sale Sign Golem, The Thermostat Phantom, The Overflowing Diaper of Stench, The Youth Soccer Coach, The Sideline Parent, The Science Fair Project, The Stats Dad, The Fog Machine, The Tip Calculation, The Extended Wave, The Persistent Entrepreneur, The Birthday Party, The Goose, The Warm-Up Line, The Parking Lot After the Game, The Spelling Bee Pronouncer, The Group Project, The Bottomless Basket, The Split Check, The Grill Rival, The Approved Paint Palette |
+| Drifter (22) | 1 step every other idle turn, inside its home room (a corridor home: within 4 tiles); after a chase the room it is in becomes its home | The Unread Text, Weekend Warrior, Hungry Goldfish (Mrs. Kowalski's Rm. 14), Paint Swatch Swarm, The Spirit of Bulk Savings, The Event Coordinator, The Trophy, The Children's Menu, The Check, The Assembly Instructions, The Missing Dowel, The Neighbor-Net Post, The Violation Notice, The Buzzer, The Plush Animal Avalanche, The Lingering Board Member, The Youth Soccer Swarm, The Squirrel Syndicate, The Rain Delay, The Book Fair, The Allen Wrench Swarm, The Leaf Blower Brigade |
+| Patroller (28) | walks toward the middle of a random room (every other idle turn; Quick and Fast creatures every turn), waits 1-3 turns, picks another; a closed door or water on the way makes it pick another room; after a chase it carries on from where it is | Morning Obligation, Rogue Robo-Vac, Shopping Cart Ambush, The Permission Slip, The Unfindable Associate, Aisle 12 Forklift, The Vastco Flatbed, The Off-Leash Dog, The Jogger (Headphones In), The Waterboy, The Permission Form, The IDKEA Employee, The Lawnmower (Peak Hours), The Neighborhood Newsletter, The Dog Walker, The Welcoming Committee, The Invisible Server, The Hall Monitor Volunteer, The Orange-Apron Expert, The Disc Golfer, The Cart Swapper, The Orange Slice Brigade, The Birthday Song Squad, The Tiny Pencil Collector, The Borrowed Ladder, The Trash Night Raccoon, The Measuring Wheel, The Holiday Light Inspector |
+
+---
+
 ## Special Creature
 
 | Name | Biome | Floors | HP | ATK | DEF | XP | Gold | Lore |
