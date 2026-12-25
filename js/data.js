@@ -743,6 +743,48 @@ var M123_ROAM={/* rooted (29) */laundry_pile:"rooted",mystery_leftovers:"rooted"
 /* patroller (28) */morning_obligation:"patroller",rogue_roomba:"patroller",shopping_cart:"patroller",permission_slip:"patroller",unfindable_associate:"patroller",aisle12_forklift:"patroller",vastco_flatbed:"patroller",park_offleash_dog:"patroller",park_headphone_jogger:"patroller",the_waterboy:"patroller",permission_form:"patroller",idkea_employee:"patroller",lawnmower_peak:"patroller",neighborhood_newsletter:"patroller",dog_walker:"patroller",welcoming_committee:"patroller",invisible_server:"patroller",hall_monitor:"patroller",orange_apron_expert:"patroller",disc_golfer:"patroller",cart_swapper:"patroller",orange_slice_brigade:"patroller",birthday_song_squad:"patroller",tiny_pencil_collector:"patroller",borrowed_ladder:"patroller",trash_night_raccoon:"patroller",measuring_wheel:"patroller",holiday_light_inspector:"patroller"};
 var M123_NAME={rooted:"Rooted. It was here first.",homebody:"Homebody. Does not like to leave its spot.",drifter:"Drifter. Wanders the room with no plan.",patroller:"Patroller. Has somewhere to be. Always."};
 var M123_TUNE={homeR:2,homeEvery:3,drift:2,corridorR:4,waitMin:1,waitMax:3,giveUp:8};
+/* MOB-124: sleeping creatures. Chance that a creature starts the floor asleep (missing = never). Rolled once per creature from a hash of the
+   run seed, floor and home tile (game.js m124Roll), never from the floor RNG, so layouts and Seeded/Daily floors are unchanged. */
+var M124_SLEEP={/* heavy sleepers (11), 40% */comfortable_sectional:0.4,chair_fortress:0.4,laundry_pile:0.4,mystery_leftovers:0.4,annual_meeting:0.4,the_wait:0.4,tire_center_wait:0.4,lingering_board_member:0.4,flat_pack_mimic:0.4,plush_avalanche:0.4,birthday_party:0.4,
+ /* light sleepers (12), 20% */the_goose:0.2,stats_dad:0.2,grill_rival:0.2,weekend_warrior:0.2,group_project:0.2,sale_sign_golem:0.2,warranty_wraith:0.2,unread_text:0.2,mrs_kowalski_fish:0.2,rain_delay:0.2,squirrel_syndicate:0.2,park_offleash_dog:0.2,
+ /* it was up all night */trash_night_raccoon:0.3};
+/* near: wake distance (Chebyshev, diagonals count); knee / nap: Dad Noise radius; bonus: Caught Napping damage; grog: turns a creature woken by
+   distance or noise spends waking up (2, so Dad can still step in and catch it napping); hurtGrog: turns spent waking after being hurt */
+var M124_TUNE={near:2,knee:4,nap:3,bonus:1.5,grog:2,hurtGrog:1};
+var M124_LINES={
+ wake:["{n} wakes up. It was resting its eyes.","{n} wakes up and announces that it was not asleep.","{n} wakes up. It heard the whole thing. It was just resting its eyes.","{n} snorts awake and asks who changed the channel.","{n} wakes up and checks the time like it has somewhere to be."],
+ hurt:["{n} wakes up, deeply wronged.","{n} wakes up mid-sentence, angry about it.","{n} wakes up and files a formal complaint with nobody."],
+ nap:"Caught napping.",
+ stirs:" Something nearby stirs.",
+ napEnd:"You get up from the recliner. Every joint in your body announces it. (Dad Noise)",
+ insp:"Asleep. Resting its eyes. (Wakes if Dad comes within 2 tiles, makes a Dad Noise nearby, or hits it.)",
+ grog:"Waking up. Still groggy. It has not done anything yet."};
+/* MOB-141 (2026-12-25): the Confidence Meter. 0-100, 50 at the start of every run (missing in an old save = 50). Separate from Patience.
+   Overconfident at "high" and up: +20% melee damage, and 1 swing in 10 fumbles (half the time the turn is lost, half the time something falls
+   out of the bag onto his tile and the swing goes on; an empty bag always loses the turn); a heal item used while Overconfident is skipped
+   1 time in 10 (the turn passes, the item stays). Second-Guessing at "low" and below: -15% melee damage, 15 points off every miss chance
+   (the shakes, the lawn kid's dodge), and hidden traps within 2 tiles show up. Fumble rolls use their own stream (seed, floor, counter),
+   never Math.random or the floor RNG, so floors and Seeded/Daily runs are unchanged. */
+var M141_TUNE={start:50,max:100,high:75,low:25,kill:5,boss:15,pick:3,bigHit:10,bigPct:0.20,knee:5,
+ overDmg:1.20,lowDmg:0.85,fumble:0.10,healSkip:0.10,steady:0.15,trapR:2};
+var M141_LINES={
+ name:{over:"Overconfident",mid:"Steady",low:"Second-Guessing"},
+ tip:{over:"He has got this. Hits 20% harder. About 1 swing in 10 goes wrong, and he may wave off a heal.",
+  mid:"Neither cocky nor rattled. A rare and fleeting state, like a clean garage.",
+  low:"Double-checking everything. Hits 15% softer, misses less, and spots traps within 2 tiles."},
+ how:"Kills, bosses and picking things up raise it. Big hits (more than a fifth of max HP) and knee buckles lower it.",
+ toOver:"Confidence is through the roof. He has got this. (Overconfident: harder hits, and things may go wrong.)",
+ toMid:"Confidence settles back to something an adult could defend.",
+ toLow:"Confidence wobbles. He starts double-checking everything, including the floor. (Second-Guessing: softer hits, fewer misses, spots traps.)",
+ trip:["You wind up for the big one and trip over your own weapon. The turn is gone. The floor saw everything.",
+  "You announce the move before making it. By the time you finish announcing it, the moment has passed.",
+  "You go for the no-look swing. You do not look. Neither does the swing."],
+ drop:["Mid-swing, your {i} slides out of your cargo shorts and lands at your feet. You keep swinging. Momentum is a choice.",
+  "Your {i} falls out of your pocket on the backswing. You will absolutely remember to pick it up."],
+ heal:["\"I got this.\" You put the {i} back. You do not, technically, got this. The turn passes anyway.",
+  "You look at the {i}, look at the wound, and decide to walk it off. The turn passes. The wound stays."],
+ trap:"You second-guess the floor. The floor deserved it: {t}.",
+ steady:"He double-checks. It lands."};
 var M19_THROW={junk_drawer:"a dead battery",mystery_screw_bin:"a screw that is almost the right one",disc_golfer:"a disc",sprinkler_system:"a 270-degree jet of water",
  rotisserie_chicken:"hot grease",warm_up_line:"a practice shot",rain_delay:"a sideways drizzle",sideline_parent:"a strongly worded opinion",fog_machine:"a cloud of unauthorized fog",
  spelling_bee_pronouncer:"a word with no vowels",crayon_cup:"a broken crayon",allen_wrench_swarm:"an Allen wrench that does not fit",neighborhood_newsletter:"this month's newsletter, rolled tight",

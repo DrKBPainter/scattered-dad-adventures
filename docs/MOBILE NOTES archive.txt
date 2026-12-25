@@ -4,6 +4,13 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-24 (nightly run 8; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 19 | [!] 4 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-25 nightly run]
+Previously: 2026-12-24 (nightly run 7; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 19 | [!] 4 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-24 nightly run 9; fired by hand]
+Previously: 2026-12-24 (nightly run 6; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 18 | [!] 5 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-24 nightly run 8; fired by hand]
+Previously: 2026-12-24 (nightly run 5; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 18 | [!] 5 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-24 nightly run 7; fired by hand]
+Previously: 2026-12-24 (nightly run 4; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 17 | [!] 6 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-24 nightly run 6; fired by hand]
+Previously: 2026-12-24 (nightly run 3; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 16 | [!] 7 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-24 nightly run 5; fired by hand]
+Previously: 2026-12-24 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 15 | [!] 8 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run 4; fired by hand]
 Previously: 2026-12-24 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 14 | [!] 9 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run 3; fired by hand]
 Previously: 2026-12-23 (nightly run 3; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 13 | [!] 10 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run 2; fired by hand]
 Previously: 2026-12-23 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 12 | [!] 11 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-24 nightly run]
@@ -3835,6 +3842,73 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-25 (nightly run)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed.
+- Skip check: (b) the FORM line imported 2026-12-24 became eligible; (d) [!] items waiting. No unanswered KBP notes; no [x] items; nothing archived or reopened.
+- Triaged: the 2026-12-24 Field Report (bosses should stay in their room) -> MOB-156 [BALANCE] [k] with a proposal and one ASK. INBOX now empty.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered [!] item): MOB-141 -> [c], built per the 2026-12-13 defaults: Confidence 0-100 (50 per run; save field conf, missing = 50); +5 kill, +15 boss, +3 pickup, -10 big hit (>20% max HP), -5 knee buckle; Overconfident 75+ (melee x1.2, 10% fumble: trip or dropped item; 10% waved-off heal); Second-Guessing 25- (melee x0.85, 15 points off miss chances, hidden traps within 2 tiles found); status-line chip and ATTRIBUTES line; own RNG stream.
+- Verified: node --check all; harness 8/8 with the new confidence line; sw stamp 1.0.0-7a606bf688 -> 1.0.0-c260017b06 + --check in the folder; Playwright functional 75/75 (4 phone profiles + desktop, old vs new), regression 15/15 (title + floor-1 frames md5-identical), protected screens 36/36 (iPhone SE + iPhone 13, md5-identical).
+- Files changed: js/data.js, js/game.js, js/ui.js, _harness.js, sw.js; docs/MOBILE NOTES.txt and this archive.
+- Bugs: none logged.
+- Still open: [c] MOB-19, 24, 26, 27, 88, 103, 123, 124, 128, 129, 137, 138, 140, 141, 142, 146, 149, 152, 153, 154, 155 | [k] MOB-156 | [ ] MOB-136, 139, 143 | [!] MOB-144, 148.
+
+RUN 2026-12-24 (nightly run 9; fired by hand)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed. The FORM line imported in run 3 stays in INBOX on hold (eligible 2026-12-25).
+- Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; no [x] items; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered [!] item): MOB-124 -> [c], built per the run-8 draft: 24 sleepers by lore (11 at 40%, 12 at 20%, raccoon 30%), rolled from a hash of seed/floor/home tile; wake at 2 tiles, knee crack 4, any HP loss; Caught Napping 1.5x, no miss; 'z' marker and Asleep line. One change from the draft: 2 waking turns after a distance/noise wake (as drafted the bonus was unreachable). The nap trigger is built but dormant (no 'nap' status exists). Fights per floor (harness bot, 800 floors per build): hits on Dad 94.0 vs 101.5 (-7%, within noise).
+- Verified: node --check all; harness 8/8 + 16 measurement runs; sw stamp 1.0.0-4daa2cc6a1 -> 1.0.0-7a606bf688 + --check; Playwright functional 114/114 (4 phone profiles + desktop, old vs new; old build reproduces no sleep), regression 68/68 (layouts identical, frames md5-identical with sleepers awake, old-save Continue), protected screens 42/42 (md5-identical, iPhone SE + iPhone 13).
+- Files changed: js/data.js, js/game.js, js/render.js, data/creatures.txt, data/CREATURES_TABLE.md, tools/tools_export_data.js, _harness.js, sw.js, bugs/BUG_LOG.md; docs/MOBILE NOTES.txt and this archive.
+- Bugs: BUG-052 logged (open, old code: one harness run left a MOB-27 box puzzle unsolved on floor 59). BUG-051 (landscape SCAN pop-up height) now also hit by the Asleep line; not changed.
+- Still open: [c] MOB-19, 24, 26, 27, 88, 103, 123, 124, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-141, 144, 148.
+
+RUN 2026-12-24 (nightly run 8; fired by hand)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed. The FORM line imported in run 3 stays in INBOX on hold (eligible 2026-12-25).
+- Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; no [x] items; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered [!] item): MOB-124 drafted per its NEXT STEP (no code): 24 sleepers by lore (11 heavy at 40%, 12 light at 20%, the raccoon 30%), roll from a hash of seed/floor/home tile (no RNG draw; e.sl rides the floor cache; no save field), wake within 2 tiles / knee crack 4 / nap get-up 3 / any damage via m124Noise (the hook for MOB-144), Caught Napping 1.5x, a canvas 'z' marker and an 'Asleep' SCAN line, build plan and 5 decisions. Stays [!]; NEXT STEP = build per the draft.
+- Verified: creature ids and roam levels read from js/data.js with node; Dad Noise, nap, turn order, crowding ring and placement code read in js/game.js. No code changed, so no harness or browser tests were needed.
+- Files changed: docs/MOBILE NOTES.txt and this archive only.
+- Bugs: none logged.
+- Still open: [c] MOB-19, 24, 26, 27, 88, 103, 123, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-124, 141, 144, 148.
+
+RUN 2026-12-24 (nightly run 7; fired by hand)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3). The FORM line imported in run 3 stays in INBOX on hold (eligible 2026-12-25).
+- Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; no [x] items; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered [!] item): MOB-123 -> [c], built per the run-6 draft with all defaults: idle creatures move by roam level (Rooted 29 stay, Homebody 22 within 2 tiles of home, Drifter 22 in their room, Patroller 28 room to room); walk home after a chase; Roams line on SCAN/inspect. Fights per floor (harness bot, 800 floors per build): hits on Dad +9% (90.5 vs 82.8), creatures within 7 steps +7% (11.7 vs 11.0).
+- Verified: node --check all; harness 8/8 (roaming line, all four levels move); atlas 495 keys; sw stamp 1.0.0-4daa2cc6a1 + --check; Playwright 50/50 (4 phone profiles + desktop, old vs new, old build reproduces 0 idle moves); desktop md5-identical 3/3; old-save Continue 6/6; protected screens 20/20 (md5-identical, iPhone SE + iPhone 13).
+- Files changed: js/data.js, js/game.js, js/render.js, data/creatures.txt, data/CREATURES_TABLE.md, tools/tools_export_data.js, _harness.js, sw.js; docs/MOBILE NOTES.txt and this archive. Scratch: docs/_tmp_stage/src_1224r7.tgz, md5_1224r7.txt, notes_1224r7.py (no delete permission).
+- Bugs: none logged (BALANCE item). The Roams line makes the landscape SCAN pop-up one line taller (open BUG-051).
+- Note added to MOB-27 (shared files).
+- Still open: [c] MOB-19, 24, 26, 27, 88, 103, 123, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-124, 141, 144, 148.
+
+RUN 2026-12-24 (nightly run 6; fired by hand)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3). The FORM line imported in run 3 stays in INBOX on hold (eligible 2026-12-25).
+- Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; no [x] items; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered [!] item): MOB-123 drafted per its NEXT STEP (no code): 4 roam levels (Rooted 29, Homebody 22, Drifter 22, Patroller 28) assigned to all 101 biome creatures by lore, home tile on the creature (rides the floor cache; no save field), after-chase rules, a Roams line for SCAN/inspect, build plan and 5 decisions. Stays [!]; NEXT STEP = build per the draft.
+- Verified: creature list, speeds and MOB-19 styles read from js/data.js with node (104 entries; all 101 biome ids assigned, none extra); idle rule read in enemyTurn/_m117Pass; floor cache copies creatures whole. No code changed, so no harness or browser tests were needed.
+- Files changed: docs/MOBILE NOTES.txt and this archive. Scratch: docs/_tmp_stage/notes_1224r6.py and the before-copies (no delete permission).
+- Bugs: none logged.
+- Still open: [c] MOB-19, 24, 26, 27, 88, 103, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-123, 124, 141, 144, 148.
+
+RUN 2026-12-24 (nightly run 5; fired by hand)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3). The FORM line imported in run 3 stays in INBOX on hold (eligible 2026-12-25).
+- Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered CONTENT [!] item): MOB-27 -> [c], first pass: 2 puzzle floors per biome from the run seed; a Bridge Keeper with three typed questions (favorite color = a basic color the Dad wears; shades get "What the...That's a made up color."; wrong = -10% max HP, never below 1) and a box-and-mat puzzle (1 box to floor 40, 2 after; solvable layouts; reset by leaving). Prize in the bag. New run save field m27 (missing = none). Door and route puzzles left for a later run.
+- Verified: node --check all; harness 8/8 (box puzzles solved by the harness); atlas 495 keys; sw stamp 1.0.0-5764bfd280 + --check; sandbox 64/64 (old build: no puzzle anywhere); Playwright 125/125 (4 phone profiles + desktop, old vs new); protected screens 50/50 (md5-identical, iPhone SE + iPhone 13).
+- Files changed: js/data.js, js/game.js, js/render.js, _harness.js, sw.js; docs/MOBILE NOTES.txt and this archive. Scratch: docs/_tmp_stage/src_1224r5.tgz, md5_1224r5.txt, notes_1224r5.py and the before-copies (no delete permission).
+- Bugs: none logged.
+- Notes added to MOB-24 and MOB-26 (shared files).
+- Still open: [c] MOB-19, 24, 26, 27, 88, 103, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-123, 124, 141, 144, 148.
+
+RUN 2026-12-24 (nightly run 4; fired by hand)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3). The FORM line imported in run 3 stays in INBOX on hold (eligible 2026-12-25).
+- Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; nothing archived, reopened or triaged.
+- Worked (one [!]; no [-] waiting; no KBP note waiting; the lowest-numbered BALANCE item; MOB-27 waits on it): MOB-26 -> [c]: The Garage (As Entity) throws boxes (1 boss turn in 4 at 2-5 tiles in sight, 2 damage, cooldown 2, cap 6); a box lands in front of Dad, has 10 HP, blocks the tile for everyone, is hit by walking into it, and stays in the floor cache; first box broken per run holds a kid's drawing (+3 HP).
+- Verified: node --check all; harness 8/8; atlas 495 keys + --check; sw stamp 1.0.0-95a2b998b9 + --check; sandbox 35/35 (old build reproduces the report, 0/40 throws); Playwright 95/95 (4 phone profiles + desktop, old vs new); protected screens 32/32 (md5-identical, iPhone SE + iPhone 13).
+- Files changed: js/data.js, js/game.js, js/render.js, js/sprites.js, tools/tools_make_atlas.js, assets/sprites/atlas.js, assets/sprites/items.png, _harness.js, sw.js; docs/MOBILE NOTES.txt and this archive. Scratch: docs/_tmp_stage/src_1224b.tgz (could not be deleted: no delete permission).
+- Bugs: none logged.
+- Notes added to MOB-24 (shares js/game.js and sw.js) and MOB-27 (the box object it can reuse).
+- Still open: [c] MOB-19, 24, 26, 88, 103, 128, 129, 137, 138, 140, 142, 146, 149, 152, 153, 154, 155 | [k] none | [ ] MOB-136, 139, 143 | [!] MOB-27, 123, 124, 141, 144, 148.
+
 RUN 2026-12-24 (nightly run 3; fired by hand)
 - Form import: Sheet read; 30 rows, 1 newer than FORM SYNC 12/21/2026 22:26:44. 1 imported to INBOX (12/24/2026 10:34:14, Balance: bosses should stay in their room instead of chasing; eligible 2026-12-25); 0 check-in replies filed (deadtap still 1 device of 3). FORM SYNC -> 12/24/2026 10:34:14.
 - Skip check: (a) a response imported; (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; nothing archived, reopened or triaged.
