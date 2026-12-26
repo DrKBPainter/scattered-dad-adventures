@@ -19,11 +19,11 @@ Lukewarm Meatball
   Eat it or throw it.
 
 Gas Station Coffee
-  +4 HP, hydrate 10, +3 Patience, causes jitters
+  +4 HP, hydrate 10, +3 Patience, causes jitters, Second Wind 3 turns, then The Crash
   +Patience. Heart: optional.
 
 Blue Electrolyte Drink
-  +5 HP, hydrate 45, cures hangry/hangover
+  +5 HP, hydrate 45, cures hangry/hangover, Second Wind 2 turns
   Replaces electrolytes and regret.
 
 Warm Water Bottle
@@ -35,7 +35,7 @@ Kids' Electrolyte Solution
   Cures hangover, eases The Thirst.
 
 Off-Brand Energy Drink
-  hydrate 10, +6 Patience, causes jitters
+  hydrate 10, +6 Patience, causes jitters, Second Wind 5 turns, then The Crash
   +Patience (ironically).
 
 Light Beer
@@ -75,7 +75,7 @@ Chalky Protein Bar
   Flavor: 'Vanilla.' Contains neither.
 
 Red Sports Drink
-  +3 HP, hydrate 50, cures hangry
+  +3 HP, hydrate 50, cures hangry, Second Wind 2 turns
   Neon red. The lab report is outstanding.
 
 Experimental Kombucha

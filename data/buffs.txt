@@ -31,6 +31,9 @@ As Seen On TV
 with Orthopedic Insoles
   Quiet: Dad's noises (knee cracks, swings, the cooler lid) carry 2 tiles less. Footwear only. MOB-144.
 
+of Fresh Laces
+  Dad moves at 12 instead of 10 while worn, so ordinary creatures skip about one turn in six. Footwear only. MOB-148.
+
 
 LEARNING EXPERIENCES
 ------------------------------
@@ -75,6 +78,9 @@ Final Clearance
 
 Open Box (Some Wear)
   -1 ATK. Someone returned it for a reason they did not write down. The reason reveals itself in combat.
+
+of the Buffering Wheel
+  Cursed: Dial-Up Legs (Dad moves at 7 instead of 10) for as long as it is worn. Legs and footwear only. MOB-148.
 
 
 NO EFFECT

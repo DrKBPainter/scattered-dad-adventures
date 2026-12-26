@@ -30,6 +30,10 @@ Unknown Brown Substance (Floor)
   Detect>=PER 1   Damage 2   Inflicts: soaked
   The floor is wet. In a way that implies a specific kind of source. You know. We both know. Step around it next time.
 
+Spilled Pancake Syrup
+  Detect>=PER 2   Damage 0   Inflicts: slowed (5 turns)
+  Somebody made pancakes. Somebody did not wipe up. Dial-Up Legs for 5 turns. MOB-148.
+
 Dog Walker Special
   Detect>=PER 2   Damage 3   Inflicts: soaked
   The dog has been here. The evidence is comprehensive, fragrant, and centered exactly where you needed to step. The walker has already rounded the corner and cannot hear you.

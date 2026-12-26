@@ -100,3 +100,9 @@ Flattered  [DEBUFF]
 
 Grounded  [BUFF]
   +2 DEF. He called home and remembered who he is. Nothing out here is getting another dime.
+
+Dial-Up Legs  [DEBUFF]
+  Slowed: Dad moves at 7 instead of 10, so everything else gets the odd extra step (never an extra hit). From some creatures' hits, spilled syrup, the Buffering Wheel curse and the crash after caffeine. Cold Shoulder overrides it.
+
+Second Wind  [BUFF]
+  Hasted: Dad moves at 15 instead of 10, so ordinary creatures sit out about one turn in three. From energy drinks, gas station coffee and sports drinks. Caffeine ends in The Crash: 2 turns of Dial-Up Legs.

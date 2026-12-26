@@ -917,6 +917,26 @@ var M117_LINES={rogue_roomba:"The Rogue Robo-Vac covers more ground than should 
  the_goose:"The Goose lowers its head and commits. There is no outrunning a thing that believes it owns the ground.",
  lawnmower_peak:"The Lawnmower (Peak Hours) is self-propelled. The neighbor upgraded. Of course he did."};
 var M117_GENERIC={fast:" covers more ground than should be legal. It moves twice a turn.",quick:" is quicker than it looks. Every other turn it gets a second step."};
+/* ===== MOB-148 run B (2026-12-26): things that slow Dad and things that speed him up (MOB-117 plan items 3-4, KBP-approved 2026-12-15).
+   Dad's speed (m117DadSpd in js/game.js): Slowed "Dial-Up Legs" 7, Hasted "Second Wind" 15, the "of Fresh Laces" mod 12, otherwise 10.
+   Slowed and Hasted together cancel (Fresh Laces still counts). While Chilled (Cold Shoulder) Dad is 10: Chilled wins, no stacking.
+   Creatures add speed x 10 / Dad's speed to their counter each turn (MOB-117), so a slower Dad gives everything the odd extra STEP
+   (never a second attack) and a faster Dad makes Normal creatures sit out about one turn in three. */
+var M148_TUNE={slow:7,fast:15,laces:12,hitPct:0.25,hitTurns:4,trapTurns:5,crashTurns:2};
+/* creatures whose landed melee hit slows Dad (25%, 4 turns); the line is logged when it does */
+var M148_HIT={the_wait:"\"Your table will be ready shortly.\" Your legs believe it and stop trying.",
+ mystery_leftovers:"Food coma. Unscheduled. Your legs switch to dial-up.",
+ comfortable_sectional:"You sat down for one second. Your legs are still sitting.",
+ annual_meeting:"Agenda item 14 of 60. Your legs have tabled the motion to walk."};
+var M148_LINES={
+ haste:"Second Wind. Your legs remember 2004. For {n} turns everything else looks like it is wading through gravy.",
+ hasteMore:"Second Wind, topped up. {n} turns. Your heart would like a word.",
+ crash:"The crash arrives on schedule. It brought friends. Dial-Up Legs for {n} turns.",
+ trap:"Spilled Pancake Syrup. Your shoes are now part of the floor. Dial-Up Legs for {n} turns.",
+ gearOn:"Your legs start buffering. The little wheel spins. Dial-Up Legs for as long as the {it} stays on.",
+ gearOff:"The buffering stops. Your legs have finished loading.",
+ laces:"Fresh laces. Tied twice. He moves like a man who knows exactly where the car is parked.",
+ slowOff:"Dial-Up Legs wore off. Full bandwidth restored. You are doing great, Dad."};
 var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
 var M99_SIGHT_LINE="Something on this floor is rarely seen. He lowers his voice, which does not help.";
 /* MOB-26: the Garage (As Entity) throws boxes (rules in the MOB-26 block of js/game.js). hp/dmg/ch/cd/min/max/cap are the numbers
@@ -1218,6 +1238,9 @@ const AFFIXES=[
  {id:"clearance",name:"Final Clearance",type:"hinder",mods:{def:-1,per:-1},desc:"-1 DEF, -1 PER. All sales final. The endcap claimed it. He could not resist the endcap.",flavor:"Marked down four times. Each sticker was a cry for help."},
  {id:"openbox",name:"Open Box (Some Wear)",type:"hinder",mods:{atk:-1},desc:"-1 ATK. Someone returned it for a reason they did not write down. The reason reveals itself in combat.",flavor:"The box was opened. The something wore. Both facts are true."},
  {id:"insoles",name:"with Orthopedic Insoles",type:"help",mods:{},fit:["feet"],desc:"Quiet: Dad's noises (knee cracks, swings, the cooler lid) carry 2 tiles less. Footwear only. MOB-144.",flavor:"Gel, arch support and a faint smell of the pharmacy aisle. He walks like a man with nothing to prove. The floor agrees."},
+ /* MOB-148 run B (2026-12-26): speed mods. Legs = trousers and shorts; feet = footwear (tags from gearTags in js/game.js) */
+ {id:"buffering",name:"of the Buffering Wheel",type:"hinder",mods:{},fit:["legs","feet"],desc:"Cursed: Dial-Up Legs (Dad moves at 7 instead of 10) for as long as it is worn. Legs and footwear only. MOB-148.",flavor:"A small wheel spins where his knees should be. Nobody knows what it is loading. It will be ready in a moment. It has been a moment for some time."},
+ {id:"freshlaces",name:"of Fresh Laces",type:"help",mods:{},fit:["feet"],desc:"Dad moves at 12 instead of 10 while worn, so ordinary creatures skip about one turn in six. Footwear only. MOB-148.",flavor:"Double-knotted at the kitchen table. He has not felt this aerodynamic since the 1996 company picnic."},
  {id:"asis",name:"Sold As-Is",type:"nothing",mods:{},desc:"Does nothing, but with finality. No returns, no refunds, no opinions. A purchase and a philosophy.",flavor:"You are a lot like this item, and you are doing great. Keep going, Dad."}
 ];
 
@@ -1412,11 +1435,11 @@ const CONSUMABLES=[
  {id:"granola",name:"Sad Granola Bar",heal:6,nourish:25,desc:"From the bottom of a bag.",sprite:SPR_Q_GRANOLA},
  {id:"jerky",name:"Mystery Jerky",heal:8,nourish:22,saltdry:3,desc:"So salty it dries you out for a few turns. Not The Thirst — just thirst.",sprite:SPR_Q_JERKY},
  {id:"meatball",name:"Lukewarm Meatball",heal:4,nourish:15,throw:{dmg:4},desc:"Eat it or throw it.",sprite:SPR_Q_MEATBALL},
- {id:"coffee",name:"Gas Station Coffee",heal:4,hydrate:10,moxie:3,causes:"jitters",desc:"+Patience. Heart: optional.",sprite:SPR_Q_COFFEE},
- {id:"gatorade",name:"Blue Electrolyte Drink",heal:5,hydrate:45,cures:["hangry","hangover"],desc:"Replaces electrolytes and regret.",sprite:SPR_Q_GATORADE},
+ {id:"coffee",name:"Gas Station Coffee",heal:4,hydrate:10,moxie:3,causes:"jitters",haste:3,hasteCrash:true,/* MOB-148 */desc:"+Patience. Heart: optional.",sprite:SPR_Q_COFFEE},
+ {id:"gatorade",name:"Blue Electrolyte Drink",heal:5,hydrate:45,haste:2,/* MOB-148 */cures:["hangry","hangover"],desc:"Replaces electrolytes and regret.",sprite:SPR_Q_GATORADE},
  {id:"water",name:"Warm Water Bottle",hydrate:55,desc:"Found in the car. Body temperature. Hydrating.",sprite:SPR_Q_WATER},
  {id:"pedialyte",name:"Kids' Electrolyte Solution",heal:4,hydrate:40,cures:["hangover"],desc:"Cures hangover, eases The Thirst.",sprite:SPR_Q_PEDIALYTE},
- {id:"energy",name:"Off-Brand Energy Drink",hydrate:10,moxie:6,causes:"jitters",desc:"+Patience (ironically).",sprite:SPR_Q_ENERGY},
+ {id:"energy",name:"Off-Brand Energy Drink",hydrate:10,moxie:6,causes:"jitters",haste:5,hasteCrash:true,/* MOB-148 */desc:"+Patience (ironically).",sprite:SPR_Q_ENERGY},
  {id:"lightbeer",name:"Light Beer",heal:3,hydrate:12,moxie:1,alcohol:true,desc:"Eases The Thirst now, deepens it later.",sprite:SPR_Q_LIGHTBEER},
  {id:"beercan",name:"Warm Beer Can",heal:2,hydrate:8,alcohol:true,throw:{dmg:5,status:"soaked"},desc:"Drink it or hurl it.",sprite:SPR_Q_BEERCAN},
  {id:"flask",name:"Pocket Flask of Whiskey",heal:2,moxie:1,alcohol:true,throw:{dmg:3},desc:"+ATK +DEF temporarily. Best enjoyed responsibly, alongside food and water.",sprite:SPR_Q_FLASK},
@@ -1428,7 +1451,7 @@ const CONSUMABLES=[
  {id:"acetaminophen",name:"Acetaminophen (Store Brand)",defBuff:10,desc:"+2 DEF for 10 turns. Read the label: do not combine with alcohol. (Nobody reads the label.)",sprite:SPR_Q_BLISTER},
  {id:"hotdog",name:"Gas Station Hot Dog",heal:10,nourish:35,causes:"thirst",desc:"On the roller since yesterday. Structurally confident.",sprite:SPR_Q_HOTDOG},
  {id:"proteinbar",name:"Chalky Protein Bar",heal:4,nourish:30,desc:"Flavor: 'Vanilla.' Contains neither.",sprite:SPR_Q_PROTEINBAR},
- {id:"sportsdrink",name:"Red Sports Drink",heal:3,hydrate:50,cures:["hangry"],desc:"Neon red. The lab report is outstanding.",sprite:SPR_Q_SPORTSDRINK},
+ {id:"sportsdrink",name:"Red Sports Drink",heal:3,hydrate:50,haste:2,/* MOB-148 */cures:["hangry"],desc:"Neon red. The lab report is outstanding.",sprite:SPR_Q_SPORTSDRINK},
  {id:"kombucha",name:"Experimental Kombucha",heal:6,hydrate:30,moxie:2,cures:["hangover"],desc:"+Patience. 14-day fermentation. 40% chance this one is fine.",sprite:SPR_Q_KOMBUCHA},
  {id:"coldpizza",name:"Cold Pizza (Breakfast)",heal:14,nourish:45,desc:"A complete meal. A lifestyle. A statement.",sprite:SPR_Q_COLDPIZZA},
  {id:"dinnermints",name:"Restaurant Mints (Handful)",heal:1,nourish:5,moxie:1,desc:"From the bowl by the door. Free. Technically.",sprite:SPR_Q_MINTS},
@@ -1557,7 +1580,10 @@ const STATUSES={
  ashy:{icon:"ASHY",name:"Covered in Ash",bad:false,desc:"Cosmetic. He looks like a chimney sweep who lost an argument. He is fine. He would like everyone to stop asking."},
  /* MOB-128 (2026-12-24): money-only flirts */
  flattered:{icon:"FLATTR",name:"Flattered",bad:true,desc:"Somebody said something nice. He cannot bring himself to hit the person who said it. 1 turn."},
- grounded:{icon:"GROUND",name:"Grounded",bad:false,desc:"+2 DEF. He called home and remembered who he is. Nothing out here is getting another dime."}
+ grounded:{icon:"GROUND",name:"Grounded",bad:false,desc:"+2 DEF. He called home and remembered who he is. Nothing out here is getting another dime."},
+ /* MOB-148 run B (2026-12-26): Dad's speed (M148_TUNE) */
+ slowed:{icon:"SLOW",name:"Dial-Up Legs",bad:true,desc:"Slowed: Dad moves at 7 instead of 10, so everything else gets the odd extra step (never an extra hit). From some creatures' hits, spilled syrup, the Buffering Wheel curse and the crash after caffeine. Cold Shoulder overrides it."},
+ hasted:{icon:"FAST",name:"Second Wind",bad:false,desc:"Hasted: Dad moves at 15 instead of 10, so ordinary creatures sit out about one turn in three. From energy drinks, gas station coffee and sports drinks. Caffeine ends in The Crash: 2 turns of Dial-Up Legs."}
 };
 
 /* ===== MOB-69 Run A: damage types =====
@@ -1588,6 +1614,7 @@ const TRAPS_DEF=[
  {id:"recall_notice",sprite:SPR_TRAP_RECALL,name:"Product Recall Notice",detect:1,dmg:0,status:"jitters",desc:"The thing you use every day. Always has been recalled."},
  {id:"popup_ad",sprite:SPR_TRAP_POPUP,name:"Unskippable Ad",detect:1,dmg:0,status:"rooted",desc:"Fifteen seconds. Cannot be dismissed. Will not be dismissed."},
  {id:"brown_substance_trap",sprite:SPR_TRAP_BROWN,name:"Unknown Brown Substance (Floor)",detect:1,dmg:2,status:"soaked",desc:"The floor is wet. In a way that implies a specific kind of source. You know. We both know. Step around it next time."},
+ {id:"syrup",sprite:SPR_TRAP_SYRUP,name:"Spilled Pancake Syrup",detect:2,dmg:0,status:"slowed",turns:5,desc:"Somebody made pancakes. Somebody did not wipe up. Dial-Up Legs for 5 turns. MOB-148."},/* MOB-148 run B: placed before poop_bomb so the Dog Walker code that looks it up by id is unchanged */
  {id:"poop_bomb",sprite:SPR_TRAP_POOP,name:"Dog Walker Special",detect:2,dmg:3,status:"soaked",desc:"The dog has been here. The evidence is comprehensive, fragrant, and centered exactly where you needed to step. The walker has already rounded the corner and cannot hear you."}
 ];
 

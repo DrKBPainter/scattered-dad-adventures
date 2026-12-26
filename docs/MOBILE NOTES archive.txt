@@ -4,6 +4,7 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-25 (nightly run). Census: [ ] 3 | [-] 0 | [k] 1 | [c] 21 | [!] 2 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-26 nightly run]
 Previously: 2026-12-24 (nightly run 9; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 20 | [!] 3 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-25 nightly run 2; fired by hand]
 Previously: 2026-12-24 (nightly run 8; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 19 | [!] 4 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-25 nightly run]
 Previously: 2026-12-24 (nightly run 7; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 19 | [!] 4 | [x] awaiting archive 0. INBOX: 1 line (1 FORM line on the 1-day hold; eligible 2026-12-25).   [displaced 2026-12-24 nightly run 9; fired by hand]
@@ -3843,6 +3844,14 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-26 (nightly run)
+- Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Triage: INBOX empty; no unanswered KBP notes; no [x] items; no [-] items. [k] MOB-156 still waits on your answer.
+- Worked: [!] MOB-148 run B (the only [!] item) -> [c]: Dad's speed (Dial-Up Legs 7, Second Wind 15, Fresh Laces 12), slowing hits from 4 creatures, the Spilled Pancake Syrup trap, the Buffering Wheel curse, haste from 4 drinks and The Crash. Run C split to new [!] MOB-157. Next unused MOB-158.
+- Verified: harness 8/8, sandbox 57/57 (old build fails the speed checks), Playwright 55/55 on 5 profiles, protected screens 24/24, atlas and sw stamp --check OK.
+- Files changed: js/data.js, js/game.js, js/sprites.js, js/ui.js, tools/tools_export_data.js, _harness.js, data/buffs.txt, data/illnesses.txt, data/remedies.txt, data/traps.txt, sw.js (1.0.0-c203beef49 -> 1.0.0-4f83b50576); docs/MOBILE NOTES.txt and this archive.
+- Bugs logged: none.
+
 RUN 2026-12-25 (nightly run 2; fired by hand)
 - Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed.
 - Skip check: (d) [!] items waiting. No eligible INBOX lines; no unanswered KBP notes; no [x] items; nothing archived, reopened or triaged.
