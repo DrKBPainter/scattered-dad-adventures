@@ -789,13 +789,17 @@ var M141_TUNE={start:50,max:100,high:75,low:25,kill:5,boss:15,pick:3,bigHit:10,b
  /* KBP 2026-12-25: the meter also drains: 1 point every driftT turns, hit per creature or boss hit, trapHit per trap set off.
     A hit or trap worth more than bigPct of max HP costs bigHit instead (never both). */
  driftT:25,drift:1,hit:1,trapHit:5,
+ /* KBP 2026-12-26 (MOB-141 rebalance): the meter settles back toward start (50) on its own: every revT turns it moves revPct of the way
+    back (at least 1 point). This replaces the one-way drain above (driftT/drift are no longer used), so Steady is where Dad sits unless
+    the player keeps pushing: a run of kills and pickups to stay up, or a run of hits and traps to stay down. */
+ revT:8,revPct:0.10,
  overDmg:1.20,lowDmg:0.85,fumble:0.10,healSkip:0.10,steady:0.15,trapR:2};
 var M141_LINES={
  name:{over:"Overconfident",mid:"Steady",low:"Second-Guessing"},
  tip:{over:"He has got this. Hits 20% harder. About 1 swing in 10 goes wrong, and he may wave off a heal.",
   mid:"Neither cocky nor rattled. A rare and fleeting state, like a clean garage.",
   low:"Double-checking everything. Hits 15% softer, misses less, and spots traps within 2 tiles."},
- how:"Kills, bosses and pickups raise it. Time, hits, traps and knee buckles wear it down; big hits cost the most.",
+ how:"Kills, bosses and pickups raise it. Hits, traps and knee buckles wear it down; big hits cost the most. Left alone, it settles back toward 50, the way a garage settles back toward full.",
  toOver:"Confidence is through the roof. He has got this. (Overconfident: harder hits, and things may go wrong.)",
  toMid:"Confidence settles back to something an adult could defend.",
  toLow:"Confidence wobbles. He starts double-checking everything, including the floor. (Second-Guessing: softer hits, fewer misses, spots traps.)",
@@ -1342,6 +1346,10 @@ const M153_METAL=["crowbar","hexhammer","sledgehammer","postholedigger","mowerbl
  "ptoreaper","rototiller","orbitaledger","thermowand"];
 /* MOB-153: every vendor with a stock list also sells Squeak-B-Gone Spray (vendor-only, so the loot pool and seeded floors are unchanged). */
 for(const _k153 in VENDORS){const _v153=VENDORS[_k153];if(_v153&&Array.isArray(_v153.stock)&&_v153.stock.indexOf("squeakspray")<0)_v153.stock.push("squeakspray");}
+/* MOB-158 (KBP 2026-12-26): the Half-Full Propane Tank goes into a lot of recipes but turns up rarely, so every store now keeps it in stock
+   (it was only at Vastco, IDKEA and the HOA). Appended after the existing list, so nothing else on a shelf moves; stores that pick from a pool
+   get it as a fixed item. Floor drops are unchanged (Seeded and Daily floors stay the same). */
+for(const _k158 in VENDORS){const _v158=VENDORS[_k158];if(!_v158)continue;if(Array.isArray(_v158.stock)){if(_v158.stock.indexOf("propane")<0)_v158.stock.push("propane");}else if(Array.isArray(_v158.fixed)&&_v158.fixed.indexOf("propane")<0)_v158.fixed.push("propane");}/* a pool that can also draw it shows it once (buildFloor) */
 
 /* ===== ARMOR (slots: head/torso/arms/legs/feet) ===== */
 const ARMORS=[
