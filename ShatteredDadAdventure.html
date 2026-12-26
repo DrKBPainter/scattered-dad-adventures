@@ -422,6 +422,7 @@
   body.m-compact #actionbar [data-act="place"]{line-height:1.15;} body.m-compact #actionbar [data-act="place"]::after{content:"TRAP";display:block;}
   body.m-compact.m-more #actionbar [data-act="more"]{background:var(--gold);color:#1a1a1a;border-color:var(--gold);}
   body.m-compact #actionbar [data-act="scan"].scan-armed{background:var(--gold);color:#1a1a1a;border-color:var(--gold);} /* MOB-36: SCAN armed, waiting for a tap on the map */
+  [data-act="sneak"].sneak-on{border-color:#5fa8e0;color:#5fa8e0;} /* MOB-144: SNEAK is on */
   #scanpop{display:none;position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:125;width:max-content;max-width:min(calc(86*var(--m101-vw,1vw)),340px);background:rgba(10,12,20,.97);border:2px solid var(--gold);border-radius:6px;padding:12px 16px;font-size:15px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.65);pointer-events:auto;} #scanpop.show{display:block;}
 /* MOB-08: target box, lower-right of the map (compact layouts only; ui.js syncTgtBox) */
 #tgtbox{display:none;position:absolute;right:4px;bottom:4px;z-index:30;width:104px;padding:5px 4px 4px;background:rgba(10,12,20,.92);border:2px solid var(--gold);border-radius:5px;text-align:center;color:#e8e8e8;font-size:11px;line-height:1.2;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.6);}
@@ -1024,6 +1025,7 @@ body.m-compact .m18-howto button{min-height:44px}
     <button type="button" data-act="zoomout" title="Zoom out (-)">ZOOM &minus;</button>
     <button type="button" class="m-pri" data-act="throw" title="Throw an item, then click a tile to aim (T)">THROW</button>
     <button type="button" class="m-pri" data-act="place" title="Place a trap, then click an adjacent tile (P)">PLACE</button>
+    <button type="button" data-act="sneak" title="Sneak on/off (N): each step takes 2 turns, your noises carry half as far, and creatures notice you at 4 steps instead of 7">SNEAK</button>
     <button type="button" class="m-pri" data-act="inv" title="Open inventory (I)">BAG</button>
     <button type="button" class="m-only m-pri" data-act="wait" title="Wait / pass a turn (Space)">WAIT</button>
     <button type="button" class="m-pri" data-act="dad" title="Open Book of Dadvice (K)">DADVICE</button>
@@ -1063,6 +1065,7 @@ body.m-compact .m18-howto button{min-height:44px}
         <button type="button" data-act="codex" title="Open the Codex (J)">CODEX</button>
         <button type="button" data-act="instr" title="The Dad Manual (H)">MANUAL</button>
         <button type="button" data-act="place" title="Place a trap, then tap an adjacent tile (P)">PLACE TRAP</button>
+        <button type="button" data-act="sneak" title="Sneak on/off: each step takes 2 turns, your noises carry half as far, and creatures notice you at 4 steps instead of 7">SNEAK</button>
         <button type="button" data-act="zoomin" title="Zoom in (+)">ZOOM +</button>
         <button type="button" data-act="zoomout" title="Zoom out (-)">ZOOM &minus;</button>
         <button type="button" data-act="pad" title="Show or hide the on-screen D-pad">D-PAD</button>

@@ -175,6 +175,7 @@ function barAction(a){if(typeof mugNote==="function")try{mugNote("btn",a);}catch
  if(a!=="pad")setMoreOpen(false);
  if(a!=="scan"&&scanPick)setScanPick(false);
  if(a==="wait"){if(game)game.clickPath=[];clearMouseInspect();tryMove(0,0);return;}
+ if(a==="sneak"){if(typeof m144Toggle==="function")m144Toggle();return;}/* MOB-144 */
  if(a==="attrs"){if(typeof openAttributes==="function")openAttributes();return;}
  if(a==="stance"){openStanceMenu();return;}/* MOB-28 */
  if(a==="scan"){if(typeof COMPACT!=="undefined"&&COMPACT&&!scanPick){setScanPick(true);clearMouseInspect();log("Tap something to scan it (1 Patience). Tap SCAN again to scan the whole area (2 Patience).","dim");syncUI();}else{setScanPick(false);scanArea();}}else if(a==="zoomin")doZoom(1);else if(a==="zoomout")doZoom(-1);else if(a==="quit")quitToMenu();else if(a==="throw")quickThrow();else if(a==="pad")toggleDpadPref();else if(a==="place")quickPlace();else if(a==="inv"||a==="dad"||a==="map"||a==="best"||a==="codex"||a==="instr"||a==="grave")openOverlayByName(a);}

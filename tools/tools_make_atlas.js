@@ -90,6 +90,8 @@ function groupDefs(D){
   M153_LATE.forEach(n=>add(SPR[n]));/* MOB-153 Squeak-B-Gone Spray: appended last */
   ["SPR_M128_BOOTH","SPR_M128_SIGN","SPR_M128_CANCEL"].forEach(n=>add(SPR[n]));/* MOB-128 booth, sign and kiosk: appended last so earlier cells keep their place */
   ["SPR_ODD_BILLBOARD"].forEach(n=>add(SPR[n]));/* MOB-129 Vitality Billboard: appended last so earlier cells keep their place */
+  ["SPR_M26_BOX"].forEach(n=>add(SPR[n]));/* MOB-26 the Garage's box: appended last so earlier cells keep their place */
+  ["SPR_X_AIRHORN"].forEach(n=>add(SPR[n]));/* MOB-144 the Air Horn: appended last so earlier cells keep their place */
   out.items={chunk:"M13",list};}
  /* heroes: generic dad + one per class (dadSprite() naming), allies, family dog */
  {const list=[],seen=new Set();const add=n=>{if(SPR[n]&&!seen.has(n)){seen.add(n);list.push({key:n,spr:SPR[n]});}};

@@ -759,6 +759,26 @@ var M124_LINES={
  napEnd:"You get up from the recliner. Every joint in your body announces it. (Dad Noise)",
  insp:"Asleep. Resting its eyes. (Wakes if Dad comes within 2 tiles, makes a Dad Noise nearby, or hits it.)",
  grog:"Waking up. Still groggy. It has not done anything yet."};
+/* MOB-144 (2026-12-25): Dad Noise as a stealth system. Radii are in tiles, diagonals count (Chebyshev), no line of sight needed:
+   knee = a knee crack, combat = Dad swinging at something, fountain = the Cooler of Restoration's lid, nap = getting up from a nap,
+   horn = where a thrown Air Horn lands. A noise wakes sleepers in range (MOB-124) and sends every awake creature in range that has
+   not noticed Dad to the noise tile (it gives up after seek turns). SNEAK (toggle, no turn): every step costs 2 turns, Dad's own
+   noises carry sneakMul as far (rounded down), and creatures notice him at sneakSee steps instead of see. Quiet gear (the
+   "with Orthopedic Insoles" mod, The Golden Orthopedic Insoles) takes quiet tiles off Dad's own noises; never off the Air Horn.
+   A creature that ends its move on a trap Dad has found sets it off. No random rolls. */
+var M144_TUNE={knee:4,combat:3,fountain:5,nap:3,horn:8,sneakMul:0.5,quiet:2,see:7,sneakSee:4,seek:12};
+var M144_LINES={
+ on:"You begin to sneak. Heel, toe. Heel, toe. Every step now takes two turns, your noises carry half as far, and things notice you at {s} steps instead of {w}. You have never been this quiet in a hardware store.",
+ off:"You stop sneaking. Your full, natural walk returns: the one the downstairs neighbors could pick out of a lineup.",
+ turn:" Something turns toward the sound.",
+ seek:"Heard something. Going to see what it was. (Notices Dad within {d} steps.)",
+ horn:["The {i} goes off. Somewhere, a tailgate remembers 2011.","The {i} goes off. Every dog in the zip code files a complaint.","The {i} goes off. It is the loudest thing that has ever happened on this floor, and this floor has had a toddler."],
+ hornNone:" Nothing comes to look. Possibly nothing heard. Possibly everything is pretending.",
+ hornSome:" {n} thing(s) head over to see what that was.",
+ trap:"The {t} goes off under {n}. {d} dmg. Dad found that trap and left it right there. That was the plan. That was always the plan.",
+ trapDone:"{n} is done in by a trap it walked into on its own. +{x} XP. He will be telling this one at Thanksgiving.",
+ chip:"Sneaking",
+ tip:"Sneaking: each step takes 2 turns, your noises carry half as far, creatures notice you at {s} steps instead of {w}. [N] or SNEAK to stop."};
 /* MOB-141 (2026-12-25): the Confidence Meter. 0-100, 50 at the start of every run (missing in an old save = 50). Separate from Patience.
    Overconfident at "high" and up: +20% melee damage, and 1 swing in 10 fumbles (half the time the turn is lost, half the time something falls
    out of the bag onto his tile and the swing goes on; an empty bag always loses the turn); a heal item used while Overconfident is skipped
@@ -1197,6 +1217,7 @@ const AFFIXES=[
  {id:"asseenontv",name:"As Seen On TV",type:"help",mods:{atk:2},desc:"+2 ATK. But wait — there is no second one, the shipping consumed the savings, and it works exactly as advertised, which is alarming.",flavor:"Operators were standing by. They are still standing by. Someone should check on them."},
  {id:"clearance",name:"Final Clearance",type:"hinder",mods:{def:-1,per:-1},desc:"-1 DEF, -1 PER. All sales final. The endcap claimed it. He could not resist the endcap.",flavor:"Marked down four times. Each sticker was a cry for help."},
  {id:"openbox",name:"Open Box (Some Wear)",type:"hinder",mods:{atk:-1},desc:"-1 ATK. Someone returned it for a reason they did not write down. The reason reveals itself in combat.",flavor:"The box was opened. The something wore. Both facts are true."},
+ {id:"insoles",name:"with Orthopedic Insoles",type:"help",mods:{},fit:["feet"],desc:"Quiet: Dad's noises (knee cracks, swings, the cooler lid) carry 2 tiles less. Footwear only. MOB-144.",flavor:"Gel, arch support and a faint smell of the pharmacy aisle. He walks like a man with nothing to prove. The floor agrees."},
  {id:"asis",name:"Sold As-Is",type:"nothing",mods:{},desc:"Does nothing, but with finality. No returns, no refunds, no opinions. A purchase and a philosophy.",flavor:"You are a lot like this item, and you are doing great. Keep going, Dad."}
 ];
 
@@ -1484,6 +1505,7 @@ const OBJECTS=[
  {id:"cherry_bomb",name:"Cherry Bomb of Questionable Origin",sprite:SPR_X_CHERRY,found:{min:11},throw:{dmg:12,range:6,status:"burn",boom:"single"},desc:"Explosive, single target (12 dmg + Burning; range 6). Purchased from a man at a cookout who would not give his last name."},
  {id:"bottle_rocket",name:"Bottle Rocket (Aimed Mostly Away)",sprite:SPR_X_ROCKET,found:{min:21},throw:{dmg:9,range:9,boom:"single",veer:0.1},desc:"Explosive, single target (9 dmg; range 9, the longest throw there is). 1 in 10 veers a tile left or right of where he aimed and may hit something else. Never him. Mostly."},
  {id:"egg_incident",name:"The Microwave Egg Incident",sprite:SPR_X_EGG,found:{bands:[[1,10],[61,70]]},throw:{dmg:8,range:4,boom:"single",skip:1},desc:"Explosive, single target (8 dmg, and the target loses its next turn to the smell; range 4). Nobody has explained why the egg was in the microwave. Nobody will."},
+ {id:"air_horn",name:"Air Horn (Tailgate Edition)",sprite:SPR_X_AIRHORN,found:{min:3},throw:{dmg:0,range:8,boom:"noise"},desc:"Noisemaker (no damage; range 8). Throw it: it goes off where it lands, and everything within 8 tiles that is asleep wakes up and everything that has not noticed Dad goes to see what that was. Walk them over a trap you have found. He bought it for one game in 2011. The game was postponed."},
  {id:"diet_cola",name:"Two-Liter of Diet Cola (Room Temperature)",sprite:SPR_X_COLA,desc:"Crafting ingredient. He tried to drink it. It was flat in a way that defies chemistry. It is saving itself for something."},
  {id:"popcorn_kernels",name:"Bag of Popcorn Kernels",sprite:SPR_X_KERNELS,desc:"Crafting ingredient. Unpopped. Full of potential. Like him."},
  {id:"gas_can",name:"Gas Can (Mostly Fumes)",sprite:SPR_X_GASCAN,found:{min:11},desc:"Crafting ingredient. For the mower. The mower has not started since the last administration."},

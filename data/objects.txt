@@ -98,6 +98,9 @@ Bottle Rocket (Aimed Mostly Away)
 The Microwave Egg Incident
   throwable(8)  Explosive, single target (8 dmg, and the target loses its next turn to the smell; range 4). Nobody has explained why the egg was in the microwave. Nobody will.
 
+Air Horn (Tailgate Edition)
+  throwable(0)  Noisemaker (no damage; range 8). Throw it: it goes off where it lands, and everything within 8 tiles that is asleep wakes up and everything that has not noticed Dad goes to see what that was. Walk them over a trap you have found. He bought it for one game in 2011. The game was postponed.
+
 Two-Liter of Diet Cola (Room Temperature)
   Crafting ingredient. He tried to drink it. It was flat in a way that defies chemistry. It is saving itself for something.
 

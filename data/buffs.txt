@@ -1,5 +1,5 @@
 SCATTERED DAD ADVENTURES — AFFIXES — Upgrades / Learning Experiences / no effect
-Auto-generated from the build (v0.11.0). Edit the matching data array in js/data.js; this mirrors it.
+Auto-generated from the build (v1.0.0). Edit the matching data array in js/data.js; this mirrors it.
 ================================================================
 
 UPGRADES
@@ -27,6 +27,9 @@ New In Box
 
 As Seen On TV
   +2 ATK. But wait — there is no second one, the shipping consumed the savings, and it works exactly as advertised, which is alarming.
+
+with Orthopedic Insoles
+  Quiet: Dad's noises (knee cracks, swings, the cooler lid) carry 2 tiles less. Footwear only. MOB-144.
 
 
 LEARNING EXPERIENCES
