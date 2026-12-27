@@ -59,7 +59,7 @@
 | BUG-048 | Back In My Day kills give no XP, Moolah or kill credit | `js/game.js` | open | 2026-12-18 |
 | BUG-049 | Phone landscape: the tap that steps onto loot also answers the pickup card | `js/input.js` | resolved | 2026-12-19 |
 | BUG-050 | Dad and a following companion can stand on the same tile | `js/game.js` | resolved | 2026-12-22 |
-| BUG-051 | SCAN pop-up runs off the top of the screen in phone landscape for creatures with long lore | `ShatteredDadAdventure.html, js/input.js` | open | 2026-12-24 |
+| BUG-051 | SCAN pop-up runs off the top of the screen in phone landscape for creatures with long lore | `ShatteredDadAdventure.html, js/input.js` | resolved | 2026-12-24 |
 | BUG-052 | Harness: a MOB-27 box puzzle left unsolved on floor 59 (intermittent) | `js/game.js, _harness.js` | open | 2026-12-25 |
 | BUG-053 | Rare unsolvable state on a MOB-27 box-puzzle floor (harness) | `js/game.js` | open | 2026-12-25 |
 | BUG-054 | Traps Dad places never go off on creatures | `js/game.js` | resolved | 2026-12-25 |
@@ -199,12 +199,14 @@
 ### BUG-051 — SCAN pop-up runs off the top of the screen in phone landscape for creatures with long lore
 
 - **File:** `ShatteredDadAdventure.html, js/input.js`
-- **Status:** open
+- **Status:** resolved
 - **Logged:** 2026-12-24
 
 **Description:** iPhone 13 landscape (844x390, 342 px tall page): #scanpop has no max-height or scroll, so a long card grows past the top edge. Old build: Mrs. Kowalski's Fish top -62 px, The Park Event Coordinator -40, The Headphone Jogger -19; new Dr. Max Vigor (MOB-129) -82. Portrait phones are fine. Found by the MOB-129 Playwright check; not changed.
 
 **Repro steps:** iPhone 13 landscape: SCAN, then tap Mrs. Kowalski's Fish (or any creature with long lore); the name and stats lines are above the screen.
+
+**Fix:** MOB-163 (2026-12-27 nightly run): #scanpop is capped at 84% of the screen height and scrolls (a tap inside a scrolling pop-up scrolls instead of closing; its hint says so); in phone landscape it is centered and up to 600 px wide. Playwright, iPhone 13 landscape: Mrs. Kowalski's Fish top -82 px on the old build, 36 px (bottom 305 of 342) on the new; on screen on iPhone SE, iPhone 13, Pixel 5 and desktop too.
 
 ---
 

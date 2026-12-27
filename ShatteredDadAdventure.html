@@ -986,6 +986,69 @@ body.m-compact .m18-howto button{min-height:44px}
   html.m101-col{background:#020305;overflow:hidden;height:100%;}
   html.m101-col body.m101-col{width:min(480px,100vw);height:100%;margin:0 auto;position:relative;overflow-x:hidden;overflow-y:auto;transform:translateZ(0);box-shadow:0 0 0 1px #262c3c,0 0 48px rgba(0,0,0,.7);}
 </style>
+<style id="m163css">
+  /* ===== MOB-163 (KBP 2026-12-26): polished messages and pop-ups, Option A 'Polished Gold Frame' (the 2026-12-26 draft; no style
+     was picked by 2026-12-27, so the smallest change was built). body.m163 (ui.js; ?nopolish = the old look). Applies to #confirm
+     (every confirm card, menu, story card, ATTRIBUTES, question card), #scanpop and its new item mini card, and the header line of
+     the sheets. The protected screens (#dadsel, #titlecov, the Bestiary cards) are not touched. ===== */
+  @keyframes m163pop{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:none;}}
+  @keyframes m163spop{from{opacity:0;transform:translate(-50%,-50%) scale(.94);}to{opacity:1;transform:translate(-50%,-50%);}}
+  body.m163 #confirm .box{background:linear-gradient(180deg,#262b3d 0%,#171a26 100%);border:3px solid #f4c430;border-image:none;border-radius:4px;background-clip:border-box;box-shadow:0 0 0 2px #0b0c12,0 0 0 4px #7a5d10,0 10px 30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);padding:0 0 14px;overflow:hidden;text-align:left;}
+  body.m163 #confirm.show .box{animation:m163pop .14s ease-out;}
+  body.m163 #cf-text{padding:16px 18px 0;margin:0 0 12px;text-align:left;}
+  body.m163 #confirm .box .btns{padding:0 14px;}
+  body.m-compact.m163 #confirm .box{padding:0 0 12px;}
+  body.m-compact.m163 #cf-text{padding:14px 14px 0;margin:0 0 10px;}
+  body.m-compact.m163 #confirm .box .btns{padding:0 12px;}
+  body.m163 #cf-text .cf-title,body.m163 #cf-text>b:first-child>span.l-gold:first-child{display:block;margin:-16px -18px 10px;padding:8px 12px 7px;background:linear-gradient(180deg,#f7d35a,#d9a51c);color:#1a1405;font-family:var(--pix,inherit);font-size:15px;font-weight:bold;letter-spacing:.6px;line-height:1.25;text-transform:uppercase;text-align:left;border-bottom:2px solid #0b0c12;}
+  body.m-compact.m163 #cf-text .cf-title,body.m-compact.m163 #cf-text>b:first-child>span.l-gold:first-child{margin:-14px -14px 10px;}
+  body.m163 #cf-text>b:first-child>span.l-gold:first-child+br{display:none;}
+  body.m163 #cf-text .cf-mb{display:block;margin:0 0 6px;}
+  body.m163 #confirm .cf-btn,body.m163 #confirm .cf-menu{border-radius:3px;border:2px solid #3d4460;border-bottom-width:4px;background:#20253a;color:#f4e6b8;transition:transform .06s;}
+  body.m163 #confirm .cf-menu{text-align:left;}
+  body.m163 #confirm .cf-btn{text-align:center;}
+  body.m163 #confirm .cf-btn:hover,body.m163 #confirm .cf-menu:hover{border-color:#f4c430;border-bottom-color:#a37d0d;}
+  body.m163 #confirm .cf-btn.cf-yes{background:#f4c430;color:#1a1405;border-color:#a37d0d;font-weight:bold;}
+  body.m163 #confirm .cf-btn:active,body.m163 #confirm .cf-menu:active{transform:translateY(2px);border-bottom-width:2px;}
+  /* the sheets: a firmer gold rule and shadow under each header */
+  body.m163 .m12-head,body.m163 .m18-head,body.m163 .m41-head,body.m163 .m42-head,body.m163 .m43-head,body.m163 .m81-head,body.m163 .m83-head,body.m163 .m137-head,body.m163 .m138-head,body.m163 .m140-head,body.m163 .m147-head{border-bottom:2px solid #f4c430;box-shadow:0 2px 0 #0b0c12;}
+  /* the SCAN pop-up */
+  body.m163 #scanpop{background:linear-gradient(180deg,#262b3d 0%,#171a26 100%);border:3px solid #f4c430;border-image:none;border-radius:4px;background-clip:border-box;box-shadow:0 0 0 2px #0b0c12,0 0 0 4px #7a5d10,0 10px 30px rgba(0,0,0,.75);padding:0 0 10px;max-height:84vh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box;}
+  body.m163 #scanpop.show{animation:m163spop .14s ease-out;}
+  body.m163 #scanpop .sp-t{margin:0 0 8px;padding:8px 12px 7px;background:linear-gradient(180deg,#f7d35a,#d9a51c);color:#1a1405;font-size:15px;text-transform:uppercase;letter-spacing:.6px;border-bottom:2px solid #0b0c12;}
+  body.m163 #scanpop .sp-b,body.m163 #scanpop .sp-h{padding:0 14px;}
+  body.m163.m-land #scanpop:not(.m163){max-width:min(92vw,600px);top:50%;}
+  /* the item mini card (SCAN on a tile with one item) */
+  body.m163 #scanpop.m163{padding:0;background:transparent;border:0;box-shadow:none;overflow:visible;max-height:none;perspective:800px;width:auto;max-width:none;}
+  .m163c{width:214px;height:318px;max-height:84vh;cursor:pointer;}
+  .m163in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d;}
+  #scanpop.m163-flip .m163in{transform:rotateY(180deg);}
+  .m163f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(180deg,#262b3d,#171a26);border:3px solid #f4c430;border-radius:4px;box-shadow:0 0 0 2px #0b0c12,0 0 0 4px #7a5d10,0 10px 30px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center;padding:0 10px 8px;box-sizing:border-box;overflow:hidden;}
+  .m163back{transform:rotateY(180deg);align-items:stretch;}
+  .m163tag{align-self:stretch;flex:none;margin:0 -10px 8px;padding:6px 10px;background:linear-gradient(180deg,#f7d35a,#d9a51c);color:#1a1405;font-family:var(--pix,inherit);font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;border-bottom:2px solid #0b0c12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .m163pic{flex:none;width:96px;height:96px;image-rendering:pixelated;background:radial-gradient(circle,#33395a,#1b1f30 70%);border:2px solid #3d4460;margin:2px 0 8px;}
+  .m163nm{font-family:var(--pix,inherit);font-size:16px;font-weight:bold;text-align:center;line-height:1.2;}
+  .m163ds{font-size:12px;line-height:1.35;color:#d9dbe6;text-align:center;margin-top:6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;}
+  .m163hint{margin-top:auto;padding-top:4px;flex:none;font-size:10px;color:#8a8fa8;text-align:center;align-self:stretch;}
+  .m163rows{font-size:11px;color:#d9dbe6;}
+  .m163r{display:flex;justify-content:space-between;gap:8px;padding:2px 2px;border-bottom:1px dashed #3d4460;line-height:1.3;}
+  .m163r b{font-weight:normal;color:#f4e6b8;text-align:right;}
+  .m163note{margin-top:8px;font-size:11px;font-style:italic;color:#c9b77a;text-align:center;}
+  body.m-land .m163c{width:min(380px,90vw);height:min(190px,80vh);}
+  body.m-land .m163front{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr auto;column-gap:12px;align-items:start;}
+  body.m-land .m163front .m163tag{grid-column:1/-1;}
+  body.m-land .m163front .m163pic{grid-row:2/4;margin:0;}
+  body.m-land .m163front .m163nm,body.m-land .m163front .m163ds{grid-column:2;text-align:left;margin-top:0;}
+  body.m-land .m163front .m163ds{-webkit-line-clamp:5;}
+  body.m-land .m163front .m163hint{grid-column:1/-1;}
+  body.m-land .m163tag{margin-bottom:6px;}
+  body.m-land .m163rows{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;}
+  body.m-land .m163note{display:none;}
+  body.m163-card #m45tut{visibility:hidden;}
+  body.m163-still #confirm.show .box,body.m163-still #scanpop.show{animation:none;}
+  body.m163-still .m163in,body.m163-still #confirm .cf-btn{transition:none;}
+  @media (prefers-reduced-motion:reduce){body.m163 #confirm.show .box,body.m163 #scanpop.show{animation:none;}.m163in{transition:none;}}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mast">DAD COMICS PRESENTS</div><img src="icons/icon-192.png" alt=""><div class="sp-title"><em>SCATTERED</em>DAD ADVENTURES</div><div class="sp-bar"><i></i></div><div class="sp-load" id="spLoad">Locating reading glasses...</div><div class="sp-note" id="spNote">Dad, you can do this. You fixed the sink. Mostly. &mdash; the kids</div></div>
