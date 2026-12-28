@@ -34,6 +34,60 @@ with Orthopedic Insoles
 of Fresh Laces
   Dad moves at 12 instead of 10 while worn, so ordinary creatures skip about one turn in six. Footwear only. MOB-148.
 
+Built to Last
+  Wears at half the usual rate. Weapons and armor only. MOB-159.
+
+Over-Engineered
+  Wears at a quarter of the usual rate. Mostly-metal weapons and armor only. MOB-159.
+
+Freshly Sharpened
+  +2 ATK. Crafted mod (MOB-161).
+
+Lubed and Ready
+  +1 ATK, and it wears at three quarters of the usual rate. Crafted mod (MOB-161).
+
+Taped at the Grip
+  +1 ATK, +1 DEF. Crafted mod (MOB-161).
+
+Fully Charged
+  +2 ATK. Crafted mod (MOB-161).
+
+Topped Off
+  +2 ATK. Crafted mod (MOB-161).
+
+Lit
+  +2 ATK. Crafted mod (MOB-161).
+
+Tightened Up
+  +1 ATK, +1 DEF. Crafted mod (MOB-161).
+
+Seasoned
+  +1 ATK, +1 PER. Crafted mod (MOB-161).
+
+Reinforced Seams
+  +2 DEF. Crafted mod (MOB-161).
+
+Scotchguarded
+  +1 DEF, and it wears at half the usual rate. Crafted mod (MOB-161).
+
+Factory Fresh
+  +1 DEF, +1 PER. Crafted mod (MOB-161).
+
+Hi-Vis
+  +2 PER. Crafted mod (MOB-161).
+
+Labeled
+  +1 WIS (Dadism power), +1 PER. Crafted mod (MOB-161).
+
+Calibrated
+  +1 WIS (Dadism power), +1 PER. Crafted mod (MOB-161).
+
+Sentimental Value
+  +1 Dadism power. Crafted mod (MOB-161).
+
+Motivated
+  +1 ATK. Crafted mod (MOB-161).
+
 
 LEARNING EXPERIENCES
 ------------------------------
@@ -81,6 +135,60 @@ Open Box (Some Wear)
 
 of the Buffering Wheel
   Cursed: Dial-Up Legs (Dad moves at 7 instead of 10) for as long as it is worn. Legs and footwear only. MOB-148.
+
+of Planned Obsolescence
+  Cursed: wears at double the usual rate. Weapons and armor only. MOB-159.
+
+Some Assembly Required (Again)
+  Cursed: wears at 1.5 times the usual rate. It keeps coming apart. Weapons and armor only. MOB-159.
+
+Dulled by Enthusiasm
+  Cursed: -2 ATK. A crafted mod gone wrong (MOB-161).
+
+Gummed Up
+  Cursed: -1 ATK, and it wears at 1.5 times the usual rate. A crafted mod gone wrong (MOB-161).
+
+Sticky Residue
+  Cursed: -1 ATK. A crafted mod gone wrong (MOB-161).
+
+Low Battery Chirp
+  Cursed: -1 ATK, -1 PER. A crafted mod gone wrong (MOB-161).
+
+Flooded Engine
+  Cursed: -2 ATK. A crafted mod gone wrong (MOB-161).
+
+Singed
+  Cursed: -1 ATK, -1 DEF. A crafted mod gone wrong (MOB-161).
+
+Wobbly
+  Cursed: -1 DEF, and it wears at 1.5 times the usual rate. A crafted mod gone wrong (MOB-161).
+
+Over-Seasoned
+  Cursed: -1 PER. A crafted mod gone wrong (MOB-161).
+
+Seam Split
+  Cursed: -2 DEF. A crafted mod gone wrong (MOB-161).
+
+Water Spotted
+  Cursed: -1 DEF, and it wears at 1.5 times the usual rate. A crafted mod gone wrong (MOB-161).
+
+Grass Stained
+  Cursed: -1 PER. A crafted mod gone wrong (MOB-161).
+
+Camouflaged From Himself
+  Cursed: -2 PER. A crafted mod gone wrong (MOB-161).
+
+Mislabeled
+  Cursed: -1 WIS, -1 PER. A crafted mod gone wrong (MOB-161).
+
+Out of Calibration
+  Cursed: -1 WIS, -1 PER. A crafted mod gone wrong (MOB-161).
+
+Bad Memories
+  Cursed: -1 Dadism power. A crafted mod gone wrong (MOB-161).
+
+Unmotivated
+  Cursed: -1 ATK. A crafted mod gone wrong (MOB-161).
 
 
 NO EFFECT

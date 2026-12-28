@@ -1245,6 +1245,12 @@ const AFFIXES=[
  /* MOB-148 run B (2026-12-26): speed mods. Legs = trousers and shorts; feet = footwear (tags from gearTags in js/game.js) */
  {id:"buffering",name:"of the Buffering Wheel",type:"hinder",mods:{},fit:["legs","feet"],desc:"Cursed: Dial-Up Legs (Dad moves at 7 instead of 10) for as long as it is worn. Legs and footwear only. MOB-148.",flavor:"A small wheel spins where his knees should be. Nobody knows what it is loading. It will be ready in a moment. It has been a moment for some time."},
  {id:"freshlaces",name:"of Fresh Laces",type:"help",mods:{},fit:["feet"],desc:"Dad moves at 12 instead of 10 while worn, so ordinary creatures skip about one turn in six. Footwear only. MOB-148.",flavor:"Double-knotted at the kitchen table. He has not felt this aerodynamic since the 1996 company picnic."},
+ /* MOB-159 (KBP 2026-12-26): wear mods. wear = multiplier on the condition a weapon or armor piece loses per hit (js/game.js m159Mul).
+    Tags: "wears" = every weapon and every armor piece that gives DEF; "wearmetal" = those that are also mostly metal (rarer). */
+ {id:"builttolast",name:"Built to Last",type:"help",mods:{},wear:0.5,fit:["wears"],desc:"Wears at half the usual rate. Weapons and armor only. MOB-159.",flavor:"Made back when things were made. He says this about everything. This time he is right."},
+ {id:"overeng",name:"Over-Engineered",type:"help",mods:{},wear:0.25,fit:["wearmetal"],desc:"Wears at a quarter of the usual rate. Mostly-metal weapons and armor only. MOB-159.",flavor:"Rated for loads it will never see, by an engineer who has since retired to a boat. It will be handed down. Possibly as a doorstop."},
+ {id:"obsolete",name:"of Planned Obsolescence",type:"hinder",mods:{},wear:2,fit:["wears"],desc:"Cursed: wears at double the usual rate. Weapons and armor only. MOB-159.",flavor:"Designed to last exactly one day past the warranty. The engineers threw a party. He was not invited."},
+ {id:"assemblyagain",name:"Some Assembly Required (Again)",type:"hinder",mods:{},wear:1.5,fit:["wears"],desc:"Cursed: wears at 1.5 times the usual rate. It keeps coming apart. Weapons and armor only. MOB-159.",flavor:"He put it together on Saturday. It took itself apart on Sunday. The leftover screws have started a family."},
  {id:"asis",name:"Sold As-Is",type:"nothing",mods:{},desc:"Does nothing, but with finality. No returns, no refunds, no opinions. A purchase and a philosophy.",flavor:"You are a lot like this item, and you are doing great. Keep going, Dad."}
 ];
 
@@ -1623,6 +1629,7 @@ const TRAPS_DEF=[
  {id:"popup_ad",sprite:SPR_TRAP_POPUP,name:"Unskippable Ad",detect:1,dmg:0,status:"rooted",desc:"Fifteen seconds. Cannot be dismissed. Will not be dismissed."},
  {id:"brown_substance_trap",sprite:SPR_TRAP_BROWN,name:"Unknown Brown Substance (Floor)",detect:1,dmg:2,status:"soaked",desc:"The floor is wet. In a way that implies a specific kind of source. You know. We both know. Step around it next time."},
  {id:"syrup",sprite:SPR_TRAP_SYRUP,name:"Spilled Pancake Syrup",detect:2,dmg:0,status:"slowed",turns:5,desc:"Somebody made pancakes. Somebody did not wipe up. Dial-Up Legs for 5 turns. MOB-148."},/* MOB-148 run B: placed before poop_bomb so the Dog Walker code that looks it up by id is unchanged */
+ {id:"doorway",sprite:SPR_TRAP_DOORWAY,name:"The Doorway Effect",detect:2,dmg:0,forget:true,desc:"An ordinary threshold with a terrible power. Step through it and the map of this floor leaves with whatever he came in here for. Only what he can see right now stays. MOB-160."},/* MOB-160: placed before poop_bomb, like syrup */
  {id:"poop_bomb",sprite:SPR_TRAP_POOP,name:"Dog Walker Special",detect:2,dmg:3,status:"soaked",desc:"The dog has been here. The evidence is comprehensive, fragrant, and centered exactly where you needed to step. The walker has already rounded the corner and cannot hear you."}
 ];
 
@@ -1763,6 +1770,159 @@ const RECIPES=[
  {a:"gas_can",b:"hdmi",explosive:true,out:{kind:"object",id:"mower_fuel",name:"The Lawnmower Fuel Situation",sprite:SPR_X_FUEL,throw:{dmg:10,range:5,status:"burn",boom:"area",r:1},desc:"Explosive, area (3x3: 10 dmg + Burning to everything in it, him included; range 5). The HDMI cable is the fuse. It is the only use anyone has ever found for it."},desc:"Gas Can (Mostly Fumes) + Tangled HDMI Cables."},
  {tier:2,a:"propane",b:"mower_fuel",explosive:true,bonus:"grill",out:{kind:"object",id:"grill_flareup",name:"The Grill Flare-Up of '09",sprite:SPR_X_FLAREUP,throw:{dmg:16,range:4,status:"burn",boom:"area",r:2,pushOut:1},desc:"Explosive, area (5x5: 16 dmg + Burning, and everything in it is shoved 1 tile out from the middle, him included; range 4). He still tells this story at parties. The eyebrows grew back. Mostly."},desc:"Half-Full Propane Tank + The Lawnmower Fuel Situation."}
 ];
+
+/* ===== MOB-161 (KBP 2026-12-26; draft docs/MOB-161_crafting_draft.txt, built 2026-12-28): a bigger crafting book.
+   Recipe kinds (rec.m161): "mod" = the gear piece rec.on stays itself and gains crafted mod rec.mod (the other item is used up);
+   "dose" = a new consumable that heals and gives Dad a good status (out.m161st); "both" = a mod on rec.on and, at once, a status
+   on Dad (rec.st) and/or the food or drink rec.eat eaten on the spot. Buff recipes roll the Wisdom curse after the usual success roll:
+   curse = max(curseMin, curseBase - curseStep x WIS); a cursed result gets the mod's curse twin, the dose's bad status (rec.cst)
+   or both. Crafted mods carry crafted:true and never roll on floor or store gear (mkGear skips them). Two of the same weapon or
+   armor piece merge into one at condition 100 (tryCraft, js/game.js). No save field: mods are saved with each piece. ===== */
+var M161_TUNE={curseBase:0.45,curseStep:0.06,curseMin:0.03,maxMods:3};
+var M161_LINES={curse:"He followed the video. The video was wrong.",merge:"Two of the same. He takes the good parts of both. The garage approves.",
+ full:"It already has three mods. Any more and it would need a permit.",dup:"It already has that. Doing it again would be a hobby.",
+ failKeep:"The craft fails. The {g} survives, a little embarrassed. The other part does not. A Learning Experience.",
+ cursedDose:"It looks right. It smells right. It is not right."};
+const M161_MODS=[
+ {id:"m161_sharp",name:"Freshly Sharpened",type:"help",crafted:true,twin:"m161_dull",mods:{atk:2},desc:"+2 ATK. Crafted mod (MOB-161).",flavor:"He ran it across half a brick forty times and tested it on a tomato. The tomato did not survive. Neither will the next thing."},
+ {id:"m161_dull",name:"Dulled by Enthusiasm",type:"hinder",crafted:true,mods:{atk:-2},desc:"Cursed: -2 ATK. A crafted mod gone wrong (MOB-161).",flavor:"He sharpened it at the wrong angle with total confidence. It is now a very expensive butter knife."},
+ {id:"m161_lubed",name:"Lubed and Ready",type:"help",crafted:true,twin:"m161_gummed",mods:{atk:1},wear:0.75,desc:"+1 ATK, and it wears at three quarters of the usual rate. Crafted mod (MOB-161).",flavor:"Every joint sprayed, every hinge silent. It moves the way it moved in the catalog."},
+ {id:"m161_gummed",name:"Gummed Up",type:"hinder",crafted:true,mods:{atk:-1},wear:1.5,desc:"Cursed: -1 ATK, and it wears at 1.5 times the usual rate. A crafted mod gone wrong (MOB-161).",flavor:"He used the whole can. The lint of three decades has found a new home."},
+ {id:"m161_taped",name:"Taped at the Grip",type:"help",crafted:true,twin:"m161_sticky",mods:{atk:1,def:1},desc:"+1 ATK, +1 DEF. Crafted mod (MOB-161).",flavor:"Wrapped tight, overlapped by half, edges pressed down with a thumbnail. Pro work. He wants you to notice."},
+ {id:"m161_sticky",name:"Sticky Residue",type:"hinder",crafted:true,mods:{atk:-1},desc:"Cursed: -1 ATK. A crafted mod gone wrong (MOB-161).",flavor:"The tape came off. The adhesive stayed, and it has opinions about his palm."},
+ {id:"m161_charged",name:"Fully Charged",type:"help",crafted:true,twin:"m161_lowbatt",mods:{atk:2},desc:"+2 ATK. Crafted mod (MOB-161).",flavor:"All four bars. He checked twice. He will check again in a minute."},
+ {id:"m161_lowbatt",name:"Low Battery Chirp",type:"hinder",crafted:true,mods:{atk:-1,per:-1},desc:"Cursed: -1 ATK, -1 PER. A crafted mod gone wrong (MOB-161).",flavor:"Chirp. Somewhere. Every forty seconds. He will never find it."},
+ {id:"m161_topped",name:"Topped Off",type:"help",crafted:true,twin:"m161_flooded",mods:{atk:2},desc:"+2 ATK. Crafted mod (MOB-161).",flavor:"Filled to the line, not past it. He wiped the cap with a rag he keeps for exactly this."},
+ {id:"m161_flooded",name:"Flooded Engine",type:"hinder",crafted:true,mods:{atk:-2},desc:"Cursed: -2 ATK. A crafted mod gone wrong (MOB-161).",flavor:"He pulled the cord eleven times. It smells like a gas station's bad decision."},
+ {id:"m161_lit",name:"Lit",type:"help",crafted:true,twin:"m161_singed",mods:{atk:2},desc:"+2 ATK. Crafted mod (MOB-161).",flavor:"There is a small, steady flame where there was not one before. He is not going to explain it."},
+ {id:"m161_singed",name:"Singed",type:"hinder",crafted:true,mods:{atk:-1,def:-1},desc:"Cursed: -1 ATK, -1 DEF. A crafted mod gone wrong (MOB-161).",flavor:"So were his eyebrows. Both will grow back. Probably."},
+ {id:"m161_tight",name:"Tightened Up",type:"help",crafted:true,twin:"m161_wobbly",mods:{atk:1,def:1},desc:"+1 ATK, +1 DEF. Crafted mod (MOB-161).",flavor:"Every screw a quarter turn past snug. Righty-tighty, applied with conviction."},
+ {id:"m161_wobbly",name:"Wobbly",type:"hinder",crafted:true,mods:{def:-1},wear:1.5,desc:"Cursed: -1 DEF, and it wears at 1.5 times the usual rate. A crafted mod gone wrong (MOB-161).",flavor:"There is one screw left over. There is always one screw left over."},
+ {id:"m161_seasoned",name:"Seasoned",type:"help",crafted:true,twin:"m161_overseas",mods:{atk:1,per:1},desc:"+1 ATK, +1 PER. Crafted mod (MOB-161).",flavor:"Like a cast-iron pan, it has been through things, and it is better for them."},
+ {id:"m161_overseas",name:"Over-Seasoned",type:"hinder",crafted:true,mods:{per:-1},desc:"Cursed: -1 PER. A crafted mod gone wrong (MOB-161).",flavor:"He kept adding. Nobody stopped him. Everything now smells faintly of a rub he calls The Situation."},
+ {id:"m161_seams",name:"Reinforced Seams",type:"help",crafted:true,twin:"m161_split",mods:{def:2},desc:"+2 DEF. Crafted mod (MOB-161).",flavor:"Double-taped along every seam, inside and out. It will outlive the house."},
+ {id:"m161_split",name:"Seam Split",type:"hinder",crafted:true,mods:{def:-2},desc:"Cursed: -2 DEF. A crafted mod gone wrong (MOB-161).",flavor:"It gave way along the one seam he did not tape. It was the important seam."},
+ {id:"m161_scotch",name:"Scotchguarded",type:"help",crafted:true,twin:"m161_spotted",mods:{def:1},wear:0.5,desc:"+1 DEF, and it wears at half the usual rate. Crafted mod (MOB-161).",flavor:"Water beads on it and rolls off. He has poured water on it six times to show people."},
+ {id:"m161_spotted",name:"Water Spotted",type:"hinder",crafted:true,mods:{def:-1},wear:1.5,desc:"Cursed: -1 DEF, and it wears at 1.5 times the usual rate. A crafted mod gone wrong (MOB-161).",flavor:"The spray left rings. The rings are permanent. So, apparently, is the smell."},
+ {id:"m161_fresh",name:"Factory Fresh",type:"help",crafted:true,twin:"m161_stained",mods:{def:1,per:1},desc:"+1 DEF, +1 PER. Crafted mod (MOB-161).",flavor:"Hosed off, scrubbed, dried in the sun. Brilliant. Blinding. He will not be wearing these to mow."},
+ {id:"m161_stained",name:"Grass Stained",type:"hinder",crafted:true,mods:{per:-1},desc:"Cursed: -1 PER. A crafted mod gone wrong (MOB-161).",flavor:"The water was not clean. The hose had been lying in the clippings since April."},
+ {id:"m161_hivis",name:"Hi-Vis",type:"help",crafted:true,twin:"m161_camo",mods:{per:2},desc:"+2 PER. Crafted mod (MOB-161).",flavor:"He can see everything. Everything can see him. He has decided this is a fair trade."},
+ {id:"m161_camo",name:"Camouflaged From Himself",type:"hinder",crafted:true,mods:{per:-2},desc:"Cursed: -2 PER. A crafted mod gone wrong (MOB-161).",flavor:"The light points straight up. He is now an expert on the ceiling."},
+ {id:"m161_labeled",name:"Labeled",type:"help",crafted:true,twin:"m161_mislabeled",mods:{wis:1,per:1},desc:"+1 WIS (Dadism power), +1 PER. Crafted mod (MOB-161).",flavor:"Every pocket labeled in block capitals. He can find things now. This changes everything."},
+ {id:"m161_mislabeled",name:"Mislabeled",type:"hinder",crafted:true,mods:{wis:-1,per:-1},desc:"Cursed: -1 WIS, -1 PER. A crafted mod gone wrong (MOB-161).",flavor:"The pocket labeled SNACKS contains screws. The pocket labeled SCREWS contains a single, ancient snack."},
+ {id:"m161_calib",name:"Calibrated",type:"help",crafted:true,twin:"m161_uncalib",mods:{wis:1,per:1},desc:"+1 WIS (Dadism power), +1 PER. Crafted mod (MOB-161).",flavor:"Fresh battery, reset to factory settings, accurate to the second. It is no longer 2009."},
+ {id:"m161_uncalib",name:"Out of Calibration",type:"hinder",crafted:true,mods:{wis:-1,per:-1},desc:"Cursed: -1 WIS, -1 PER. A crafted mod gone wrong (MOB-161).",flavor:"It now reads every wall as a stud. He believed it. There is a hole in the guest room."},
+ {id:"m161_sentiment",name:"Sentimental Value",type:"help",crafted:true,twin:"m161_badmem",mods:{wis:1},desc:"+1 Dadism power. Crafted mod (MOB-161).",flavor:"It is worth more now. Not in moolah. In the other thing."},
+ {id:"m161_badmem",name:"Bad Memories",type:"hinder",crafted:true,mods:{wis:-1},desc:"Cursed: -1 Dadism power. A crafted mod gone wrong (MOB-161).",flavor:"It reminds him of the time he tried this. Which is now. It will always be now."},
+ {id:"m161_motiv",name:"Motivated",type:"help",crafted:true,twin:"m161_unmotiv",mods:{atk:1},desc:"+1 ATK. Crafted mod (MOB-161).",flavor:"It says YOU GOT THIS on the inside. He does, in fact, got this."},
+ {id:"m161_unmotiv",name:"Unmotivated",type:"hinder",crafted:true,mods:{atk:-1},desc:"Cursed: -1 ATK. A crafted mod gone wrong (MOB-161).",flavor:"It now says YOU GOT THIS?, with a question mark nobody added."}
+];
+for(const _m of M161_MODS)AFFIXES.push(_m);
+function _m161Spr(id){const L=[WEAPONS,ARMORS,CHARMS,CONSUMABLES,OBJECTS];for(const A of L){const f=A.find(x=>x.id===id);if(f&&f.sprite)return f.sprite;}return undefined;}
+function _m161Nm(id){const L=[WEAPONS,ARMORS,CHARMS,CONSUMABLES,OBJECTS];for(const A of L){const f=A.find(x=>x.id===id);if(f)return f.name;}return id;}
+function _m161The(id){const n=_m161Nm(id);return /^The /.test(n)?n:"the "+n;}
+function _m161Eff(M){return M.desc.replace(/ Crafted mod \(MOB-161\)\./,"").replace(/\.$/,"");}
+function _m161StNm(s){return (s&&STATUSES[s.id])?STATUSES[s.id].name+" "+s.turns+" turns":"";}
+function _m161Mod(a,b,on,mod,line){const M=M161_MODS.find(x=>x.id===mod);return {a,b,m161:"mod",on,mod,out:{kind:"mod",id:mod,name:"adds: "+M.name,sprite:_m161Spr(on),desc:"Adds "+M.name+" to "+_m161The(on)+" ("+_m161Eff(M)+")."},desc:_m161Nm(a)+" + "+_m161Nm(b)+": "+_m161The(on)+" gains "+M.name+" ("+_m161Eff(M)+")."+(line?" "+line:"")+" Low Wisdom can curse it."};}
+function _m161Both(a,b,on,mod,x){const M=M161_MODS.find(m=>m.id===mod);const r={a,b,m161:"both",on,mod};for(const k in x)r[k]=x[k];
+ const what=[];if(r.st)what.push("Dad: "+_m161StNm(r.st));if(r.eat)what.push("Dad "+(CONSUMABLES.find(c=>c.id===r.eat)&&/beer|drink|cola|soda/i.test(_m161Nm(r.eat))?"drinks":"eats")+" the "+_m161Nm(r.eat)+" on the spot");
+ r.out={kind:"mod",id:mod,name:"adds: "+M.name+(r.st?" + "+STATUSES[r.st.id].name:""),sprite:_m161Spr(on),desc:"Adds "+M.name+" to "+_m161The(on)+" ("+_m161Eff(M)+"); "+what.join("; ")+"."};
+ r.desc=_m161Nm(a)+" + "+_m161Nm(b)+": "+_m161The(on)+" gains "+M.name+" ("+_m161Eff(M)+"); "+what.join("; ")+"."+(x.line?" "+x.line:"")+" Low Wisdom can curse it.";return r;}
+function _m161Dose(a,b,o,cst){o.kind="consumable";o.crafted=true;if(!o.sprite)o.sprite=_m161Spr(a)||_m161Spr(b);const P=[];if(o.heal)P.push("+"+o.heal+" HP");if(o.nourish)P.push("food");if(o.hydrate)P.push("drink");if(o.cures)P.push("cures "+o.cures.map(c=>STATUSES[c]?STATUSES[c].name:c).join(", "));
+ if(o.m161st)P.push(_m161StNm(o.m161st));o.desc=P.join(", ")+". "+(o.desc||"");return {a,b,m161:"dose",cst,out:o,desc:_m161Nm(a)+" + "+_m161Nm(b)+": "+o.name+" ("+P.join(", ")+"). Low Wisdom can curse it ("+_m161StNm(cst)+" instead)."};}
+function _m161New(a,b,o,tier){if(!o.sprite)o.sprite=_m161Spr(a)||_m161Spr(b);const r={a,b,out:o,desc:_m161Nm(a)+" + "+_m161Nm(b)+"."};if(tier)r.tier=tier;return r;}
+const M161_RECIPES=[
+ /* WEAPONS, common */
+ _m161Mod("tapemeasure","ducttape","tapemeasure","m161_taped"),
+ _m161Mod("pizzacutter","brick","pizzacutter","m161_sharp","Half a Brick, used as a whetstone."),
+ _m161New("gardenhose","ziptie",{kind:"weapon",id:"m161_kinkfree",name:"The Kink-Free Hose",atk:6,reach:3,desc:"ATK 6, reach 3. Zip-tied at every bend. It unspools in one direction now: forward."}),
+ _m161New("flyswatter","newspaper",{kind:"weapon",id:"m161_swatter",name:"The Swatter of Record",atk:7,desc:"ATK 7. The swatter, sheathed in yesterday's news. Every hit is now a matter of public record."}),
+ _m161New("poolnoodle","ducttape",{kind:"weapon",id:"m161_noodle",name:"Noodle of Renewed Purpose",atk:6,reach:2,desc:"ATK 6, reach 2. Taped into a rigid shaft. It has been through a lot. It is ready to talk about it with its fists."}),
+ _m161Mod("grilltongs","propane","grilltongs","m161_lit"),
+ _m161Both("woodenspoon","crockpot","woodenspoon","m161_seasoned",{st:{id:"regen",turns:8},cst:{id:"hangry",turns:10},line:"He stirs the stew until the spoon is part of it, then has a bowl."}),
+ _m161Mod("halfflashlight","aabattery","halfflashlight","m161_charged"),
+ _m161New("decoyremote","aabattery",{kind:"charm",id:"m161_remotebatt",name:"The Decoy Remote, Batteries Installed",wear:"neck",wis:1,per:1,desc:"+1 WIS, +1 PER. It still controls nothing. Now it controls nothing with confidence."}),
+ _m161Mod("icescraper","brick","icescraper","m161_sharp"),
+ _m161Mod("clawhammer","screws","clawhammer","m161_tight"),
+ /* WEAPONS, uncommon */
+ _m161Mod("leafblower","gas_can","leafblower","m161_topped"),
+ _m161Mod("ratchet","wd40","ratchet","m161_lubed"),
+ _m161New("pressurewand","hose_water",{kind:"weapon",id:"m161_pwand",name:"The Pressure Wand, Pressurized",atk:8,reach:2,powered:true,desc:"ATK 8, reach 2. Hooked up at last. The driveway has never been cleaner. Neither has the creature."}),
+ _m161Mod("orbital_sander","battery","orbital_sander","m161_charged"),
+ _m161Mod("shopvac","extensioncord","shopvac","m161_charged","Plugged in. Finally."),
+ _m161Mod("snowshovel","wd40","snowshovel","m161_lubed"),
+ _m161Mod("firepoker","propane","firepoker","m161_lit"),
+ _m161Mod("golfclub","ducttape","golfclub","m161_taped"),
+ _m161Mod("picklepaddle","wristbands","picklepaddle","m161_taped","The sweatbands become grip wrap."),
+ _m161Mod("cordlessdrill","battery","cordlessdrill","m161_charged"),
+ _m161Mod("hedgetrimmer","brick","hedgetrimmer","m161_sharp"),
+ _m161Mod("polesaw","wd40","polesaw","m161_lubed","It telescopes. Once. Today."),
+ _m161Mod("nailgun","battery","nailgun","m161_charged"),
+ /* WEAPONS, rare */
+ _m161Mod("ladder","screws","ladder","m161_tight"),
+ _m161Mod("tikitorch","propane","tikitorch","m161_lit"),
+ _m161Mod("crowbar","ducttape","crowbar","m161_taped"),
+ _m161Mod("sledgehammer","ducttape","sledgehammer","m161_taped"),
+ _m161New("postholedigger","plywood",{kind:"object",id:"m161_fence",name:"One Fence Panel",placeable:true,trapId:"barricade",desc:"Placeable. Blocks a tile, like a Plywood Barricade. Dug in properly this time. The neighbor will have questions about the property line."}),
+ _m161Mod("weedwhacker","gas_can","weedwhacker","m161_topped"),
+ _m161New("turkeyfryer","propane",{kind:"object",id:"m161_thanksgiving",name:"The Thanksgiving Incident",throw:{dmg:14,range:5,status:"burn",boom:"single"},desc:"Explosive, single target (14 dmg + Burning; range 5). The turkey was frozen. Everyone said so. He went ahead."}),
+ _m161Mod("mowerblade","brick","mowerblade","m161_sharp"),
+ /* WEAPONS, very rare */
+ _m161Mod("orbitaledger","gas_can","orbitaledger","m161_topped"),
+ _m161New("hexhammer","allenwrench",{kind:"weapon",id:"m161_finisher",name:"The Weekend Finisher",atk:16,desc:"ATK 16. Every project, finished. He does not know what to do with his hands."},2),
+ _m161Mod("ptoreaper","gas_can","ptoreaper","m161_topped"),
+ _m161New("justincase","screws",{kind:"object",id:"m161_screwpouch",name:"Pouch of Exactly the Wrong Screws",throw:{dmg:7,range:6},desc:"Throwable (7 dmg; range 6). None of them fit anything. All of them fit a creature's forehead."}),
+ _m161Mod("grillbrush","propane","grillbrush","m161_lit"),
+ _m161Mod("rototiller","gas_can","rototiller","m161_topped"),
+ _m161Mod("thermowand","battery","thermowand","m161_charged","Sixty-eight degrees, with authority."),
+ /* ARMOR */
+ _m161Mod("chestpad","ducttape","chestpad","m161_seams"),
+ _m161New("pt_patience","suspenders",{kind:"armor",id:"m161_pleated",name:"Pleated Command Pants",slot:"legs",def:2,wis:2,desc:"DEF 2, +2 Dadism power. Belt, suspenders and pleats. He is held up by three independent systems and he has never felt more in charge."}),
+ _m161New("flipflops","swimtrunks",{kind:"armor",id:"m161_pooldeck",name:"The Pool Deck Ensemble",slot:"feet",def:1,per:2,desc:"DEF 1, +2 PER. Trunks tucked into the sandal straps somehow. He can see the whole pool from here. He is watching your kid. Your kid is fine."}),
+ _m161New("worklaces","goldinsoles",{kind:"armor",id:"m161_inherit",name:"The Inheritance Boots",slot:"feet",def:6,kneeRelief:true,backRelief:true,desc:"DEF 6. The knees crack in silence and the back stays put. Twenty years of wear and a golden footbed. These go in the will."},2),
+ _m161New("buckethat","fishing_lure",{kind:"armor",id:"m161_fishhat",name:"The Hat That Has Finally Fished",slot:"head",def:2,per:2,desc:"DEF 2, +2 PER. The lure is on the band where it belongs. The hat has stopped pretending."}),
+ _m161Mod("headlamp","aabattery","headlamp","m161_hivis"),
+ _m161Mod("bikehelmet","ducttape","bikehelmet","m161_seams"),
+ _m161New("golfpolo","visor",{kind:"armor",id:"m161_clubhouse",name:"The Clubhouse Look",slot:"torso",def:3,wis:1,per:1,desc:"DEF 3, +1 WIS, +1 PER. Polo tucked, visor on, one glove in the back pocket. He is not a member. Nobody has asked."}),
+ _m161Mod("huntingvest","pencil","huntingvest","m161_labeled","Twenty-two pockets. Twenty-two labels. He can find things now."),
+ _m161New("ovenmitts","weldgloves",{kind:"armor",id:"m161_heatmitts",name:"The Heat Shield Mitts",slot:"arms",def:5,desc:"DEF 5. An oven mitt over a welding glove. He can hold the sun. He has offered to."}),
+ _m161New("fittracker","earbuds",{kind:"armor",id:"m161_wearstack",name:"The Wearable Stack",slot:"arms",def:1,per:2,wis:1,desc:"DEF 1, +2 PER, +1 WIS. The tracker counts his steps and the earbud reads them back to him. He has never been so informed about walking."}),
+ _m161Mod("pitsleeves","wd40","pitsleeves","m161_scotch"),
+ _m161Mod("zipoffpants","ziptie","zipoffpants","m161_tight","The zippers are zip ties now. Pants. Shorts. Decided."),
+ _m161Mod("bibsnow","wd40","bibsnow","m161_scotch"),
+ _m161Mod("mowsneakers","hose_water","mowsneakers","m161_fresh"),
+ _m161Mod("waders","ducttape","waders","m161_seams","The knee leak, patched."),
+ /* CHARMS */
+ _m161Both("weddingring","fortunecookie","weddingring","m161_sentiment",{st:{id:"guard",turns:12},cst:{id:"doubt",turns:6},line:"He finally reads the fortune: \"You are doing better than you think.\" He believes it. He is right."}),
+ _m161New("classring","dogtags",{kind:"charm",id:"m161_reunion",name:"The Reunion Set",wear:"neck",atk:1,def:1,wis:1,desc:"+1 ATK, +1 DEF, +1 Dadism power. The class ring threaded on the dog tags' chain. Go Wildcats. He finished the 5K. Both things are true."}),
+ _m161New("readers","name_badge",{kind:"charm",id:"m161_lanyard",name:"Readers on a Lanyard",wear:"neck",wis:1,per:2,desc:"+1 WIS, +2 PER. On your face. Or on the lanyard. Never anywhere else again."}),
+ _m161Mod("studfinder_charm","battery","studfinder_charm","m161_calib"),
+ _m161Mod("watchband","aabattery","watchband","m161_calib","He sets the time. It is 2009 no longer."),
+ _m161Both("fistbump_band","energy","fistbump_band","m161_motiv",{st:{id:"atkup",turns:10},cst:{id:"jitters",turns:10},line:"He reads the band, drinks the can, and fist-bumps nobody in particular."}),
+ _m161Both("toothpick","jerky","toothpick","m161_seasoned",{eat:"jerky",eatStrip:["saltdry"],ceat:"jerky",line:"The toothpick marinates. He eats the jerky. For once it is not too salty."}),
+ _m161Both("signet","beercan","signet","m161_sentiment",{eat:"beercan",ceat:"beercan",cst:{id:"hangover",turns:12},line:"The ring opens the beer. This is the moment it was made for."}),
+ /* CONSUMABLES (DOSE: heal + a good status; cst = the bad status a cursed result gives instead) */
+ _m161Dose("casserole","propane",{id:"m161_reheat",name:"Reheated Casserole",heal:18,nourish:40,m161st:{id:"regen",turns:8},desc:"Warmed over an open flame. It was better the second day. It is a third day now. Still better."},{id:"hangry",turns:10}),
+ _m161Dose("granola","fruitcup",{id:"m161_parfait",name:"Parfait, Technically",heal:10,nourish:30,m161st:{id:"regen",turns:6},desc:"Layered in a coffee mug. It counts."},{id:"crash",turns:8}),
+ _m161Dose("water","sportsdrink",{id:"m161_ratio",name:"The Dad Ratio, Half and Half",heal:2,hydrate:100,m161st:{id:"guard",turns:10},desc:"Half sports drink, half water. He says it is so the kids do not get too much sugar. It is for him."},{id:"saltdry",turns:6}),
+ _m161Dose("glucosamine","tums_roll",{id:"m161_organizer",name:"The Morning Pill Organizer",heal:6,cures:["knee","back"],m161st:{id:"defbuff",turns:20},desc:"Seven little doors, one for each day. He opens them all at once."},{id:"crash",turns:8}),
+ _m161Dose("vegan_pizza","plant_hotdog",{id:"m161_potluck",name:"The Gas Station Potluck",heal:8,nourish:45,m161st:{id:"guard",turns:8},desc:"Two wrongs. Somehow a right."},{id:"hangry",turns:10}),
+ _m161Dose("turkey_jerky","ricecake_bar",{id:"m161_trailmix",name:"Trail Mix of Compromise",heal:6,nourish:30,m161st:{id:"regen",turns:6},desc:"Crumbled together in a sandwich bag. Neither ingredient wanted this. Both are better for it."},{id:"saltdry",turns:6}),
+ _m161Dose("cauli_casserole","kale_bar",{id:"m161_earnest",name:"The Earnest Potluck Dish",heal:8,nourish:45,m161st:{id:"regen",turns:10},desc:"He brought it to the potluck himself, with a speech. People went back for seconds. He will mention this."},{id:"hangry",turns:10}),
+ _m161Dose("zero_sports","na_beer",{id:"m161_dd",name:"The Designated Driver",heal:4,hydrate:40,m161st:{id:"guard",turns:12},desc:"Nobody thanks the designated driver. Thank you, Dad."},{id:"crash",turns:8}),
+ _m161Dose("vitality_caps","coffee",{id:"m161_steeped",name:"Proprietary Blend, Steeped",heal:4,m161st:{id:"vigor",turns:20},desc:"He made a tea of the capsules. The label did not say not to. The label did not say anything legible."},{id:"crash",turns:12}),
+ _m161New("squeakspray","wd40",{kind:"consumable",id:"m161_squeakmax",name:"Squeak-B-Gone Max",spray:100,crafted:true,desc:"Condition back to 100 on the equipped weapon, and no rust for the rest of the floor. Two cans, one straw, no regrets."}),
+ /* OBJECTS */
+ _m161New("soy_masculinity","submissive_journal",{kind:"object",id:"m161_bookshelf",name:"Balanced Bookshelf",attrBoost:{stat:"wis",amount:1},desc:"ATTR BOOST: +1 permanent Dadism power. Read together, the two books cancel out into one sensible man."}),
+ _m161New("sigma_grindset","vulnerability_badge",{kind:"charm",id:"m161_grindpin",name:"The Emotionally Available Grindset Pin",wear:"neck",wis:2,desc:"+2 Dadism power. He is grinding. He is also feeling it. He would like to talk about both, in that order."}),
+ _m161Dose("alpha_powder","proteinbar",{id:"m161_massbar",name:"Mass Gainer Bar, Unsupervised",heal:8,nourish:30,m161st:{id:"atkup",turns:12},desc:"A protein bar rolled in the powder. The poster man would be proud. His doctor would not."},{id:"jitters",turns:10}),
+ _m161Dose("m128_starter_kit","epsom",{id:"m161_soak",name:"The Aromatherapy Soak",heal:10,cures:["back"],m161st:{id:"regen",turns:10},desc:"Three oils and a packet of salt in a bucket of warm water. He puts his feet in. He closes his eyes. You are doing great, Dad."},{id:"crash",turns:8}),
+ _m161New("cherry_bomb","bottle_rocket",{kind:"object",id:"m161_fourth",name:"The Fourth of July Accident",throw:{dmg:15,range:9,status:"burn",boom:"single"},desc:"Explosive, single target (15 dmg + Burning; range 9). The rocket was supposed to carry the bomb into the sky. It carried it sideways, which was also impressive."},2),
+ _m161New("seltzer_can","diet_cola",{kind:"object",id:"m161_carbonation",name:"The Carbonation Event",throw:{dmg:5,range:6,status:"soaked",boom:"push",push:2},desc:"Explosive, knockback (5 dmg + Soaked, shoves the target 2 tiles; range 6). Two kinds of fizz, one can, one bad afternoon."}),
+ _m161New("egg_incident","popcorn_kernels",{kind:"object",id:"m161_breakfast",name:"The Breakfast Detonation",throw:{dmg:10,range:4,boom:"single",skip:2},desc:"Explosive, single target (10 dmg, and the target loses 2 turns to the smell; range 4). Breakfast, but it popped."}),
+ _m161New("air_horn","ducttape",{kind:"object",id:"m161_stuckhorn",name:"The Stuck Air Horn",throw:{dmg:0,range:8,boom:"noise",stuck:3},desc:"Noisemaker (no damage; range 8). The button is taped down. It goes off where it lands and keeps going for 3 turns, waking and drawing creatures each time."})
+];
+for(const _r of M161_RECIPES)RECIPES.push(_r);
 
 /* MOB-40 (2026-11-17): workshop tags for the "Might combine with" hint. Two items might combine when their tags pair up
    the way some recipe's ingredients do (craftPairOK in js/game.js); some such pairs make nothing on purpose.

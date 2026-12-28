@@ -238,3 +238,246 @@ Gas Can (Mostly Fumes) + Tangled HDMI Cables.  ->  The Lawnmower Fuel Situation
 
 Half-Full Propane Tank + The Lawnmower Fuel Situation.  ->  The Grill Flare-Up of '09  [bonus: grill]
   Result: object — Explosive, area (5x5: 16 dmg + Burning, and everything in it is shoved 1 tile out from the middle, him included; range 4). He still tells this story at parties. The eyebrows grew back. Mostly.
+
+Grondar's Measure of Reckoning + Half Roll of Duct Tape: the Grondar's Measure of Reckoning gains Taped at the Grip (+1 ATK, +1 DEF). Low Wisdom can curse it.  ->  adds: Taped at the Grip
+  Result: mod — Adds Taped at the Grip to the Grondar's Measure of Reckoning (+1 ATK, +1 DEF).
+
+The Pizza Cutter of a Thousand Slices + Half a Brick: The Pizza Cutter of a Thousand Slices gains Freshly Sharpened (+2 ATK). Half a Brick, used as a whetstone. Low Wisdom can curse it.  ->  adds: Freshly Sharpened
+  Result: mod — Adds Freshly Sharpened to The Pizza Cutter of a Thousand Slices (+2 ATK).
+
+The Garden Hose of Unspooling Doom + Bag of Zip Ties.  ->  The Kink-Free Hose
+  Result: weapon — ATK 6, reach 3. Zip-tied at every bend. It unspools in one direction now: forward.
+
+Fly Swatter of Summary Judgment + Rolled-Up Newspaper, Yesterday's.  ->  The Swatter of Record
+  Result: weapon — ATK 7. The swatter, sheathed in yesterday's news. Every hit is now a matter of public record.
+
+Pool Noodle, Foam, Defeated + Half Roll of Duct Tape.  ->  Noodle of Renewed Purpose
+  Result: weapon — ATK 6, reach 2. Taped into a rigid shaft. It has been through a lot. It is ready to talk about it with its fists.
+
+Grill Tongs, the Good Ones + Half-Full Propane Tank: the Grill Tongs, the Good Ones gains Lit (+2 ATK). Low Wisdom can curse it.  ->  adds: Lit
+  Result: mod — Adds Lit to the Grill Tongs, the Good Ones (+2 ATK).
+
+Wooden Spoon of Final Warnings + All-Day Slow Cooker Stew: the Wooden Spoon of Final Warnings gains Seasoned (+1 ATK, +1 PER); Dad: Regen 8 turns. He stirs the stew until the spoon is part of it, then has a bowl. Low Wisdom can curse it.  ->  adds: Seasoned + Regen
+  Result: mod — Adds Seasoned to the Wooden Spoon of Final Warnings (+1 ATK, +1 PER); Dad: Regen 8 turns.
+
+Half-Charged Flashlight + Loose AA Battery: the Half-Charged Flashlight gains Fully Charged (+2 ATK). Low Wisdom can curse it.  ->  adds: Fully Charged
+  Result: mod — Adds Fully Charged to the Half-Charged Flashlight (+2 ATK).
+
+The Decoy Remote, Guest Room + Loose AA Battery.  ->  The Decoy Remote, Batteries Installed
+  Result: charm — +1 WIS, +1 PER. It still controls nothing. Now it controls nothing with confidence.
+
+Ice Scraper of Windshield Grievance + Half a Brick: the Ice Scraper of Windshield Grievance gains Freshly Sharpened (+2 ATK). Low Wisdom can curse it.  ->  adds: Freshly Sharpened
+  Result: mod — Adds Freshly Sharpened to the Ice Scraper of Windshield Grievance (+2 ATK).
+
+Claw Hammer, Borrowed in 2017 + Mystery Screws x14: the Claw Hammer, Borrowed in 2017 gains Tightened Up (+1 ATK, +1 DEF). Low Wisdom can curse it.  ->  adds: Tightened Up
+  Result: mod — Adds Tightened Up to the Claw Hammer, Borrowed in 2017 (+1 ATK, +1 DEF).
+
+The Leafblight Devastator + Gas Can (Mostly Fumes): The Leafblight Devastator gains Topped Off (+2 ATK). Low Wisdom can curse it.  ->  adds: Topped Off
+  Result: mod — Adds Topped Off to The Leafblight Devastator (+2 ATK).
+
+The Socketweaver's Doomchain + Can of WG-40 Spray Lube: The Socketweaver's Doomchain gains Lubed and Ready (+1 ATK, and it wears at three quarters of the usual rate). Low Wisdom can curse it.  ->  adds: Lubed and Ready
+  Result: mod — Adds Lubed and Ready to The Socketweaver's Doomchain (+1 ATK, and it wears at three quarters of the usual rate).
+
+The Pressure Wand of Aquatic Judgment + Garden Hose Water.  ->  The Pressure Wand, Pressurized
+  Result: weapon — ATK 8, reach 2. Hooked up at last. The driveway has never been cleaner. Neither has the creature.
+
+Orbital Sander of Reckoning + 9-Volt Battery: the Orbital Sander of Reckoning gains Fully Charged (+2 ATK). Low Wisdom can curse it.  ->  adds: Fully Charged
+  Result: mod — Adds Fully Charged to the Orbital Sander of Reckoning (+2 ATK).
+
+The Shop-Vac of Infinite Suction + The Extension Cord of Endless Horizons: The Shop-Vac of Infinite Suction gains Fully Charged (+2 ATK). Plugged in. Finally. Low Wisdom can curse it.  ->  adds: Fully Charged
+  Result: mod — Adds Fully Charged to The Shop-Vac of Infinite Suction (+2 ATK).
+
+The Snow Shovel of Seasonal Vengeance + Can of WG-40 Spray Lube: The Snow Shovel of Seasonal Vengeance gains Lubed and Ready (+1 ATK, and it wears at three quarters of the usual rate). Low Wisdom can curse it.  ->  adds: Lubed and Ready
+  Result: mod — Adds Lubed and Ready to The Snow Shovel of Seasonal Vengeance (+1 ATK, and it wears at three quarters of the usual rate).
+
+Fireplace Poker of Hearthside Authority + Half-Full Propane Tank: the Fireplace Poker of Hearthside Authority gains Lit (+2 ATK). Low Wisdom can curse it.  ->  adds: Lit
+  Result: mod — Adds Lit to the Fireplace Poker of Hearthside Authority (+2 ATK).
+
+Golf Club, 7-Iron, Off the Garage Wall + Half Roll of Duct Tape: the Golf Club, 7-Iron, Off the Garage Wall gains Taped at the Grip (+1 ATK, +1 DEF). Low Wisdom can curse it.  ->  adds: Taped at the Grip
+  Result: mod — Adds Taped at the Grip to the Golf Club, 7-Iron, Off the Garage Wall (+1 ATK, +1 DEF).
+
+Pickleball Paddle of the Tuesday League + Matching Wrist Sweatbands: the Pickleball Paddle of the Tuesday League gains Taped at the Grip (+1 ATK, +1 DEF). The sweatbands become grip wrap. Low Wisdom can curse it.  ->  adds: Taped at the Grip
+  Result: mod — Adds Taped at the Grip to the Pickleball Paddle of the Tuesday League (+1 ATK, +1 DEF).
+
+Cordless Drill, One Battery, 12% + 9-Volt Battery: the Cordless Drill, One Battery, 12% gains Fully Charged (+2 ATK). Low Wisdom can curse it.  ->  adds: Fully Charged
+  Result: mod — Adds Fully Charged to the Cordless Drill, One Battery, 12% (+2 ATK).
+
+Hedge Trimmer of Suburban Topiary + Half a Brick: the Hedge Trimmer of Suburban Topiary gains Freshly Sharpened (+2 ATK). Low Wisdom can curse it.  ->  adds: Freshly Sharpened
+  Result: mod — Adds Freshly Sharpened to the Hedge Trimmer of Suburban Topiary (+2 ATK).
+
+Telescoping Pole Saw That Rarely Telescopes + Can of WG-40 Spray Lube: the Telescoping Pole Saw That Rarely Telescopes gains Lubed and Ready (+1 ATK, and it wears at three quarters of the usual rate). It telescopes. Once. Today. Low Wisdom can curse it.  ->  adds: Lubed and Ready
+  Result: mod — Adds Lubed and Ready to the Telescoping Pole Saw That Rarely Telescopes (+1 ATK, and it wears at three quarters of the usual rate).
+
+Nail Gun, Safety Disengaged by Accident + 9-Volt Battery: the Nail Gun, Safety Disengaged by Accident gains Fully Charged (+2 ATK). Low Wisdom can curse it.  ->  adds: Fully Charged
+  Result: mod — Adds Fully Charged to the Nail Gun, Safety Disengaged by Accident (+2 ATK).
+
+The Ladder of Ascendant Peril + Mystery Screws x14: The Ladder of Ascendant Peril gains Tightened Up (+1 ATK, +1 DEF). Low Wisdom can curse it.  ->  adds: Tightened Up
+  Result: mod — Adds Tightened Up to The Ladder of Ascendant Peril (+1 ATK, +1 DEF).
+
+The Backyard Tiki Torch of Ambient Menace + Half-Full Propane Tank: The Backyard Tiki Torch of Ambient Menace gains Lit (+2 ATK). Low Wisdom can curse it.  ->  adds: Lit
+  Result: mod — Adds Lit to The Backyard Tiki Torch of Ambient Menace (+2 ATK).
+
+The Pry Bar of Last Resort + Half Roll of Duct Tape: The Pry Bar of Last Resort gains Taped at the Grip (+1 ATK, +1 DEF). Low Wisdom can curse it.  ->  adds: Taped at the Grip
+  Result: mod — Adds Taped at the Grip to The Pry Bar of Last Resort (+1 ATK, +1 DEF).
+
+Sledgehammer of Demolition Day + Half Roll of Duct Tape: the Sledgehammer of Demolition Day gains Taped at the Grip (+1 ATK, +1 DEF). Low Wisdom can curse it.  ->  adds: Taped at the Grip
+  Result: mod — Adds Taped at the Grip to the Sledgehammer of Demolition Day (+1 ATK, +1 DEF).
+
+Post-Hole Digger of Fence Ambitions + Scrap Plywood.  ->  One Fence Panel
+  Result: object — Placeable. Blocks a tile, like a Plywood Barricade. Dug in properly this time. The neighbor will have questions about the property line.
+
+Weed Whacker of the Fence Line + Gas Can (Mostly Fumes): the Weed Whacker of the Fence Line gains Topped Off (+2 ATK). Low Wisdom can curse it.  ->  adds: Topped Off
+  Result: mod — Adds Topped Off to the Weed Whacker of the Fence Line (+2 ATK).
+
+The Turkey Fryer Basket of Thanksgiving Hubris + Half-Full Propane Tank.  ->  The Thanksgiving Incident
+  Result: object — Explosive, single target (14 dmg + Burning; range 5). The turkey was frozen. Everyone said so. He went ahead.
+
+Mower Blade, Detached, Unwisely + Half a Brick: the Mower Blade, Detached, Unwisely gains Freshly Sharpened (+2 ATK). Low Wisdom can curse it.  ->  adds: Freshly Sharpened
+  Result: mod — Adds Freshly Sharpened to the Mower Blade, Detached, Unwisely (+2 ATK).
+
+The Orbital Edger of Property-Line Wars + Gas Can (Mostly Fumes): The Orbital Edger of Property-Line Wars gains Topped Off (+2 ATK). Low Wisdom can curse it.  ->  adds: Topped Off
+  Result: mod — Adds Topped Off to The Orbital Edger of Property-Line Wars (+2 ATK).
+
+The Hexhammer of Weekend Intentions + The Correct Allen Wrench.  ->  The Weekend Finisher
+  Result: weapon — ATK 16. Every project, finished. He does not know what to do with his hands.
+
+The Great PTO Reaper + Gas Can (Mostly Fumes): The Great PTO Reaper gains Topped Off (+2 ATK). Low Wisdom can curse it.  ->  adds: Topped Off
+  Result: mod — Adds Topped Off to The Great PTO Reaper (+2 ATK).
+
+The Justin Case Bucket of Miscellaneous Screws + Mystery Screws x14.  ->  Pouch of Exactly the Wrong Screws
+  Result: object — Throwable (7 dmg; range 6). None of them fit anything. All of them fit a creature's forehead.
+
+The Grill Brush of the First Cookout + Half-Full Propane Tank: The Grill Brush of the First Cookout gains Lit (+2 ATK). Low Wisdom can curse it.  ->  adds: Lit
+  Result: mod — Adds Lit to The Grill Brush of the First Cookout (+2 ATK).
+
+The Rototiller of Spring Ambition + Gas Can (Mostly Fumes): The Rototiller of Spring Ambition gains Topped Off (+2 ATK). Low Wisdom can curse it.  ->  adds: Topped Off
+  Result: mod — Adds Topped Off to The Rototiller of Spring Ambition (+2 ATK).
+
+The Wand of Sixty-Eight Degrees + 9-Volt Battery: The Wand of Sixty-Eight Degrees gains Fully Charged (+2 ATK). Sixty-eight degrees, with authority. Low Wisdom can curse it.  ->  adds: Fully Charged
+  Result: mod — Adds Fully Charged to The Wand of Sixty-Eight Degrees (+2 ATK).
+
+Chest Pad (Catcher's) + Half Roll of Duct Tape: the Chest Pad (Catcher's) gains Reinforced Seams (+2 DEF). Low Wisdom can curse it.  ->  adds: Reinforced Seams
+  Result: mod — Adds Reinforced Seams to the Chest Pad (Catcher's) (+2 DEF).
+
+Khaki Dad Pants + Clip-On Suspenders.  ->  Pleated Command Pants
+  Result: armor — DEF 2, +2 Dadism power. Belt, suspenders and pleats. He is held up by three independent systems and he has never felt more in charge.
+
+Garage Flip-Flops + Swim Trunks Worn as Shorts.  ->  The Pool Deck Ensemble
+  Result: armor — DEF 1, +2 PER. Trunks tucked into the sandal straps somehow. He can see the whole pool from here. He is watching your kid. Your kid is fine.
+
+Work Boots (Broken-In) + The Golden Orthopedic Insoles.  ->  The Inheritance Boots
+  Result: armor — DEF 6. The knees crack in silence and the back stays put. Twenty years of wear and a golden footbed. These go in the will.
+
+Bucket Hat, Bought for Fishing, Never Fished + Lucky Fishing Lure.  ->  The Hat That Has Finally Fished
+  Result: armor — DEF 2, +2 PER. The lure is on the band where it belongs. The hat has stopped pretending.
+
+Headlamp, Strap Too Tight + Loose AA Battery: the Headlamp, Strap Too Tight gains Hi-Vis (+2 PER). Low Wisdom can curse it.  ->  adds: Hi-Vis
+  Result: mod — Adds Hi-Vis to the Headlamp, Strap Too Tight (+2 PER).
+
+Bike Helmet from the Garage Rafters + Half Roll of Duct Tape: the Bike Helmet from the Garage Rafters gains Reinforced Seams (+2 DEF). Low Wisdom can curse it.  ->  adds: Reinforced Seams
+  Result: mod — Adds Reinforced Seams to the Bike Helmet from the Garage Rafters (+2 DEF).
+
+Golf Polo, Tucked Aggressively + Foam Trucker Visor.  ->  The Clubhouse Look
+  Result: armor — DEF 3, +1 WIS, +1 PER. Polo tucked, visor on, one glove in the back pocket. He is not a member. Nobody has asked.
+
+Hunting Vest of Many Pockets + Lucky Pencil Behind the Ear: the Hunting Vest of Many Pockets gains Labeled (+1 WIS (Dadism power), +1 PER). Twenty-two pockets. Twenty-two labels. He can find things now. Low Wisdom can curse it.  ->  adds: Labeled
+  Result: mod — Adds Labeled to the Hunting Vest of Many Pockets (+1 WIS (Dadism power), +1 PER).
+
+Mismatched Oven Mitts + Welding Gloves, Elbow-Length.  ->  The Heat Shield Mitts
+  Result: armor — DEF 5. An oven mitt over a welding glove. He can hold the sun. He has offered to.
+
+Fitness Tracker That Judges Your Steps + One Working Earbud.  ->  The Wearable Stack
+  Result: armor — DEF 1, +2 PER, +1 WIS. The tracker counts his steps and the earbud reads them back to him. He has never been so informed about walking.
+
+The Pitmaster's Sleeves, Heat-Rated to 900 + Can of WG-40 Spray Lube: The Pitmaster's Sleeves, Heat-Rated to 900 gains Scotchguarded (+1 DEF, and it wears at half the usual rate). Low Wisdom can curse it.  ->  adds: Scotchguarded
+  Result: mod — Adds Scotchguarded to The Pitmaster's Sleeves, Heat-Rated to 900 (+1 DEF, and it wears at half the usual rate).
+
+Zip-Off Hiking Pants + Bag of Zip Ties: the Zip-Off Hiking Pants gains Tightened Up (+1 ATK, +1 DEF). The zippers are zip ties now. Pants. Shorts. Decided. Low Wisdom can curse it.  ->  adds: Tightened Up
+  Result: mod — Adds Tightened Up to the Zip-Off Hiking Pants (+1 ATK, +1 DEF).
+
+Bib Snow Pants, Unflattering + Can of WG-40 Spray Lube: the Bib Snow Pants, Unflattering gains Scotchguarded (+1 DEF, and it wears at half the usual rate). Low Wisdom can curse it.  ->  adds: Scotchguarded
+  Result: mod — Adds Scotchguarded to the Bib Snow Pants, Unflattering (+1 DEF, and it wears at half the usual rate).
+
+Lawn-Mowing Sneakers, Blinding White + Garden Hose Water: the Lawn-Mowing Sneakers, Blinding White gains Factory Fresh (+1 DEF, +1 PER). Low Wisdom can curse it.  ->  adds: Factory Fresh
+  Result: mod — Adds Factory Fresh to the Lawn-Mowing Sneakers, Blinding White (+1 DEF, +1 PER).
+
+Thigh-High Fishing Waders + Half Roll of Duct Tape: the Thigh-High Fishing Waders gains Reinforced Seams (+2 DEF). The knee leak, patched. Low Wisdom can curse it.  ->  adds: Reinforced Seams
+  Result: mod — Adds Reinforced Seams to the Thigh-High Fishing Waders (+2 DEF).
+
+Wedding Ring + Fortune Cookie (Unread): the Wedding Ring gains Sentimental Value (+1 Dadism power); Dad: Guard Stance 12 turns. He finally reads the fortune: "You are doing better than you think." He believes it. He is right. Low Wisdom can curse it.  ->  adds: Sentimental Value + Guard Stance
+  Result: mod — Adds Sentimental Value to the Wedding Ring (+1 Dadism power); Dad: Guard Stance 12 turns.
+
+Class Ring + Old Dog Tags (Not Military).  ->  The Reunion Set
+  Result: charm — +1 ATK, +1 DEF, +1 Dadism power. The class ring threaded on the dog tags' chain. Go Wildcats. He finished the 5K. Both things are true.
+
+Reading Glasses on a Chain + Expired Conference Badge.  ->  Readers on a Lanyard
+  Result: charm — +1 WIS, +2 PER. On your face. Or on the lanyard. Never anywhere else again.
+
+The Studfinder of Prophecy + 9-Volt Battery: The Studfinder of Prophecy gains Calibrated (+1 WIS (Dadism power), +1 PER). Low Wisdom can curse it.  ->  adds: Calibrated
+  Result: mod — Adds Calibrated to The Studfinder of Prophecy (+1 WIS (Dadism power), +1 PER).
+
+Digital Watch (Still Has Time) + Loose AA Battery: the Digital Watch (Still Has Time) gains Calibrated (+1 WIS (Dadism power), +1 PER). He sets the time. It is 2009 no longer. Low Wisdom can curse it.  ->  adds: Calibrated
+  Result: mod — Adds Calibrated to the Digital Watch (Still Has Time) (+1 WIS (Dadism power), +1 PER).
+
+Motivational Wristband + Off-Brand Energy Drink: the Motivational Wristband gains Motivated (+1 ATK); Dad: Pumped Up 10 turns. He reads the band, drinks the can, and fist-bumps nobody in particular. Low Wisdom can curse it.  ->  adds: Motivated + Pumped Up
+  Result: mod — Adds Motivated to the Motivational Wristband (+1 ATK); Dad: Pumped Up 10 turns.
+
+Ever-Present Toothpick + Mystery Jerky: the Ever-Present Toothpick gains Seasoned (+1 ATK, +1 PER); Dad eats the Mystery Jerky on the spot. The toothpick marinates. He eats the jerky. For once it is not too salty. Low Wisdom can curse it.  ->  adds: Seasoned
+  Result: mod — Adds Seasoned to the Ever-Present Toothpick (+1 ATK, +1 PER); Dad eats the Mystery Jerky on the spot.
+
+Bottle-Opener Ring + Warm Beer Can: the Bottle-Opener Ring gains Sentimental Value (+1 Dadism power); Dad drinks the Warm Beer Can on the spot. The ring opens the beer. This is the moment it was made for. Low Wisdom can curse it.  ->  adds: Sentimental Value
+  Result: mod — Adds Sentimental Value to the Bottle-Opener Ring (+1 Dadism power); Dad drinks the Warm Beer Can on the spot.
+
+Leftover Casserole + Half-Full Propane Tank: Reheated Casserole (+18 HP, food, Regen 8 turns). Low Wisdom can curse it (Hangry 10 turns instead).  ->  Reheated Casserole
+  Result: consumable — +18 HP, food, Regen 8 turns. Warmed over an open flame. It was better the second day. It is a third day now. Still better.
+
+Sad Granola Bar + Fruit Cup (Syrup-Packed): Parfait, Technically (+10 HP, food, Regen 6 turns). Low Wisdom can curse it (The Crash 8 turns instead).  ->  Parfait, Technically
+  Result: consumable — +10 HP, food, Regen 6 turns. Layered in a coffee mug. It counts.
+
+Warm Water Bottle + Red Sports Drink: The Dad Ratio, Half and Half (+2 HP, drink, Guard Stance 10 turns). Low Wisdom can curse it (Salt Mouth 6 turns instead).  ->  The Dad Ratio, Half and Half
+  Result: consumable — +2 HP, drink, Guard Stance 10 turns. Half sports drink, half water. He says it is so the kids do not get too much sugar. It is for him.
+
+Glucosamine Chondroitin + Roll of Antacids (Pocket Lint Included): The Morning Pill Organizer (+6 HP, cures The Knee, The Back, Pain Managed 20 turns). Low Wisdom can curse it (The Crash 8 turns instead).  ->  The Morning Pill Organizer
+  Result: consumable — +6 HP, cures The Knee, The Back, Pain Managed 20 turns. Seven little doors, one for each day. He opens them all at once.
+
+Vegan Cold Pizza + Plant-Based Gas Station Hot Dog: The Gas Station Potluck (+8 HP, food, Guard Stance 8 turns). Low Wisdom can curse it (Hangry 10 turns instead).  ->  The Gas Station Potluck
+  Result: consumable — +8 HP, food, Guard Stance 8 turns. Two wrongs. Somehow a right.
+
+Turkey Bacon Jerky + Rice Cake Granola Bar: Trail Mix of Compromise (+6 HP, food, Regen 6 turns). Low Wisdom can curse it (Salt Mouth 6 turns instead).  ->  Trail Mix of Compromise
+  Result: consumable — +6 HP, food, Regen 6 turns. Crumbled together in a sandwich bag. Neither ingredient wanted this. Both are better for it.
+
+Cauliflower Casserole + Kale Protein Bar: The Earnest Potluck Dish (+8 HP, food, Regen 10 turns). Low Wisdom can curse it (Hangry 10 turns instead).  ->  The Earnest Potluck Dish
+  Result: consumable — +8 HP, food, Regen 10 turns. He brought it to the potluck himself, with a speech. People went back for seconds. He will mention this.
+
+Zero-Sugar Sports Drink + Non-Alcoholic Light Beer: The Designated Driver (+4 HP, drink, Guard Stance 12 turns). Low Wisdom can curse it (The Crash 8 turns instead).  ->  The Designated Driver
+  Result: consumable — +4 HP, drink, Guard Stance 12 turns. Nobody thanks the designated driver. Thank you, Dad.
+
+Gas Station Vitality Capsules (Proprietary Blend) + Gas Station Coffee: Proprietary Blend, Steeped (+4 HP, Proprietary Vigor 20 turns). Low Wisdom can curse it (The Crash 12 turns instead).  ->  Proprietary Blend, Steeped
+  Result: consumable — +4 HP, Proprietary Vigor 20 turns. He made a tea of the capsules. The label did not say not to. The label did not say anything legible.
+
+Squeak-B-Gone Spray + Can of WG-40 Spray Lube.  ->  Squeak-B-Gone Max
+  Result: consumable — Condition back to 100 on the equipped weapon, and no rust for the rest of the floor. Two cans, one straw, no regrets.
+
+The Book of REAL Men + Mindfulness Journal for Gentle Men.  ->  Balanced Bookshelf
+  Result: object — ATTR BOOST: +1 permanent Dadism power. Read together, the two books cancel out into one sensible man.
+
+The Sigma Grindset (Audiobook) + 'I Feel Things' Button.  ->  The Emotionally Available Grindset Pin
+  Result: charm — +2 Dadism power. He is grinding. He is also feeling it. He would like to talk about both, in that order.
+
+ALPHA MASS SUPPLEMENT + Chalky Protein Bar: Mass Gainer Bar, Unsupervised (+8 HP, food, Pumped Up 12 turns). Low Wisdom can curse it (The Jitters 10 turns instead).  ->  Mass Gainer Bar, Unsupervised
+  Result: consumable — +8 HP, food, Pumped Up 12 turns. A protein bar rolled in the powder. The poster man would be proud. His doctor would not.
+
+Starter Kit (Non-Refundable) + Epsom Salt Soak (Travel Packet): The Aromatherapy Soak (+10 HP, cures The Back, Regen 10 turns). Low Wisdom can curse it (The Crash 8 turns instead).  ->  The Aromatherapy Soak
+  Result: consumable — +10 HP, cures The Back, Regen 10 turns. Three oils and a packet of salt in a bucket of warm water. He puts his feet in. He closes his eyes. You are doing great, Dad.
+
+Cherry Bomb of Questionable Origin + Bottle Rocket (Aimed Mostly Away).  ->  The Fourth of July Accident
+  Result: object — Explosive, single target (15 dmg + Burning; range 9). The rocket was supposed to carry the bomb into the sky. It carried it sideways, which was also impressive.
+
+Shaken Seltzer Can + Two-Liter of Diet Cola (Room Temperature).  ->  The Carbonation Event
+  Result: object — Explosive, knockback (5 dmg + Soaked, shoves the target 2 tiles; range 6). Two kinds of fizz, one can, one bad afternoon.
+
+The Microwave Egg Incident + Bag of Popcorn Kernels.  ->  The Breakfast Detonation
+  Result: object — Explosive, single target (10 dmg, and the target loses 2 turns to the smell; range 4). Breakfast, but it popped.
+
+Air Horn (Tailgate Edition) + Half Roll of Duct Tape.  ->  The Stuck Air Horn
+  Result: object — Noisemaker (no damage; range 8). The button is taped down. It goes off where it lands and keeps going for 3 turns, waking and drawing creatures each time.

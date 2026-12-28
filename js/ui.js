@@ -447,7 +447,7 @@ function _m14Body(tab,gHas){_m14Sprs=[];let list=[],head='';
   head='Known: '+cnt(R,shown)+' / '+R.length+'. The rest are hidden until you find a YallTube DIY Video. Recipes that build on something already crafted cannot even be attempted until you have seen their video.';
   list=R.map(r=>{if(!shown(r))return {met:false,stamp:'FIND A<br>YALLTUBE VIDEO',utag:'RECIPE'};
    const o=r.out,ln=[];const who=r.lock?CLASSES.find(c=>c.id===r.lock).name:r.classes?r.classes.map(id=>CLASSES.find(c=>c.id===id).name).join('/'):'';
-   if(who)ln.push(who+' only');ln.push('Makes: '+(o.kind||'item'));
+   if(who)ln.push(who+' only');ln.push(o.kind==='mod'?'Adds a crafted mod':'Makes: '+(o.kind||'item'));/* MOB-161 */
    const st=[];if(o.atk)st.push(['ATK',o.atk]);if(o.def)st.push(['DEF','+'+o.def]);if(o.heal)st.push(['HP','+'+o.heal]);if(o.throw)st.push(['THROW',o.throw.dmg]);
    return {met:true,pal:M14_PAL.recipe,tag:who?'RECIPE &middot; '+who.toUpperCase():'RECIPE',name:o.name,spr:_m14OutSpr(o),
     combo:'<div class="cx-combo"><b>'+_m14ItemName(r.a)+'</b><i>+</i><b>'+_m14ItemName(r.b)+'</b><i>=</i><b class="cx-out">'+o.name+'</b></div>',stats:st.slice(0,4),lines:ln,flav:o.desc||r.desc};});}
@@ -817,7 +817,7 @@ var M52_KIND={help:"UPGRADE",hinder:"LEARNING EXPERIENCE",nothing:"NO EFFECT"};
 var M52_STAT={atk:"Attack",def:"Defense",per:"Perception",wis:"Dadism power",cap:"Bag space"};
 function _m52Def(id){return (typeof AFFIXES!=="undefined"&&AFFIXES.find(a=>a.id===id))||null;}
 function _m52Numbers(a){const L=Object.entries(a.mods||{}).filter(([k,v])=>M52_STAT[k]&&v).map(([k,v])=>M52_STAT[k]+" "+(v>0?"+":"")+v);return L.length?L.join(", "):"Nothing. Nothing at all.";}
-function _m52Where(a){const need=a.fit||(a.req?[a.req]:null);if(!need)return "Anything: weapons, armor and charms.";
+function _m52Where(a){if(a.crafted)return "Only from crafting: see the recipes in the Compendium.";/* MOB-161 */const need=a.fit||(a.req?[a.req]:null);if(!need)return "Anything: weapons, armor and charms.";
  const w=need.map(t=>(typeof GEAR_TAG_WORDS!=="undefined"&&GEAR_TAG_WORDS[t])||t);return w.join("; ").replace(/^./,c=>c.toUpperCase())+".";}
 function openAffixCard(id){const s=document.getElementById("m52afx"),b=document.getElementById("m52body");const a=_m52Def(id);if(!s||!b||!a)return false;
  const kind=a.type||"nothing";
@@ -858,6 +858,7 @@ function combinePartners(top){const it=refItem(top);if(!it)return[];let L=[];
 function combineResult(top,pick){const a=refItem(top),b=refItem(pick);if(!a||!b)return null;
  if(a.identifySingle||b.identifySingle){const t=a.identifySingle?b:a;return{known:true,name:"The truth about the "+itemDisplayName(t)};}
  if(a.upgradeKit||b.upgradeKit){const k=a.upgradeKit?a:b,t=k===a?b:a;return{known:true,name:(t.baseName||t.name)+" +"+((t.up||0)+1)+" (+"+(k.upgradeKit.amt||1)+" "+m97Stat(k,t).toUpperCase()+")"};}/* MOB-97 */
+ if(typeof m161Twin==="function"&&m161Twin(a,b))return{known:true,name:(a.name||"")+" (two merged into one, condition 100)"};/* MOB-161 */
  const x=craftId(a),y=craftId(b);const rec=RECIPES.find(r=>(r.a===x&&r.b===y)||(r.a===y&&r.b===x));
  if(rec&&craftKnown(rec)){let who="";if(rec.lock&&game.cls.id!==rec.lock){const c=CLASSES.find(c=>c.id===rec.lock);who=" (only "+(c?c.name:"one Dad")+" can make it)";}else if(rec.classes&&!rec.classes.includes(game.cls.id))who=" (only the handy sorts can rig it)";return{known:true,name:rec.out.name,who,out:rec.out};}
  return{known:false};}
@@ -894,7 +895,7 @@ function _m41Confirm(){if(!_m41.open||_m41.res||!_m41.top||!_m41.pick)return;con
  const before=messages.slice();tryCraft(a,b);combineMark=null;
  res.lines=messages.filter(m=>!before.includes(m));
  const cr=res.lines.find(m=>/^CRAFTED: /.test(m.t)),idl=res.lines.find(m=>/^You stick the note/.test(m.t));
- if(cr){res.ok=true;res.name=cr.t.replace(/^CRAFTED: /,"").replace(/!$/,"");const all=game.inv.map(e=>e.it).concat(Object.values(game.equip||{}));res.made=all.filter(x=>x&&x.crafted&&x.name===res.name).pop()||null;}
+ if(cr){res.ok=true;res.name=cr.t.replace(/^CRAFTED: /,"").replace(/!$/,"");const all=game.inv.map(e=>e.it).concat(Object.values(game.equip||{}));res.made=all.filter(x=>x&&x.crafted&&x.name===res.name).pop()||null;if(!res.made&&typeof _m161Last!=="undefined"&&_m161Last)res.made=_m161Last;/* MOB-161 */}
  else if(idl){res.ok=true;res.name="Identified";}
  else{const up=res.lines.find(m=>/^UPGRADED: /.test(m.t));if(up){res.ok=true;res.name=up.t.replace(/^UPGRADED: /,"").replace(/!$/,"");res.made=(iA.upgradeKit?iB:iA);}}/* MOB-97 */
  if(!res.lines.length)res.lines=[{t:"Nothing happens. Not even a noise. Somehow that is worse.",c:"dim"}];
