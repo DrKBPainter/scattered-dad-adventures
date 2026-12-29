@@ -941,6 +941,31 @@ var M148_LINES={
  gearOff:"The buffering stops. Your legs have finished loading.",
  laces:"Fresh laces. Tied twice. He moves like a man who knows exactly where the car is parked.",
  slowOff:"Dial-Up Legs wore off. Full bandwidth restored. You are doing great, Dad."};
+/* ===== MOB-157 run C (2026-12-29): Dadvice that slows creatures, companion speeds (MOB-117 plan items 5-6, KBP-approved 2026-12-15).
+   A slowed creature (e.m157s = turns left) runs at half its speed: Fast becomes Normal, Normal becomes Slow, Slow acts 1 turn in 4.
+   Bosses get half the turns (rounded up). Companions: Little Timmy Quick (15), Uncle Ron Slow (5), the rest Normal (10). A companion
+   can be slowed (a hit from one of the M148_HIT creatures, 25%, 4 turns) and hasted (a Second Wind drink handed over), at Dad's ratios
+   (x0.7 and x1.5). Dad's own haste does not carry over: like a creature, the companion takes its speed x 10 / Dad's speed actions per
+   turn (at most 2), and its extra action is only a step toward its target, never a second attack. Timers live on the creature (floor
+   cache and save copy it; missing = 0) and on the companion in memory only, so sda_save_v4 is unchanged. No dice beyond the 25% hit roll. */
+var M157_TUNE={bossMul:0.5,allySlow:0.7,allyFast:1.5};
+var M157_ALLY_SPD={little_timmy:"quick",uncle_ron:"slow"};
+var M157_ALLY_NAME={quick:["Quick","Three moves every two turns. The extra one is only ever a step, never a second swing."],
+ normal:["Normal","Keeps your pace. Your Second Wind is yours alone; they walk at their own speed."],
+ slow:["Slow","Acts every other turn. Gets there eventually, with opinions about the route."]};
+var M157_LINES={
+ story:"Let Me Tell You a Story. It starts in 1987. They stop to listen. Nobody asked them to. {n} slowed for {t} turns.",
+ storyNone:"He starts the story anyway. It is a good one. Nobody is within 3 tiles to be held hostage by it.",
+ low:"Low and Slow. {foe} is now on a smoker schedule: half speed for {t} turns. You cannot rush brisket. You cannot rush this.",
+ lowNone:"Low and Slow needs something right next to you. Patience is a virtue. So is a target.",
+ delay:"Delay of Game. He calls a timeout nobody granted. {foe} runs at half speed for {t} turns.",
+ delayNone:"Delay of Game needs a creature you can see within 4 tiles. The ref ignores the request.",
+ bossHalf:" The boss only listens for half as long. Bosses never let you finish.",
+ slowOff:"{foe} has heard enough. Back to full speed.",
+ allySlow:"{name} slows down. Dial-Up Legs for {t} turns.",
+ allyHaste:"{name} drinks it in one go. Second Wind for {t} turns. Your companion is now ahead of schedule.",
+ allyCrash:"{name} crashes. Dial-Up Legs for {t} turns. Caffeine remains undefeated.",
+ allyOff:"{name} is back to their usual speed."};
 var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
 var M99_SIGHT_LINE="Something on this floor is rarely seen. He lowers his voice, which does not help.";
 /* MOB-26: the Garage (As Entity) throws boxes (rules in the MOB-26 block of js/game.js). hp/dmg/ch/cd/min/max/cap are the numbers
@@ -1661,6 +1686,10 @@ const DADISMS=[
  /* MOB-146 (KBP 2026-12-15): Dadisms that patch the equipped weapon (kind "repair"); m146:true = a run saved before MOB-146 learns them on Continue */
  {id:"percussive",name:"Percussive Maintenance",m146:true,classes:["grill","diy","tech","gym","tactical","sports","yard","gpaw"],cost:2,kind:"repair",power:15,desc:"+15 condition on the equipped weapon. He hits it against the wall. It is better. Nobody can explain why."},
  {id:"wiggle",name:"It Just Needs a Wiggle",m146:true,classes:["diy"],cost:1,kind:"repair",power:10,desc:"+10 condition on the equipped weapon. Righty-tighty. Lefty-loosey. Wiggly-fixy."},
+ /* MOB-157 (MOB-117 plan item 5): Dadisms that slow creatures (kind "slow"; m157:true = a run saved before MOB-157 learns them on Continue) */
+ {id:"tell_story",name:"Let Me Tell You a Story",m157:true,classes:["grill","diy","tech","gym","tactical","sports","yard","gpaw"],cost:3,kind:"slow",reach:"view",r:3,turns:4,desc:"Every creature you can see within 3 tiles runs at half speed for 4 turns. The story starts in 1987 and does not get to the point. They stop to listen anyway."},
+ {id:"low_and_slow",name:"Low and Slow",m157:true,classes:["grill"],cost:2,kind:"slow",reach:"adj",turns:6,desc:"One adjacent foe runs at half speed for 6 turns. Some things cannot be rushed. He has decided this is one of them."},
+ {id:"delay_of_game",name:"Delay of Game",m157:true,classes:["sports"],cost:2,kind:"slow",reach:"one",r:4,turns:5,desc:"The nearest foe you can see within 4 tiles runs at half speed for 5 turns. He asks to see the replay. There is no replay."},
  // Learnable dadisms — acquired via dadism scrolls; not assigned at class start
  {id:"the_nod",name:"The Nod",learnable:true,classes:[],cost:2,kind:"buff",status:"guard",turns:4,desc:"+2 DEF. A single downward head movement communicating respect, acknowledgment, and quiet authority. No words. They were not needed."},
  {id:"walk_it_off",name:"Walk It Off",learnable:true,classes:[],cost:3,kind:"heal",power:12,desc:"+12 HP. He has been walking it off since 1987. It has never once not eventually worked."},

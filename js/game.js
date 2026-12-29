@@ -558,6 +558,7 @@ function giveToAlly(e){const A=game.ally;if(!e||!allyCanTakeHeal(e.it)){log("Nob
  const before=A.hp;A.hp=Math.min(A.maxhp,A.hp+e.it.heal);
  log("You hand "+nm+" the "+e.it.name+". +"+(A.hp-before)+" HP ("+A.hp+"/"+A.maxhp+"). "+M84_LINES[(game.turn||0)%M84_LINES.length].replace("{n}",nm),"grn");
  if(A.dBleed>0){A.dBleed=0;A.dBleedN=0;log(nm+"'s bleeding stops.","grn");}
+ if(+e.it.haste>0)m157AllyHaste(e.it);/* MOB-157: a Second Wind drink works on them too */
  removeEntry(e,1);endTurn();return true;}
 /* ===== MOB-60: companion kit and carry bag =====
    A following companion can wear one weapon plus head, torso, legs and feet armor (no charms) and carries a small bag sized by the companion
@@ -665,6 +666,7 @@ function openAllyCard(){if(!game||!game.ally||!game.ally.following)return _m60St
   +row('<span class="atc-eq">HP = '+Math.max(0,A.hp)+' / '+A.maxhp+'</span>','When this hits zero, they head home and leave everything they had on the floor.')+row('<span class="atc-eq">LEVEL = '+allyLvl()+' &middot; XP '+Math.min(A.xp||0,allyXpNext(allyLvl()))+' / '+allyXpNext(allyLvl())+'</span>','Earned from creatures they helped defeat: full XP for their own finishing blow, half when you finish one they hit. They cannot outrank you (you are Level '+game.level+').')/* MOB-89 */
   +row(val('ATK',d.atk+allyLvlAtk(),allyAtk(d)),'Their swing, plus any weapon you gave them.')
   +row(val('DEF',d.def+allyLvlDef(),allyDefStat(d)),'Every hit they take is cut by their DEF.')
+  +row('<span class="atc-eq">SPEED = '+m157AllySpdLabel()+'</span>',m157AllySpdText())/* MOB-157 */
   +row('<span class="atc-eq">STANCE = '+allyStanceLabel()+'</span>',(function(t){return t.charAt(0).toUpperCase()+t.slice(1);})((ALLY_STANCES.find(s=>s[0]===cur)||ALLY_STANCES[1])[2])+'.')
   +'<div class="atc-row"><span class="atc-eq">WEARING</span><div class="atc-t m60list">'+worn+'</div></div>'
   +'<div class="atc-row"><span class="atc-eq">BAG = '+B.length+' / '+cap+'</span><div class="atc-t m60list">'+bag+'</div></div>'
@@ -1187,8 +1189,49 @@ function m92Hit(e){const A=m92Act;if(!A||!e||!A.ids||A.ids.indexOf(e.uid)<0)retu
    the creatures with a second action one more STEP toward Dad: never an attack (a creature attacks at most once per Dad turn), never
    when it is already next to him, stunned, rooted, chilled, calm, in a comedy scene, a boss, the Dog Walker or the family dog.
    e.spdC lives on the creature (floor cache and save copy it); missing = 0. Dad's speed is 10 until run B adds Slowed/Hasted. */
+/* ===== MOB-157 run C (2026-12-29): Dadvice that slows creatures, and companion speeds (data: M157_* in js/data.js).
+   e.m157s = turns of half speed left on a creature (m117Spd halves its speed; enemyTurn counts it down once per Dad turn; floor cache
+   and save copy it; missing = 0). Companion: game.ally.m157sl / m157hs / m157crash / spdC, in memory only (not in saveRun). */
+var M157_STATS={cast:0,slowed:0,boss:0,allyActs:0,allyIdle:0,allyExtra:0,allySlow:0,allyHaste:0};
+function _m157Ln(k,o){let t=(typeof M157_LINES!=="undefined"&&M157_LINES[k])||"";if(o)for(const q in o)t=t.split("{"+q+"}").join(o[q]);return t;}
+function _m157Vis(e){return !!(game.vis&&game.vis[e.y]&&game.vis[e.y][e.x]);}
+function m157Slow(e,n){const t=e.isBoss?Math.max(1,Math.ceil(n*M157_TUNE.bossMul)):n;e.m157s=Math.max(+e.m157s||0,t);M157_STATS.slowed++;if(e.isBoss)M157_STATS.boss++;return t;}
+function m157Tick(e){if(!(e.m157s>0))return;e.m157s--;if(e.m157s<=0){delete e.m157s;if(e.hp>0&&e.def&&_m157Vis(e))log(_m157Ln("slowOff",{foe:e.def.name}),"dim");}}
+function m157Cast(d){const ch=e=>Math.max(Math.abs(e.x-game.px),Math.abs(e.y-game.py));let T=[];
+ if(d.reach==="adj")T=adjEnemies().filter(e=>!e.isDog&&e.hp>0).slice(0,1);
+ else{const c=game.enemies.filter(e=>!e.isDog&&e.hp>0&&_m157Vis(e)&&ch(e)<=(d.r||3));if(d.reach==="one"){c.sort((a,b)=>ch(a)-ch(b));T=c.slice(0,1);}else T=c;}
+ const key=d.reach==="adj"?"low":d.reach==="one"?"delay":"story";
+ if(!T.length){log(_m157Ln(key+"None"),"dim");return false;}
+ let boss=false,t=d.turns;for(const e of T){t=m157Slow(e,d.turns);if(e.isBoss)boss=true;if(e.def)discover(e.def,game.depth);addFX({kind:"blast",cells:[{x:e.x,y:e.y}],t:0,life:10,color:"#8fb0d8"});}
+ M157_STATS.cast++;const one=T[0];
+ log(_m157Ln(key,{n:T.length+" creature"+(T.length===1?"":"s"),t:(T.length===1?t:d.turns),foe:one.def?one.def.name:"It"})+(boss?_m157Ln("bossHalf"):""),"blu");if(typeof markDirty==="function")markDirty();return true;}
+/* companion speed: Dad's speed without MOB-148's counters (enemyTurn already ran m117DadSpd this turn) */
+function _m157DadSpd(){if(!game||!game.statuses)return 10;const T=M148_TUNE,S=game.statuses;if(S.chill)return 10;const sl=!!S.slowed,hs=!!S.hasted;if(sl&&!hs)return T.slow;if(hs&&!sl)return T.fast;return _m148Has("freshlaces")?T.laces:10;}
+function m157AllyKind(A){return (A&&typeof M157_ALLY_SPD!=="undefined"&&M157_ALLY_SPD[A.defId])||"normal";}
+function m157AllySpd(A){let s=(typeof M117_SPD_N!=="undefined"&&M117_SPD_N[m157AllyKind(A)])||10;const sl=A.m157sl>0,hs=A.m157hs>0;if(sl&&!hs)s*=M157_TUNE.allySlow;else if(hs&&!sl)s*=M157_TUNE.allyFast;return s;}
+function m157AllySpdLabel(){const A=game&&game.ally;if(!A)return "Normal";const N=M157_ALLY_NAME[m157AllyKind(A)]||M157_ALLY_NAME.normal;let t=N[0];if(A.m157sl>0&&!(A.m157hs>0))t+=" (Dial-Up Legs "+A.m157sl+")";else if(A.m157hs>0&&!(A.m157sl>0))t+=" (Second Wind "+A.m157hs+")";return t;}
+function m157AllySpdText(){const A=game&&game.ally;return (M157_ALLY_NAME[m157AllyKind(A)]||M157_ALLY_NAME.normal)[1];}
+/* how many actions the companion gets this Dad turn (0, 1 or 2); its slow/haste timers count down once per Dad turn */
+function m157AllyActs(){const A=game.ally;const s=m157AllySpd(A),ds=_m157DadSpd(),nm=allyName();
+ if(A.m157sl>0){A.m157sl--;if(A.m157sl<=0){delete A.m157sl;if(!(A.m157hs>0))log(_m157Ln("allyOff",{name:nm}),"dim");}}
+ if(A.m157hs>0){A.m157hs--;if(A.m157hs<=0){delete A.m157hs;if(A.m157crash){delete A.m157crash;A.m157sl=Math.max(+A.m157sl||0,M148_TUNE.crashTurns);log(_m157Ln("allyCrash",{name:nm,t:M148_TUNE.crashTurns}),"red");}else if(!(A.m157sl>0))log(_m157Ln("allyOff",{name:nm}),"dim");}}
+ if(s===10&&ds===10){M157_STATS.allyActs++;return 1;}
+ let c=(+A.spdC||0)+s*10/ds,n=0;while(c>=10&&n<2){c-=10;n++;}A.spdC=Math.min(c,9.99);if(n)M157_STATS.allyActs+=n;return n;}
+/* an off turn: statuses, Frozen and the ability cooldown still count down; no move, no swing */
+function m157AllyIdle(){const A=game.ally;const def=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===A.defId):null;if(!def)return;M157_STATS.allyIdle++;
+ const _dt=dtTickUnit(A,true,def);if(_dt==="dead"){allyFall(def);return;}if(A.dFrozen>0)A.dFrozen--;allyAbilityTick(def);allySufferAdjacent(def);}
+/* the second action of a quick or hasted companion: one step toward its target (an order, or the foe its stance would fight); never an attack */
+function m157AllyExtra(){const A=game.ally;if(!A||!A.following||!(A.hp>0)||A.dFrozen>0)return;const md=e=>Math.abs(e.x-A.x)+Math.abs(e.y-A.y),o=game.allyOrder;let t=null;
+ if(o&&o.type==="move"){if(!(A.x===o.x&&A.y===o.y)&&allyStepToward(o.x,o.y))M157_STATS.allyExtra++;return;}
+ if(o&&o.type==="attack"&&o.target&&game.enemies.includes(o.target)&&o.target.hp>0)t=o.target;
+ else{const st=allyStance();if(st==="passive")return;const foes=allyFoes(st);if(foes.some(e=>md(e)===1))return;t=foes.sort((a,b)=>md(a)-md(b))[0]||null;}
+ if(!t||md(t)<=1)return;if(allyStepToward(t.x,t.y))M157_STATS.allyExtra++;}
+/* a landed hit from one of the M148_HIT creatures slows the companion too (25%, 4 turns), like Dad */
+function m157AllyHit(e,def){const A=game.ally;if(!A||!e||!e.def||typeof M148_HIT==="undefined"||!M148_HIT[e.def.id])return;if(!(Math.random()<M148_TUNE.hitPct))return;
+ A.m157sl=Math.max(+A.m157sl||0,M148_TUNE.hitTurns);M157_STATS.allySlow++;log(_m157Ln("allySlow",{name:def.name,t:M148_TUNE.hitTurns}),"red");}
+function m157AllyHaste(it){const A=game.ally;if(!A)return;const n=+it.haste||0;if(!(n>0))return;A.m157hs=Math.max(+A.m157hs||0,n);if(it.hasteCrash)A.m157crash=1;M157_STATS.allyHaste++;log(_m157Ln("allyHaste",{name:allyName(),t:A.m157hs}),"blu");}
 function m117Kind(d){return (d&&typeof M117_SPEED!=="undefined"&&M117_SPEED[d.id])||"normal";}
-function m117Spd(e){if(!e||e.isBoss||e.isDog||!e.def||e.def.isDogWalker)return 10;const s=(typeof M117_SPD_N!=="undefined"&&M117_SPD_N[m117Kind(e.def)])||10;return thZone()<0?s*M142_SLOW:s;/* MOB-142: a cold floor */}
+function m117Spd(e){if(!e)return 10;const h=e.m157s>0?0.5:1;/* MOB-157: slowed by a Dadism, half speed */if(e.isBoss||e.isDog||!e.def||e.def.isDogWalker)return 10*h;const s=(typeof M117_SPD_N!=="undefined"&&M117_SPD_N[m117Kind(e.def)])||10;return (thZone()<0?s*M142_SLOW:s)*h;/* MOB-142: a cold floor */}
 /* ===== MOB-148 run B (2026-12-26): Dad's speed. Slowed "Dial-Up Legs" (7), Hasted "Second Wind" (15), the "of Fresh Laces" mod (12).
    Both statuses live in game.statuses (already in the run save); the Buffering Wheel curse keeps a gear-held Slowed {turns:9999,gear:1}
    that m148Sync adds while the mod is worn and removes when it is not. Chilled (Cold Shoulder) wins: Dad is 10 while Chilled.
@@ -1211,7 +1254,7 @@ function m148Haste(it){const n=+it.haste||0;if(!(n>0))return;const s=game.status
  log(_m148Ln(more?"hasteMore":"haste",{n:game.statuses.hasted.turns-1}),"blu");if(game.statuses.chill)log("Cold Shoulder is in charge until it wears off. The Second Wind waits politely.","dim");}
 /* Second Wind wore off: caffeine brings The Crash (2 turns of Dial-Up Legs) */
 function m148Off(s){if(!s||!s.crash)return;if(m148SlowFor(M148_TUNE.crashTurns,"crash"))M148_STATS.crash++;}
-function m117InspectTxt(e){if(!e||e.isBoss||e.isDog||typeof M117_NAME==="undefined")return "";const k=m117Kind(e.def);return M117_NAME[k]?"Speed: "+M117_NAME[k]:"";}
+function m117InspectTxt(e){if(!e||e.isDog)return "";let t="";if(!e.isBoss&&typeof M117_NAME!=="undefined"){const k=m117Kind(e.def);if(M117_NAME[k])t="Speed: "+M117_NAME[k];}if(e.m157s>0)t+=(t?" - ":"")+"Slowed: half speed, "+e.m157s+" turn"+(e.m157s===1?"":"s")+" left";/* MOB-157 */return t;}
 var _m117Logged="";
 function _m117Note(e){const k=game.seed+":"+game.depth+":"+(game.ascent?1:0);if(_m117Logged===k)return;if(!game.vis||!game.vis[e.y]||!game.vis[e.y][e.x])return;_m117Logged=k;const sp=m117Kind(e.def);const L=(typeof M117_LINES!=="undefined"&&M117_LINES[e.def.id])||(e.def.name+((typeof M117_GENERIC!=="undefined"&&M117_GENERIC[sp])||" takes an extra step."));log(L,"dim");}
 function _m117Extra(e,R){if(e.hp<=0||!game.enemies.includes(e))return;if(m124Busy(e))return;/* MOB-124 */if(e.thB===game.turn){thWork(e);return;}/* MOB-142 */if(e.stun>0||e.root>0||e.dChill>0||e.mood==="calm"||e.isBoss||e.isDog||(e.def&&e.def.isDogWalker))return;
@@ -1538,7 +1581,7 @@ function m129BbOpen(){const o=game&&game.oddity;if(!o||!o.vb||typeof M129_BB_LIN
  addFX({kind:"blast",cells:[{x:o.x,y:o.y}],t:0,life:10,color:"#e8e0c8"});addFX({kind:"ring",cx:o.x,cy:o.y,r:1,t:0,life:12});game.oddity=null;
  if(typeof openMenu==="function")openMenu('<span class="l-gold">'+M129_BB_TITLE+'</span><br>'+L+'<br><span class="dim">'+M129_BB_CRAYON+'</span>',[{label:"Carry on.",fn:function(){}}]);
  m88Star();/* MOB-88 */if(typeof saveRun==="function")saveRun();if(typeof syncUI==="function")syncUI();return true;}
-function enemyTurn(){m19Sweep();/* MOB-19 */lkTick();/* MOB-103 */m128Tick();/* MOB-128 */if(mode!==State.PLAY)return;const two=[],ds=m117DadSpd();for(const e of game.enemies){if(e.m117Hold)delete e.m117Hold;const s=m117Spd(e);if(s===10&&ds===10)continue;/* MOB-148: a slow or fast Dad changes every creature's pace */let c=(+e.spdC||0)+s*10/ds,n=0;while(c>=10&&n<2){c-=10;n++;}e.spdC=Math.min(c,9.99);if(n===0)e.m117Hold=true;else if(n===2&&!(e.stun>0)&&!(e.root>0))two.push(e);/* a creature stunned or rooted at the start of the turn gets no extra step */}
+function enemyTurn(){m19Sweep();/* MOB-19 */lkTick();/* MOB-103 */m128Tick();/* MOB-128 */if(mode!==State.PLAY)return;const two=[],ds=m117DadSpd();for(const e of game.enemies){if(e.m117Hold)delete e.m117Hold;const s=m117Spd(e);m157Tick(e);/* MOB-157: the slow counts down once per Dad turn */if(s===10&&ds===10)continue;/* MOB-148: a slow or fast Dad changes every creature's pace */let c=(+e.spdC||0)+s*10/ds,n=0;while(c>=10&&n<2){c-=10;n++;}e.spdC=Math.min(c,9.99);if(n===0)e.m117Hold=true;else if(n===2&&!(e.stun>0)&&!(e.root>0))two.push(e);/* a creature stunned or rooted at the start of the turn gets no extra step */}
  _m117Pass();for(const e of game.enemies)if(e.m117Hold)delete e.m117Hold;if(mode!==State.PLAY||!two.length)return;const R=_m86Ring();for(const e of two){_m117Extra(e,R);if(mode!==State.PLAY)return;}}
 function _m117Pass(){const _m86=_m86Ring();for(const e of game.enemies){if(e.isDog)continue;if(e.m117Hold){if(e.hp>0){const _dt=dtTickUnit(e,false);if(_dt!=="dead"){if(e.stun>0)e.stun--;else if(e.root>0)e.root--;}}continue;}/* MOB-117: a slow creature's off turn */if(e.hp<=0||!game.enemies.includes(e))continue;{const _dt=dtTickUnit(e,false);if(_dt)continue;}/* MOB-69 */if(m124Turn(e))continue;/* MOB-124 */if(e.mood==="calm"){_m74Wander(e);continue;}/* MOB-74 */if(m92Unit(e))continue;/* MOB-92 */if(e.thm&&thWork(e))continue;/* MOB-142 */
   // Dog Walker: moves and leaves poop bombs
@@ -2029,6 +2072,7 @@ function castDadism(id){const d=m126Dz(m102Dz(DADISMS.find(x=>x.id===id)));/* MO
  else if(d.kind==="blind"){for(const e of adjEnemies()){e.blind=d.turns;addFX({kind:"blast",cells:[{x:e.x,y:e.y}],t:0,life:8,color:"#ffffff"});}log(d.name+". Spots everywhere.","blu");}
  else if(d.kind==="scan"){for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++)game.seen[y][x]=true;game.globalReveal=true;log(d.name+". The whole floor, and every threat, revealed.","gold");}
  else if(d.kind==="repair"){if(!m146Dz(d)){game.moxie+=d.cost;return;}}/* MOB-146 */
+ else if(d.kind==="slow"){if(!m157Cast(d)){game.moxie+=d.cost;return;}}/* MOB-157 */
  else if(d.kind==="aoe"){const cells=[];let n=0;for(const e of game.enemies)if(Math.abs(e.x-game.px)+Math.abs(e.y-game.py)<=3){e.hp-=d.power;e.shownHP=true;discover(e.def,game.depth);cells.push({x:e.x,y:e.y});n++;}game.enemies=game.enemies.filter(e=>e.hp>0);addFX({kind:"blast",cells:ringCells(game.px,game.py,3),t:0,life:12,color:"#b06fd0"});log(d.name+" hits "+n+" foe(s) for "+d.power+". Effects increase yearly.","gold");}
  else if(d.kind==="random"){const r=Math.random();if(r<0.60){
   // 60% — positive effects pool (randomized)
@@ -2172,7 +2216,8 @@ function allyHit(def,t){m89Tag(t);/* MOB-89 */if(typeof allyAnimAttack==="functi
 function allySufferAdjacent(def){
  const A=game.ally;if(!A)return;/* MOB-162: creatures now hit the companion on their own turn (m162Try), so no damage is dealt here */
  if(A.hp<=0){allyFall(def);/* MOB-60: logs the defeat and drops the kit + bag */}}
-function allyTurn(){
+function allyTurn(){if(!game.ally||!game.ally.following)return;const n=m157AllyActs();/* MOB-157: companion speed */if(n<1){m157AllyIdle();return;}_m157AllyTurn();if(n>1&&mode===State.PLAY)m157AllyExtra();}
+function _m157AllyTurn(){
  if(!game.ally||!game.ally.following)return;
  const def=typeof ALLIES!=="undefined"?ALLIES.find(a=>a.id===game.ally.defId):null;
  if(!def)return;
@@ -2989,7 +3034,7 @@ function m146Dz(d){const w=game.equip&&game.equip.weapon;
  log(d.id==="wiggle"?"Righty-tighty. Lefty-loosey. Wiggly-fixy.":"He hits it against the wall. It is better. Nobody can explain why.","dim");
  if(s1<s0&&s0===3)log("It is no longer Broken. It is merely disappointing, which is a step up.","grn");
  return true;}
-function m146Load(){if(!game||!game.cls||!Array.isArray(game.dadisms))return;for(const d of DADISMS)if(d.m146&&d.classes.includes(game.cls.id)&&!game.dadisms.includes(d.id))game.dadisms.push(d.id);}/* a run saved before MOB-146 learns the repair Dadisms on Continue */
+function m146Load(){if(!game||!game.cls||!Array.isArray(game.dadisms))return;for(const d of DADISMS)if((d.m146||d.m157/* MOB-157 */)&&d.classes.includes(game.cls.id)&&!game.dadisms.includes(d.id))game.dadisms.push(d.id);}/* a run saved before MOB-146 learns the repair Dadisms on Continue */
 /* ===== MOB-153 (from MOB-146, KBP 2026-12-15 draft ideas A-D): wear, run B. No dice are rolled, so floors and Seeded/Daily runs
    are unchanged; the spray is vendor-only, so the loot pool is unchanged too.
    A. Armor wear ("Threadbare"): each creature hit that lands takes 1 condition point x M153_ARMOR_WEAR (missing = 1) from every
@@ -3065,6 +3110,7 @@ function m162Try(e){const A=game.ally;if(!A||!A.following||!(A.hp>0)||!e||e.isBo
  const dmg=Math.max(0,(e.scaledAtk||e.def.atk)-allyDefStat(def));M162_STATS.hits++;
  if(dmg>0){A.hp-=dmg;M162_STATS.dmg+=dmg;log(e.def.name+" hits "+def.name+" for "+dmg+".","red");const _ct=dtCreatureType(e);if(_ct&&A.hp>0&&Math.random()<DT_PROC_CREATURE)dtApplyUnit(A,_ct,{ally:true,def:def});/* MOB-69 */}
  else log(e.def.name+" swings at "+def.name+". It bounces off.","dim");
+ if(dmg>0&&A.hp>0)m157AllyHit(e,def);/* MOB-157 */
  if(A.hp<=0){M162_STATS.falls++;allyFall(def);}
  if(typeof markDirty==="function")markDirty();return true;}
 /* ===== Sticky Note / YallTube / AttrBoost helpers ===== */

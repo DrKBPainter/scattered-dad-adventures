@@ -78,6 +78,26 @@ Butterscotch From the Coat Pocket
   Classes: gpaw   Cost: 2 Patience   Type: heal
   +10 HP, and +10 HP to a companion traveling with him (no extra Patience). Slightly linty. Deeply restorative. He has one for you too, if you ask nicely.
 
+Percussive Maintenance
+  Classes: grill, diy, tech, gym, tactical, sports, yard, gpaw   Cost: 2 Patience   Type: repair
+  +15 condition on the equipped weapon. He hits it against the wall. It is better. Nobody can explain why.
+
+It Just Needs a Wiggle
+  Classes: diy   Cost: 1 Patience   Type: repair
+  +10 condition on the equipped weapon. Righty-tighty. Lefty-loosey. Wiggly-fixy.
+
+Let Me Tell You a Story
+  Classes: grill, diy, tech, gym, tactical, sports, yard, gpaw   Cost: 3 Patience   Type: slow
+  Every creature you can see within 3 tiles runs at half speed for 4 turns. The story starts in 1987 and does not get to the point. They stop to listen anyway.
+
+Low and Slow
+  Classes: grill   Cost: 2 Patience   Type: slow
+  One adjacent foe runs at half speed for 6 turns. Some things cannot be rushed. He has decided this is one of them.
+
+Delay of Game
+  Classes: sports   Cost: 2 Patience   Type: slow
+  The nearest foe you can see within 4 tiles runs at half speed for 5 turns. He asks to see the replay. There is no replay.
+
 The Nod
   Classes:    Cost: 2 Patience   Type: buff
   +2 DEF. A single downward head movement communicating respect, acknowledgment, and quiet authority. No words. They were not needed.
