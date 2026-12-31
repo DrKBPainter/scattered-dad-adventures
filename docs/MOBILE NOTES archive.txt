@@ -4,6 +4,8 @@ Companion to docs/MOBILE NOTES.txt (created 2026-11-06). Runs append here; nothi
 =====================================================================
 LAST UPDATED HISTORY  (newest first; displaced "Previously:" lines from MOBILE NOTES.txt)
 =====================================================================
+Previously: 2026-12-29 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 2 | [!] 1 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-31 nightly run]
+Previously: 2026-12-28 (nightly run). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 1 | [!] 2 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-30 nightly run]
 Previously: 2026-12-27 (nightly run 2; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 0 | [!] 3 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-29 nightly run]
 Previously: 2026-12-27 (nightly run; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 7 | [!] 3 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-28 nightly run]
 Previously: 2026-12-26 (nightly run 4; fired by hand). Census: [ ] 3 | [-] 0 | [k] 0 | [c] 6 | [!] 4 | [x] awaiting archive 0. INBOX: 0 lines (0 FORM lines on hold).   [displaced 2026-12-27 nightly run 2; fired by hand]
@@ -4623,6 +4625,20 @@ COMPLETED ITEMS  ([x] items moved verbatim, newest first)
 =====================================================================
 RUN LOGS  (one short block per nightly run that did work, newest first)
 =====================================================================
+RUN 2026-12-31 (nightly run)
+- Form import: Sheet read; 31 rows, none newer than FORM SYNC 12/29/2026 15:57:00 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
+- Triage: 1 FORM line past its 1-day hold -> MOB-165 [BALANCE] [k] (Dad Scan 90% of Patience; ASK). No unanswered KBP notes; no [x] items; no [-] items.
+- Worked (1 [!]): MOB-164 [BALANCE] run A -> [c]: draft boss curve for all 12 bosses; Composed/Flustered for floors 10-30; Second Half for 50-90; weak spots: Garage cord (10), Assistant Manager's break (15), 'I'm just getting screws' (20), filing cabinets (25), walkies (30). Runs B and C split to [!] MOB-166.
+- Verified: harness 8/8; Node sandbox 53/53 (old build 9/9 reproduced); 200-seed placement sweep; Playwright 65/65 on the 4 phone profiles + desktop 1280x800 with real taps; protected screens + desktop regression 55/55 md5-identical old vs new; sw stamp --check OK.
+- Files changed: js/data.js, js/game.js, js/render.js, sw.js (1.0.0-20d7487284 -> 1.0.0-16828c4a30), data/creatures.txt, data/CREATURES_TABLE.md, CLAUDE.md; docs/MOBILE NOTES.txt and this archive.
+- Bugs logged: none.
+RUN 2026-12-30 (nightly run)
+- Form import: Sheet read; 31 rows, 1 newer than FORM SYNC 12/24/2026 10:34:14. 1 imported to INBOX (12/29/2026 15:57:00, Balance: Dad Scan should cost 90% of Patience, not 3; build 1.0.0-20d7487284; on the 1-day hold, eligible 2026-12-31); 0 check-in replies filed (deadtap still 1 device of 3). FORM SYNC -> 12/29/2026 15:57:00.
+- Triage: no eligible INBOX lines; no unanswered KBP notes; no [x] items; no [-] items; 1 [!] item (MOB-164).
+- Worked (1 [!]): MOB-164 [BALANCE] stays [!]: per-boss draft posted (docs/MOB-164_boss_draft.txt): Composed/Flustered damage rule, new HP/ATK/DEF curve, Second Half below 50% from floor 50, one weak spot for each of the 12 bosses, 3-run build plan, 3 questions.
+- Verified: read the boss data/special code from the folder (node --check data.js, game.js OK); curve table computed by script. No game file changed, so no harness/browser checks.
+- Files changed: docs/MOB-164_boss_draft.txt (new), docs/MOBILE NOTES.txt and this archive. No game files; no push needed.
+- Bugs logged: none.
 RUN 2026-12-29 (nightly run)
 - Form import: Sheet read; 30 rows, none newer than FORM SYNC 12/24/2026 10:34:14 (unchanged). 0 imported; 0 check-in replies filed (deadtap still 1 device of 3).
 - Triage: INBOX empty; no unanswered KBP notes; no [x] items; no [-] items; 2 [!] items (MOB-157, 164).

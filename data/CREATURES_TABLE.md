@@ -242,6 +242,18 @@ Every biome creature has a roam level by its lore (`M123_ROAM` in `js/data.js`; 
 | Drifter (22) | 1 step every other idle turn, inside its home room (a corridor home: within 4 tiles); after a chase the room it is in becomes its home | The Unread Text, Weekend Warrior, Hungry Goldfish (Mrs. Kowalski's Rm. 14), Paint Swatch Swarm, The Spirit of Bulk Savings, The Event Coordinator, The Trophy, The Children's Menu, The Check, The Assembly Instructions, The Missing Dowel, The Neighbor-Net Post, The Violation Notice, The Buzzer, The Plush Animal Avalanche, The Lingering Board Member, The Youth Soccer Swarm, The Squirrel Syndicate, The Rain Delay, The Book Fair, The Allen Wrench Swarm, The Leaf Blower Brigade |
 | Patroller (28) | walks toward the middle of a random room (every other idle turn; Quick and Fast creatures every turn), waits 1-3 turns, picks another; a closed door or water on the way makes it pick another room; after a chase it carries on from where it is | Morning Obligation, Rogue Robo-Vac, Shopping Cart Ambush, The Permission Slip, The Unfindable Associate, Aisle 12 Forklift, The Vastco Flatbed, The Off-Leash Dog, The Jogger (Headphones In), The Waterboy, The Permission Form, The IDKEA Employee, The Lawnmower (Peak Hours), The Neighborhood Newsletter, The Dog Walker, The Welcoming Committee, The Invisible Server, The Hall Monitor Volunteer, The Orange-Apron Expert, The Disc Golfer, The Cart Swapper, The Orange Slice Brigade, The Birthday Song Squad, The Tiny Pencil Collector, The Borrowed Ladder, The Trash Night Raccoon, The Measuring Wheel, The Holiday Light Inspector |
 
+## Sleepers (MOB-124, 2026-12-24)
+
+24 creatures can start a floor asleep (`M124_SLEEP` in `js/data.js`; missing = never). The roll is made once per creature when the floor is set up, from a hash of the run seed, the floor and the creature's home tile (never the floor RNG or `Math.random`), so layouts are unchanged and a Seeded/Daily floor has the same sleepers for everyone. Never asleep: the other 77 creatures, bosses, the three visitors, the family dog, the Dog Walker, thermostat workers (MOB-142), quest elites, key holders and calm or upset talkers (MOB-74). The sleep state rides with the creature in the floor cache (no save field); Continue rebuilds the current floor with the same sleepers.
+
+A sleeper skips its turns (status counters still tick). It wakes when Dad is within 2 tiles (diagonals count) at the start of its turn, when a Dad Noise goes off within its radius (knee crack 4 tiles, getting up from a recliner nap 3 tiles), or when it loses HP from any source. Woken by distance or noise it spends 2 of its turns waking up; woken by damage, 1. Dad's first melee hit from the next tile on a sleeper, or on one still waking that has not acted yet, cannot miss and deals 1.5x ("Caught napping."). Throws and reach strikes wake it without the bonus. Nothing falls back asleep. A drifting "z" marks a sleeper in view; SCAN and the inspect box say "Asleep". Tuning: `M124_TUNE`.
+
+| Chance | Creatures |
+|---|---|
+| 40% (11) | The Comfortable Sectional, The Chair Fortress, The Laundry Pile, The Mystery Leftovers, The Annual Meeting, The Wait, The Tire Center Wait, The Lingering Board Member, The Flat-Pack Mimic, The Plush Animal Avalanche, The Birthday Party |
+| 30% (1) | The Trash Night Raccoon |
+| 20% (12) | The Goose, The Stats Dad, The Grill Rival, Weekend Warrior, The Group Project, Sale Sign Golem, Extended Warranty Wraith, The Unread Text, Hungry Goldfish (Mrs. Kowalski's Rm. 14), The Rain Delay, The Squirrel Syndicate, The Off-Leash Dog |
+
 ---
 
 ## Special Creature
@@ -282,18 +294,22 @@ Every biome creature has a roam level by its lore (`M123_ROAM` in `js/data.js`; 
 
 Bosses spawn at every floor that is a multiple of 10. Regular creatures still populate the floor.
 
+*MOB-164 (2026-12-31): stats follow the boss curve HP 40 + 2f + 0.015f^2, ATK 6 + 0.22f, DEF 2 + 0.1f (f = floor). Bosses at 10-30 also have a weak spot (Composed until used, then Flustered; js/game.js MOB-164 block); bosses at 50-90 get a Second Half below 50% HP. The Assistant Manager of Lumber (15) and The Permit Inspector (25) are listed here too; they were missing from this table.*
+
 | Name | Floor | HP | ATK | DEF | XP | Gold | Lore |
 |---|---|---|---|---|---|---|---|---|
-| The Garage (As Entity) | 10 | 60 | 8 | 3 | — | — | Not entered fully since 2019. It has become a biome. Somewhere inside is the emergency release cord. Somewhere inside is everything you have ever lost. |
-| The Floor Manager | 20 | 90 | 11 | 4 | — | — | Greets you the moment you look lost. "While we're back here..." Weakness: declaring intent before engagement. |
-| The Tournament Director | 30 | 120 | 13 | 5 | 200 | 80 | Runs the brackets. Controls all six fields. Has denied your schedule conflict appeal. Denied your parking appeal. Denied your snack table location appeal. He hears only the bracket. |
-| The Black Friday Formation | 40 | 150 | 15 | 6 | 250 | 100 | Not a creature. A collective. A thermodynamic event. It does not have a goal. It has momentum. The TV was the first casualty. |
-| The Referee (Final Whistle) | 50 | 180 | 17 | 7 | 300 | 90 | Has already decided. The yellow card was issued before the game began. Immovable. The whistle sounds when it wants to. |
-| The PTA President | 60 | 210 | 19 | 8 | 350 | 100 | Has the floor. Has had the floor since 2019. The agenda is laminated since October. You are on the agenda. |
-| The Birthday Party (Full Deployment) | 70 | 240 | 21 | 9 | 400 | 80 | Twelve children. One table. No plan. The cake is the wrong cake. There is no correct cake. |
-| The Assembly Instructions, Final Form | 80 | 270 | 23 | 10 | 450 | 80 | Step 17. The previous owner of this BILVAK also reached Step 17. He is not spoken of. Step 17 is a reckoning. |
-| The Neighborhood Watch Captain | 90 | 300 | 25 | 11 | 500 | 90 | Has been watching. Has always been watching. The binder of documented incidents goes back to 2007. You are in the binder. |
-| The HOA President *(FINAL BOSS)* | 100 | 350 | 28 | 12 | 600 | 200 | She wrote the covenants. She has been waiting since 2006 to enforce Section 47: No Heroes. The Remote of Ultimate Authority is behind her. It has always been behind her. |
+| The Garage (As Entity) | 10 | 62 | 8 | 3 | — | — | Not entered fully since 2019. It has become a biome. Somewhere inside is the emergency release cord. Somewhere inside is everything you have ever lost. |
+| The Assistant Manager of Lumber | 15 | 73 | 9 | 4 | 80 | 45 | Controls aisles 12 through 17. Has been assistant manager for eleven years. Was passed over for manager in 2018. Is aware. The clipboard is laminated. The clipboard has always been laminated. He has not been asked if you need help. He is going to ask anyway. |
+| The Floor Manager | 20 | 86 | 10 | 4 | — | — | Greets you the moment you look lost. "While we're back here..." Weakness: declaring intent before engagement. |
+| The Permit Inspector | 25 | 99 | 12 | 4 | 130 | 55 | You do not have a permit for this. He has checked. The park requires a permit for groups of three or more. You are a group. He has the form. He has always had the form. The form has twelve pages. You will need a pen. He does not lend pens. |
+| The Tournament Director | 30 | 114 | 13 | 5 | 200 | 80 | Runs the brackets. Controls all six fields. Has denied your schedule conflict appeal. Denied your parking appeal. Denied your snack table location appeal. He hears only the bracket. |
+| The Black Friday Formation | 40 | 144 | 15 | 6 | 250 | 100 | Not a creature. A collective. A thermodynamic event. It does not have a goal. It has momentum. The TV was the first casualty. |
+| The Referee (Final Whistle) | 50 | 178 | 17 | 7 | 300 | 90 | Has already decided. The yellow card was issued before the game began. Immovable. The whistle sounds when it wants to. |
+| The PTA President | 60 | 214 | 19 | 8 | 350 | 100 | Has the floor. Has had the floor since 2019. The agenda is laminated since October. You are on the agenda. |
+| The Birthday Party (Full Deployment) | 70 | 254 | 21 | 9 | 400 | 80 | Twelve children. One table. No plan. The cake is the wrong cake. There is no correct cake. |
+| The Assembly Instructions, Final Form | 80 | 296 | 24 | 10 | 450 | 80 | Step 17. The previous owner of this BILVAK also reached Step 17. He is not spoken of. Step 17 is a reckoning. |
+| The Neighborhood Watch Captain | 90 | 342 | 26 | 11 | 500 | 90 | Has been watching. Has always been watching. The binder of documented incidents goes back to 2007. You are in the binder. |
+| The HOA President *(FINAL BOSS)* | 100 | 390 | 28 | 12 | 600 | 200 | She wrote the covenants. She has been waiting since 2006 to enforce Section 47: No Heroes. The Remote of Ultimate Authority is behind her. It has always been behind her. |
 
 > **Multi-phase finale (v0.11.0):** Karen Blackwell fights in phases. Phase 1 — The Welcome (base stats). Phase 2 — The Citation (≤66% HP: ATK 28→32, -2 Patience). Phase 3 — "Per My Previous Email" (≤33% HP: ATK 32→36, Patience reduced to 0, unavoidable). On defeat, the Negotiation resolves per class (all 7 classes have unique resolutions; see `data/hoa_finale.txt`). Descending past her without a fight triggers the default resolution: agree to mow the lawn by Saturday.
 

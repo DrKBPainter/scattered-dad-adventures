@@ -298,16 +298,18 @@ Creature stat scaling by biome (approximate):
 - The Neighborhood (81–90): HP 18–32, ATK 7–10, DEF 1–5
 - The HOA Dominion (91–100): HP 20–36, ATK 8–12, DEF 2–6
 
-Boss stat scaling (approximate):
-- Floor 10: HP 90, ATK 11, DEF 4
-- Floor 20: HP 90, ATK 11, DEF 4
-- Floor 30: HP 120, ATK 13, DEF 5
-- Floor 40: HP 150, ATK 15, DEF 6
-- Floor 50: HP 180, ATK 17, DEF 7
-- Floor 60: HP 210, ATK 19, DEF 8
-- Floor 70: HP 240, ATK 21, DEF 9
-- Floor 80: HP 270, ATK 23, DEF 10
-- Floor 90: HP 300, ATK 25, DEF 11
-- Floor 100 (Final): HP 350, ATK 28, DEF 12
+Boss stat scaling (MOB-164 curve, 2026-12-31: HP 40 + 2f + 0.015f^2, ATK 6 + 0.22f, DEF 2 + 0.1f; values in BOSSES, js/data.js):
+- Floor 10: HP 62, ATK 8, DEF 3
+- Floor 15: HP 73, ATK 9, DEF 4
+- Floor 20: HP 86, ATK 10, DEF 4
+- Floor 25: HP 99, ATK 12, DEF 4
+- Floor 30: HP 114, ATK 13, DEF 5
+- Floor 40: HP 144, ATK 15, DEF 6
+- Floor 50: HP 178, ATK 17, DEF 7
+- Floor 60: HP 214, ATK 19, DEF 8
+- Floor 70: HP 254, ATK 21, DEF 9
+- Floor 80: HP 296, ATK 24, DEF 10
+- Floor 90: HP 342, ATK 26, DEF 11
+- Floor 100 (Final): HP 390, ATK 28, DEF 12
 
 New creatures should stay within range for their biome tier. Biomes with only 3 stub creatures (Soccer Complex, The School, The Family Restaurant, IDKEA, The Neighborhood, The HOA Dominion) each have a 33% per-creature spawn chance — fill to 6–8 creatures per nightly build session to reduce per-creature frequency.

@@ -1,0 +1,136 @@
+SCATTERED DAD ADVENTURES -- MOB-164 BOSS DRAFT ("Bosses get progressively harder and take more thought to beat")
+Written 2026-12-30 (nightly run). Draft only: no game file changed. A KBP note on MOB-164 changes any line below.
+Build no earlier than 2026-12-31 (the draft stands for a day), or sooner if a KBP note approves it.
+
+=====================================================================
+1. WHAT IS THERE TODAY (measured from js/data.js and js/game.js, 2026-12-30)
+=====================================================================
+12 bosses, not 10 (the item said 10): floors 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100.
+Stats (BOSSES, js/data.js): HP rises in even steps of 15 (to floor 30) then 30 (to 90), ATK by 1-3, DEF by 0-1.
+Boss stats ignore the difficulty multipliers (mkEnemy skips game.diff for bosses); Ascent x1.5 HP, x1.3 ATK.
+Combat math: a boss hit is roll(1..ATK) - floor(Dad DEF/2), at least 1, so the average hit is about (ATK+1)/2 - floor(Dad DEF/2).
+
+  Floor  Boss                                   HP   ATK  DEF  Today's specials
+  10     The Garage (As Entity)                 60    8    3   thrown boxes that block tiles (MOB-26)
+  15     The Assistant Manager of Lumber        75   10    3   Can I Help You (lose a turn), Clipboard (hit + knockback)
+  20     The Floor Manager                      90   11    4   Upsell Cascade (takes Moolah), While You're In The Area
+  25     The Permit Inspector                  105   12    4   Twelve-Page Form (psychic, needs sight), Stop-Work Order
+  30     The Tournament Director               120   13    5   Bracket Reseed (teleports Dad), Dual Walkie Squawk
+  40     The Black Friday Formation            150   15    6   Doorbuster Stampede (charge in a line)
+  50     The Referee (Final Whistle)           180   17    7   Yellow/Red Card, Play On
+  60     The PTA President                     210   19    8   Point of Order (removes a buff), seconds motions 1 in 3
+  70     The Birthday Party (Full Deployment)  240   21    9   Sugar Rush Frosting (3x3), Pinata Swing, kid's drawing at 25%
+  80     The Assembly Instructions, Final Form 270   23   10   Step 17 (bleed), Leftover Hardware (Lego traps)
+  90     The Neighborhood Watch Captain        300   25   11   Flashlight (blind, straight line), You Are In The Binder
+  100    The HOA President                     350   28   12   3 phases (HOA_PHASES), a deck of every special (MOB-126)
+All specials are announced one boss turn ahead and dodgeable. MOB-156 keeps each boss in its room and heals it 5% a turn while Dad is out.
+What is missing: nothing makes Dad's choice matter more than his gear. A boss can still be beaten by standing next to it and swinging.
+
+=====================================================================
+2. THE SHARED RULE: COMPOSED AND FLUSTERED
+=====================================================================
+Every boss has one WEAK SPOT (section 4). Until Dad uses it, the boss is COMPOSED: Dad's hits deal less damage. Using it makes the boss
+FLUSTERED for a few turns: Dad's hits deal extra damage. Trading hits still works, but slowly; the plan is roughly twice as fast.
+
+  Floors     Composed (damage Dad deals)   Flustered (damage Dad deals, turns)   Why
+  10         100% (no penalty)             150%, 3 turns                         the first boss teaches the idea; nothing is taken away
+  15-30      85%                           150%, 3 turns
+  40-70      75%                           175%, 3 turns
+  80-100     65%                           200%, 2 turns                         shorter window, bigger payoff
+  - Shown on the inspect card ("Composed" / "Flustered: N turns") and with a log line when it flips ("{boss} is Flustered.").
+  - Dadisms and thrown items follow the same numbers. Flustered does not stack; using the weak spot again resets the timer.
+  - The Bestiary entry for a boss gains one hint line once Dad has met it ("Weakness: ...", deadpan), so a second run is easier.
+
+=====================================================================
+3. THE CURVE (floor 10 to 100)
+=====================================================================
+Proposed formula: HP = 40 + 2f + 0.015 f^2, ATK = 6 + 0.22 f, DEF = 2 + 0.1 f (rounded), f = floor.
+Early bosses get a touch softer, late bosses steeper; with Composed, the HP Dad must chew through without a plan grows faster still.
+
+  Floor  HP now -> new   ATK now -> new   DEF   Effective HP if Dad never uses the weak spot
+  10      60 ->  62        8 ->  8         3      62
+  15      75 ->  73       10 ->  9         4      86
+  20      90 ->  86       11 -> 10         4     101
+  25     105 ->  99       12 -> 12         4     116
+  30     120 -> 114       13 -> 13         5     134
+  40     150 -> 144       15 -> 15         6     192
+  50     180 -> 178       17 -> 17         7     237
+  60     210 -> 214       19 -> 19         8     285
+  70     240 -> 254       21 -> 21         9     339
+  80     270 -> 296       23 -> 24        10     455
+  90     300 -> 342       25 -> 26        11     526
+  100    350 -> 390       28 -> 28        12     600
+SECOND HALF (floors 50-100): below 50% HP a boss says one line and gets +15% ATK and its special cooldown drops from 4 to 3 boss turns.
+The HOA President keeps her own 3 phases instead (her 66% and 33% phases already add ATK).
+Ascent multipliers, MOB-156 room healing and MOB-157 slows are unchanged and apply on top.
+
+=====================================================================
+4. ONE RULE PER BOSS (the weak spot; numbers are first-pass)
+=====================================================================
+10  THE GARAGE (AS ENTITY) -- room object: THE EMERGENCY RELEASE CORD.
+    A cord hangs on one free inner tile of the boss room (placed from the floor seed, never on a doorway line). Dad walks into it: the
+    door rolls up, the Garage is Stunned 1 turn and Flustered. The cord comes back 10 Dad turns later. Line: "Somewhere inside was the
+    emergency release cord. It has been found. Nobody will believe this."
+15  THE ASSISTANT MANAGER OF LUMBER -- timing: BREAK TIME.
+    Every 8 boss turns he checks his watch (announced one turn ahead: "He checks his watch. Union rules."), then sits for 2 turns: no
+    specials, no swings, Flustered. If Dad hits him during the warning turn, he skips the break ("He was not on break. He was never on break.").
+15b (counter to Can I Help You) Standing 4+ tiles away when it lands now also Flusters him for 1 turn: he was ignored, and he is not okay.
+    (Optional; drop if one rule per boss is the limit.)
+20  THE FLOOR MANAGER -- the Bestiary already says it: "I'M JUST GETTING SCREWS".
+    If Dad taps WAIT while the Floor Manager is in view, 2-5 tiles away, before either has hit the other, Dad says it. Upsell Cascade is
+    disabled for the fight and he is Flustered. After the first hit it no longer works ("It is too late. You are in the area now.").
+25  THE PERMIT INSPECTOR -- terrain: THE FILING CABINETS.
+    His room gets 2 filing cabinets (wall tiles on inner tiles, never blocking the way through). When the Twelve-Page Form is announced
+    and Dad ends his turn with a cabinet breaking line of sight, the form fizzles, he is Out of Forms (no specials 3 turns) and Flustered.
+30  THE TOURNAMENT DIRECTOR -- position: THE TWO WALKIES.
+    A hit from a diagonal tile knocks a walkie loose (2 walkies, one per hit). Walkie 1 lost: no Bracket Reseed. Walkie 2 lost: no
+    Dual Walkie Squawk. Each walkie lost: Flustered 3 turns and -1 ATK. Line: "Field Six goes silent. Field Six was always silent."
+40  THE BLACK FRIDAY FORMATION -- bait: INTO THE SHELVES.
+    Its room gets 2 display shelves (wall tiles). If a Doorbuster Stampede misses and its 4-tile run ends against a wall or shelf, it
+    is Dazed 2 turns (Stunned) and Flustered. Dad must stand in its line with a wall behind him, then step out on the warning turn.
+50  THE REFEREE (FINAL WHISTLE) -- tempo: HE WRITES IT DOWN.
+    The turn after any card lands, he writes in his notebook: no specials, and Dad's hits that turn ignore his DEF and Fluster him.
+    Play On still erases the next hit, so the plan is to take the card, then strike while he writes. Second Half below 50%.
+60  THE PTA PRESIDENT -- target order: QUORUM.
+    3 PTA Members (weak creatures, HP = 15% of hers, ATK 2, never leave the room) sit in her room. While 2 or more remain, her motions
+    are seconded 2 in 3 (today 1 in 3) and she cannot be Flustered. With fewer than 2: quorum is lost, seconding stops, Flustered for
+    the rest of the fight in 3-turn pulses each time she tries a motion. Line: "There is no quorum. The motion dies. She will remember this."
+70  THE BIRTHDAY PARTY (FULL DEPLOYMENT) -- choice: THE CAKE TABLE.
+    A cake table (object) stands in the room; Sugar Rush Frosting uses a slice (3 slices). Dad can walk into the table to take the cake:
+    no more frosting, but the party gets +2 ATK ("Someone has taken the cake. Twelve children have noticed."). After the third slice is
+    thrown (or the cake is taken), the party has a Sugar Crash: half speed for 4 turns (MOB-157 slow) and Flustered.
+80  THE ASSEMBLY INSTRUCTIONS, FINAL FORM -- puzzle: STEP ORDER.
+    4 numbered parts (objects 1-4) sit in the room. Walking into them in order completes a step: each step costs the boss 8% of max HP
+    and Flusters it. Wrong order: the parts reset and one Leftover Hardware trap appears next to Dad ("Step 3 was Step 2. It always was.").
+    Second Half below 50%: the parts reshuffle once.
+90  THE NEIGHBORHOOD WATCH CAPTAIN -- light: LIGHTS OUT.
+    2 porch lights (objects) on the room's edge. Dad walks into one to switch it off (1 turn each). Both off: You Are In The Binder no
+    longer works on this floor, and while Dad is not in a straight line from him, Dad's first hit after moving out of his flashlight's line
+    Flusters him. Line: "It is dark. He has a flashlight. He has never been more alone with a flashlight."
+100 THE HOA PRESIDENT -- the final exam: PRECEDENT.
+    Each borrowed special she plays from her deck can be answered with that boss's weak spot for 1 turn (e.g., a borrowed Stampede into a
+    wall Dazes her; WAIT during a borrowed Upsell gets "I'm just getting screws"); answering one Flusters her. Each phase change (66%, 33%)
+    she spends 2 turns Reading the Minutes: no specials, Flustered. At 33% the crayon note (MOB-126 Section 47 sweep) can come early
+    once: "my dad IS a hero. i checked."
+
+=====================================================================
+5. BUILD PLAN (each run is one [!] run; draft first, as with MOB-161)
+=====================================================================
+Run A: the curve (BOSSES stats), Composed/Flustered (one damage hook where Dad's damage to a boss is computed), the inspect line, the
+       Bestiary hint line (text only; the protected Bestiary card layout is NOT changed; if the hint needs a new card element, [k] and ASK),
+       Second Half, and bosses 10-30. Room objects reuse the MOB-26 box / MOB-27 placement pattern (floor cache field; missing = none).
+Run B: bosses 40-70 (shelves, notebook turn, PTA Members, cake table; Sugar Crash uses the MOB-157 slow).
+Run C: bosses 80-100 (parts, porch lights, the HOA President's Precedent answers and Reading the Minutes).
+Save: boss flags live on the boss (like m126*/m156*); room objects ride in the floor cache like m26 boxes; no new localStorage key;
+       sda_save_v4 loads (missing = none). Rolls use Math.random like the rest of combat; seeded floor generation untouched (objects use
+       their own mulberry32 stream).
+Tests per run: harness one class per call (7/7 or 8/8), a Node sandbox per boss (weak spot reproduced: Composed before, Flustered after,
+       timers, fizzles), Playwright on the 4 phone profiles + desktop, protected-screens check, sw stamp.
+Shared files: js/data.js, js/game.js and sw.js are also changed by [c] MOB-157 and [c] MOB-161: their PUSH blocks should go first.
+
+=====================================================================
+6. QUESTIONS (a KBP note on MOB-164 answers them; otherwise the defaults stand)
+=====================================================================
+Q1. Composed/Flustered: keep the table in section 2 (default), or soften it (e.g. Composed never below 80%)?
+Q2. The curve: use the new formula (default; late bosses get +40 HP at floor 90-100), or keep today's HP/ATK and let the weak spots do the work?
+Q3. Floor 15: one rule (Break Time, default) or both Break Time and the optional 15b?

@@ -618,6 +618,7 @@ function drawWorld(){camX=VIEW_W>MAP_W?-Math.floor((VIEW_W-MAP_W)/2):Math.max(0,
  _m128Draw();/* MOB-128 */
  for(const n of lawnHere())if(game.seen[n.y]&&game.seen[n.y][n.x])drawSprite(SPR_GRAVE,(n.x-camX)*TILE,(n.y-camY)*TILE,1);/* MOB-138 */
  for(const p of thHere())if(game.seen[p.y]&&game.seen[p.y][p.x])drawSprite(p.t<=M142_COLD_MAX?SPR_THERMO_COLD:p.t>=M142_HOT_MIN?SPR_THERMO_HOT:p.t===M142_GOOD?SPR_THERMO_69:SPR_THERMO_OK,(p.x-camX)*TILE,(p.y-camY)*TILE,1);/* MOB-142 */
+ _m164Draw();/* MOB-164 */
  _m91DrawMarks();/* MOB-91 */
  for(const e of game.enemies){if(!game.vis[e.y][e.x])continue;const [_qx,_qy]=_jzPos(_J,e,(e.x-camX)*TILE,(e.y-camY)*TILE);const [px,py]=drawCreatureAnim(e,_qx,_qy);/* MOB-73 */_jzFlash(_J,e,px,py);drawAura(e,"unit",px,py,e.def.sprite);/* MOB-75 */if(typeof _tgtMark!=="undefined"&&_tgtMark===e)_tgtDrawMark(px,py);/* MOB-08 */if(e.m91p)_m91Bang(px,py);/* MOB-91 */if(showEnemyHP(e)){const w=TILE-2;ctx.fillStyle="#3a0d0d";ctx.fillRect(px+1,py-3,w,2);ctx.fillStyle=e.isBoss?"#f0a040":"#5fbf4f";ctx.fillRect(px+1,py-3,Math.max(0,w*e.hp/e.maxhp),2);}if(typeof m124Asleep==="function"&&m124Asleep(e))_m124Z(e,px,py);/* MOB-124 */}
  // Draw unrecruited ally on map (solid cyan bar = friendly)
@@ -669,6 +670,9 @@ function _m27Draw(){const P=typeof game!=="undefined"&&game&&game.m27p;if(!P)ret
 function _m26Draw(){const B=typeof game!=="undefined"&&game&&game.m26;if(!B||!B.length||typeof SPR_M26_BOX==="undefined")return;const mx=(typeof M26_BOX!=="undefined"&&M26_BOX.hp)||10;
  for(const b of B){if(!(b.hp>0)||!game.seen[b.y]||!game.seen[b.y][b.x])continue;const ox=(b.x-camX)*TILE,oy=(b.y-camY)*TILE;drawSprite(SPR_M26_BOX,ox,oy,1);
   if(b.hp<mx&&game.vis[b.y]&&game.vis[b.y][b.x]){const w=TILE-4;ctx.fillStyle="#1a1206";ctx.fillRect(ox+2,oy+TILE-3,w,2);ctx.fillStyle="#f4c430";ctx.fillRect(ox+2,oy+TILE-3,Math.max(1,Math.round(w*b.hp/mx)),2);}}}
+function _m164Draw(){if(typeof m164CordSpot!=="function")return;const c=m164CordSpot();
+ if(c&&game.seen[c.y]&&game.seen[c.y][c.x]){const ox=(c.x-camX)*TILE,oy=(c.y-camY)*TILE;ctx.fillStyle="#9a8a6a";ctx.fillRect(ox+7,oy,2,11);ctx.fillStyle=m164CordReady()?"#d8342a":"#6a3a30";ctx.fillRect(ox+4,oy+10,8,3);ctx.fillStyle="#f4e6c0";ctx.fillRect(ox+5,oy+10,2,1);}
+ for(const k of m164Cabs()){if(!game.seen[k.y]||!game.seen[k.y][k.x])continue;const ox=(k.x-camX)*TILE,oy=(k.y-camY)*TILE;ctx.fillStyle="#2a2e34";ctx.fillRect(ox+2,oy+1,TILE-4,TILE-1);ctx.fillStyle="#7a828c";ctx.fillRect(ox+3,oy+2,TILE-6,TILE-3);ctx.fillStyle="#3c4148";for(let i=1;i<3;i++)ctx.fillRect(ox+3,oy+2+i*4,TILE-6,1);ctx.fillStyle="#e8dcb0";for(let i=0;i<3;i++)ctx.fillRect(ox+6,oy+3+i*4,4,1);}}/* MOB-164: the Garage's cord, the Permit Inspector's cabinets */
 function _m125Draw(){const o=game&&game.oddity;if(!o||!game.seen[o.y]||!game.seen[o.y][o.x]||typeof _m125Def!=="function")return;const d=_m125Def();if(!d||!d.sprite)return;const ox=(o.x-camX)*TILE,oy=(o.y-camY)*TILE;drawSprite(d.sprite,ox,oy,1);
  if(game.vis[o.y]&&game.vis[o.y][o.x]){const tw=(game.turn|0)%2,sx=tw?ox+TILE-4:ox+1,sy=tw?oy+1:oy+TILE-5;ctx.fillStyle="#f4c430";ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy,1,3);}}
 function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return null;
@@ -692,6 +696,7 @@ function inspectAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H||!game.seen[y][x])return
   "Technically this could be a water feature. Nobody permitted this water feature.",
    "This puddle has dreams of becoming a lake. You respect the ambition. You do not step in it.",
   "There is a rainbow sheen on this. Someone has been meaning to look into that. That someone is you. You have not looked into it."];return {t:"Standing Water",b:notes[(x*7+y*13)%4]+" You search for the source of the leak. You do not find the source. The search has become the point."};}
+ {const _m164=(typeof m164InspectAt==="function")?m164InspectAt(x,y):null;if(_m164)return _m164;}/* MOB-164 */
  {const p=thAt(x,y);if(p)return {t:"A Thermostat",b:"It reads "+p.t+". "+(p.t===p.s?"Nobody will say who did this.":p.t===M142_GOOD?"As agreed.":"Dad has been here.")+" Stand under it and walk into it to change it."};}/* MOB-142 */
  if(game.floor.grid[y][x]===1)return {t:"A Wall",b:"Load-bearing. Probably. Do not test this."};
  return _m76FloorScan(x,y);}

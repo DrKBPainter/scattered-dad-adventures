@@ -7,7 +7,7 @@ Morning Obligation  [The House]  Common  Roams: Patroller
   Damage types: immune to Psychic
   Slow. Persistent. It does not chase you so much as it is simply always there. Cannot be reasoned with before coffee.
 
-The Unread Text  [The House]  Common  Roams: Drifter
+The Unread Text  [The House]  Common  Roams: Drifter  Sleeps: 20% start asleep
   HP 4  ATK 3  DEF 0  XP 3  Gold 0
   Spawns in groups. Multiplies if ignored. Each one insists it is 'just a quick question.' None of them are.
 
@@ -21,20 +21,20 @@ Shopping Cart Ambush  [Lowe & Behold]  Common  Speed: Fast (moves twice a turn) 
   Damage types: immune to Bleeding
   One wheel possessed. Veers left under all circumstances. Always contains one item nobody placed there.
 
-Weekend Warrior  [Lowe & Behold]  Common  Roams: Drifter
+Weekend Warrior  [Lowe & Behold]  Common  Roams: Drifter  Sleeps: 20% start asleep
   HP 16  ATK 5  DEF 2  XP 10  Gold 4
   Owns every tool. Has used three. Will explain the project to you whether or not you ask. Lumbar Injury III imminent.
 
-Extended Warranty Wraith  [Vastco]  Common  Roams: Homebody
+Extended Warranty Wraith  [Vastco]  Common  Roams: Homebody  Sleeps: 20% start asleep
   HP 20  ATK 6  DEF 2  XP 14  Gold 6
   Materializes at checkout. Asks if you would like to protect your purchase. There is no correct answer. There has never been a correct answer.
 
-Sale Sign Golem  [Vastco]  Uncommon  Speed: Slow (acts every other turn)  Roams: Homebody
+Sale Sign Golem  [Vastco]  Uncommon  Speed: Slow (acts every other turn)  Roams: Homebody  Sleeps: 20% start asleep
   HP 26  ATK 7  DEF 4  XP 18  Gold 8
   Damage types: immune to Bleeding
   Constructed entirely of percentages. Each sign contradicts the one beside it. The real price is a closely guarded secret.
 
-The Laundry Pile  [The House]  Common  Speed: Slow (acts every other turn)  Roams: Rooted
+The Laundry Pile  [The House]  Common  Speed: Slow (acts every other turn)  Roams: Rooted  Sleeps: 40% start asleep
   HP 12  ATK 3  DEF 1  XP 7  Gold 1
   Has been on the chair since before the current presidency. It knows every secret the family has whispered near it. It is waiting for the right moment.
 
@@ -48,7 +48,7 @@ The Thermostat Phantom  [The House]  Rare  Roams: Homebody
   Damage types: attacks can cause Chilled (20% of hits)
   Nobody touched it. Nobody ever touches it. Yet the temperature is always wrong. The Phantom is always right. You are always wrong.
 
-The Mystery Leftovers  [The House]  Very Rare  Roams: Rooted
+The Mystery Leftovers  [The House]  Very Rare  Roams: Rooted  Sleeps: 40% start asleep
   HP 18  ATK 5  DEF 1  XP 24  Gold 6
   Sealed in a container dated November. Which November is unclear. Do not open it. Do not make eye contact. Whatever is inside has been evolving.
 
@@ -60,7 +60,7 @@ The Unknown Brown Substance  [The House]  Uncommon  Roams: Rooted
   HP 6  ATK 3  DEF 2  XP 5  Gold 0
   Origin: unknown. Composition: under investigation. Timeline: unclear. The question 'is that chocolate?' has been asked and not answered for six consecutive days. Do not investigate. Do not acknowledge. The investigation would not go well for anyone.
 
-Hungry Goldfish (Mrs. Kowalski's Rm. 14)  [water]  Roams: Drifter
+Hungry Goldfish (Mrs. Kowalski's Rm. 14)  [water]  Roams: Drifter  Sleeps: 20% start asleep
   HP 8  ATK 4  DEF 0  XP 5  Gold 1
   Damage types: immune to Soaked; weak to Shocked (double duration)
   Flushed down the classroom toilet in 2003 by a child who shall not be named (it was Tyler). Rediscovered in 2009. Flushed again. Found again in 2014. Science submitted three papers. The fish did not respond to peer review. The fish is not interested in your conclusions. The fish is hungry. The fish has always been hungry. The fish will outlast the school, the teacher, the district, and Tyler, who still feels bad about it.
@@ -105,7 +105,7 @@ The Youth Soccer Coach  [The Park]  Uncommon  Roams: Homebody
   HP 20  ATK 6  DEF 1  XP 14  Gold 3
   Has been coaching the U8 team for nine seasons. Has never played soccer. Has absolute opinions about positioning. Carries a clipboard, a whistle, and a blood pressure reading that his doctor would prefer not to know about.
 
-The Off-Leash Dog  [The Park]  Common  Speed: Fast (moves twice a turn)  Roams: Patroller
+The Off-Leash Dog  [The Park]  Common  Speed: Fast (moves twice a turn)  Roams: Patroller  Sleeps: 20% start asleep
   HP 10  ATK 5  DEF 0  XP 8  Gold 1
   Damage types: attacks can cause Bleeding (20% of hits)
   Friendly. So friendly. Incredibly friendly. Cannot be redirected. Cannot be called back. Its owner is somewhere behind you shouting a name and the dog will not respond to that name because it never has. Targets the cleanest clothes.
@@ -144,7 +144,7 @@ The Car Pool Line  [The School]  Uncommon  Speed: Slow (acts every other turn)  
   HP 40  ATK 7  DEF 5  XP 22  Gold 2
   Begins forming at 2:45 PM. Has never moved faster than 0.3 miles per hour. The child who needs picking up is in the building. You are in the line. These facts have nothing to do with each other.
 
-The Wait  [The Family Restaurant]  Common  Speed: Slow (acts every other turn)  Roams: Rooted
+The Wait  [The Family Restaurant]  Common  Speed: Slow (acts every other turn)  Roams: Rooted  Sleeps: 40% start asleep
   HP 35  ATK 9  DEF 3  XP 20  Gold 0
   Damage types: immune to Psychic
   Not a delay. A being. The pager has not buzzed. The pager will never buzz. The name was called thirteen minutes ago while you were parking. You were not there. The Wait has always been there.
@@ -205,16 +205,16 @@ The Violation Notice  [The HOA Dominion]  Common  Roams: Drifter
   Damage types: attacks can cause Psychic (20% of hits); weak to Burning (double duration)
   Found on the door at 6:47 AM. Yellow. Official. Offense: grass length 4.2 inches. Allowable: 4.0 inches. The difference is 0.2 inches. The fine is $175. A photograph has been filed. The photograph is better composed than your family photos.
 
-The Annual Meeting  [The HOA Dominion]  Uncommon  Speed: Slow (acts every other turn)  Roams: Rooted
+The Annual Meeting  [The HOA Dominion]  Uncommon  Speed: Slow (acts every other turn)  Roams: Rooted  Sleeps: 40% start asleep
   HP 60  ATK 11  DEF 6  XP 32  Gold 10
   Damage types: attacks can cause Psychic (20% of hits)
   Scheduled since February. The agenda has twenty-three items. Item one has been tabled since 2018. There is no listed end time. There has never been a listed end time. The meeting does not end. The meeting transitions.
 
-The Chair Fortress  [Soccer Complex]  Uncommon  Speed: Slow (acts every other turn)  Roams: Rooted
+The Chair Fortress  [Soccer Complex]  Uncommon  Speed: Slow (acts every other turn)  Roams: Rooted  Sleeps: 40% start asleep
   HP 24  ATK 4  DEF 3  XP 16  Gold 5
   A perimeter of folding chairs, canopies, and parents who arrived at 6:40 AM. It does not attack so much as it declines to acknowledge your right to exist here.
 
-The Stats Dad  [Soccer Complex]  Common  Roams: Homebody
+The Stats Dad  [Soccer Complex]  Common  Roams: Homebody  Sleeps: 20% start asleep
   HP 16  ATK 6  DEF 1  XP 14  Gold 6
   Has tracked every touch, pass, and hustle metric for three seasons. His son is nine. The spreadsheet has conditional formatting.
 
@@ -248,11 +248,11 @@ The Tip Calculation  [The Family Restaurant]  Uncommon  Roams: Homebody
   HP 28  ATK 8  DEF 2  XP 21  Gold 10
   A number that must be produced under social observation, involving percentages, guilt, the quality of the service, and a pen that does not work. Dad math at its most public.
 
-The Comfortable Sectional  [IDKEA]  Uncommon  Speed: Slow (acts every other turn)  Roams: Rooted
+The Comfortable Sectional  [IDKEA]  Uncommon  Speed: Slow (acts every other turn)  Roams: Rooted  Sleeps: 40% start asleep
   HP 30  ATK 6  DEF 5  XP 23  Gold 8
   It is so, so comfortable. Sitting is easier than standing. The price seems reasonable until Dad does the math on 'per seat,' and by then he is already horizontal.
 
-The Plush Animal Avalanche  [IDKEA]  Uncommon  Roams: Drifter
+The Plush Animal Avalanche  [IDKEA]  Uncommon  Roams: Drifter  Sleeps: 40% start asleep
   HP 20  ATK 8  DEF 1  XP 21  Gold 7
   The display was never stable. One shark was load-bearing. It travels as a wave of soft, smiling casualties, and it knows your kid's birthday is coming up.
 
@@ -274,7 +274,7 @@ The Motion-Sensor Light  [The HOA Dominion]  Common  Speed: Quick (3 moves every
   Damage types: attacks can cause Shocked (20% of hits)
   Activates aggressively for raccoons, wind, and moods. For you, it demands continuous, vigorous motion. Stand still to think and it plunges you into darkness, judgmentally.
 
-The Lingering Board Member  [The HOA Dominion]  Uncommon  Speed: Slow (acts every other turn)  Roams: Drifter
+The Lingering Board Member  [The HOA Dominion]  Uncommon  Speed: Slow (acts every other turn)  Roams: Drifter  Sleeps: 40% start asleep
   HP 34  ATK 9  DEF 5  XP 32  Gold 14
   Damage types: attacks can cause Psychic (20% of hits)
   The meeting ended forty minutes ago. He is still here, mid-conversation, and he has just spotted a fresh audience. Agenda item: you, now.
@@ -283,7 +283,7 @@ The Youth Soccer Swarm  [The Park]  Common  Speed: Fast (moves twice a turn)  Ro
   HP 12  ATK 5  DEF 0  XP 11  Gold 4
   Seven-year-olds traveling at full speed in a formation known to physics as 'all of them, at the ball, at once.' The ball is incidental. Your shins are not.
 
-The Birthday Party  [The Park]  Uncommon  Roams: Homebody
+The Birthday Party  [The Park]  Uncommon  Roams: Homebody  Sleeps: 40% start asleep
   HP 20  ATK 4  DEF 2  XP 13  Gold 5
   Damage types: attacks can cause Burning (20% of hits)
   It has claimed the main pavilion and is expanding. Balloon perimeter. Cake logistics. A bounce house with a line. Somewhere at its center, a five-year-old rules absolutely.
@@ -308,7 +308,7 @@ The Orange-Apron Expert  [Lowe & Behold]  Very Rare  Speed: Quick (3 moves every
   HP 21  ATK 6  DEF 1  XP 24  Gold 10
   Appears only after you have found it yourself. Takes the item from your hand to show you where it was.
 
-The Goose  [The Park]  Rare  Speed: Fast (moves twice a turn)  Roams: Homebody
+The Goose  [The Park]  Rare  Speed: Fast (moves twice a turn)  Roams: Homebody  Sleeps: 20% start asleep
   HP 20  ATK 6  DEF 1  XP 21  Gold 8
   Owns the pond. Owns the path. Has been told about property law and rejected it.
 
@@ -316,7 +316,7 @@ The Disc Golfer  [The Park]  Rare  Fights: Ranged (throws from up to 4 tiles, ba
   HP 20  ATK 6  DEF 1  XP 21  Gold 8
   Throws from forty yards. Yells 'Fore' after it lands.
 
-The Squirrel Syndicate  [The Park]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)  Roams: Drifter
+The Squirrel Syndicate  [The Park]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)  Roams: Drifter  Sleeps: 20% start asleep
   HP 23  ATK 7  DEF 0  XP 28  Gold 10
   Organized. Patient. Has studied the snack bag for three weeks.
 
@@ -332,7 +332,7 @@ The Receipt Checker  [Vastco]  Rare  Speed: Slow (acts every other turn)  Roams:
   HP 26  ATK 7  DEF 2  XP 27  Gold 12
   Draws a smiley face on your receipt. The smiley face is a seal. You may now leave. Or may you.
 
-The Tire Center Wait  [Vastco]  Very Rare  Speed: Slow (acts every other turn)  Roams: Rooted
+The Tire Center Wait  [Vastco]  Very Rare  Speed: Slow (acts every other turn)  Roams: Rooted  Sleeps: 40% start asleep
   HP 30  ATK 8  DEF 4  XP 36  Gold 16
   Your car will be ready in forty-five minutes. It was ready in forty-five minutes three hours ago.
 
@@ -352,7 +352,7 @@ The Parking Lot After the Game  [Soccer Complex]  Very Rare  Speed: Slow (acts e
   HP 35  ATK 8  DEF 3  XP 36  Gold 24
   Four hundred minivans, one exit, zero patience.
 
-The Rain Delay  [Soccer Complex]  Very Rare  Fights: Ranged (throws from up to 4 tiles, backs away)  Roams: Drifter
+The Rain Delay  [Soccer Complex]  Very Rare  Fights: Ranged (throws from up to 4 tiles, backs away)  Roams: Drifter  Sleeps: 20% start asleep
   HP 35  ATK 8  DEF 1  XP 36  Gold 24
   The weather app said 10 percent. The sky has chosen the 10 percent.
 
@@ -368,7 +368,7 @@ The Book Fair  [The School]  Very Rare  Speed: Quick (3 moves every 2 turns)  Ro
   HP 46  ATK 9  DEF 2  XP 44  Gold 14
   Erasers shaped like tacos. Glitter pens. A list. A budget. The budget was a suggestion.
 
-The Group Project  [The School]  Very Rare  Speed: Slow (acts every other turn)  Roams: Homebody
+The Group Project  [The School]  Very Rare  Speed: Slow (acts every other turn)  Roams: Homebody  Sleeps: 20% start asleep
   HP 46  ATK 9  DEF 5  XP 44  Gold 14
   Four names on the cover. One dad doing the work at 10 PM on a Sunday.
 
@@ -396,7 +396,7 @@ The Meatball Line  [IDKEA]  Rare  Speed: Slow (acts every other turn)  Roams: Ro
   HP 45  ATK 10  DEF 4  XP 38  Gold 12
   Fifteen meatballs and a sauce nobody can name. The line starts at the bottom of the escalator.
 
-The Flat-Pack Mimic  [IDKEA]  Very Rare  Roams: Rooted
+The Flat-Pack Mimic  [IDKEA]  Very Rare  Roams: Rooted  Sleeps: 40% start asleep
   HP 52  ATK 11  DEF 6  XP 50  Gold 16
   Looks like a box marked BJORKSNOOP, 1 of 3. It is actually 2 of 3. There is no 1 of 3.
 
@@ -412,11 +412,11 @@ The Leaf Blower Brigade  [The Neighborhood]  Rare  Fights: Ranged (throws from u
   HP 50  ATK 12  DEF 2  XP 42  Gold 18
   Moves leaves from one yard to another yard. His yard is the other yard.
 
-The Trash Night Raccoon  [The Neighborhood]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)  Roams: Patroller
+The Trash Night Raccoon  [The Neighborhood]  Very Rare  Speed: Quick (3 moves every 2 turns)  Fights: Thief (hits once, takes something, runs)  Roams: Patroller  Sleeps: 30% start asleep
   HP 58  ATK 13  DEF 1  XP 56  Gold 24
   Has read the bin schedule. Knows it better than he does.
 
-The Grill Rival  [The Neighborhood]  Very Rare  Roams: Homebody
+The Grill Rival  [The Neighborhood]  Very Rare  Roams: Homebody  Sleeps: 20% start asleep
   HP 58  ATK 13  DEF 4  XP 56  Gold 24
   Bought the bigger grill the day after he bought his. Smokes brisket every Saturday, upwind.
 
@@ -452,49 +452,49 @@ Dr. Max Vigor (Not That Kind of Doctor)  [Every Wallet]  Rare  Fights: Ranged (t
 BOSSES
 ----------------------------------------
 The Garage (As Entity)  (Floor 10)
-  HP 60  ATK 8  DEF 3
+  HP 62  ATK 8  DEF 3
   Not entered fully since 2019. It has become a biome. Somewhere inside is the emergency release cord. Somewhere inside is everything you have ever lost.
 
 The Assistant Manager of Lumber  (Floor 15)
-  HP 75  ATK 10  DEF 3
+  HP 73  ATK 9  DEF 4
   Controls aisles 12 through 17. Has been assistant manager for eleven years. Was passed over for manager in 2018. Is aware. The clipboard is laminated. The clipboard has always been laminated. He has not been asked if you need help. He is going to ask anyway.
 
 The Floor Manager  (Floor 20)
-  HP 90  ATK 11  DEF 4
+  HP 86  ATK 10  DEF 4
   Greets you the moment you look lost. Offers help you cannot refuse and do not want. 'While we're back here...' Attack: Upsell Cascade. Weakness: saying 'I'm just getting screws' before engagement.
 
 The Permit Inspector  (Floor 25)
-  HP 105  ATK 12  DEF 4
+  HP 99  ATK 12  DEF 4
   You do not have a permit for this. He has checked. The park requires a permit for groups of three or more. You are a group. He has the form. He has always had the form. The form has twelve pages. You will need a pen. He does not lend pens.
 
 The Tournament Director  (Floor 30)
-  HP 120  ATK 13  DEF 5
+  HP 114  ATK 13  DEF 5
   Runs the brackets. Controls all six fields. Has denied your schedule conflict appeal. Denied your parking appeal. Denied your snack table location appeal. Has a walkie-talkie on each hip. Both are squawking. He hears only the bracket.
 
 The Black Friday Formation  (Floor 40)
-  HP 150  ATK 15  DEF 6
+  HP 144  ATK 15  DEF 6
   Not a creature. A collective. A thermodynamic event. The doors opened at 5:00 AM and the Formation has not stopped moving since. It does not have a goal. It has momentum. The TV was the first casualty. You are the latest.
 
 The Referee (Final Whistle)  (Floor 50)
-  HP 180  ATK 17  DEF 7
+  HP 178  ATK 17  DEF 7
   Has already decided. The yellow card was issued before the game began. Immovable. The rule he is citing exists. The rule has always existed. You have always been in violation of it. The whistle sounds when it wants to.
 
 The PTA President  (Floor 60)
-  HP 210  ATK 19  DEF 8
+  HP 214  ATK 19  DEF 8
   Has the floor. Has had the floor since 2019. Has a motion. The motion will be seconded by her. She will second it herself if necessary. The agenda is laminated. The agenda has been laminated since October. You are on the agenda.
 
 The Birthday Party (Full Deployment)  (Floor 70)
-  HP 240  ATK 21  DEF 9
+  HP 254  ATK 21  DEF 9
   Twelve children. One table. No plan. The party started eleven minutes ago and someone has already cried. Someone who is not one of the twelve children has also cried. The cake is the wrong cake. There is no correct cake.
 
 The Assembly Instructions, Final Form  (Floor 80)
-  HP 270  ATK 23  DEF 10
+  HP 296  ATK 24  DEF 10
   Step 17. You are here. The instructions have been waiting. The previous owner of this BILVAK also reached Step 17. He is not spoken of. Step 17 is not a step. Step 17 is a reckoning.
 
 The Neighborhood Watch Captain  (Floor 90)
-  HP 300  ATK 25  DEF 11
+  HP 342  ATK 26  DEF 11
   Has been watching. Has always been watching. The flashlight was purchased for this purpose. The notebook was purchased for this purpose. The binder of documented incidents goes back to 2007. You are in the binder. You have always been in the binder.
 
 The HOA President  (Floor 100)
-  HP 350  ATK 28  DEF 12
+  HP 390  ATK 28  DEF 12
   She has been here since the development was built. She was here before the development was built. She approved the development. She wrote the covenants. She has been waiting for someone to reach Floor 100 since 2006 so she could enforce Section 47: No Heroes. You are the first. The Remote of Ultimate Authority is behind her. It has always been behind her.

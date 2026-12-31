@@ -967,6 +967,46 @@ var M157_LINES={
  allyCrash:"{name} crashes. Dial-Up Legs for {t} turns. Caffeine remains undefeated.",
  allyOff:"{name} is back to their usual speed."};
 var CREATURE_RARITY_NAME={common:"Common",uncommon:"Uncommon",rare:"Rare",veryrare:"Very Rare"};
+/* MOB-164 (2026-12-31, run A of 3; draft docs/MOB-164_boss_draft.txt): bosses take more thought. Rules in the MOB-164 block of js/game.js.
+   BOSSES stats above follow the draft curve (HP 40+2f+0.015f^2, ATK 6+0.22f, DEF 2+0.1f; the draft's table values).
+   band (by the boss's own floor): comp = share of Dad's damage a Composed boss takes; flu/fluT = the Flustered share and how many Dad turns it lasts.
+   spots = bosses whose weak spot is built (run A: floors 10-30); only these are Composed. Second Half: floors halfFrom-halfTo, below 50% HP. */
+var M164_TUNE={band:[{to:10,comp:1,flu:1.5,fluT:3},{to:30,comp:0.85,flu:1.5,fluT:3},{to:70,comp:0.75,flu:1.75,fluT:3},{to:100,comp:0.65,flu:2,fluT:2}],
+ spots:["garage_entity","asst_manager","floor_manager","permit_inspector","tournament_director"],
+ halfFrom:50,halfTo:90,halfAtk:1.15,halfCd:3,cordCd:10,cordStun:1,breakEvery:8,breakSit:2,breakNear:6,screwMin:2,screwMax:5,formQuiet:3,cabinets:2,walkies:2};
+var M164_LINES={
+ flu:"{n} is Flustered.",
+ fluEnd:"{n} has regained composure. Composed again. It took a moment, and a deep breath through the nose.",
+ half:"{n} is down to half and has decided to take this personally. (Second Half: hits harder, specials come faster.)",
+ cord:"Somewhere inside was the emergency release cord. It has been found. The door rolls up with the sound of a decade ending. The Garage (As Entity) is Stunned. Nobody will believe this. You will tell them anyway.",
+ cordWait:"The cord is still winding itself back up. The Garage is in no hurry. It has never been in a hurry. ({t} more turns)",
+ cordDone:"You pull the cord out of habit. Nothing happens. The Garage is already open. It is always, in some sense, open.",
+ cordT:"An Emergency Release Cord",
+ cordB:"A red handle on a frayed cord, hanging from the door track. Every garage has one. Nobody has ever pulled one. Stand right next to it and walk into it to pull it.",
+ cordBWait:" It is still winding back up ({t} more turns).",
+ warn:"The Assistant Manager of Lumber checks his watch. Union rules. His break starts next turn, unless something happens to him first.",
+ sit:"He sits down on a stack of pressure-treated lumber. It is his break. For two turns he is legally not here. Being seen on break has Flustered him.",
+ noBreak:"He was not on break. He was never on break. He stands back up and says so, twice.",
+ screws:"\"I'm just getting screws.\" The Floor Manager's face does something complicated. There is nothing to upsell to a man who knows what he came for. Neither of you will forget this.",
+ screwsLate:"It is too late for \"I'm just getting screws.\" You are in the area now.",
+ fizzle:"The form comes around the filing cabinet and finds nobody to hand it to. He is Out of Forms. He has never been Out of Forms. He needs a minute.",
+ cabT:"A Filing Cabinet",
+ cabB:"Four drawers. One is labeled PERMITS. The other three are labeled PERMITS (OLD). It is exactly tall enough to stand behind.",
+ walkie:"The swing comes in from the corner. A walkie-talkie clatters to the floor. Field Six goes silent. Field Six was always silent.",
+ cancel:"{n} reaches for the {s} and remembers it is no longer an option.",
+ comp:"Composed: takes {p}% of your damage",
+ fluTxt:"Flustered: takes {p}% for {t} more turn{s}",
+ breakTxt:"On break for {t} more turn{s}",
+ warnTxt:"Checking his watch",
+ formsTxt:"Out of Forms for {t} more turn{s}",
+ walkTxt:"Walkies left: {k} of 2",
+ screwTxt:"Knows you are just getting screws",
+ halfTxt:"Second Half",
+ hints:{garage_entity:"Weakness: the emergency release cord, somewhere on the wall.",
+  asst_manager:"Weakness: his break. Union rules. Let him take it.",
+  floor_manager:"Weakness: \"I'm just getting screws.\" WAIT where he can see you, before anyone swings.",
+  permit_inspector:"Weakness: a filing cabinet between you when the form comes.",
+  tournament_director:"Weakness: hit him from a corner tile. The walkies are on his belt."}};
 var M99_SIGHT_LINE="Something on this floor is rarely seen. He lowers his voice, which does not help.";
 /* MOB-26: the Garage (As Entity) throws boxes (rules in the MOB-26 block of js/game.js). hp/dmg/ch/cd/min/max/cap are the numbers
    proposed in MOB-26: box 10 HP and no DEF, 2 damage, 1 boss turn in 4 when Dad is 2-5 tiles away and in sight, then 2 boss turns off,
@@ -1049,73 +1089,73 @@ var M27_TXT={
 const BOSSES = [
   {
     id:"garage_entity", defeatMsg:"He enters the Garage. It does not feel like victory so much as the beginning of a much larger project.", name:"The Garage (As Entity)", floor:10,
-    hp:60, atk:8, def:3, xp:60, gold:30, speed:1,
+    hp:62, atk:8, def:3, xp:60, gold:30, speed:1,
     sprite:SPR_B_GARAGE,
     flavor:"Not entered fully since 2019. It has become a biome. Somewhere inside is the emergency release cord. Somewhere inside is everything you have ever lost."
   },
   {
     id:"asst_manager", defeatMsg:"The clipboard is still laminated. He does not touch the clipboard.", name:"The Assistant Manager of Lumber", floor:15,
-    hp:75, atk:10, def:3, xp:80, gold:45, speed:1,
+    hp:73, atk:9, def:4, xp:80, gold:45, speed:1,
     sprite:SPR_B_ASST_MANAGER,
     flavor:"Controls aisles 12 through 17. Has been assistant manager for eleven years. Was passed over for manager in 2018. Is aware. The clipboard is laminated. The clipboard has always been laminated. He has not been asked if you need help. He is going to ask anyway."
   },
   {
     id:"floor_manager", defeatMsg:"He bought screws. He bought additional items while in the area. He bought more things. He left quickly.", name:"The Floor Manager", floor:20,
-    hp:90, atk:11, def:4, xp:100, gold:60, speed:1,
+    hp:86, atk:10, def:4, xp:100, gold:60, speed:1,
     sprite:SPR_B_FLOOR_MANAGER,
     flavor:"Greets you the moment you look lost. Offers help you cannot refuse and do not want. 'While we're back here...' Attack: Upsell Cascade. Weakness: saying 'I'm just getting screws' before engagement."
   },
   {
     id:"permit_inspector", defeatMsg:"The form is complete. He used his own pen. He came prepared. This is the first time in his life he came prepared.", name:"The Permit Inspector", floor:25,
-    hp:105, atk:12, def:4, xp:130, gold:55, speed:1,
+    hp:99, atk:12, def:4, xp:130, gold:55, speed:1,
     sprite:SPR_B_PERMIT_INSPECTOR,
     flavor:"You do not have a permit for this. He has checked. The park requires a permit for groups of three or more. You are a group. He has the form. He has always had the form. The form has twelve pages. You will need a pen. He does not lend pens."
   },
   {
     id:"tournament_director", defeatMsg:"The bracket holds. Field six is secured. He does not celebrate near the bracket.", name:"The Tournament Director", floor:30,
-    hp:120, atk:13, def:5, xp:200, gold:80, speed:1,
+    hp:114, atk:13, def:5, xp:200, gold:80, speed:1,
     sprite:SPR_B_TOURNAMENT_DIRECTOR,
     flavor:"Runs the brackets. Controls all six fields. Has denied your schedule conflict appeal. Denied your parking appeal. Denied your snack table location appeal. Has a walkie-talkie on each hip. Both are squawking. He hears only the bracket."
   },
   {
     id:"black_friday_formation", defeatMsg:"He got the TV. He does not remember why he wanted the TV. He has the TV.", name:"The Black Friday Formation", floor:40,
-    hp:150, atk:15, def:6, xp:250, gold:100, speed:1,
+    hp:144, atk:15, def:6, xp:250, gold:100, speed:1,
     sprite:SPR_B_BLACK_FRIDAY,
     flavor:"Not a creature. A collective. A thermodynamic event. The doors opened at 5:00 AM and the Formation has not stopped moving since. It does not have a goal. It has momentum. The TV was the first casualty. You are the latest."
   },
   {
     id:"referee_final_whistle", defeatMsg:"The yellow card stands on his record. He has accepted this. He will not accept this.", name:"The Referee (Final Whistle)", floor:50,
-    hp:180, atk:17, def:7, xp:300, gold:90, speed:1,
+    hp:178, atk:17, def:7, xp:300, gold:90, speed:1,
     sprite:SPR_B_REFEREE,
     flavor:"Has already decided. The yellow card was issued before the game began. Immovable. The rule he is citing exists. The rule has always existed. You have always been in violation of it. The whistle sounds when it wants to."
   },
   {
     id:"pta_president", defeatMsg:"The motion is tabled. He seconded it himself. He did not know he was doing that when he did it.", name:"The PTA President", floor:60,
-    hp:210, atk:19, def:8, xp:350, gold:100, speed:1,
+    hp:214, atk:19, def:8, xp:350, gold:100, speed:1,
     sprite:SPR_B_PTA_PRESIDENT,
     flavor:"Has the floor. Has had the floor since 2019. Has a motion. The motion will be seconded by her. She will second it herself if necessary. The agenda is laminated. The agenda has been laminated since October. You are on the agenda."
   },
   {
     id:"birthday_party_deployment", defeatMsg:"The cake was wrong. The kids ate it anyway. Someone cried. It was fine. It was actually fine.", name:"The Birthday Party (Full Deployment)", floor:70,
-    hp:240, atk:21, def:9, xp:400, gold:80, speed:1,
+    hp:254, atk:21, def:9, xp:400, gold:80, speed:1,
     sprite:SPR_B_BIRTHDAY_PARTY,
     flavor:"Twelve children. One table. No plan. The party started eleven minutes ago and someone has already cried. Someone who is not one of the twelve children has also cried. The cake is the wrong cake. There is no correct cake."
   },
   {
     id:"assembly_instructions_final", defeatMsg:"Step 17. Complete. He does not examine what he built too closely. The BILVAK stands. This is what matters.", name:"The Assembly Instructions, Final Form", floor:80,
-    hp:270, atk:23, def:10, xp:450, gold:80, speed:1,
+    hp:296, atk:24, def:10, xp:450, gold:80, speed:1,
     sprite:SPR_B_ASSEMBLY_FINAL,
     flavor:"Step 17. You are here. The instructions have been waiting. The previous owner of this BILVAK also reached Step 17. He is not spoken of. Step 17 is not a step. Step 17 is a reckoning."
   },
   {
     id:"neighborhood_watch_captain", defeatMsg:"The binder has been updated. He is still in the binder. He will always be in the binder. He has made peace with the binder.", name:"The Neighborhood Watch Captain", floor:90,
-    hp:300, atk:25, def:11, xp:500, gold:90, speed:1,
+    hp:342, atk:26, def:11, xp:500, gold:90, speed:1,
     sprite:SPR_B_NEIGHBORHOOD_WATCH,
     flavor:"Has been watching. Has always been watching. The flashlight was purchased for this purpose. The notebook was purchased for this purpose. The binder of documented incidents goes back to 2007. You are in the binder. You have always been in the binder."
   },
   {
     id:"hoa_president", defeatMsg:"He retrieves the Remote. It is warm. It has always been warm. He does not ask why.", name:"The HOA President", floor:100,
-    hp:350, atk:28, def:12, xp:600, gold:200, speed:1,
+    hp:390, atk:28, def:12, xp:600, gold:200, speed:1,
     sprite:SPR_B_HOA_PRESIDENT,
     flavor:"She has been here since the development was built. She was here before the development was built. She approved the development. She wrote the covenants. She has been waiting for someone to reach Floor 100 since 2006 so she could enforce Section 47: No Heroes. You are the first. The Remote of Ultimate Authority is behind her. It has always been behind her."
   }
